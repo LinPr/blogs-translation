@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 460" width="940" height="460" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="940" height="460" fill="#ffffff"/>
+<text x="470.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">Zabbix 数据源的两条查询路径</text>
+<text x="470.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">3.6.1 新增直连：绕开 Zabbix server，直接查 zabbix 数据库</text>
+<rect x="30.0" y="205.0" width="150.0" height="61.1" rx="8" fill="#f1f5f9" stroke="#475569" stroke-width="1.2"/>
+<text x="44.0" y="230.0" font-size="14" fill="#475569" text-anchor="start" font-weight="700">Grafana 前端</text>
+<text x="44.0" y="250.0" font-size="12.5" fill="#64748b" text-anchor="start">面板发出查询</text>
+<rect x="232.0" y="198.0" width="190.0" height="61.1" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="246.0" y="223.0" font-size="14" fill="#2563eb" text-anchor="start" font-weight="700">Grafana server</text>
+<text x="246.0" y="243.0" font-size="12.5" fill="#64748b" text-anchor="start">proxy 转发、注入认证</text>
+<rect x="470.0" y="95.0" width="220.0" height="61.1" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="484.0" y="120.0" font-size="14" fill="#7c3aed" text-anchor="start" font-weight="700">路径 A：Zabbix API</text>
+<text x="484.0" y="140.0" font-size="12.5" fill="#64748b" text-anchor="start">翻译成 Zabbix API 调用</text>
+<rect x="470.0" y="315.0" width="220.0" height="61.1" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="484.0" y="340.0" font-size="14" fill="#059669" text-anchor="start" font-weight="700">路径 B：MySQL 数据源</text>
+<text x="484.0" y="360.0" font-size="12.5" fill="#64748b" text-anchor="start">4.3 起内建，直接查 SQL</text>
+<rect x="760.0" y="90.0" width="155.0" height="59.9" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="774.0" y="114.5" font-size="13.5" fill="#7c3aed" text-anchor="start" font-weight="700">Zabbix server</text>
+<text x="774.0" y="134.5" font-size="12.0" fill="#64748b" text-anchor="start">再访问后端数据库</text>
+<rect x="760.0" y="215.0" width="155.0" height="112.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="774.0" y="239.5" font-size="13.5" fill="#0d9488" text-anchor="start" font-weight="700">zabbix 库</text>
+<text x="774.0" y="259.5" font-size="12.0" fill="#64748b" text-anchor="start">history/trends 表</text>
+<path d="M180.0,235.6 L232.0,235.6" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<path d="M422.0,228.6 L445.0,228.6 L445.0,125.6 L470.0,125.6" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<path d="M422.0,228.6 L445.0,228.6 L445.0,345.6 L470.0,345.6" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<path d="M690.0,125.6 L760.0,125.6" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<path d="M837.0,149.9 L837.0,215.0" stroke="#7c3aed" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<path d="M690.0,345.6 L805.0,345.6 L805.0,329.0" stroke="#059669" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="30.0" y="425.0" font-size="12.5" fill="#64748b" text-anchor="start">路径 A 依赖 Zabbix server 的 API 与版本兼容；路径 B 少了这一跳，但要求 Grafana 能直连数据库。</text>
+</svg>

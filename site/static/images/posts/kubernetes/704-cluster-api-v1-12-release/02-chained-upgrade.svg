@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 466" width="760" height="466" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="760" height="466" fill="#ffffff"/>
+<text x="380.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">链式升级的执行顺序</text>
+<text x="380.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">用户只声明目标版本，中间步骤由 Cluster API 编排</text>
+<line x1="156.0" y1="100.0" x2="156.0" y2="436.0" stroke="#94a3b8" stroke-width="1.6"/>
+<text x="138.0" y="120.0" font-size="12" fill="#64748b" text-anchor="end" font-weight="700">step 1</text>
+<rect x="151.0" y="113.0" width="10.0" height="10.0" rx="5" fill="#eff6ff" stroke="#2563eb" stroke-width="1.4"/>
+<text x="176.0" y="120.0" font-size="13" fill="#2563eb" text-anchor="start" font-weight="700">计算升级计划</text>
+<text x="176.0" y="140.0" font-size="11.5" fill="#64748b" text-anchor="start">按 version skew 策略拆出必需的中间 minor 版本序列</text>
+<text x="138.0" y="204.0" font-size="12" fill="#64748b" text-anchor="end" font-weight="700">step 2</text>
+<rect x="151.0" y="197.0" width="10.0" height="10.0" rx="5" fill="#eff6ff" stroke="#2563eb" stroke-width="1.4"/>
+<text x="176.0" y="204.0" font-size="13" fill="#2563eb" text-anchor="start" font-weight="700">控制平面逐版本推进</text>
+<text x="176.0" y="224.0" font-size="11.5" fill="#64748b" text-anchor="start">v1.33 → v1.34 → v1.35，每一步都要等就绪</text>
+<text x="138.0" y="288.0" font-size="12" fill="#64748b" text-anchor="end" font-weight="700">step 3</text>
+<rect x="151.0" y="281.0" width="10.0" height="10.0" rx="5" fill="#eff6ff" stroke="#2563eb" stroke-width="1.4"/>
+<text x="176.0" y="288.0" font-size="13" fill="#2563eb" text-anchor="start" font-weight="700">worker 跳版本</text>
+<text x="176.0" y="308.0" font-size="11.5" fill="#64748b" text-anchor="start">策略允许时可以跳过中间 minor，直接升到目标版本</text>
+<text x="138.0" y="372.0" font-size="12" fill="#64748b" text-anchor="end" font-weight="700">step 4</text>
+<rect x="151.0" y="365.0" width="10.0" height="10.0" rx="5" fill="#eff6ff" stroke="#2563eb" stroke-width="1.4"/>
+<text x="176.0" y="372.0" font-size="13" fill="#2563eb" text-anchor="start" font-weight="700">lifecycle hook</text>
+<text x="176.0" y="392.0" font-size="11.5" fill="#64748b" text-anchor="start">例如控制平面完成后触发 addon 升级</text>
+</svg>

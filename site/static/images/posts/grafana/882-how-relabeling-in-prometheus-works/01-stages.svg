@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 480" width="1000" height="480" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="1000" height="480" fill="#ffffff"/>
+<text x="500.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">relabeling 在指标生命周期中的三个生效位置</text>
+<text x="500.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">越靠前越省资源：先丢 target，再丢 series，最后才谈得上发不发</text>
+<rect x="45.0" y="128.0" width="138.0" height="80.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="114.0" y="154.0" font-size="11.5" fill="#0d9488" text-anchor="middle" font-weight="700">Service Discovery</text>
+<text x="114.0" y="176.0" font-size="11" fill="#64748b" text-anchor="middle">产出 target</text>
+<text x="114.0" y="191.0" font-size="11" fill="#64748b" text-anchor="middle">+ __meta_* 标签</text>
+<path d="M187.0,168.0 L213.0,168.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="217.0" y="128.0" width="158.0" height="80.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="296.0" y="154.0" font-size="13" fill="#2563eb" text-anchor="middle" font-weight="700">relabel_configs</text>
+<text x="296.0" y="176.0" font-size="11" fill="#64748b" text-anchor="middle">抓取前生效</text>
+<text x="296.0" y="191.0" font-size="11" fill="#64748b" text-anchor="middle">只看到 SD 标签</text>
+<path d="M379.0,168.0 L405.0,168.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="409.0" y="128.0" width="116.0" height="80.0" rx="8" fill="#f1f5f9" stroke="#475569" stroke-width="1.2"/>
+<text x="467.0" y="154.0" font-size="13" fill="#475569" text-anchor="middle" font-weight="700">scrape</text>
+<text x="467.0" y="176.0" font-size="11" fill="#64748b" text-anchor="middle">真正拉取</text>
+<text x="467.0" y="191.0" font-size="11" fill="#64748b" text-anchor="middle">/metrics</text>
+<path d="M529.0,168.0 L555.0,168.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="559.0" y="128.0" width="188.0" height="80.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="653.0" y="154.0" font-size="13" fill="#7c3aed" text-anchor="middle" font-weight="700">metric_relabel_configs</text>
+<text x="653.0" y="176.0" font-size="11" fill="#64748b" text-anchor="middle">抓取后、入库前</text>
+<text x="653.0" y="191.0" font-size="11" fill="#64748b" text-anchor="middle">决定存不存</text>
+<path d="M751.0,168.0 L777.0,168.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="781.0" y="128.0" width="174.0" height="80.0" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.2"/>
+<text x="868.0" y="154.0" font-size="13" fill="#ea580c" text-anchor="middle" font-weight="700">remote_write</text>
+<text x="868.0" y="176.0" font-size="11" fill="#64748b" text-anchor="middle">write_relabel_configs</text>
+<text x="868.0" y="191.0" font-size="11" fill="#64748b" text-anchor="middle">发不发 / 发给谁</text>
+<text x="114.0" y="116.0" font-size="11.5" fill="#2563eb" text-anchor="middle" font-weight="700">① 选 target</text>
+<text x="653.0" y="116.0" font-size="11.5" fill="#7c3aed" text-anchor="middle" font-weight="700">② 选 series</text>
+<text x="868.0" y="116.0" font-size="11.5" fill="#ea580c" text-anchor="middle" font-weight="700">③ 选端点</text>
+<rect x="464.0" y="282.0" width="250.0" height="66.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="589.0" y="308.0" font-size="13" fill="#059669" text-anchor="middle" font-weight="700">Prometheus TSDB</text>
+<text x="589.0" y="328.0" font-size="11" fill="#64748b" text-anchor="middle">本地时序库（默认 2 小时 block）</text>
+<path d="M589.0,211.0 L589.0,276.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="41.0" y="304.0" font-size="12" fill="#64748b" text-anchor="start">同一份 &lt;relabel_config&gt; 语法，</text>
+<text x="41.0" y="324.0" font-size="12" fill="#64748b" text-anchor="start">挂在哪个块里，就决定它</text>
+<text x="41.0" y="344.0" font-size="12" fill="#64748b" text-anchor="start">看到什么、能改什么。</text>
+</svg>

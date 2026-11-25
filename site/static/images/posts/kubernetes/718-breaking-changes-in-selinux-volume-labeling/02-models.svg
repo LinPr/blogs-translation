@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 924 342" width="924" height="342" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="924" height="342" fill="#ffffff"/>
+<text x="462.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">两种打标模型的行为差异</text>
+<text x="462.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">性能提升来自「不再遍历 inode」，破坏性变化也来自「整卷只能有一个标签」</text>
+<rect x="40.0" y="110.0" width="395.0" height="182.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="60.0" y="138.0" font-size="14" fill="#2563eb" text-anchor="start" font-weight="700">递归重标（旧模型）</text>
+<text x="60.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· 容器运行时遍历卷上所有文件</text>
+<text x="60.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· 耗时与文件数量成正比</text>
+<text x="60.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· 远程文件系统上尤其慢</text>
+<text x="60.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· 不同 subPath / 特权差异可共存</text>
+<text x="60.0" y="260.0" font-size="12" fill="#64748b" text-anchor="start">· 标签冲突不会阻断 Pod 启动</text>
+<rect x="489.0" y="110.0" width="395.0" height="182.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="509.0" y="138.0" font-size="14" fill="#2563eb" text-anchor="start" font-weight="700">mount -o context（新模型）</text>
+<text x="509.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· 挂载时由内核为整个卷打标签</text>
+<text x="509.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· 恒定时间，与文件数量无关</text>
+<text x="509.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· Pod 启动延迟可预测</text>
+<text x="509.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· 同一卷只能有一个标签视图</text>
+<text x="509.0" y="260.0" font-size="12" fill="#64748b" text-anchor="start">· 标签冲突会让后到的 Pod 卡在 ContainerCreating</text>
+<text x="462.0" y="205.0" font-size="13" fill="#94a3b8" text-anchor="middle" font-weight="700">vs</text>
+</svg>

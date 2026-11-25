@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 350" width="880" height="350" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="880" height="350" fill="#ffffff"/>
+<text x="440.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">一个对象，两副面孔</text>
+<text x="440.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">扩展 API Server 只做翻译，不需要 controller 同步状态</text>
+<rect x="50.0" y="110.0" width="330.0" height="150.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="215.0" y="142.0" font-size="13.5" fill="#7c3aed" text-anchor="middle" font-weight="700">Application（对外）</text>
+<text x="215.0" y="168.0" font-size="12" fill="#1e293b" text-anchor="middle">kind: Postgres</text>
+<text x="215.0" y="190.0" font-size="11.5" fill="#64748b" text-anchor="middle">用户看得到、RBAC 能管到</text>
+<text x="215.0" y="208.0" font-size="11.5" fill="#64748b" text-anchor="middle">按 chart 名动态生成 kind</text>
+<text x="215.0" y="226.0" font-size="10.5" fill="#64748b" text-anchor="middle">请求前缀 /apis/apps.cozystack.io</text>
+<rect x="500.0" y="110.0" width="330.0" height="150.0" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.2"/>
+<text x="665.0" y="142.0" font-size="13.5" fill="#ea580c" text-anchor="middle" font-weight="700">HelmRelease（对内）</text>
+<text x="665.0" y="168.0" font-size="12" fill="#1e293b" text-anchor="middle">chart: postgres</text>
+<text x="665.0" y="190.0" font-size="11.5" fill="#64748b" text-anchor="middle">FluxCD 真正消费的对象</text>
+<text x="665.0" y="208.0" font-size="11.5" fill="#64748b" text-anchor="middle">名称带 chart 前缀，可被过滤</text>
+<text x="665.0" y="226.0" font-size="11.5" fill="#64748b" text-anchor="middle">存于 etcd，是唯一事实来源</text>
+<path d="M386.0,160.0 L494.0,160.0" stroke="#7c3aed" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="440.0" y="150.0" font-size="10.5" fill="#64748b" text-anchor="middle">create / update</text>
+<text x="440.0" y="138.0" font-size="10.5" fill="#64748b" text-anchor="middle">delete</text>
+<path d="M494.0,215.0 L386.0,215.0" stroke="#ea580c" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="440.0" y="240.0" font-size="10.5" fill="#64748b" text-anchor="middle">get / list 反解</text>
+<text x="440.0" y="254.0" font-size="10.5" fill="#64748b" text-anchor="middle">补齐 kind 与字段</text>
+<text x="440.0" y="300.0" font-size="12" fill="#059669" text-anchor="middle" font-weight="700">无中间态、无同步延迟</text>
+</svg>

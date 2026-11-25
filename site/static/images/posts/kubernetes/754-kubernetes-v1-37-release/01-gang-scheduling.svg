@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 470" width="980" height="470" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="980" height="470" fill="#ffffff"/>
+<text x="490.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">逐个 Pod 调度 vs. Gang scheduling</text>
+<text x="490.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">差别在于「资源不够时是否允许部分调度」</text>
+<rect x="55.0" y="105.0" width="400.0" height="300.0" rx="8" fill="#f1f5f9" stroke="#475569" stroke-width="1.2"/>
+<text x="75.0" y="132.0" font-size="13" fill="#475569" text-anchor="start" font-weight="700">逐个 Pod 调度（默认行为）</text>
+<text x="75.0" y="155.0" font-size="11.5" fill="#64748b" text-anchor="start">调度器为每个 Pod 单独找位置</text>
+<rect x="75.0" y="180.0" width="360.0" height="40.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="91.0" y="205.0" font-size="12" fill="#059669" text-anchor="start" font-weight="700">Pod 1</text>
+<text x="160.0" y="205.0" font-size="11.5" fill="#64748b" text-anchor="start">资源足够 → 调度成功</text>
+<rect x="75.0" y="228.0" width="360.0" height="40.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="91.0" y="253.0" font-size="12" fill="#059669" text-anchor="start" font-weight="700">Pod 2</text>
+<text x="160.0" y="253.0" font-size="11.5" fill="#64748b" text-anchor="start">资源足够 → 调度成功</text>
+<rect x="75.0" y="276.0" width="360.0" height="40.0" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.2"/>
+<text x="91.0" y="301.0" font-size="12" fill="#ea580c" text-anchor="start" font-weight="700">Pod 3</text>
+<text x="160.0" y="301.0" font-size="11.5" fill="#64748b" text-anchor="start">资源不足 → 一直 Pending</text>
+<rect x="75.0" y="324.0" width="360.0" height="40.0" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.2"/>
+<text x="91.0" y="349.0" font-size="12" fill="#ea580c" text-anchor="start" font-weight="700">Pod 4</text>
+<text x="160.0" y="349.0" font-size="11.5" fill="#64748b" text-anchor="start">资源不足 → 一直 Pending</text>
+<text x="75.0" y="392.0" font-size="11" fill="#ea580c" text-anchor="start" font-weight="700">结果：半个工作负载跑起来，另半个永远等待</text>
+<rect x="525.0" y="105.0" width="400.0" height="300.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="545.0" y="132.0" font-size="13" fill="#0d9488" text-anchor="start" font-weight="700">Gang scheduling（minCount 门槛）</text>
+<text x="545.0" y="155.0" font-size="11.5" fill="#64748b" text-anchor="start">把 PodGroup 当作一个整体判断</text>
+<rect x="545.0" y="180.0" width="360.0" height="92.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="557.0" y="205.0" font-size="11.5" fill="#2563eb" text-anchor="start" font-weight="700">PodGroup 需要 4 个 Pod 才满足 minCount</text>
+<text x="557.0" y="227.0" font-size="11.5" fill="#64748b" text-anchor="start">集群只有放下 2 个的容量</text>
+<text x="557.0" y="247.0" font-size="11.5" fill="#ea580c" text-anchor="start">→ 整组不调度，全部保持 Pending</text>
+<text x="557.0" y="265.0" font-size="11.5" fill="#059669" text-anchor="start">→ 腾出容量后一次性放下整组</text>
+<rect x="545.0" y="288.0" width="360.0" height="74.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="557.0" y="312.0" font-size="11.5" fill="#7c3aed" text-anchor="start" font-weight="700">配套语义（Beta 一并引入）</text>
+<text x="557.0" y="333.0" font-size="11" fill="#64748b" text-anchor="start">workload-aware preemption：按工作负载整体抢占</text>
+<text x="557.0" y="351.0" font-size="11" fill="#64748b" text-anchor="start">PodGroup 排队：协调相互竞争的工作负载</text>
+<text x="545.0" y="392.0" font-size="11" fill="#059669" text-anchor="start" font-weight="700">结果：要么整组起来，要么整组等待——不会死锁</text>
+<text x="490.0" y="440.0" font-size="11.5" fill="#64748b" text-anchor="middle">Alpha 侧进一步引入 CompositePodGroup，用组的层级结构描述复杂 AI/ML 负载</text>
+</svg>

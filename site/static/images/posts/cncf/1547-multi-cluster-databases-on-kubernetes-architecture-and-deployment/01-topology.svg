@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 580" width="960" height="580" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="960" height="580" fill="#ffffff"/>
+<text x="480.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">Main / Replica 双站点拓扑</text>
+<text x="480.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">两端各跑一个 Operator，但只有 Main Site 托管副本集；节点名经 MCS 发布到共享 DNS 域</text>
+<rect x="40.0" y="100.0" width="270.0" height="262.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2" stroke-dasharray="5 4"/>
+<text x="56.0" y="126.0" font-size="13" fill="#2563eb" text-anchor="start" font-weight="700">Cluster A · Main Site</text>
+<text x="56.0" y="146.0" font-size="11" fill="#64748b" text-anchor="start">Operator 全托管，持有 Primary</text>
+<rect x="60.0" y="164.0" width="230.0" height="62.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="72.0" y="187.0" font-size="12" fill="#7c3aed" text-anchor="start" font-weight="700">Operator（托管）</text>
+<text x="72.0" y="206.0" font-size="10.5" fill="#64748b" text-anchor="start">签发 TLS 证书与用户凭据、初始化副本集</text>
+<rect x="60.0" y="244.0" width="105.0" height="26.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="72.0" y="267.0" font-size="12" fill="#059669" text-anchor="start" font-weight="700">rs0-0</text>
+<rect x="185.0" y="244.0" width="105.0" height="26.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="197.0" y="267.0" font-size="12" fill="#0d9488" text-anchor="start" font-weight="700">rs0-1</text>
+<text x="68.0" y="292.0" font-size="11" fill="#059669" text-anchor="start" font-weight="700">Primary</text>
+<text x="193.0" y="292.0" font-size="11" fill="#64748b" text-anchor="start">Secondary</text>
+<rect x="650.0" y="100.0" width="270.0" height="262.0" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.2" stroke-dasharray="5 4"/>
+<text x="666.0" y="126.0" font-size="13" fill="#ea580c" text-anchor="start" font-weight="700">Cluster B · Replica Site</text>
+<text x="666.0" y="146.0" font-size="11" fill="#64748b" text-anchor="start">unmanaged: true，只加入既有副本集</text>
+<rect x="670.0" y="164.0" width="230.0" height="62.0" rx="8" fill="#f1f5f9" stroke="#475569" stroke-width="1.2"/>
+<text x="682.0" y="187.0" font-size="12" fill="#475569" text-anchor="start" font-weight="700">Operator（unmanaged）</text>
+<text x="682.0" y="206.0" font-size="10.5" fill="#64748b" text-anchor="start">不生成证书、不初始化副本集</text>
+<rect x="670.0" y="244.0" width="105.0" height="26.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="682.0" y="267.0" font-size="12" fill="#0d9488" text-anchor="start" font-weight="700">rs0-0</text>
+<rect x="795.0" y="244.0" width="105.0" height="26.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="807.0" y="267.0" font-size="12" fill="#0d9488" text-anchor="start" font-weight="700">rs0-1</text>
+<text x="678.0" y="292.0" font-size="11" fill="#64748b" text-anchor="start">Secondary</text>
+<rect x="40.0" y="392.0" width="880.0" height="32.0" rx="16" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="58.0" y="413.0" font-size="11.5" fill="#0d9488" text-anchor="start" font-weight="700">MCS API：ServiceExport / ServiceImport  →  共享 DNS 域 svc.clusterset.local</text>
+<path d="M175.0,364.0 L175.0,389.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<path d="M785.0,364.0 L785.0,389.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="185.0" y="382.0" font-size="10.5" fill="#64748b" text-anchor="start">复制流量</text>
+<text x="795.0" y="382.0" font-size="10.5" fill="#64748b" text-anchor="start">复制流量</text>
+<rect x="345.0" y="446.0" width="270.0" height="96.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2" stroke-dasharray="5 4"/>
+<text x="361.0" y="472.0" font-size="13" fill="#7c3aed" text-anchor="start" font-weight="700">Cluster C · 第三地</text>
+<rect x="365.0" y="480.0" width="230.0" height="44.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="377.0" y="500.0" font-size="12" fill="#7c3aed" text-anchor="start" font-weight="700">third-site-rs0-4</text>
+<text x="377.0" y="517.0" font-size="10.5" fill="#64748b" text-anchor="start">votes: 1  —  打破 2+2 的平票僵局</text>
+<path d="M480.0,425.0 L480.0,444.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="40.0" y="566.0" font-size="11" fill="#64748b" text-anchor="start">MCS 不在标准 Kubernetes 内：需 Submariner、Cilium ClusterMesh 或 GKE 原生 MCS 等实现</text>
+</svg>

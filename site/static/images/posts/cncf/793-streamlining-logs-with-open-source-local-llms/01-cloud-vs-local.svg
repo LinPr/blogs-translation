@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 318" width="900" height="318" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="900" height="318" fill="#ffffff"/>
+<text x="450.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">两种日志精简方案</text>
+<text x="450.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">同一个任务，取舍在硬件投入与数据边界</text>
+<rect x="40.0" y="110.0" width="370.0" height="158.0" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.2"/>
+<text x="60.0" y="138.0" font-size="14" fill="#ea580c" text-anchor="start" font-weight="700">云端托管 LLM</text>
+<text x="60.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· 需要 GPU 集群，成本高</text>
+<text x="60.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· 数据要出内网，合规风险</text>
+<text x="60.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· 输出不可控，可能夹带解释</text>
+<text x="60.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· 按 token 计费，日志量大时很贵</text>
+<rect x="490.0" y="110.0" width="370.0" height="158.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="510.0" y="138.0" font-size="14" fill="#2563eb" text-anchor="start" font-weight="700">本地 8-bit 量化 LLM</text>
+<text x="510.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· 普通服务器 CPU 即可运行</text>
+<text x="510.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· 数据全程留在内网</text>
+<text x="510.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· GBNF 语法强约束 JSON 输出</text>
+<text x="510.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· 零调用成本，只耗 CPU 时间</text>
+<text x="450.0" y="193.0" font-size="13" fill="#94a3b8" text-anchor="middle" font-weight="700">vs</text>
+</svg>

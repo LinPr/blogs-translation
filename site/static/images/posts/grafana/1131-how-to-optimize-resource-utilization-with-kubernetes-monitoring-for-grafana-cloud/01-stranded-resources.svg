@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 440" width="920" height="440" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="920" height="440" fill="#ffffff"/>
+<text x="460.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">滞留资源：有 RAM，却调度不上去</text>
+<text x="460.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">两个节点各 5 CPU / 5 GB RAM；集群共 10 CPU / 10 GB，团队只用掉 8 CPU / 5 GB RAM</text>
+<rect x="60.0" y="110.0" width="340.0" height="250.0" rx="10" fill="#f1f5f9" stroke="#475569" stroke-width="1.2"/>
+<text x="78.0" y="140.0" font-size="14" fill="#475569" text-anchor="start" font-weight="700">node-a</text>
+<text x="78.0" y="160.0" font-size="11.5" fill="#64748b" text-anchor="start">requested 5 CPU / 2 GB</text>
+<text x="78.0" y="192.0" font-size="12" fill="#dc2626" text-anchor="start" font-weight="700">CPU 5/5  已占满</text>
+<rect x="78.0" y="202.0" width="300.0" height="22.0" rx="4" fill="#fef2f2" stroke="#dc2626" stroke-width="1.2"/>
+<text x="228.0" y="217.0" font-size="11.5" fill="#dc2626" text-anchor="middle">5 CPU 全部被 request</text>
+<text x="78.0" y="248.0" font-size="12" fill="#0d9488" text-anchor="start" font-weight="700">RAM 2/5  空闲 3 GB</text>
+<rect x="78.0" y="258.0" width="300.0" height="22.0" rx="4" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<rect x="78.0" y="258.0" width="120.0" height="22.0" rx="4" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="138.0" y="273.0" font-size="11" fill="#0d9488" text-anchor="middle" font-weight="700">已用</text>
+<text x="270.0" y="273.0" font-size="11.5" fill="#0d9488" text-anchor="middle">空闲，但用不上</text>
+<text x="78.0" y="310.0" font-size="11.5" fill="#1e293b" text-anchor="start">待调度 Pod：需要 1 CPU / 1 GB</text>
+<text x="78.0" y="332.0" font-size="11.5" fill="#dc2626" text-anchor="start">→ CPU 不足，调度器直接跳过该节点</text>
+<rect x="520.0" y="110.0" width="340.0" height="250.0" rx="10" fill="#f1f5f9" stroke="#475569" stroke-width="1.2"/>
+<text x="538.0" y="140.0" font-size="14" fill="#475569" text-anchor="start" font-weight="700">node-b</text>
+<text x="538.0" y="160.0" font-size="11.5" fill="#64748b" text-anchor="start">requested 3 CPU / 5 GB</text>
+<text x="538.0" y="192.0" font-size="12" fill="#059669" text-anchor="start" font-weight="700">CPU 3/5  空闲 2</text>
+<rect x="538.0" y="202.0" width="300.0" height="22.0" rx="4" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<rect x="538.0" y="202.0" width="180.0" height="22.0" rx="4" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="628.0" y="217.0" font-size="11" fill="#059669" text-anchor="middle" font-weight="700">已用</text>
+<text x="538.0" y="248.0" font-size="12" fill="#dc2626" text-anchor="start" font-weight="700">RAM 5/5  已占满</text>
+<rect x="538.0" y="258.0" width="300.0" height="22.0" rx="4" fill="#fef2f2" stroke="#dc2626" stroke-width="1.2"/>
+<text x="688.0" y="273.0" font-size="11.5" fill="#dc2626" text-anchor="middle">5 GB 全部被 request</text>
+<text x="538.0" y="310.0" font-size="11.5" fill="#1e293b" text-anchor="start">待调度 Pod：需要 1 CPU / 1 GB</text>
+<text x="538.0" y="332.0" font-size="11.5" fill="#dc2626" text-anchor="start">→ RAM 不足，调度器同样跳过</text>
+<text x="462.0" y="220.0" font-size="13" fill="#1e293b" text-anchor="middle" font-weight="700">Pod</text>
+<rect x="428.0" y="234.0" width="68.0" height="30.0" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.2"/>
+<text x="462.0" y="254.0" font-size="11.5" fill="#ea580c" text-anchor="middle" font-weight="700">Pending</text>
+<path d="M406.0,250.0 L422.0,250.0" stroke="#dc2626" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<path d="M502.0,250.0 L514.0,250.0" stroke="#dc2626" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="462.0" y="292.0" font-size="11" fill="#64748b" text-anchor="middle">两边都差一个维度</text>
+<line x1="60.0" y1="388.0" x2="860.0" y2="388.0" stroke="#94a3b8" stroke-width="1"/>
+<text x="60.0" y="412.0" font-size="12" fill="#1e293b" text-anchor="start">合计：付了 10 CPU / 10 GB，只用 8 CPU / 5 GB；看似 RAM 还剩 5 GB，却因 CPU 与 RAM 分别卡在不同节点而无法分配。</text>
+</svg>

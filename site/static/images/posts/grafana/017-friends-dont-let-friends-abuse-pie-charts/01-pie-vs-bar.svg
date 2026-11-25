@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 500" width="900" height="500" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="900" height="500" fill="#ffffff"/>
+<text x="450.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">饼图 vs 柱状图：同一份数据，两种解码成本</text>
+<text x="450.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">同一组数值 38 / 25 / 18 / 12 / 7，左图要先换算角度再靠颜色对回图例，右图共享基线可直接比高</text>
+<path d="M175,246 L175.0,154.0 A92,92 0 0 1 238.0,313.1 Z" fill="#2563eb" fill-opacity="0.18" stroke="#2563eb" stroke-width="1.4"/>
+<path d="M175,246 L238.0,313.1 A92,92 0 0 1 107.9,309.0 Z" fill="#7c3aed" fill-opacity="0.18" stroke="#7c3aed" stroke-width="1.4"/>
+<path d="M175,246 L107.9,309.0 A92,92 0 0 1 89.5,212.1 Z" fill="#059669" fill-opacity="0.18" stroke="#059669" stroke-width="1.4"/>
+<path d="M175,246 L89.5,212.1 A92,92 0 0 1 135.8,162.8 Z" fill="#ea580c" fill-opacity="0.18" stroke="#ea580c" stroke-width="1.4"/>
+<path d="M175,246 L135.8,162.8 A92,92 0 0 1 175.0,154.0 Z" fill="#475569" fill-opacity="0.18" stroke="#475569" stroke-width="1.4"/>
+<rect x="292" y="186" width="11" height="11" rx="2" fill="#2563eb" fill-opacity="0.25" stroke="#2563eb"/>
+<text x="310.0" y="196.0" font-size="12.5" fill="#64748b" text-anchor="start">A  38%</text>
+<rect x="292" y="210" width="11" height="11" rx="2" fill="#7c3aed" fill-opacity="0.25" stroke="#7c3aed"/>
+<text x="310.0" y="220.0" font-size="12.5" fill="#64748b" text-anchor="start">B  25%</text>
+<rect x="292" y="234" width="11" height="11" rx="2" fill="#059669" fill-opacity="0.25" stroke="#059669"/>
+<text x="310.0" y="244.0" font-size="12.5" fill="#64748b" text-anchor="start">C  18%</text>
+<rect x="292" y="258" width="11" height="11" rx="2" fill="#ea580c" fill-opacity="0.25" stroke="#ea580c"/>
+<text x="310.0" y="268.0" font-size="12.5" fill="#64748b" text-anchor="start">D  12%</text>
+<rect x="292" y="282" width="11" height="11" rx="2" fill="#475569" fill-opacity="0.25" stroke="#475569"/>
+<text x="310.0" y="292.0" font-size="12.5" fill="#64748b" text-anchor="start">E  7%</text>
+<text x="215.0" y="368.0" font-size="12" fill="#64748b" text-anchor="middle">角度 = 占比，读者要自己换算</text>
+<rect x="470" y="164.0" width="46" height="148.0" rx="3" fill="#2563eb" fill-opacity="0.18" stroke="#2563eb" stroke-width="1.4"/>
+<text x="493.0" y="156.0" font-size="12" fill="#64748b" text-anchor="middle">38</text>
+<text x="493.0" y="330.0" font-size="12.5" fill="#64748b" text-anchor="middle">A</text>
+<rect x="538" y="214.6" width="46" height="97.4" rx="3" fill="#7c3aed" fill-opacity="0.18" stroke="#7c3aed" stroke-width="1.4"/>
+<text x="561.0" y="206.6" font-size="12" fill="#64748b" text-anchor="middle">25</text>
+<text x="561.0" y="330.0" font-size="12.5" fill="#64748b" text-anchor="middle">B</text>
+<rect x="606" y="241.9" width="46" height="70.1" rx="3" fill="#059669" fill-opacity="0.18" stroke="#059669" stroke-width="1.4"/>
+<text x="629.0" y="233.9" font-size="12" fill="#64748b" text-anchor="middle">18</text>
+<text x="629.0" y="330.0" font-size="12.5" fill="#64748b" text-anchor="middle">C</text>
+<rect x="674" y="265.3" width="46" height="46.7" rx="3" fill="#ea580c" fill-opacity="0.18" stroke="#ea580c" stroke-width="1.4"/>
+<text x="697.0" y="257.3" font-size="12" fill="#64748b" text-anchor="middle">12</text>
+<text x="697.0" y="330.0" font-size="12.5" fill="#64748b" text-anchor="middle">D</text>
+<rect x="742" y="284.7" width="46" height="27.3" rx="3" fill="#475569" fill-opacity="0.18" stroke="#475569" stroke-width="1.4"/>
+<text x="765.0" y="276.7" font-size="12" fill="#64748b" text-anchor="middle">7</text>
+<text x="765.0" y="330.0" font-size="12.5" fill="#64748b" text-anchor="middle">E</text>
+<line x1="458.0" y1="312.0" x2="814.0" y2="312.0" stroke="#94a3b8" stroke-width="1.4"/>
+<text x="600.0" y="356.0" font-size="12" fill="#64748b" text-anchor="middle">共享同一条基线：谁高谁低是感知层的直接比较</text>
+<text x="60.0" y="424.0" font-size="12.5" fill="#1e293b" text-anchor="start" font-weight="700">饼图的解码链：</text>
+<rect x="168.0" y="411.0" width="57.5" height="26.0" rx="13" fill="#fff7ed" stroke="#ea580c" stroke-width="1"/>
+<text x="196.8" y="428.5" font-size="12.5" fill="#ea580c" text-anchor="middle">看角度</text>
+<rect x="235.5" y="411.0" width="82.5" height="26.0" rx="13" fill="#fff7ed" stroke="#ea580c" stroke-width="1"/>
+<text x="276.8" y="428.5" font-size="12.5" fill="#ea580c" text-anchor="middle">换算成比例</text>
+<rect x="328.0" y="411.0" width="82.5" height="26.0" rx="13" fill="#fff7ed" stroke="#ea580c" stroke-width="1"/>
+<text x="369.2" y="428.5" font-size="12.5" fill="#ea580c" text-anchor="middle">按大小排序</text>
+<text x="60.0" y="462.0" font-size="12.5" fill="#1e293b" text-anchor="start" font-weight="700">柱状图的解码链：</text>
+<rect x="180.0" y="449.0" width="57.5" height="26.0" rx="13" fill="#ecfdf5" stroke="#059669" stroke-width="1"/>
+<text x="208.8" y="466.5" font-size="12.5" fill="#059669" text-anchor="middle">看柱高</text>
+<rect x="245.5" y="449.0" width="45.0" height="26.0" rx="13" fill="#ecfdf5" stroke="#059669" stroke-width="1"/>
+<text x="268.0" y="466.5" font-size="12.5" fill="#059669" text-anchor="middle">完成</text>
+</svg>

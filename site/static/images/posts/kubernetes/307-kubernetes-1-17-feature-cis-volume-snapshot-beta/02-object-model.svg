@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 440" width="1000" height="440" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="1000" height="440" fill="#ffffff"/>
+<text x="500.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">VolumeSnapshot 与 VolumeSnapshotContent 的双向绑定</text>
+<text x="500.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">命名空间级对象描述「要什么快照」，集群级对象描述「存储上真实存在的快照」</text>
+<rect x="60.0" y="118.0" width="260.0" height="126.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="76.0" y="144.0" font-size="13.5" fill="#2563eb" text-anchor="start" font-weight="700">VolumeSnapshot</text>
+<text x="76.0" y="164.0" font-size="11" fill="#64748b" text-anchor="start">namespace 级，用户创建</text>
+<text x="76.0" y="192.0" font-size="10.5" fill="#64748b" text-anchor="start">spec.source</text>
+<text x="76.0" y="208.0" font-size="10.5" fill="#64748b" text-anchor="start">  .persistentVolumeClaimName</text>
+<text x="76.0" y="226.0" font-size="10.5" fill="#64748b" text-anchor="start">status.boundVolumeSnapshotContentName</text>
+<rect x="520.0" y="118.0" width="260.0" height="126.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="536.0" y="144.0" font-size="13.5" fill="#7c3aed" text-anchor="start" font-weight="700">VolumeSnapshotContent</text>
+<text x="536.0" y="164.0" font-size="11" fill="#64748b" text-anchor="start">集群级，控制面或管理员创建</text>
+<text x="536.0" y="192.0" font-size="10.5" fill="#64748b" text-anchor="start">spec.volumeSnapshotRef</text>
+<text x="536.0" y="208.0" font-size="10.5" fill="#64748b" text-anchor="start">spec.source.snapshotHandle</text>
+<text x="536.0" y="226.0" font-size="10.5" fill="#64748b" text-anchor="start">spec.deletionPolicy</text>
+<path d="M518.0,158.0 L324.0,158.0" stroke="#7c3aed" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="420.0" y="150.0" font-size="10.5" fill="#7c3aed" text-anchor="middle">spec.volumeSnapshotRef</text>
+<path d="M324.0,222.0 L518.0,222.0" stroke="#2563eb" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="420.0" y="214.0" font-size="10.5" fill="#2563eb" text-anchor="middle">控制器写入绑定</text>
+<rect x="220.0" y="320.0" width="560.0" height="74.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="236.0" y="346.0" font-size="13.5" fill="#059669" text-anchor="start" font-weight="700">底层存储系统里的快照对象</text>
+<text x="236.0" y="370.0" font-size="11" fill="#64748b" text-anchor="start">由 CSI driver 经 CreateSnapshot 创建，snapshotHandle 即其标识</text>
+<path d="M650.0,247.0 L650.0,316.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="660.0" y="286.0" font-size="10.5" fill="#64748b" text-anchor="start">CSI CreateSnapshot</text>
+</svg>

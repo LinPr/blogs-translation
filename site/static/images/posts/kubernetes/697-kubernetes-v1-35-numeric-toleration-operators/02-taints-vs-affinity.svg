@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 870 318" width="870" height="318" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="870" height="318" fill="#ffffff"/>
+<text x="435.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">为什么加在 toleration 上，而不是 NodeAffinity</text>
+<text x="435.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">同一件事在节点侧声明，默认值从「放行」变成「拦截」</text>
+<rect x="40.0" y="110.0" width="360.0" height="158.0" rx="8" fill="#f1f5f9" stroke="#475569" stroke-width="1.2"/>
+<text x="60.0" y="138.0" font-size="14" fill="#475569" text-anchor="start" font-weight="700">NodeAffinity（逐 Pod 表达）</text>
+<text x="60.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· 偏好写在每个 Pod 上</text>
+<text x="60.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· 默认放行：不写就照常调度</text>
+<text x="60.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· 没有驱逐语义</text>
+<text x="60.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· 风险节点需要每个负载自行回避</text>
+<rect x="470.0" y="110.0" width="360.0" height="158.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="490.0" y="138.0" font-size="14" fill="#7c3aed" text-anchor="start" font-weight="700">Taints / Tolerations（节点侧声明）</text>
+<text x="490.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· 风险声明在节点上，集中在运维侧</text>
+<text x="490.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· 默认拦截：不 opt-in 就落不上去</text>
+<text x="490.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· NoExecute + tolerationSeconds 可驱逐</text>
+<text x="490.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· 与磁盘/内存压力 taint 同一套模型</text>
+<text x="435.0" y="193.0" font-size="13" fill="#94a3b8" text-anchor="middle" font-weight="700">vs</text>
+</svg>

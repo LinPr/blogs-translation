@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 540" width="880" height="540" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="880" height="540" fill="#ffffff"/>
+<text x="440.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">EROFS over fscache 的读路径</text>
+<text x="440.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">命中走纯内核路径；只有 miss 才唤醒用户态 Nydusd</text>
+<rect x="80.0" y="96.0" width="240.0" height="46.0" rx="8" fill="#f1f5f9" stroke="#475569" stroke-width="1.2"/>
+<text x="200.0" y="124.0" font-size="13" fill="#475569" text-anchor="middle" font-weight="700">容器进程 read()</text>
+<rect x="80.0" y="174.0" width="240.0" height="46.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="200.0" y="202.0" font-size="13" fill="#2563eb" text-anchor="middle" font-weight="700">内核 EROFS 文件系统</text>
+<rect x="80.0" y="252.0" width="240.0" height="46.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="200.0" y="280.0" font-size="13" fill="#0d9488" text-anchor="middle" font-weight="700">fscache 查缓存</text>
+<path d="M200.0,142.0 L200.0,172.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<path d="M200.0,220.0 L200.0,250.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="500.0" y="252.0" width="240.0" height="46.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="620.0" y="280.0" font-size="13" fill="#059669" text-anchor="middle" font-weight="700">读 cachefile，零切换</text>
+<path d="M322.0,275.0 L496.0,275.0" stroke="#059669" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="410.0" y="266.0" font-size="11.5" fill="#059669" text-anchor="middle">cache hit</text>
+<rect x="500.0" y="132.0" width="240.0" height="46.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="620.0" y="160.0" font-size="13" fill="#059669" text-anchor="middle" font-weight="700">数据直接返回容器</text>
+<path d="M620.0,250.0 L620.0,180.0" stroke="#059669" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="212.0" y="326.0" font-size="11.5" fill="#ea580c" text-anchor="start">cache miss</text>
+<rect x="80.0" y="340.0" width="240.0" height="46.0" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.2"/>
+<text x="200.0" y="360.0" font-size="12.5" fill="#ea580c" text-anchor="middle" font-weight="700">容器进程睡眠</text>
+<text x="200.0" y="378.0" font-size="11" fill="#64748b" text-anchor="middle">（本次 I/O 挂起）</text>
+<path d="M200.0,300.0 L200.0,338.0" stroke="#ea580c" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="80.0" y="414.0" width="240.0" height="46.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="200.0" y="434.0" font-size="12.5" fill="#7c3aed" text-anchor="middle" font-weight="700">通知用户态 Nydusd</text>
+<text x="200.0" y="452.0" font-size="11" fill="#64748b" text-anchor="middle">远程拉取 → 写入 cachefile</text>
+<path d="M200.0,388.0 L200.0,412.0" stroke="#ea580c" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="200.0" y="486.0" font-size="11.5" fill="#ea580c" text-anchor="middle" font-weight="700">唤醒原进程 → 回到命中路径从 cachefile 读</text>
+</svg>

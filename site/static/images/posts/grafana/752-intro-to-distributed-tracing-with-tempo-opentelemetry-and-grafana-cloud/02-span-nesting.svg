@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 450" width="760" height="450" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="760" height="450" fill="#ffffff"/>
+<text x="380.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">span 的嵌套与因果链</text>
+<text x="380.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">childOf 指向父 span，于是跨进程的调用被还原成一棵树（图中只画一条分支）</text>
+<rect x="70.0" y="100.0" width="620.0" height="64.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="90.0" y="126.0" font-size="13.5" fill="#2563eb" text-anchor="start" font-weight="700">root span：kennels.process-request</text>
+<text x="90.0" y="148.0" font-size="12" fill="#64748b" text-anchor="start">覆盖整个请求的端到端耗时，同时是所有子 span 的容器</text>
+<path d="M380.0,166.0 L380.0,180.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="70.0" y="182.0" width="620.0" height="64.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="90.0" y="208.0" font-size="13.5" fill="#0d9488" text-anchor="start" font-weight="700">child span：kennels.get-inventory</text>
+<text x="90.0" y="230.0" font-size="12" fill="#64748b" text-anchor="start">在 kennels 进程内，向 inventory 服务取该犬舍的狗 id 列表</text>
+<path d="M380.0,248.0 L380.0,262.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="70.0" y="264.0" width="620.0" height="64.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="90.0" y="290.0" font-size="13.5" fill="#7c3aed" text-anchor="start" font-weight="700">child span：inventory.process</text>
+<text x="90.0" y="312.0" font-size="12" fill="#64748b" text-anchor="start">跨进程：HTTP header 里带着 trace id / span id 传到 inventory</text>
+<path d="M380.0,330.0 L380.0,344.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="70.0" y="346.0" width="620.0" height="64.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="90.0" y="372.0" font-size="13.5" fill="#059669" text-anchor="start" font-weight="700">grandchild span：inventory.get-inventory-by-kennel-id</text>
+<text x="90.0" y="394.0" font-size="12" fill="#64748b" text-anchor="start">inventory 自己的业务逻辑（demo 里加了 100ms sleep 便于观察）</text>
+</svg>

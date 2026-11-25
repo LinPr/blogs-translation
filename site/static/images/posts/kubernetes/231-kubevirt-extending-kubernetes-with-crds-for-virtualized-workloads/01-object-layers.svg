@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 560" width="960" height="560" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="960" height="560" fill="#ffffff"/>
+<text x="480.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">KubeVirt 的三层对象与 Kubernetes 的对应关系</text>
+<text x="480.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">底层对象都是一次性的，上一层的控制器负责让它「看起来不灭」</text>
+<text x="240.0" y="104.0" font-size="14" fill="#1e293b" text-anchor="middle" font-weight="700">Kubernetes 核心 API</text>
+<rect x="75.0" y="122.0" width="330.0" height="82.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="91.0" y="147.0" font-size="13" fill="#2563eb" text-anchor="True">Deployment</text>
+<text x="91.0" y="168.0" font-size="11" fill="#64748b" text-anchor="start">声明期望副本数与滚动更新策略</text>
+<path d="M240.0,209.0 L240.0,235.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="75.0" y="240.0" width="330.0" height="82.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="91.0" y="265.0" font-size="13" fill="#2563eb" text-anchor="True">ReplicaSet</text>
+<text x="91.0" y="286.0" font-size="11" fill="#64748b" text-anchor="start">保证 N 个 Pod 存活，挂了补一个</text>
+<path d="M240.0,327.0 L240.0,353.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="75.0" y="358.0" width="330.0" height="82.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="91.0" y="383.0" font-size="13" fill="#0d9488" text-anchor="True">Pod</text>
+<text x="91.0" y="404.0" font-size="11" fill="#64748b" text-anchor="start">最小可调度单位，生命周期一次性</text>
+<text x="720.0" y="104.0" font-size="14" fill="#1e293b" text-anchor="middle" font-weight="700">KubeVirt（以 CRD 注册）</text>
+<rect x="555.0" y="122.0" width="330.0" height="100.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="571.0" y="147.0" font-size="12.5" fill="#7c3aed" text-anchor="True">VirtualMachine (VM)</text>
+<text x="571.0" y="168.0" font-size="11" fill="#64748b" text-anchor="start">有状态、可关机再开机</text>
+<text x="571.0" y="186.0" font-size="11" fill="#64748b" text-anchor="start">语义接近 size=1 的 StatefulSet</text>
+<path d="M720.0,227.0 L720.0,253.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="555.0" y="258.0" width="330.0" height="100.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="571.0" y="283.0" font-size="12" fill="#7c3aed" text-anchor="True">VirtualMachineInstanceReplicaSet</text>
+<text x="571.0" y="304.0" font-size="11" fill="#64748b" text-anchor="start">保证 N 个 VMI 存活</text>
+<text x="571.0" y="322.0" font-size="11" fill="#64748b" text-anchor="start">语义对齐 ReplicaSet</text>
+<path d="M720.0,363.0 L720.0,389.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="555.0" y="394.0" width="330.0" height="100.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="571.0" y="419.0" font-size="12" fill="#0d9488" text-anchor="True">VirtualMachineInstance (VMI)</text>
+<text x="571.0" y="440.0" font-size="11" fill="#64748b" text-anchor="start">真正承载 qemu 的一次性虚拟化负载</text>
+<text x="571.0" y="458.0" font-size="11" fill="#64748b" text-anchor="start">类比 Pod</text>
+<path d="M555.0,172.0 L529.0,172.0 L529.0,444.0 L555.0,444.0" stroke="#7c3aed" stroke-width="1.6" fill="none" marker-end="url(#a)" stroke-dasharray="5 4"/>
+<text x="521.0" y="304.0" font-size="11" fill="#7c3aed" text-anchor="end" font-weight="700">VM 控制器</text>
+<text x="521.0" y="320.0" font-size="10.5" fill="#64748b" text-anchor="end">维持 1 个 VMI</text>
+<text x="480.0" y="520.0" font-size="11.5" fill="#64748b" text-anchor="middle">三个对象在 KubeVirt 安装 manifest 提交时注册为 CRD，因此 kubectl、RBAC、watch 等原生工具直接可用</text>
+</svg>

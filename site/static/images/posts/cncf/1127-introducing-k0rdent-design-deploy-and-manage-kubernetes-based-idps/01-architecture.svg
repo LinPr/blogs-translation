@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 520" width="960" height="520" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="960" height="520" fill="#ffffff"/>
+<text x="480.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">k0rdent 作为「超级控制平面」的分层结构</text>
+<text x="480.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">上层模板驱动，中间由 KCM / KSM 编排，底层通过 CAPI 与 provider 落地到异构基础设施</text>
+<rect x="210.0" y="92.0" width="720.0" height="78.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="230.0" y="120.0" font-size="14" fill="#0d9488" text-anchor="start" font-weight="700">Template Layer（Helm 模板 + 自定义变量）</text>
+<text x="230.0" y="142.0" font-size="12" fill="#64748b" text-anchor="start">集群模板 · 服务模板 · 策略模板 —— 5–10 行 YAML 即可定制一个新集群，而不是手写 200–400 行 CAPI YAML</text>
+<rect x="210.0" y="196.0" width="720.0" height="104.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="230.0" y="224.0" font-size="14" fill="#2563eb" text-anchor="start" font-weight="700">Management Cluster（mothership，即 k0rdent 自身）</text>
+<rect x="230.0" y="238.0" width="220.0" height="50.0" rx="6" fill="#f1f5f9" stroke="#475569" stroke-width="1.2"/>
+<text x="242.0" y="258.0" font-size="12.5" fill="#475569" text-anchor="start" font-weight="700">KCM</text>
+<text x="276.0" y="258.0" font-size="10.5" fill="#64748b" text-anchor="start">k0rdent Cluster Manager</text>
+<text x="242.0" y="276.0" font-size="10.5" fill="#64748b" text-anchor="start">集群 CRUD 与生命周期</text>
+<rect x="460.0" y="238.0" width="220.0" height="50.0" rx="6" fill="#f1f5f9" stroke="#475569" stroke-width="1.2"/>
+<text x="472.0" y="258.0" font-size="12.5" fill="#475569" text-anchor="start" font-weight="700">KSM</text>
+<text x="506.0" y="258.0" font-size="10.5" fill="#64748b" text-anchor="start">k0rdent State Manager</text>
+<text x="472.0" y="276.0" font-size="10.5" fill="#64748b" text-anchor="start">beach-head 服务 / 策略</text>
+<rect x="690.0" y="238.0" width="220.0" height="50.0" rx="6" fill="#f1f5f9" stroke="#475569" stroke-width="1.2"/>
+<text x="702.0" y="258.0" font-size="12.5" fill="#475569" text-anchor="start" font-weight="700">KOF</text>
+<text x="736.0" y="258.0" font-size="10.5" fill="#64748b" text-anchor="start">Observability &amp; FinOps</text>
+<text x="702.0" y="276.0" font-size="10.5" fill="#64748b" text-anchor="start">监控 / 日志 / 成本</text>
+<rect x="210.0" y="324.0" width="720.0" height="92.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="230.0" y="352.0" font-size="14" fill="#7c3aed" text-anchor="start" font-weight="700">Cluster API + Infrastructure Providers（未经修改的上游组件）</text>
+<rect x="230.0" y="372.0" width="70.3" height="24.0" rx="12" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.1"/>
+<text x="265.1" y="388.0" font-size="11.5" fill="#7c3aed" text-anchor="middle">AWS EC2</text>
+<rect x="308.3" y="372.0" width="70.3" height="24.0" rx="12" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.1"/>
+<text x="343.4" y="388.0" font-size="11.5" fill="#7c3aed" text-anchor="middle">AWS EKS</text>
+<rect x="386.6" y="372.0" width="111.7" height="24.0" rx="12" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.1"/>
+<text x="442.5" y="388.0" font-size="11.5" fill="#7c3aed" text-anchor="middle">Azure Compute</text>
+<rect x="506.3" y="372.0" width="84.1" height="24.0" rx="12" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.1"/>
+<text x="548.4" y="388.0" font-size="11.5" fill="#7c3aed" text-anchor="middle">Azure AKS</text>
+<rect x="598.4" y="372.0" width="70.3" height="24.0" rx="12" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.1"/>
+<text x="633.6" y="388.0" font-size="11.5" fill="#7c3aed" text-anchor="middle">vSphere</text>
+<rect x="676.7" y="372.0" width="84.1" height="24.0" rx="12" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.1"/>
+<text x="718.8" y="388.0" font-size="11.5" fill="#7c3aed" text-anchor="middle">OpenStack</text>
+<rect x="768.8" y="372.0" width="79.5" height="24.0" rx="12" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.1"/>
+<text x="808.6" y="388.0" font-size="11.5" fill="#7c3aed" text-anchor="middle">其他自定义</text>
+<rect x="210.0" y="440.0" width="720.0" height="66.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="230.0" y="466.0" font-size="14" fill="#059669" text-anchor="start" font-weight="700">Workload Clusters（child clusters）</text>
+<text x="230.0" y="486.0" font-size="12" fill="#64748b" text-anchor="start">on-prem / 公有云 / 托管服务 / 边缘 —— 统一的声明式供给、升级与伸缩</text>
+<path d="M570.0,173.0 L570.0,193.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<path d="M570.0,303.0 L570.0,321.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<path d="M570.0,419.0 L570.0,437.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="28.0" y="131.0" font-size="12" fill="#64748b" text-anchor="start" font-weight="700">用户接口层</text>
+<text x="28.0" y="248.0" font-size="12" fill="#64748b" text-anchor="start" font-weight="700">控制平面</text>
+<text x="28.0" y="370.0" font-size="12" fill="#64748b" text-anchor="start" font-weight="700">编排对象</text>
+<text x="28.0" y="473.0" font-size="12" fill="#64748b" text-anchor="start" font-weight="700">基础设施</text>
+</svg>

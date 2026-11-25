@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 513" width="760" height="513" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="760" height="513" fill="#ffffff"/>
+<rect x="0.0" y="0.0" width="760.0" height="513.0" rx="0" fill="#ffffff" stroke="6" stroke-width="0"/>
+<text x="380.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">LGTM 栈的四层结构</text>
+<text x="380.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">2022 年 3 月 Mimir 到位后，「LGTM」四块拼图完整</text>
+<rect x="70.0" y="104.0" width="620.0" height="63.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="90.0" y="130.0" font-size="13.5" fill="#0d9488" text-anchor="start" font-weight="700">采集与接入</text>
+<text x="90.0" y="152.0" font-size="12" fill="#64748b" text-anchor="start">Grafana Agent、Faro web SDK、OTLP endpoint、Promtail</text>
+<path d="M380.0,169.0 L380.0,187.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="70.0" y="189.0" width="620.0" height="97.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="90.0" y="215.0" font-size="13.5" fill="#7c3aed" text-anchor="start" font-weight="700">存储后端 —— 2022 年 3 月补齐四件套</text>
+<text x="90.0" y="237.0" font-size="12" fill="#64748b" text-anchor="start">Mimir 存指标：10 亿活跃序列</text>
+<text x="90.0" y="254.0" font-size="12" fill="#64748b" text-anchor="start">Loki 存日志：新 TSDB 索引，支持多租户查询</text>
+<text x="90.0" y="271.0" font-size="12" fill="#64748b" text-anchor="start">Tempo 存 trace：改用 Parquet，检索快 10 倍</text>
+<path d="M380.0,288.0 L380.0,306.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="70.0" y="308.0" width="620.0" height="80.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="90.0" y="334.0" font-size="13.5" fill="#2563eb" text-anchor="start" font-weight="700">查询与可视化</text>
+<text x="90.0" y="356.0" font-size="12" fill="#64748b" text-anchor="start">Grafana 统一查询与看板：活跃实例突破 100 万</text>
+<text x="90.0" y="373.0" font-size="12" fill="#64748b" text-anchor="start">Grafana Alerting：自 9.0 起成为默认告警系统</text>
+<path d="M380.0,390.0 L380.0,408.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="70.0" y="410.0" width="620.0" height="63.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="90.0" y="436.0" font-size="13.5" fill="#059669" text-anchor="start" font-weight="700">配套能力</text>
+<text x="90.0" y="458.0" font-size="12" fill="#64748b" text-anchor="start">OnCall OSS 值班管理、Phlare 持续剖析、k6 负载测试、Tanka 集群配置</text>
+</svg>

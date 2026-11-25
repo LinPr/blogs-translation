@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 926 272" width="926" height="272" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="926" height="272" fill="#ffffff"/>
+<text x="463.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">KubeVirt 里一台虚拟机的运行路径</text>
+<text x="463.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">容器充当沙箱，虚拟机就是一个跑在 Pod 里的普通 Linux 进程</text>
+<rect x="40.0" y="100.0" width="150.0" height="74.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="115.0" y="126.0" font-size="13.5" fill="#2563eb" text-anchor="middle" font-weight="700">VirtualMachine</text>
+<text x="115.0" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">用 API 描述一台 VM</text>
+<path d="M196.0,137.0 L266.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="231.0" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">调度</text>
+<rect x="272.0" y="100.0" width="150.0" height="74.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="347.0" y="126.0" font-size="13.5" fill="#0d9488" text-anchor="middle" font-weight="700">virt-launcher</text>
+<text x="347.0" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">VM 生命周期由 Pod 承载</text>
+<path d="M428.0,137.0 L498.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="463.0" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">libvirt</text>
+<rect x="504.0" y="100.0" width="150.0" height="74.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="579.0" y="126.0" font-size="13.5" fill="#7c3aed" text-anchor="middle" font-weight="700">QEMU 进程</text>
+<text x="579.0" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">迁移 = 换一个容器</text>
+<path d="M660.0,137.0 L730.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="695.0" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">LINSTOR</text>
+<rect x="736.0" y="100.0" width="150.0" height="74.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="811.0" y="126.0" font-size="13.5" fill="#059669" text-anchor="middle" font-weight="700">PVC / 块设备</text>
+<text x="811.0" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">块设备直通，跳过文件系统</text>
+</svg>

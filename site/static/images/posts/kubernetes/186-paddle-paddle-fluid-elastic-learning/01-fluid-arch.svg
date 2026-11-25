@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 452" width="960" height="452" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="960" height="452" fill="#ffffff"/>
+<text x="480.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">Fluid EDL：进程数跟着集群空闲资源走</text>
+<text x="480.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">auto-scaler 读全局视图，直接增删作业里的 trainer / PS 进程</text>
+<rect x="40.0" y="150.0" width="200.0" height="95.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="60.0" y="180.0" font-size="13.5" fill="#2563eb" text-anchor="start" font-weight="700">Kubernetes</text>
+<text x="60.0" y="200.0" font-size="13.5" fill="#2563eb" text-anchor="start" font-weight="700">API server</text>
+<text x="60.0" y="222.0" font-size="11.5" fill="#64748b" text-anchor="start">看到全集群的作业与空闲资源</text>
+<rect x="300.0" y="150.0" width="230.0" height="95.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="318.0" y="176.0" font-size="12.5" fill="#7c3aed" text-anchor="start" font-weight="700">PaddlePaddle auto-scaler</text>
+<text x="318.0" y="200.0" font-size="11.5" fill="#64748b" text-anchor="start">按空闲资源增删分布式作业的进程</text>
+<text x="318.0" y="232.0" font-size="11.5" fill="#64748b" text-anchor="start">优先级：Web 服务 &gt; 训练</text>
+<path d="M246.0,184.0 L294.0,184.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="270.0" y="174.0" font-size="10.5" fill="#64748b" text-anchor="middle">watch</text>
+<path d="M294.0,216.0 L246.0,216.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="650.0" y="66.0" width="270.0" height="352.0" rx="8" fill="#f1f5f9" stroke="#475569" stroke-width="1.4" stroke-dasharray="5 4"/>
+<text x="668.0" y="90.0" font-size="11.5" fill="#475569" text-anchor="start" font-weight="700">Fluid 作业（至少剩 3 个进程即可继续）</text>
+<rect x="670.0" y="100.0" width="230.0" height="70.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="686.0" y="126.0" font-size="13" fill="#2563eb" text-anchor="start" font-weight="700">master</text>
+<text x="686.0" y="148.0" font-size="11.5" fill="#64748b" text-anchor="start">协调训练、记录状态</text>
+<rect x="670.0" y="200.0" width="230.0" height="70.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="686.0" y="226.0" font-size="13" fill="#0d9488" text-anchor="start" font-weight="700">trainers × N</text>
+<text x="686.0" y="248.0" font-size="11.5" fill="#64748b" text-anchor="start">跑前向 / 反向计算</text>
+<rect x="670.0" y="300.0" width="230.0" height="70.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="686.0" y="326.0" font-size="13" fill="#7c3aed" text-anchor="start" font-weight="700">parameter servers × M</text>
+<text x="686.0" y="348.0" font-size="11.5" fill="#64748b" text-anchor="start">存放与同步参数</text>
+<path d="M785.0,172.0 L785.0,196.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<path d="M785.0,272.0 L785.0,296.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="795.0" y="190.0" font-size="10.5" fill="#64748b" text-anchor="start">下发 / 心跳</text>
+<text x="795.0" y="290.0" font-size="10.5" fill="#64748b" text-anchor="start">参数同步</text>
+<path d="M536.0,236.0 L664.0,236.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="600.0" y="226.0" font-size="10.5" fill="#64748b" text-anchor="middle">增删进程</text>
+</svg>

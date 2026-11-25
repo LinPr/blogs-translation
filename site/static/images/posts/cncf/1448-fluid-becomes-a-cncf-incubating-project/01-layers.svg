@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 555" width="760" height="555" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="760" height="555" fill="#ffffff"/>
+<text x="380.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">Fluid 的分层数据访问栈</text>
+<text x="380.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">在 CSI 之上加一层「弹性数据集」抽象：缓存、调度、挂载各自独立可替换</text>
+<rect x="80.0" y="100.0" width="600.0" height="86.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="100.0" y="126.0" font-size="13.5" fill="#2563eb" text-anchor="start" font-weight="700">应用负载（AI / 大数据 / AIGC）</text>
+<text x="100.0" y="148.0" font-size="12" fill="#64748b" text-anchor="start">训练与推理任务、Spark / Presto 类分析作业</text>
+<text x="100.0" y="165.0" font-size="12" fill="#64748b" text-anchor="start">通过 PVC 或 sidecar 挂载数据集，对缓存层完全无感知</text>
+<path d="M380.0,188.0 L380.0,202.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="80.0" y="204.0" width="600.0" height="103.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="100.0" y="230.0" font-size="13.5" fill="#0d9488" text-anchor="start" font-weight="700">Fluid 控制面</text>
+<text x="100.0" y="252.0" font-size="12" fill="#64748b" text-anchor="start">Dataset Controller 维护数据集与存储的绑定关系</text>
+<text x="100.0" y="269.0" font-size="12" fill="#64748b" text-anchor="start">App Scheduler 按缓存位置把 Pod 调度到最合适的节点</text>
+<text x="100.0" y="286.0" font-size="12" fill="#64748b" text-anchor="start">Webhook 注入 sidecar / volume，CSI Plugin 提供轻量挂载</text>
+<path d="M380.0,309.0 L380.0,323.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="80.0" y="325.0" width="600.0" height="86.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="100.0" y="351.0" font-size="13.5" fill="#7c3aed" text-anchor="start" font-weight="700">Runtime 缓存引擎（可插拔）</text>
+<text x="100.0" y="373.0" font-size="12" fill="#64748b" text-anchor="start">Alluxio / JuiceFS / Vineyard 等，由 Runtime Plugins 负责</text>
+<text x="100.0" y="390.0" font-size="12" fill="#64748b" text-anchor="start">部署、配置、扩缩容与故障恢复</text>
+<path d="M380.0,413.0 L380.0,427.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="80.0" y="429.0" width="600.0" height="86.0" rx="8" fill="#f1f5f9" stroke="#475569" stroke-width="1.2"/>
+<text x="100.0" y="455.0" font-size="13.5" fill="#475569" text-anchor="start" font-weight="700">底层存储系统</text>
+<text x="100.0" y="477.0" font-size="12" fill="#64748b" text-anchor="start">HDFS / S3 / GCS / CubeFS 等异构存储</text>
+<text x="100.0" y="494.0" font-size="12" fill="#64748b" text-anchor="start">运行时可按需增删数据源而不中断服务</text>
+</svg>

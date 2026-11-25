@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 903 254" width="903" height="254" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="903" height="254" fill="#ffffff"/>
+<text x="451.5" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">一次卷组快照的调用链</text>
+<text x="451.5" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">Beta 的关键变化：派生单个快照的逻辑从 sidecar 收归公共控制器</text>
+<rect x="40.0" y="100.0" width="215.0" height="84.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="147.5" y="126.0" font-size="13.5" fill="#2563eb" text-anchor="middle" font-weight="700">VolumeGroupSnapshot</text>
+<text x="147.5" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">用户创建
+按 selector 选中 PVC</text>
+<path d="M261.0,142.0 L338.0,142.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="299.5" y="134.0" font-size="11.5" fill="#64748b" text-anchor="middle">调和</text>
+<rect x="344.0" y="100.0" width="215.0" height="84.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="451.5" y="126.0" font-size="13.5" fill="#0d9488" text-anchor="middle" font-weight="700">snapshot-controller</text>
+<text x="451.5" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">公共控制器
+派生单个快照对象</text>
+<path d="M565.0,142.0 L642.0,142.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="603.5" y="134.0" font-size="11.5" fill="#64748b" text-anchor="middle">CSI gRPC</text>
+<rect x="648.0" y="100.0" width="215.0" height="84.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="755.5" y="126.0" font-size="13.5" fill="#7c3aed" text-anchor="middle" font-weight="700">external-snapshotter</text>
+<text x="755.5" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">每个驱动一个 sidecar
+转发 CSI </text>
+<text x="755.5" y="161.0" font-size="11.5" fill="#64748b" text-anchor="middle">调用</text>
+</svg>

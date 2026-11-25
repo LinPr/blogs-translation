@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 486" width="880" height="486" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="880" height="486" fill="#ffffff"/>
+<text x="440.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">三层缺口，三个 CNCF 项目</text>
+<text x="440.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">每一层对应文章开头所说的「缺少标准化的编排 / 遥测 / 调用 API」</text>
+<rect x="70.0" y="108.0" width="740.0" height="96.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="94.0" y="138.0" font-size="13.5" fill="#2563eb" text-anchor="start" font-weight="700">Kubernetes —— 部署与生命周期</text>
+<text x="94.0" y="162.0" font-size="12" fill="#64748b" text-anchor="start">SpiceDB 打包为容器，云无关地在任意环境运行；Operator 模式复用团队开发第一批</text>
+<text x="94.0" y="182.0" font-size="12" fill="#64748b" text-anchor="start">operator 的经验，把部署与升级自动化，同一套逻辑同时服务 SaaS 与客户自管实例</text>
+<rect x="70.0" y="226.0" width="740.0" height="96.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="94.0" y="256.0" font-size="13.5" fill="#7c3aed" text-anchor="start" font-weight="700">OpenTelemetry —— 遥测</text>
+<text x="94.0" y="280.0" font-size="12" fill="#64748b" text-anchor="start">统一发射 traces / metrics / logs；厂商中立，遥测可直接接进客户已有的</text>
+<text x="94.0" y="300.0" font-size="12" fill="#64748b" text-anchor="start">Prometheus、Jaeger 或 DataDog，不必为每个客户做定制适配</text>
+<rect x="70.0" y="344.0" width="740.0" height="96.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="94.0" y="374.0" font-size="13.5" fill="#059669" text-anchor="start" font-weight="700">gRPC —— API 与内部通信</text>
+<text x="94.0" y="398.0" font-size="12" fill="#64748b" text-anchor="start">高吞吐、低延迟骨干，既承载服务间流量，也是 SpiceDB 主 API；</text>
+<text x="94.0" y="418.0" font-size="12" fill="#64748b" text-anchor="start">Protobuf 定义稳定契约，支撑多语言客户端</text>
+<text x="440.0" y="464.0" font-size="11.5" fill="#64748b" text-anchor="middle">三层共享同一套交付模型：SaaS 与客户自管实例走同样的部署、遥测与调用路径</text>
+</svg>

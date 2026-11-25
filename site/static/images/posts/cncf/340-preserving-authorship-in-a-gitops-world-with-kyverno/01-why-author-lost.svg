@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 870 318" width="870" height="318" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="870" height="318" fill="#ffffff"/>
+<text x="435.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">同一份资源，谁执行创建决定了能否记下作者</text>
+<text x="435.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">Kyverno 的 mutate 策略只能看到调用 API Server 的那张身份证</text>
+<rect x="40.0" y="110.0" width="360.0" height="158.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="60.0" y="138.0" font-size="14" fill="#059669" text-anchor="start" font-weight="700">用户直接创建资源</text>
+<text x="60.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· kubectl apply 由人执行</text>
+<text x="60.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· AdmissionReview 携带真实用户名</text>
+<text x="60.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· mutate 策略能记下 corp.org/author</text>
+<text x="60.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· 创建者 = 作者</text>
+<rect x="470.0" y="110.0" width="360.0" height="158.0" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.2"/>
+<text x="490.0" y="138.0" font-size="14" fill="#ea580c" text-anchor="start" font-weight="700">GitOps 工具创建资源</text>
+<text x="490.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· Argo CD / Flux 是唯一创建者</text>
+<text x="490.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· AdmissionReview 只有 ServiceAccount</text>
+<text x="490.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· 所有资源被记成同一身份</text>
+<text x="490.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· 作者信息丢失</text>
+<text x="435.0" y="193.0" font-size="13" fill="#94a3b8" text-anchor="middle" font-weight="700">vs</text>
+</svg>

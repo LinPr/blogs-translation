@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 400" width="980" height="400" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="980" height="400" fill="#ffffff"/>
+<text x="490.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">插件把「看板」和「下钻」拆成两条路</text>
+<text x="490.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">面板数据走 Query Data API，点开数据点则跳到 Honeycomb 界面</text>
+<rect x="40.0" y="90.0" width="240.0" height="96.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="56.0" y="116.0" font-size="13.5" fill="#2563eb" text-anchor="start" font-weight="700">Grafana 面板</text>
+<text x="56.0" y="138.0" font-size="11.5" fill="#64748b" text-anchor="start">P99 延迟 / endpoint</text>
+<text x="56.0" y="156.0" font-size="11.5" fill="#64748b" text-anchor="start">数据源 = Honeycomb 插件</text>
+<rect x="360.0" y="90.0" width="270.0" height="96.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="376.0" y="116.0" font-size="13" fill="#7c3aed" text-anchor="start" font-weight="700">Honeycomb Query Data API</text>
+<text x="376.0" y="138.0" font-size="11.5" fill="#64748b" text-anchor="start">Honeycomb Enterprise 功能</text>
+<text x="376.0" y="156.0" font-size="11.5" fill="#64748b" text-anchor="start">插件用它取回聚合结果</text>
+<path d="M286.0,138.0 L354.0,138.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="320.0" y="128.0" font-size="10.5" fill="#64748b" text-anchor="middle">查询</text>
+<rect x="700.0" y="90.0" width="240.0" height="96.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="716.0" y="116.0" font-size="13.5" fill="#059669" text-anchor="start" font-weight="700">Honeycomb 界面</text>
+<text x="716.0" y="138.0" font-size="11.5" fill="#64748b" text-anchor="start">单条 trace 详情</text>
+<text x="716.0" y="156.0" font-size="11.5" fill="#64748b" text-anchor="start">BubbleUp 等分析能力</text>
+<path d="M286.0,226.0 L694.0,226.0" stroke="#059669" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="490.0" y="212.0" font-size="11.5" fill="#059669" text-anchor="middle">Open in Honeycomb：带着查询上下文跳到 Honeycomb</text>
+<text x="40.0" y="300.0" font-size="12" fill="#64748b" text-anchor="start">两条路的分工：面板要的是长期趋势（聚合值），排查要的是单次请求的细节（单条 trace）。</text>
+<text x="40.0" y="322.0" font-size="12" fill="#64748b" text-anchor="start">Query Data API 只把聚合结果送进 Grafana，明细留在 Honeycomb，由链接跳转承接。</text>
+<text x="40.0" y="350.0" font-size="12" fill="#64748b" text-anchor="start">使用前提：Grafana Cloud 账号或 Grafana Enterprise 许可 + Honeycomb Enterprise 账号。</text>
+</svg>

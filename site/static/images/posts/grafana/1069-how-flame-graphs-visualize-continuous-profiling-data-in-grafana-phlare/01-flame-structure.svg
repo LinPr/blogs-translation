@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 400" width="900" height="400" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="900" height="400" fill="#ffffff"/>
+<text x="450.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">火焰图的纵轴与横轴</text>
+<text x="450.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">纵向是调用栈深度，横向是资源占比；颜色随该块的总值由红转橙再转黄</text>
+<rect x="70.0" y="100.0" width="760.0" height="34.0" rx="4" fill="#fef2f2" stroke="#dc2626" stroke-width="1"/>
+<text x="78.0" y="122.0" font-size="12" fill="#dc2626" text-anchor="start" font-weight="700">main（root，占满整宽）</text>
+<text x="450.0" y="149.0" font-size="11" fill="#64748b" text-anchor="middle">根块 = 全部采样，宽度即总量</text>
+<rect x="70.0" y="164.0" width="471.2" height="34.0" rx="4" fill="#fff7ed" stroke="#ea580c" stroke-width="1"/>
+<text x="78.0" y="186.0" font-size="12" fill="#ea580c" text-anchor="start">handleRequest  62%</text>
+<rect x="541.2" y="164.0" width="288.8" height="34.0" rx="4" fill="#fff7ed" stroke="#ea580c" stroke-width="1"/>
+<text x="549.2" y="186.0" font-size="12" fill="#ea580c" text-anchor="start">gc  38%</text>
+<rect x="70.0" y="206.0" width="258.4" height="34.0" rx="4" fill="#fffbeb" stroke="#ea580c" stroke-width="1"/>
+<text x="78.0" y="228.0" font-size="12" fill="#ea580c" text-anchor="start">decodeJSON  34%</text>
+<rect x="328.4" y="206.0" width="212.8" height="34.0" rx="4" fill="#fffbeb" stroke="#ea580c" stroke-width="1"/>
+<text x="336.4" y="228.0" font-size="12" fill="#ea580c" text-anchor="start">queryDB  28%</text>
+<rect x="70.0" y="248.0" width="136.8" height="34.0" rx="4" fill="#fef9c3" stroke="#ea580c" stroke-width="1"/>
+<text x="78.0" y="270.0" font-size="12" fill="#ea580c" text-anchor="start">unmarshal  18%</text>
+<rect x="206.8" y="248.0" width="121.6" height="34.0" rx="4" fill="#fef9c3" stroke="#ea580c" stroke-width="1"/>
+<text x="214.8" y="270.0" font-size="12" fill="#ea580c" text-anchor="start">regexp  16%</text>
+<text x="70.0" y="316.0" font-size="12" fill="#64748b" text-anchor="start">每往下一层 = 更深一帧调用；块宽 = 该帧自身开销 + 其子调用的资源量</text>
+<text x="70.0" y="336.0" font-size="12" fill="#64748b" text-anchor="start">红 → 橙 → 黄 只是「块总值」的视觉编码，不是错误状态</text>
+<text x="70.0" y="356.0" font-size="12" fill="#64748b" text-anchor="start">点击任意块：该块放大到 100% 宽度，横轴重新按它归一，便于看子树占比</text>
+</svg>

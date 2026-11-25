@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 482" width="760" height="482" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="760" height="482" fill="#ffffff"/>
+<text x="380.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">七条云成本策略落在哪一层</text>
+<text x="380.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">上层决定能不能看清成本，下层决定短期能省多少</text>
+<rect x="60.0" y="100.0" width="640.0" height="80.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="80.0" y="126.0" font-size="13.5" fill="#2563eb" text-anchor="start" font-weight="700">① 度量口径：北极星指标</text>
+<text x="80.0" y="148.0" font-size="12" fill="#64748b" text-anchor="start">把「单笔事务成本」拆成活跃成本（约 $0.1/笔）与持有成本（约 $0.001/笔）。云支出基准：普通 SaaS </text>
+<text x="80.0" y="165.0" font-size="12" fill="#64748b" text-anchor="start">低于收入的 7%，数据类应用约 15%。</text>
+<path d="M380.0,182.0 L380.0,196.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="60.0" y="198.0" width="640.0" height="64.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="80.0" y="224.0" font-size="13.5" fill="#7c3aed" text-anchor="start" font-weight="700">② 部署形态：私有云与云可选性</text>
+<text x="80.0" y="246.0" font-size="12" fill="#64748b" text-anchor="start">大流量账户单独部署，把云支出转嫁到客户账户；同时保持一跳之遥，优先选各家云都有对等物的托管服务。</text>
+<path d="M380.0,264.0 L380.0,278.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="60.0" y="280.0" width="640.0" height="64.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="80.0" y="306.0" font-size="13.5" fill="#059669" text-anchor="start" font-weight="700">③ 归属与治理：去中心化</text>
+<text x="80.0" y="328.0" font-size="12" fill="#64748b" text-anchor="start">成本进入开发团队的 sprint 指标；把每个服务的资源需求写进文档：是否常驻、能否重启、如何伸缩。</text>
+<path d="M380.0,346.0 L380.0,360.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="60.0" y="362.0" width="640.0" height="80.0" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.2"/>
+<text x="80.0" y="388.0" font-size="13.5" fill="#ea580c" text-anchor="start" font-weight="700">④ 预算边界：非生产与实验负载</text>
+<text x="80.0" y="410.0" font-size="12" fill="#64748b" text-anchor="start">非生产环境用 Spot、限额、环境隔离、按需关停，占比从 20% 压到 8% 以下；实验性数据负载设预算上限，</text>
+<text x="80.0" y="427.0" font-size="12" fill="#64748b" text-anchor="start">到线再决定是否产品化。</text>
+</svg>

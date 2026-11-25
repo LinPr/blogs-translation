@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 870 366" width="870" height="366" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="870" height="366" fill="#ffffff"/>
+<text x="435.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">L4 与 L7 网络策略的分工</text>
+<text x="435.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">前者守住网络层，后者管住应用层语义</text>
+<rect x="40.0" y="110.0" width="360.0" height="206.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="60.0" y="138.0" font-size="14" fill="#2563eb" text-anchor="start" font-weight="700">L4 NetworkPolicy</text>
+<text x="60.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· CNI 插件改内核包过滤（iptables/eBPF）</text>
+<text x="60.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· 只认 Pod 标签与端口</text>
+<text x="60.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· 无法按路径、方法、服务名授权</text>
+<text x="60.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· 无法记录安全事件日志</text>
+<text x="60.0" y="260.0" font-size="12" fill="#64748b" text-anchor="start">· Pod 与 IP 映射会出现 split brain</text>
+<text x="60.0" y="284.0" font-size="12" fill="#64748b" text-anchor="start">· 内置于 Kubernetes，开箱可用</text>
+<rect x="470.0" y="110.0" width="360.0" height="206.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="490.0" y="138.0" font-size="14" fill="#0d9488" text-anchor="start" font-weight="700">L7 策略（Linkerd）</text>
+<text x="490.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· Mesh 代理解析 HTTP/gRPC 语义</text>
+<text x="490.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· 按服务身份（mTLS）而非 IP 授权</text>
+<text x="490.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· 可限定到 /foo/bar 这类端点</text>
+<text x="490.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· 违规尝试可记录日志</text>
+<text x="490.0" y="260.0" font-size="12" fill="#64748b" text-anchor="start">· 不信任 IP，天然免疫 split brain</text>
+<text x="490.0" y="284.0" font-size="12" fill="#64748b" text-anchor="start">· 需要额外运行 service mesh</text>
+<text x="435.0" y="217.0" font-size="13" fill="#94a3b8" text-anchor="middle" font-weight="700">vs</text>
+</svg>

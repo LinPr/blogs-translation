@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 932 244" width="932" height="244" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="932" height="244" fill="#ffffff"/>
+<text x="466.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">OpenYurt 的云边组件分工</text>
+<text x="466.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">Raven 负责跨地域组网，让分布式边缘站点之间 Pod 可达</text>
+<rect x="40.0" y="100.0" width="200.0" height="74.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="140.0" y="126.0" font-size="13.5" fill="#2563eb" text-anchor="middle" font-weight="700">云侧 Kubernetes</text>
+<text x="140.0" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">Yurt-Manager 与 webhook 做</text>
+<text x="140.0" y="161.0" font-size="11.5" fill="#64748b" text-anchor="middle">多地域管理</text>
+<path d="M246.0,137.0 L360.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="303.0" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">kubelet / 隧道</text>
+<rect x="366.0" y="100.0" width="200.0" height="74.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="466.0" y="126.0" font-size="13.5" fill="#0d9488" text-anchor="middle" font-weight="700">边缘节点</text>
+<text x="466.0" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">YurtHub 维持边缘自治</text>
+<path d="M572.0,137.0 L686.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="629.0" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">设备协议</text>
+<rect x="692.0" y="100.0" width="200.0" height="74.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="792.0" y="126.0" font-size="13.5" fill="#7c3aed" text-anchor="middle" font-weight="700">IoT 设备</text>
+<text x="792.0" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">Yurt-IoT-Dock 对接 EdgeX</text>
+</svg>

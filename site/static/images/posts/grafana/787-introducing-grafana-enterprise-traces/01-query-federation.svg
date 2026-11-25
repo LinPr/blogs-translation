@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 380" width="940" height="380" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="940" height="380" fill="#ffffff"/>
+<text x="470.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">GET 查询联邦</text>
+<text x="470.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">一次查询扇出到多个集群，合并后再返回</text>
+<rect x="40.0" y="112.0" width="180.0" height="84.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="130.0" y="144.0" font-size="13.5" fill="#2563eb" text-anchor="middle" font-weight="700">Grafana 查询入口</text>
+<text x="130.0" y="168.0" font-size="11.5" fill="#64748b" text-anchor="middle">用户发起一次 trace 查询</text>
+<rect x="312.0" y="96.0" width="176.0" height="116.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="400.0" y="124.0" font-size="13.5" fill="#7c3aed" text-anchor="middle" font-weight="700">query federation</text>
+<text x="400.0" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">拆成子查询扇出</text>
+<text x="400.0" y="166.0" font-size="11.5" fill="#64748b" text-anchor="middle">合并各分片结果</text>
+<text x="400.0" y="186.0" font-size="11.5" fill="#64748b" text-anchor="middle">延迟由最慢分片决定</text>
+<rect x="600.0" y="100.0" width="300.0" height="68.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="618.0" y="126.0" font-size="13" fill="#0d9488" text-anchor="start" font-weight="700">GET 集群 · 区域 A</text>
+<text x="618.0" y="148.0" font-size="11.5" fill="#64748b" text-anchor="start">对象存储中的 trace 块</text>
+<rect x="600.0" y="182.0" width="300.0" height="68.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="618.0" y="208.0" font-size="13" fill="#0d9488" text-anchor="start" font-weight="700">GET 集群 · 区域 B</text>
+<text x="618.0" y="230.0" font-size="11.5" fill="#64748b" text-anchor="start">同一份数据的冗余副本</text>
+<rect x="600.0" y="264.0" width="300.0" height="68.0" rx="8" fill="#f1f5f9" stroke="#475569" stroke-width="1.2"/>
+<text x="618.0" y="290.0" font-size="13" fill="#475569" text-anchor="start" font-weight="700">GET 集群 · 开发环境</text>
+<text x="618.0" y="312.0" font-size="11.5" fill="#64748b" text-anchor="start">独立爆炸半径</text>
+<path d="M226.0,154.0 L306.0,154.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="266.0" y="145.0" font-size="11" fill="#64748b" text-anchor="middle">查询请求</text>
+<path d="M492.0,154.0 L534.0,154.0 L534.0,134.0 L594.0,134.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<path d="M492.0,154.0 L534.0,154.0 L534.0,216.0 L594.0,216.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<path d="M492.0,154.0 L534.0,154.0 L534.0,298.0 L594.0,298.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="470.0" y="352.0" font-size="11.5" fill="#64748b" text-anchor="middle">各集群保持自治、互不依赖；某个集群不可用时其余照常查询（结果不完整）</text>
+</svg>

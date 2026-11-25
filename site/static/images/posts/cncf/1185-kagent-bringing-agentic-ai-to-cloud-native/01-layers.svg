@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 456" width="900" height="456" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="900" height="456" fill="#ffffff"/>
+<text x="450.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">kagent 的三层结构</text>
+<text x="450.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">上层负责编排，下层负责真正碰到集群与外部系统</text>
+<rect x="100.0" y="100.0" width="700.0" height="84.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="122.0" y="127.0" font-size="13.5" fill="#2563eb" text-anchor="start" font-weight="700">Framework 层：运行与声明式编排</text>
+<text x="122.0" y="150.0" font-size="12" fill="#64748b" text-anchor="start">通过 Web UI 或声明式清单（CRD）运行 agent；框架完全可扩展——</text>
+<text x="122.0" y="169.0" font-size="12" fill="#64748b" text-anchor="start">用户可以新增 tool、新增 agent，或扩展框架本身。</text>
+<path d="M450.0,187.0 L450.0,207.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="100.0" y="210.0" width="700.0" height="84.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="122.0" y="237.0" font-size="13.5" fill="#0d9488" text-anchor="start" font-weight="700">Agents 层：自治规划与执行</text>
+<text x="122.0" y="260.0" font-size="12" fill="#64748b" text-anchor="start">能规划、执行任务、分析结果并持续改进的自治系统；</text>
+<text x="122.0" y="279.0" font-size="12" fill="#64748b" text-anchor="start">每个 agent 调用一个或多个 tool 来达成目标。</text>
+<path d="M450.0,297.0 L450.0,317.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="100.0" y="320.0" width="700.0" height="84.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="122.0" y="347.0" font-size="13.5" fill="#7c3aed" text-anchor="start" font-weight="700">Tools 层：对 Kubernetes / Prometheus / Istio / Argo 的操作</text>
+<text x="122.0" y="370.0" font-size="12" fill="#64748b" text-anchor="start">预定义函数：查看 Pod 日志、查询指标、调用外部 API、发送邮件等；</text>
+<text x="122.0" y="389.0" font-size="12" fill="#64748b" text-anchor="start">可把 MCP server 接为 tool，也可以自建 tool。</text>
+</svg>

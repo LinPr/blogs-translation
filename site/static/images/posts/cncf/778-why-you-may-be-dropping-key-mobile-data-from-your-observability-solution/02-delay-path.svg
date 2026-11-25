@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 272" width="1000" height="272" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="1000" height="272" fill="#ffffff"/>
+<text x="500.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">移动数据的延迟是在哪一段积累起来的</text>
+<text x="500.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">任何一段都可能把数据压上数小时到数天，后端监控默认「连接常在」的假设在这里失效</text>
+<rect x="18.0" y="100.0" width="190.0" height="74.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="113.0" y="126.0" font-size="13.5" fill="#2563eb" text-anchor="middle" font-weight="700">设备采集</text>
+<text x="113.0" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">崩溃在这里发生</text>
+<text x="113.0" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">环境不可控</text>
+<path d="M214.0,137.0 L270.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="242.0" y="129.0" font-size="9.5" fill="#64748b" text-anchor="middle">写入本地文件</text>
+<rect x="276.0" y="100.0" width="190.0" height="74.0" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.2"/>
+<text x="371.0" y="126.0" font-size="13.5" fill="#ea580c" text-anchor="middle" font-weight="700">本地缓冲</text>
+<text x="371.0" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">等下次启动</text>
+<text x="371.0" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">进程将被回收</text>
+<path d="M472.0,137.0 L528.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="500.0" y="129.0" font-size="10.4" fill="#64748b" text-anchor="middle">可延迟数天</text>
+<rect x="534.0" y="100.0" width="190.0" height="74.0" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.2"/>
+<text x="629.0" y="126.0" font-size="13.5" fill="#ea580c" text-anchor="middle" font-weight="700">上报</text>
+<text x="629.0" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">断点重传</text>
+<text x="629.0" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">网络时好时坏</text>
+<path d="M730.0,137.0 L786.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="758.0" y="129.0" font-size="10.4" fill="#64748b" text-anchor="middle">到达即乱序</text>
+<rect x="792.0" y="100.0" width="190.0" height="74.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="887.0" y="126.0" font-size="13.5" fill="#059669" text-anchor="middle" font-weight="700">服务端入库 + 查询</text>
+<text x="887.0" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">时间戳决定归属</text>
+<text x="887.0" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">代价最终落在这里</text>
+</svg>

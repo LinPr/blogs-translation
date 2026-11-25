@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 634" width="760" height="634" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="760" height="634" fill="#ffffff"/>
+<text x="380.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">Kubernetes 上的数据库 operator 演进</text>
+<text x="380.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">从「不支持有状态负载」到「声明式数据库平台」的十年</text>
+<line x1="156.0" y1="100.0" x2="156.0" y2="604.0" stroke="#94a3b8" stroke-width="1.6"/>
+<text x="138.0" y="120.0" font-size="12" fill="#64748b" text-anchor="end" font-weight="700">2014–15</text>
+<rect x="151.0" y="113.0" width="10.0" height="10.0" rx="5" fill="#eff6ff" stroke="#2563eb" stroke-width="1.4"/>
+<text x="176.0" y="120.0" font-size="13" fill="#2563eb" text-anchor="start" font-weight="700">Kubernetes 起步</text>
+<text x="176.0" y="140.0" font-size="11.5" fill="#64748b" text-anchor="start">2014 年开源，v1.0 于 2015 年 7 月落地；只服务无状态应用，数据与存储管理尚不成熟</text>
+<text x="138.0" y="204.0" font-size="12" fill="#64748b" text-anchor="end" font-weight="700">2016</text>
+<rect x="151.0" y="197.0" width="10.0" height="10.0" rx="5" fill="#eff6ff" stroke="#2563eb" stroke-width="1.4"/>
+<text x="176.0" y="204.0" font-size="13" fill="#2563eb" text-anchor="start" font-weight="700">Operator 与 StatefulSet</text>
+<text x="176.0" y="224.0" font-size="11.5" fill="#64748b" text-anchor="start">CoreOS 提出 operator 概念；StatefulSet 带来稳定网络标识与持久存储</text>
+<text x="138.0" y="288.0" font-size="12" fill="#64748b" text-anchor="end" font-weight="700">2017–18</text>
+<rect x="151.0" y="281.0" width="10.0" height="10.0" rx="5" fill="#eff6ff" stroke="#2563eb" stroke-width="1.4"/>
+<text x="176.0" y="288.0" font-size="13" fill="#2563eb" text-anchor="start" font-weight="700">第一批数据库 operator</text>
+<text x="176.0" y="308.0" font-size="11.5" fill="#64748b" text-anchor="start">CrunchyData PostgreSQL、Oracle MySQL、Zalando Postgres、Couchbase</text>
+<text x="138.0" y="372.0" font-size="12" fill="#64748b" text-anchor="end" font-weight="700">2019–20</text>
+<rect x="151.0" y="365.0" width="10.0" height="10.0" rx="5" fill="#eff6ff" stroke="#2563eb" stroke-width="1.4"/>
+<text x="176.0" y="372.0" font-size="13" fill="#2563eb" text-anchor="start" font-weight="700">多引擎铺开</text>
+<text x="176.0" y="392.0" font-size="11.5" fill="#64748b" text-anchor="start">ClickHouse、Cassandra、Percona for MySQL/MongoDB；MongoDB 官方 Operator（2020）</text>
+<text x="138.0" y="456.0" font-size="12" fill="#64748b" text-anchor="end" font-weight="700">2021–22</text>
+<rect x="151.0" y="449.0" width="10.0" height="10.0" rx="5" fill="#eff6ff" stroke="#2563eb" stroke-width="1.4"/>
+<text x="176.0" y="456.0" font-size="13" fill="#2563eb" text-anchor="start" font-weight="700">生态分层</text>
+<text x="176.0" y="476.0" font-size="11.5" fill="#64748b" text-anchor="start">StackGres、KubeGres；EDB 开源 CloudNativePG，PostgreSQL 高可用成独立赛道</text>
+<text x="138.0" y="540.0" font-size="12" fill="#64748b" text-anchor="end" font-weight="700">至今</text>
+<rect x="151.0" y="533.0" width="10.0" height="10.0" rx="5" fill="#eff6ff" stroke="#2563eb" stroke-width="1.4"/>
+<text x="176.0" y="540.0" font-size="13" fill="#2563eb" text-anchor="start" font-weight="700">社区组织化</text>
+<text x="176.0" y="560.0" font-size="11.5" fill="#64748b" text-anchor="start">2020 年 DoKC 成立；SIG Storage 等协作产出 Data on Kubernetes 白皮书</text>
+</svg>

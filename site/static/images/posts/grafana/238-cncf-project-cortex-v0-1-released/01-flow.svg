@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 822 272" width="822" height="272" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="822" height="272" fill="#ffffff"/>
+<text x="411.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">Cortex 在 Prometheus 之上加的那一层</text>
+<text x="411.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">把「一台机器上的 TSDB」拆成可水平扩展、可多租户的一组服务</text>
+<rect x="40.0" y="100.0" width="170.0" height="74.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="125.0" y="126.0" font-size="13.5" fill="#2563eb" text-anchor="middle" font-weight="700">Prometheus (单机)</text>
+<text x="125.0" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">本地 TSDB + 抓取</text>
+<path d="M216.0,137.0 L320.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="268.0" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">remote write</text>
+<rect x="326.0" y="100.0" width="170.0" height="74.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="411.0" y="126.0" font-size="13.5" fill="#0d9488" text-anchor="middle" font-weight="700">Cortex (集群化)</text>
+<text x="411.0" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">distributor / ingester / querier 等</text>
+<path d="M502.0,137.0 L606.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="554.0" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">PromQL 兼容</text>
+<rect x="612.0" y="100.0" width="170.0" height="74.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="697.0" y="126.0" font-size="13.5" fill="#7c3aed" text-anchor="middle" font-weight="700">多租户查询</text>
+<text x="697.0" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">Grafana Cloud Hosted Prometheus 底座</text>
+</svg>

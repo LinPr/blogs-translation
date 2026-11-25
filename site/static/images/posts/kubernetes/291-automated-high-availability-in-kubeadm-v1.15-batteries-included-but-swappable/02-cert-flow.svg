@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 400" width="960" height="400" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="960" height="400" fill="#ffffff"/>
+<text x="480.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">--upload-certs 让新控制平面节点自己取证书</text>
+<text x="480.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">CA 证书与密钥只在集群内中转一次，不需要运维手工 scp</text>
+<rect x="50.0" y="120.0" width="250.0" height="150.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="175.0" y="146.0" font-size="13" fill="#2563eb" text-anchor="middle" font-weight="700">第 1 个控制平面节点</text>
+<text x="175.0" y="176.0" font-size="11.5" fill="#64748b" text-anchor="middle">sudo kubeadm init</text>
+<text x="175.0" y="200.0" font-size="11.5" fill="#64748b" text-anchor="middle">--upload-certs</text>
+<text x="175.0" y="224.0" font-size="11.5" fill="#64748b" text-anchor="middle">生成 CA / 密钥</text>
+<rect x="355.0" y="120.0" width="250.0" height="150.0" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.2"/>
+<text x="480.0" y="146.0" font-size="13" fill="#ea580c" text-anchor="middle" font-weight="700">kube-system namespace</text>
+<text x="480.0" y="176.0" font-size="11.5" fill="#64748b" text-anchor="middle">Secret: kubeadm-certs</text>
+<text x="480.0" y="200.0" font-size="11.5" fill="#64748b" text-anchor="middle">内容 = CA 证书 + 密钥</text>
+<text x="480.0" y="224.0" font-size="11.5" fill="#64748b" text-anchor="middle">join 时凭 certificate-key 解</text>
+<rect x="660.0" y="120.0" width="250.0" height="150.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="785.0" y="146.0" font-size="13" fill="#059669" text-anchor="middle" font-weight="700">新增控制平面节点</text>
+<text x="785.0" y="176.0" font-size="11.5" fill="#64748b" text-anchor="middle">kubeadm join --control-plane</text>
+<text x="785.0" y="200.0" font-size="11.5" fill="#64748b" text-anchor="middle">--certificate-key …</text>
+<text x="785.0" y="224.0" font-size="11.5" fill="#64748b" text-anchor="middle">证书落到 /etc/kubernetes/pki</text>
+<path d="M304.0,195.0 L351.0,195.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="327.5" y="185.0" font-size="11" fill="#64748b" text-anchor="middle">上传</text>
+<path d="M609.0,195.0 L656.0,195.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="632.5" y="185.0" font-size="11" fill="#64748b" text-anchor="middle">取回</text>
+<text x="480.0" y="310.0" font-size="11.5" fill="#64748b" text-anchor="middle">不启用 --upload-certs 时，这两步要由你手工完成（scp 证书到新节点）</text>
+</svg>

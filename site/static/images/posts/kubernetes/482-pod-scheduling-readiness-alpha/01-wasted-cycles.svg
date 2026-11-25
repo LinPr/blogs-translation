@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 300" width="940" height="300" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="940" height="300" fill="#ffffff"/>
+<text x="470.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">没有门控时的调度循环</text>
+<text x="470.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">不可调度的 Pod 会被反复取出、重算、再放回，每次都是一次完整的调度周期</text>
+<rect x="60.0" y="130.0" width="156.0" height="78.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="138.0" y="160.0" font-size="12" fill="#7c3aed" text-anchor="middle" font-weight="700">scheduler 队列</text>
+<text x="138.0" y="182.0" font-size="10.5" fill="#64748b" text-anchor="middle">新建 Pod 入队</text>
+<rect x="292.0" y="122.0" width="168.0" height="94.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="376.0" y="148.0" font-size="12" fill="#2563eb" text-anchor="middle" font-weight="700">调度周期</text>
+<text x="376.0" y="170.0" font-size="10.5" fill="#64748b" text-anchor="middle">过滤 / 打分</text>
+<text x="376.0" y="188.0" font-size="10.5" fill="#64748b" text-anchor="middle">约 20ms 或更长</text>
+<text x="376.0" y="206.0" font-size="9.5" fill="#64748b" text-anchor="middle">（出队后执行）</text>
+<rect x="536.0" y="124.0" width="150.0" height="90.0" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.2"/>
+<text x="611.0" y="150.0" font-size="12" fill="#ea580c" text-anchor="middle" font-weight="700">可调度？</text>
+<text x="611.0" y="172.0" font-size="10.5" fill="#64748b" text-anchor="middle">找到合适的节点</text>
+<text x="611.0" y="190.0" font-size="10.5" fill="#64748b" text-anchor="middle">才结束循环</text>
+<path d="M218.0,169.0 L288.0,169.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="253.0" y="158.0" font-size="10.5" fill="#64748b" text-anchor="middle">出队</text>
+<path d="M462.0,169.0 L532.0,169.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<path d="M611.0,216.0 L611.0,278.0 L138.0,278.0 L138.0,210.0" stroke="#dc2626" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="380.0" y="270.0" font-size="10.5" fill="#dc2626" text-anchor="middle">否：Pod 重新入队，下一个周期从头再算一遍</text>
+</svg>

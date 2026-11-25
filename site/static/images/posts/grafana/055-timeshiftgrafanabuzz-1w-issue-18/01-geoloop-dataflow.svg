@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 430" width="940" height="430" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="940" height="430" fill="#ffffff"/>
+<text x="470.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">Geoloop 面板：把时序数据循环「播放」成地理动画</text>
+<text x="470.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">数据仍在外部时序库里；每一帧只取一个时间点的值，映射成地图上 GeoJSON 要素的颜色</text>
+<rect x="36.0" y="96.0" width="186.0" height="101.6" rx="8" fill="#f1f5f9" stroke="#475569" stroke-width="1.2"/>
+<text x="49.0" y="120.5" font-size="14.0" fill="#475569" text-anchor="start" font-weight="700">时序数据源</text>
+<text x="49.0" y="141.5" font-size="12.5" fill="#64748b" text-anchor="start">Graphite / Prometheus /</text>
+<text x="49.0" y="163.4" font-size="12.5" fill="#64748b" text-anchor="start">InfluxDB 中的多条序列</text>
+<text x="49.0" y="185.2" font-size="12.5" fill="#64748b" text-anchor="start">每条 = 时间戳 + 数值</text>
+<rect x="262.0" y="96.0" width="196.0" height="101.6" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="275.0" y="120.5" font-size="14.0" fill="#7c3aed" text-anchor="start" font-weight="700">时间游标</text>
+<text x="275.0" y="141.5" font-size="12.5" fill="#64748b" text-anchor="start">在 5 小时窗口内逐帧推进</text>
+<text x="275.0" y="163.4" font-size="12.5" fill="#64748b" text-anchor="start">每帧取一个时刻的数值</text>
+<text x="275.0" y="185.2" font-size="12.5" fill="#64748b" text-anchor="start">相当于对时间轴「截屏」</text>
+<rect x="498.0" y="96.0" width="196.0" height="101.6" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="511.0" y="120.5" font-size="14.0" fill="#0d9488" text-anchor="start" font-weight="700">GeoJSON 几何</text>
+<text x="511.0" y="141.5" font-size="12.5" fill="#64748b" text-anchor="start">地图要素：区域、点位</text>
+<text x="511.0" y="163.4" font-size="12.5" fill="#64748b" text-anchor="start">feature id 对应序列名</text>
+<text x="511.0" y="185.2" font-size="12.5" fill="#64748b" text-anchor="start">决定数值画在哪块地图</text>
+<rect x="734.0" y="96.0" width="170.0" height="101.6" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="747.0" y="120.5" font-size="14.0" fill="#2563eb" text-anchor="start" font-weight="700">渲染帧</text>
+<text x="747.0" y="141.5" font-size="12.5" fill="#64748b" text-anchor="start">该时刻数值 → 色阶</text>
+<text x="747.0" y="163.4" font-size="12.5" fill="#64748b" text-anchor="start">→ 要素填充色</text>
+<text x="747.0" y="185.2" font-size="12.5" fill="#64748b" text-anchor="start">连续播放即成动画</text>
+<path d="M222.0,146.8 L256.0,146.8" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<path d="M458.0,146.8 L492.0,146.8" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<path d="M694.0,146.8 L728.0,146.8" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<path d="M819.0,197.6 L819.0,231.6 L360.0,231.6 L360.0,197.6" stroke="#7c3aed" stroke-width="1.6" fill="none" marker-end="url(#a)" stroke-dasharray="5 4"/>
+<text x="590.0" y="223.6" font-size="12" fill="#7c3aed" text-anchor="middle">一帧播完，游标前进，循环播放</text>
+<text x="36.0" y="286.0" font-size="12" fill="#64748b" text-anchor="start">一个 5 小时的风暴窗口：游标从起点推进到终点，再回到起点重放</text>
+<line x1="36.0" y1="320.0" x2="890.0" y2="320.0" stroke="#64748b" stroke-width="1.4"/>
+<line x1="36.0" y1="315.0" x2="36.0" y2="325.0" stroke="#64748b" stroke-width="1.2"/>
+<text x="36.0" y="341.0" font-size="11.5" fill="#64748b" text-anchor="middle">0h</text>
+<line x1="206.8" y1="315.0" x2="206.8" y2="325.0" stroke="#64748b" stroke-width="1.2"/>
+<text x="206.8" y="341.0" font-size="11.5" fill="#64748b" text-anchor="middle">1h</text>
+<line x1="377.6" y1="315.0" x2="377.6" y2="325.0" stroke="#64748b" stroke-width="1.2"/>
+<text x="377.6" y="341.0" font-size="11.5" fill="#64748b" text-anchor="middle">2h</text>
+<line x1="548.4" y1="315.0" x2="548.4" y2="325.0" stroke="#64748b" stroke-width="1.2"/>
+<text x="548.4" y="341.0" font-size="11.5" fill="#64748b" text-anchor="middle">3h</text>
+<line x1="719.2" y1="315.0" x2="719.2" y2="325.0" stroke="#64748b" stroke-width="1.2"/>
+<text x="719.2" y="341.0" font-size="11.5" fill="#64748b" text-anchor="middle">4h</text>
+<line x1="890.0" y1="315.0" x2="890.0" y2="325.0" stroke="#64748b" stroke-width="1.2"/>
+<text x="890.0" y="341.0" font-size="11.5" fill="#64748b" text-anchor="middle">5h</text>
+<line x1="36.0" y1="306.0" x2="548.4" y2="306.0" stroke="#2563eb" stroke-width="4"/>
+<rect x="545.9" y="294.0" width="5.0" height="24.0" rx="2.5" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="556.4" y="300.0" font-size="11.5" fill="#2563eb" text-anchor="start">当前帧 t = 3h</text>
+<text x="890.0" y="300.0" font-size="11.5" fill="#64748b" text-anchor="end">已播放区间</text>
+</svg>

@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 870 318" width="870" height="318" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="870" height="318" fill="#ffffff"/>
+<text x="435.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">Loki 2.7 的两套索引实现</text>
+<text x="435.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">同一套读写接口，schema_config 里按时间点切换，查询侧对用户透明</text>
+<rect x="40.0" y="110.0" width="360.0" height="158.0" rx="8" fill="#f1f5f9" stroke="#475569" stroke-width="1.2"/>
+<text x="60.0" y="138.0" font-size="14" fill="#475569" text-anchor="start" font-weight="700">boltdb-shipper（schema v11）</text>
+<text x="60.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· 每 24h 一个索引文件，整体上传对象存储</text>
+<text x="60.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· 索引内是 shard + 倒排索引结构</text>
+<text x="60.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· 范围扫描与元数据查询要读大量索引块</text>
+<text x="60.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· Loki 2.6 及以前的默认方案</text>
+<rect x="470.0" y="110.0" width="360.0" height="158.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="490.0" y="138.0" font-size="14" fill="#059669" text-anchor="start" font-weight="700">TSDB index（schema v12，2.7 实验）</text>
+<text x="490.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· 直接借鉴 Prometheus TSDB 索引格式</text>
+<text x="490.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· 索引体积缩小 75%，压缩比更低更健康</text>
+<text x="490.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· 峰值扫描最高 400GB/s，约为原来的 4x</text>
+<text x="490.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· 查询规划更准，可更好地预留计算资源</text>
+<text x="435.0" y="193.0" font-size="13" fill="#94a3b8" text-anchor="middle" font-weight="700">vs</text>
+</svg>

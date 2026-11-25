@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 870 414" width="870" height="414" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="870" height="414" fill="#ffffff"/>
+<text x="435.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">PSA 与 Kyverno 的分工：粒度与可见性</text>
+<text x="435.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">PSA 提供标准与强制点；Kyverno 补上例外粒度、可观测性与流水线前置检查</text>
+<rect x="40.0" y="110.0" width="360.0" height="254.0" rx="8" fill="#f1f5f9" stroke="#475569" stroke-width="1.2"/>
+<text x="60.0" y="138.0" font-size="14" fill="#475569" text-anchor="start" font-weight="700">PSA 单独使用</text>
+<text x="60.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· 粒度：整个 profile，全有或全无</text>
+<text x="60.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· profile 三档：privileged、baseline、restricted</text>
+<text x="60.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· 不能挑拣单个 control</text>
+<text x="60.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· 例外仅三类：用户名、runtimeClass、命名空间</text>
+<text x="60.0" y="260.0" font-size="12" fill="#64748b" text-anchor="start">· 例外只在集群级开启时可用</text>
+<text x="60.0" y="284.0" font-size="12" fill="#64748b" text-anchor="start">· 命名空间级「例外」= 整段安全约束失效</text>
+<text x="60.0" y="308.0" font-size="12" fill="#64748b" text-anchor="start">· 违规写入审计日志，不是集群内资源</text>
+<text x="60.0" y="332.0" font-size="12" fill="#64748b" text-anchor="start">· 审计日志常无法追溯开启</text>
+<rect x="470.0" y="110.0" width="360.0" height="254.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="490.0" y="138.0" font-size="14" fill="#2563eb" text-anchor="start" font-weight="700">PSA + Kyverno</text>
+<text x="490.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· 粒度：单个 control，可逐条排除</text>
+<text x="490.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· 可只豁免某个 control 的检查</text>
+<text x="490.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· 还能按镜像豁免（如 cadvisor）</text>
+<text x="490.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· mutate：自动补写、纠正 Namespace 标签</text>
+<text x="490.0" y="260.0" font-size="12" fill="#64748b" text-anchor="start">· validate：podSecurity 子规则复用 PSA 库</text>
+<text x="490.0" y="284.0" font-size="12" fill="#64748b" text-anchor="start">· Policy Report：集群内原生资源，可挂 RBAC</text>
+<text x="490.0" y="308.0" font-size="12" fill="#64748b" text-anchor="start">· CLI：CI 阶段即可校验，无需真集群</text>
+<text x="490.0" y="332.0" font-size="12" fill="#64748b" text-anchor="start">· 规则自动生成：可直接拦下 Pod 控制器</text>
+<text x="435.0" y="241.0" font-size="13" fill="#94a3b8" text-anchor="middle" font-weight="700">vs</text>
+</svg>

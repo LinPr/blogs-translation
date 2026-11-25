@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 520" width="940" height="520" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="940" height="520" fill="#ffffff"/>
+<text x="470.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">离线 mock 的形状对齐</text>
+<text x="470.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">在 CLI 侧把测试数据翻译成 informer cache 一贯返回的切片，引擎因此无法区分离线与生产</text>
+<text x="60.0" y="112.0" font-size="12" fill="#2563eb" text-anchor="start" font-weight="700">离线：kyverno apply / test</text>
+<rect x="58.0" y="124.0" width="210.0" height="74.0" rx="8" fill="#f1f5f9" stroke="#475569" stroke-width="1.2"/>
+<text x="72.0" y="148.0" font-size="12" fill="#475569" text-anchor="start" font-weight="700">kyverno-test.yaml</text>
+<text x="72.0" y="169.0" font-size="11" fill="#64748b" text-anchor="start">用户声明的 mock 资源</text>
+<rect x="340.0" y="124.0" width="230.0" height="74.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="354.0" y="148.0" font-size="12" fill="#7c3aed" text-anchor="start" font-weight="700">resolveResourcesMockData</text>
+<text x="354.0" y="169.0" font-size="11" fill="#64748b" text-anchor="start">RawExtension 解码 → 包成切片</text>
+<rect x="644.0" y="124.0" width="210.0" height="74.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="658.0" y="148.0" font-size="12" fill="#0d9488" text-anchor="start" font-weight="700">[]interface{} 切片</text>
+<text x="658.0" y="169.0" font-size="11" fill="#64748b" text-anchor="start">元素为 map 对象</text>
+<path d="M272.0,161.0 L336.0,161.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<path d="M574.0,161.0 L640.0,161.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="60.0" y="240.0" font-size="12" fill="#059669" text-anchor="start" font-weight="700">生产：真实集群</text>
+<rect x="58.0" y="252.0" width="210.0" height="74.0" rx="8" fill="#f1f5f9" stroke="#475569" stroke-width="1.2"/>
+<text x="72.0" y="276.0" font-size="12" fill="#475569" text-anchor="start" font-weight="700">API server</text>
+<text x="72.0" y="297.0" font-size="11" fill="#64748b" text-anchor="start">活的 Kubernetes 对象</text>
+<rect x="340.0" y="252.0" width="230.0" height="74.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="354.0" y="276.0" font-size="12" fill="#059669" text-anchor="start" font-weight="700">informer cache</text>
+<text x="354.0" y="297.0" font-size="11" fill="#64748b" text-anchor="start">同步后的内存副本</text>
+<rect x="644.0" y="252.0" width="210.0" height="74.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="658.0" y="276.0" font-size="12" fill="#0d9488" text-anchor="start" font-weight="700">[]interface{} 切片</text>
+<text x="658.0" y="297.0" font-size="11" fill="#64748b" text-anchor="start">与 cache 返回同构</text>
+<path d="M272.0,289.0 L336.0,289.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<path d="M574.0,289.0 L640.0,289.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<path d="M749.0,200.0 L749.0,356.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="280.0" y="368.0" width="480.0" height="66.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="296.0" y="392.0" font-size="13" fill="#2563eb" text-anchor="start" font-weight="700">CEL 编译器 + JMESPath 投影</text>
+<text x="296.0" y="414.0" font-size="11.5" fill="#64748b" text-anchor="start">按生产路径求值，引擎内无离线特例分支</text>
+<rect x="58.0" y="430.0" width="330.0" height="56.0" rx="8" fill="#fef2f2" stroke="#dc2626" stroke-width="1.2" stroke-dasharray="5 4"/>
+<text x="72.0" y="452.0" font-size="12" fill="#dc2626" text-anchor="start" font-weight="700">✗ 直接把 map 塞进全局上下文</text>
+<text x="72.0" y="472.0" font-size="11" fill="#64748b" text-anchor="start">访问 object.metadata.namespace 报 overload 错</text>
+<text x="60.0" y="500.0" font-size="11.5" fill="#64748b" text-anchor="start">差别不在数据内容，而在容器类型：引擎期待的是一个可迭代的切片</text>
+</svg>

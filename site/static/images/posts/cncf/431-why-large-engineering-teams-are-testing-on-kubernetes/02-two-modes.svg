@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 870 342" width="870" height="342" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="870" height="342" fill="#ffffff"/>
+<text x="435.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">共享集群里的两种服务模式</text>
+<text x="435.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">划分依据不是「服务大小」，而是「这个服务最近有没有人在改」</text>
+<rect x="40.0" y="110.0" width="360.0" height="182.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="60.0" y="138.0" font-size="14" fill="#059669" text-anchor="start" font-weight="700">依赖模式（Dependency mode）</text>
+<text x="60.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· 声明需要哪些服务及传递依赖</text>
+<text x="60.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· Helm + Helmfile 直接部署</text>
+<text x="60.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· 常用预构建、预优化的容器镜像</text>
+<text x="60.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· 所有开发者共用同一批依赖 Pod</text>
+<text x="60.0" y="260.0" font-size="12" fill="#64748b" text-anchor="start">· 变更由 CI/CD 持续更新</text>
+<rect x="470.0" y="110.0" width="360.0" height="182.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="490.0" y="138.0" font-size="14" fill="#7c3aed" text-anchor="start" font-weight="700">开发模式（Development mode）</text>
+<text x="490.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· 只针对正在积极开发的服务</text>
+<text x="490.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· Skaffold 构建镜像并同步文件</text>
+<text x="490.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· 秒级看到修改结果与反馈</text>
+<text x="490.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· 每个开发者各有一份被测服务</text>
+<text x="490.0" y="260.0" font-size="12" fill="#64748b" text-anchor="start">· 请求需要被路由到自己的副本</text>
+<text x="435.0" y="205.0" font-size="13" fill="#94a3b8" text-anchor="middle" font-weight="700">vs</text>
+</svg>

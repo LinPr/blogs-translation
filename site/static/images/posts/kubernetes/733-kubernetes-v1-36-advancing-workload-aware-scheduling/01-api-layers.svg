@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 384" width="780" height="384" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="780" height="384" fill="#ffffff"/>
+<text x="390.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">Workload、PodGroup 与 Pod 的职责分层</text>
+<text x="390.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">v1.36 把 v1alpha1 里混在一起的「模板」与「运行时状态」拆成两个 API</text>
+<rect x="40.0" y="100.0" width="700.0" height="80.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="60.0" y="126.0" font-size="13.5" fill="#2563eb" text-anchor="start" font-weight="700">Workload —— 静态模板</text>
+<text x="60.0" y="148.0" font-size="12" fill="#64748b" text-anchor="start">scheduling.k8s.io/v1alpha2，由 Job 等 controller 定义；在 podGroupTemplates 里声明 gang 策略、拓</text>
+<text x="60.0" y="165.0" font-size="12" fill="#64748b" text-anchor="start">扑约束等字段</text>
+<path d="M390.0,182.0 L390.0,196.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="40.0" y="198.0" width="700.0" height="64.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="60.0" y="224.0" font-size="13.5" fill="#0d9488" text-anchor="start" font-weight="700">PodGroup —— 运行时状态</text>
+<text x="60.0" y="246.0" font-size="12" fill="#64748b" text-anchor="start">真正被调度的对象，携带 schedulingPolicy 与 status.conditions；状态更新可按副本分片</text>
+<path d="M390.0,264.0 L390.0,278.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="40.0" y="280.0" width="700.0" height="64.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="60.0" y="306.0" font-size="13.5" fill="#7c3aed" text-anchor="start" font-weight="700">Pod —— schedulingGroup</text>
+<text x="60.0" y="328.0" font-size="12" fill="#64748b" text-anchor="start">取代 v1.35 的 workloadRef，直接指向运行时 PodGroup，不再引用模板</text>
+</svg>

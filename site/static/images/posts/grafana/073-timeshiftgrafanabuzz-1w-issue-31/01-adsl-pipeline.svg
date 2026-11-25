@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 272" width="1000" height="272" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="1000" height="272" fill="#ffffff"/>
+<text x="500.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">一条问题线路的长期追踪链路</text>
+<text x="500.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">路由器界面只给当前值，缓慢劣化只能靠几个月的曲线看出来</text>
+<rect x="23.5" y="100.0" width="170.0" height="74.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="108.5" y="126.0" font-size="13.5" fill="#2563eb" text-anchor="middle" font-weight="700">ADSL modem</text>
+<text x="108.5" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">同步速率/信噪比</text>
+<path d="M199.5,137.0 L278.5,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="239.0" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">SNMP 采集</text>
+<rect x="284.5" y="100.0" width="170.0" height="74.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="369.5" y="126.0" font-size="13.5" fill="#0d9488" text-anchor="middle" font-weight="700">Telegraf</text>
+<text x="369.5" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">跑在树莓派 B+ 上</text>
+<path d="M460.5,137.0 L539.5,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="500.0" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">写入时序</text>
+<rect x="545.5" y="100.0" width="170.0" height="74.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="630.5" y="126.0" font-size="13.5" fill="#7c3aed" text-anchor="middle" font-weight="700">InfluxDB</text>
+<text x="630.5" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">保留策略做降采样</text>
+<path d="M721.5,137.0 L800.5,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="761.0" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">查询聚合</text>
+<rect x="806.5" y="100.0" width="170.0" height="74.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="891.5" y="126.0" font-size="13.5" fill="#059669" text-anchor="middle" font-weight="700">Grafana panel</text>
+<text x="891.5" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">按需拉取区间</text>
+</svg>

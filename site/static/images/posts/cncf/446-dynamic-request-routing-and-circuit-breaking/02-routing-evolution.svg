@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 870 342" width="870" height="342" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="870" height="342" fill="#ffffff"/>
+<text x="435.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">动态请求路由能力的演进</text>
+<text x="435.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">2.13 把「按 header 路由」与「按权重路由」合并进同一个 HTTPRoute</text>
+<rect x="40.0" y="110.0" width="360.0" height="182.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="60.0" y="138.0" font-size="14" fill="#2563eb" text-anchor="start" font-weight="700">Linkerd ≤ 2.12</text>
+<text x="60.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· 2.11 及更早：TrafficSplit + linkerd-smi</text>
+<text x="60.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· 仅按 Service 名做权重切分</text>
+<text x="60.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· 2.12：HTTPRoute 支持按 header 匹配</text>
+<text x="60.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· 但 header 匹配与加权路由不能并存</text>
+<text x="60.0" y="260.0" font-size="12" fill="#64748b" text-anchor="start">· 熔断：不支持</text>
+<rect x="470.0" y="110.0" width="360.0" height="182.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="490.0" y="138.0" font-size="14" fill="#2563eb" text-anchor="start" font-weight="700">Linkerd 2.13</text>
+<text x="490.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· HTTPRoute 引入 policy.linkerd.io</text>
+<text x="490.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· header / verb / 其他请求属性匹配</text>
+<text x="490.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· 同时支持加权，可做 per-user canary</text>
+<text x="490.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· A/B 测试可落在调用图任意位置</text>
+<text x="490.0" y="260.0" font-size="12" fill="#64748b" text-anchor="start">· 熔断：新增，基于连续 5xx 失败</text>
+<text x="435.0" y="205.0" font-size="13" fill="#94a3b8" text-anchor="middle" font-weight="700">vs</text>
+</svg>

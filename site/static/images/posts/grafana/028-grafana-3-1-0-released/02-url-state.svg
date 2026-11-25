@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 360" width="900" height="360" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="900" height="360" fill="#ffffff"/>
+<text x="450.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">dashboard 状态编进 URL</text>
+<text x="450.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">时间范围与 template variable 取值始终与地址栏一致</text>
+<rect x="34.0" y="118.0" width="224.0" height="79.2" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="48.0" y="143.0" font-size="14" fill="#2563eb" text-anchor="start" font-weight="700">dashboard 状态</text>
+<text x="48.0" y="163.0" font-size="12.5" fill="#64748b" text-anchor="start">当前时间范围 + 每个 template</text>
+<text x="48.0" y="181.1" font-size="12.5" fill="#64748b" text-anchor="start"> variable 的取值</text>
+<path d="M258.0,157.6 L312.0,157.6" stroke="#2563eb" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="312.0" y="118.0" width="224.0" height="79.2" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="326.0" y="143.0" font-size="14" fill="#7c3aed" text-anchor="start" font-weight="700">URL 查询参数</text>
+<text x="326.0" y="163.0" font-size="12.5" fill="#64748b" text-anchor="start">时间窗与各变量取值都变成查询参</text>
+<text x="326.0" y="181.1" font-size="12.5" fill="#64748b" text-anchor="start">数</text>
+<path d="M536.0,157.6 L590.0,157.6" stroke="#7c3aed" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="590.0" y="118.0" width="250.0" height="79.2" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="604.0" y="143.0" font-size="14" fill="#059669" text-anchor="start" font-weight="700">粘贴给同事就能复现</text>
+<text x="604.0" y="163.0" font-size="12.5" fill="#64748b" text-anchor="start">打开即回到同一时间窗、同一组筛选，</text>
+<text x="604.0" y="181.1" font-size="12.5" fill="#64748b" text-anchor="start">不必再走 Share 弹窗</text>
+<rect x="34.0" y="243.2" width="70.0" height="26.0" rx="13" fill="#f1f5f9" stroke="#475569" stroke-width="1"/>
+<text x="69.0" y="260.8" font-size="12.5" fill="#475569" text-anchor="middle">刷新页面</text>
+<rect x="140.0" y="243.2" width="130.0" height="26.0" rx="13" fill="#f1f5f9" stroke="#475569" stroke-width="1"/>
+<text x="205.0" y="260.8" font-size="12.5" fill="#475569" text-anchor="middle">浏览器前进 / 后退</text>
+<rect x="300.0" y="243.2" width="82.5" height="26.0" rx="13" fill="#f1f5f9" stroke="#475569" stroke-width="1"/>
+<text x="341.2" y="260.8" font-size="12.5" fill="#475569" text-anchor="middle">收藏夹存档</text>
+<text x="420.0" y="260.2" font-size="12" fill="#64748b" text-anchor="start">状态在 URL 里，凡是「重新加载地址」的动作都能还原现场。</text>
+</svg>

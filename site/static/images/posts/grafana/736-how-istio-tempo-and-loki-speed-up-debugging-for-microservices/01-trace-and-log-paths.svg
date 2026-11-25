@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 470" width="1040" height="470" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="1040" height="470" fill="#ffffff"/>
+<text x="520.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">同一请求的两条链路：span 进 Tempo，访问日志进 Loki</text>
+<text x="520.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">Istio sidecar 同时产出两者，Grafana 用日志行里的 traceID 把它们对齐</text>
+<rect x="24.0" y="105.0" width="220.0" height="92.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="38.0" y="131.0" font-size="13.5" fill="#0d9488" text-anchor="start" font-weight="700">istio-proxy</text>
+<text x="38.0" y="151.0" font-size="11.5" fill="#64748b" text-anchor="start">zipkin tracer</text>
+<text x="38.0" y="167.0" font-size="11.5" fill="#64748b" text-anchor="start">span 带 Trace ID</text>
+<rect x="300.0" y="105.0" width="220.0" height="92.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="314.0" y="131.0" font-size="13.5" fill="#2563eb" text-anchor="start" font-weight="700">OTel Collector</text>
+<text x="314.0" y="151.0" font-size="11.5" fill="#64748b" text-anchor="start">zipkin receiver</text>
+<text x="314.0" y="167.0" font-size="11.5" fill="#64748b" text-anchor="start">→ otlp exporter</text>
+<rect x="576.0" y="105.0" width="220.0" height="92.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="590.0" y="131.0" font-size="13.5" fill="#7c3aed" text-anchor="start" font-weight="700">Tempo</text>
+<text x="590.0" y="151.0" font-size="11.5" fill="#64748b" text-anchor="start">trace 存储</text>
+<text x="590.0" y="167.0" font-size="11.5" fill="#64748b" text-anchor="start">OTLP :55680 入口</text>
+<rect x="24.0" y="245.0" width="220.0" height="92.0" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.2"/>
+<text x="38.0" y="271.0" font-size="13.5" fill="#ea580c" text-anchor="start" font-weight="700">istio-proxy access log</text>
+<text x="38.0" y="291.0" font-size="11.5" fill="#64748b" text-anchor="start">/dev/stdout</text>
+<text x="38.0" y="307.0" font-size="11.5" fill="#64748b" text-anchor="start">含 traceID=&lt;id&gt;</text>
+<rect x="300.0" y="245.0" width="220.0" height="92.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="314.0" y="271.0" font-size="13.5" fill="#2563eb" text-anchor="start" font-weight="700">fluent-bit</text>
+<text x="314.0" y="291.0" font-size="11.5" fill="#64748b" text-anchor="start">tail 容器日志</text>
+<text x="314.0" y="307.0" font-size="11.5" fill="#64748b" text-anchor="start">/var/log/containers/</text>
+<text x="314.0" y="323.0" font-size="11.5" fill="#64748b" text-anchor="start">*istio-proxy*.log</text>
+<rect x="576.0" y="245.0" width="220.0" height="92.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="590.0" y="271.0" font-size="13.5" fill="#7c3aed" text-anchor="start" font-weight="700">Loki</text>
+<text x="590.0" y="291.0" font-size="11.5" fill="#64748b" text-anchor="start">log 存储</text>
+<text x="590.0" y="307.0" font-size="11.5" fill="#64748b" text-anchor="start">push 到 :3100</text>
+<rect x="852.0" y="145.0" width="170.0" height="150.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="866.0" y="171.0" font-size="13.5" fill="#059669" text-anchor="start" font-weight="700">Grafana Explore</text>
+<text x="866.0" y="193.0" font-size="11.5" fill="#64748b" text-anchor="start">左：Loki 日志</text>
+<text x="866.0" y="210.0" font-size="11.5" fill="#64748b" text-anchor="start">右：Tempo 链路</text>
+<text x="866.0" y="233.0" font-size="11.5" fill="#64748b" text-anchor="start">点 Trace ID</text>
+<text x="866.0" y="250.0" font-size="11.5" fill="#64748b" text-anchor="start">跳到同一条 trace</text>
+<path d="M250.0,151.0 L294.0,151.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="272.0" y="135.0" font-size="10.5" fill="#64748b" text-anchor="middle">zipkin</text>
+<path d="M526.0,151.0 L570.0,151.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="548.0" y="135.0" font-size="10.5" fill="#64748b" text-anchor="middle">OTLP</text>
+<path d="M250.0,291.0 L294.0,291.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="272.0" y="275.0" font-size="10.5" fill="#64748b" text-anchor="middle">tail</text>
+<path d="M526.0,291.0 L570.0,291.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="548.0" y="275.0" font-size="10.5" fill="#64748b" text-anchor="middle">push</text>
+<path d="M802.0,151.0 L846.0,185.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<path d="M802.0,291.0 L846.0,265.0" stroke="#ea580c" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="24.0" y="386.0" font-size="12" fill="#64748b" text-anchor="start">Loki 数据源的 derivedFields 用 matcherRegex "traceID=(\w+)" 从日志行里抽出 Trace ID，</text>
+<text x="24.0" y="406.0" font-size="12" fill="#64748b" text-anchor="start">渲染成可点击链接；点一下即把该 Trace ID 交给 Tempo 数据源，打开同一条 trace。</text>
+<text x="24.0" y="432.0" font-size="12" fill="#64748b" text-anchor="start">示例里把 tracing.sampling 设为 100，所以每条请求都会留下 trace。</text>
+</svg>

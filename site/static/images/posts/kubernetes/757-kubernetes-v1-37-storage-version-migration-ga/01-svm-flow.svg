@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 986 244" width="986" height="244" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="986" height="244" fill="#ffffff"/>
+<text x="493.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">Storage Version Migration 的执行链</text>
+<text x="493.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">SVM 是声明式对象，控制器负责把存量对象逐个重写</text>
+<rect x="40.0" y="100.0" width="180.0" height="74.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="130.0" y="126.0" font-size="13.5" fill="#2563eb" text-anchor="middle" font-weight="700">SVM 对象</text>
+<text x="130.0" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">声明式，无需脚本</text>
+<path d="M226.0,137.0 L276.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="251.0" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">watch</text>
+<rect x="282.0" y="100.0" width="180.0" height="74.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="372.0" y="126.0" font-size="13.5" fill="#0d9488" text-anchor="middle" font-weight="700">Migrator 控制器</text>
+<text x="372.0" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">控制面内置，watch SVM</text>
+<path d="M468.0,137.0 L518.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="493.0" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">重写</text>
+<rect x="524.0" y="100.0" width="180.0" height="74.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="614.0" y="126.0" font-size="13.5" fill="#7c3aed" text-anchor="middle" font-weight="700">API server 重写</text>
+<text x="614.0" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">按目标版本读出再写回</text>
+<path d="M710.0,137.0 L760.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="735.0" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">落盘</text>
+<rect x="766.0" y="100.0" width="180.0" height="74.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="856.0" y="126.0" font-size="13.5" fill="#059669" text-anchor="middle" font-weight="700">etcd</text>
+<text x="856.0" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">存量对象按新版本落盘</text>
+</svg>

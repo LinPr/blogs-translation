@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 582" width="920" height="582" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="920" height="582" fill="#ffffff"/>
+<text x="460.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">TIG 栈的分层</text>
+<text x="460.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">采集 / 存储 / 查询 / 展示，每层都能独立替换</text>
+<rect x="44.0" y="100.0" width="832.0" height="108.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="66.0" y="128.0" font-size="14" fill="#0d9488" text-anchor="start" font-weight="700">采集层 · Telegraf</text>
+<text x="66.0" y="152.0" font-size="12" fill="#64748b" text-anchor="start">按领域接不同插件：网络用 gNMI / Net / SNMP，服务器用 CPU / Disk / Mem / Nvidia SMI，</text>
+<text x="66.0" y="172.0" font-size="12" fill="#64748b" text-anchor="start">APM 用 Kubernetes / Prometheus / OpenTelemetry，云上用 CloudWatch。</text>
+<text x="66.0" y="192.0" font-size="12" fill="#64748b" text-anchor="start">同时支持 pull 与 push 两种采集方式，解析 Prometheus / JSON / XML / CSV 等格式。</text>
+<path d="M460.0,210.0 L460.0,228.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="44.0" y="230.0" width="832.0" height="108.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="66.0" y="258.0" font-size="14" fill="#7c3aed" text-anchor="start" font-weight="700">存储层 · InfluxDB 3.0</text>
+<text x="66.0" y="282.0" font-size="12" fill="#64748b" text-anchor="start">由 Apache Arrow、Parquet、DataFusion 三项开源技术驱动。</text>
+<text x="66.0" y="302.0" font-size="12" fill="#64748b" text-anchor="start">单个库同时保存 metrics、logs、traces，省掉查询时跨库 join 的代价。</text>
+<text x="66.0" y="322.0" font-size="12" fill="#64748b" text-anchor="start">官方数据：写入超过 400 万值/秒，查询毫秒级返回。</text>
+<path d="M460.0,340.0 L460.0,358.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="44.0" y="360.0" width="832.0" height="88.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="66.0" y="388.0" font-size="14" fill="#2563eb" text-anchor="start" font-weight="700">查询层 · FlightSQL</text>
+<text x="66.0" y="412.0" font-size="12" fill="#64748b" text-anchor="start">Grafana 通过 FlightSQL 插件用原生 SQL 查询 InfluxDB，</text>
+<text x="66.0" y="432.0" font-size="12" fill="#64748b" text-anchor="start">配合 $__ 变量让时间窗动态化，无需为每种面板写专用查询。</text>
+<path d="M460.0,450.0 L460.0,468.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="44.0" y="470.0" width="832.0" height="88.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="66.0" y="498.0" font-size="14" fill="#059669" text-anchor="start" font-weight="700">展示层 · Grafana</text>
+<text x="66.0" y="522.0" font-size="12" fill="#64748b" text-anchor="start">交互式面板，指标与追踪并排查看。</text>
+<text x="66.0" y="542.0" font-size="12" fill="#64748b" text-anchor="start">OpenTelemetry 集成的目标是一个「单一玻璃面板」，把 traces 与 metrics 放在一起。</text>
+</svg>

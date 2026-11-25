@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 500" width="980" height="500" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="980" height="500" fill="#ffffff"/>
+<text x="490.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">watch cache 初始化的新路径</text>
+<text x="490.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">RangeStream 分块流式返回 + 并发解码，二者叠加约省 55% 初始化时间</text>
+<rect x="60.0" y="120.0" width="195.0" height="92.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="157.5" y="148.0" font-size="13" fill="#2563eb" text-anchor="middle" font-weight="700">etcd</text>
+<text x="157.5" y="172.0" font-size="11" fill="#64748b" text-anchor="middle">RangeStream RPC</text>
+<text x="157.5" y="189.0" font-size="11" fill="#64748b" text-anchor="middle">自适应块大小</text>
+<path d="M249.0,166.0 L279.0,166.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="285.0" y="120.0" width="210.0" height="92.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="390.0" y="148.0" font-size="13" fill="#2563eb" text-anchor="middle" font-weight="700">kube-apiserver</text>
+<text x="390.0" y="172.0" font-size="11" fill="#64748b" text-anchor="middle">边到达边解码</text>
+<text x="390.0" y="189.0" font-size="11" fill="#64748b" text-anchor="middle">合成 created 事件</text>
+<path d="M489.0,166.0 L519.0,166.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="525.0" y="120.0" width="215.0" height="92.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="632.5" y="148.0" font-size="13" fill="#7c3aed" text-anchor="middle" font-weight="700">decode worker 池</text>
+<text x="632.5" y="172.0" font-size="11" fill="#64748b" text-anchor="middle">默认 10 个 goroutine</text>
+<text x="632.5" y="189.0" font-size="11" fill="#64748b" text-anchor="middle">（8–12 附近收益趋平）</text>
+<path d="M734.0,166.0 L764.0,166.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="770.0" y="120.0" width="180.0" height="92.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="860.0" y="148.0" font-size="13" fill="#0d9488" text-anchor="middle" font-weight="700">collector</text>
+<text x="860.0" y="172.0" font-size="11" fill="#64748b" text-anchor="middle">按原序重排</text>
+<text x="860.0" y="189.0" font-size="11" fill="#64748b" text-anchor="middle">保证事件顺序</text>
+<rect x="830.0" y="250.0" width="0.1" height="0.1" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="0.1"/>
+<rect x="640.0" y="258.0" width="300.0" height="62.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="790.0" y="282.0" font-size="13" fill="#059669" text-anchor="middle" font-weight="700">watch cache</text>
+<text x="790.0" y="303.0" font-size="11.5" fill="#64748b" text-anchor="middle">预热完成，开始正常服务</text>
+<path d="M760.0,214.0 L760.0,254.0" stroke="#059669" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="60.0" y="258.0" width="245.0" height="62.0" rx="8" fill="#f1f5f9" stroke="#475569" stroke-width="1.2"/>
+<text x="182.0" y="282.0" font-size="11.5" fill="#475569" text-anchor="middle" font-weight="700">大 list 请求 / watch cache 预热</text>
+<text x="182.0" y="303.0" font-size="10.5" fill="#64748b" text-anchor="middle">RangeStream 之前需整块装入内存</text>
+<path d="M182.0,254.0 L160.0,214.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="60.0" y="348.0" width="300.0" height="58.0" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.2"/>
+<text x="210.0" y="370.0" font-size="11.5" fill="#ea580c" text-anchor="middle" font-weight="700">etcd &lt; 3.7：Unimplemented → 自动回退</text>
+<text x="210.0" y="391.0" font-size="11" fill="#64748b" text-anchor="middle">退回一元 Range，行为零变化</text>
+<rect x="400.0" y="348.0" width="320.0" height="58.0" rx="8" fill="#fef2f2" stroke="#dc2626" stroke-width="1.2"/>
+<text x="560.0" y="370.0" font-size="11.5" fill="#dc2626" text-anchor="middle" font-weight="700">超出 APF 容量的 list/watch</text>
+<text x="560.0" y="391.0" font-size="11" fill="#64748b" text-anchor="middle">按 Retry-After 退避 → 否则 HTTP 429</text>
+<rect x="750.0" y="348.0" width="190.0" height="58.0" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.2"/>
+<text x="845.0" y="370.0" font-size="11.5" fill="#ea580c" text-anchor="middle" font-weight="700">revision 被压缩</text>
+<text x="845.0" y="391.0" font-size="11" fill="#64748b" text-anchor="middle">按初始化失败重试</text>
+<text x="490.0" y="448.0" font-size="11.5" fill="#64748b" text-anchor="middle">15 万 Pod 基准：仅并发解码约 −40%，与 RangeStream 叠加约 −55%；顺序由 collector 保证，不丢不乱</text>
+<text x="490.0" y="472.0" font-size="11.5" fill="#64748b" text-anchor="middle">取舍：缓存初始化期间最多 10 个转换并发打到 conversion webhook，总调用量不变</text>
+</svg>

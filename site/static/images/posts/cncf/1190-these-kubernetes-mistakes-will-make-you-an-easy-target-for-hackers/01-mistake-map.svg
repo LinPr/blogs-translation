@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 950 342" width="950" height="342" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="950" height="342" fill="#ffffff"/>
+<text x="475.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">五类错误与各自的配置落点</text>
+<text x="475.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">每条缓解都对应一个可检查的配置对象或工具，而不是原则性建议</text>
+<rect x="40.0" y="110.0" width="400.0" height="182.0" rx="8" fill="#fef2f2" stroke="#dc2626" stroke-width="1.2"/>
+<text x="60.0" y="138.0" font-size="14" fill="#dc2626" text-anchor="start" font-weight="700">五类高频错误</text>
+<text x="60.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· 认证薄弱 / RBAC 过宽（cluster-admin）</text>
+<text x="60.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· 网络策略缺失或过宽，Pod 可全域互通</text>
+<text x="60.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· 只做预防，无运行时监控与告警</text>
+<text x="60.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· API Server 等内部服务暴露公网</text>
+<text x="60.0" y="260.0" font-size="12" fill="#64748b" text-anchor="start">· 版本滞后、组件停留在不安全默认值</text>
+<rect x="510.0" y="110.0" width="400.0" height="182.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="530.0" y="138.0" font-size="14" fill="#059669" text-anchor="start" font-weight="700">对应缓解落点</text>
+<text x="530.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· Kubelet 用 Node 模式；RBAC 从 deny-all 起步 + OPA</text>
+<text x="530.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· 默认拒绝 + namespace / pod 两级策略</text>
+<text x="530.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· API Server 审计日志 + Falco 规则自动化告警</text>
+<text x="530.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· 默认私有 + VPC + API Gateway 前置 + IaC 评审</text>
+<text x="530.0" y="260.0" font-size="12" fill="#64748b" text-anchor="start">· 定期升级 + CIS benchmark + 凭据自动轮换</text>
+<text x="475.0" y="205.0" font-size="13" fill="#94a3b8" text-anchor="middle" font-weight="700">vs</text>
+</svg>

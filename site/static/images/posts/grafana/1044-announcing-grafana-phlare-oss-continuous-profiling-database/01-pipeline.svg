@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 532" width="760" height="532" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="760" height="532" fill="#ffffff"/>
+<text x="380.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">持续 profiling 的数据链路</text>
+<text x="380.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">Phlare 补齐的是第 2–3 步：把 profile 变成可长期查询的时序数据</text>
+<rect x="50.0" y="100.0" width="660.0" height="64.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="70.0" y="126.0" font-size="13.5" fill="#2563eb" text-anchor="start" font-weight="700">定期采集</text>
+<text x="70.0" y="148.0" font-size="12" fill="#64748b" text-anchor="start">按固定间隔对整个计算基础设施采样，而不是等人手工触发；这是「持续」二字的来源。</text>
+<path d="M380.0,166.0 L380.0,180.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="50.0" y="182.0" width="660.0" height="64.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="70.0" y="208.0" font-size="13.5" fill="#0d9488" text-anchor="start" font-weight="700">压缩为时序</text>
+<text x="70.0" y="230.0" font-size="12" fill="#64748b" text-anchor="start">原始 profile 体积巨大，采集后先压缩，再以时间序列形式写入存储。</text>
+<path d="M380.0,248.0 L380.0,262.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="50.0" y="264.0" width="660.0" height="64.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="70.0" y="290.0" font-size="13.5" fill="#7c3aed" text-anchor="start" font-weight="700">长期存储</text>
+<text x="70.0" y="312.0" font-size="12" fill="#64748b" text-anchor="start">Phlare 用对象存储（S3、GCS、Azure Blob、Swift 及 S3 兼容存储）承载全部历史。</text>
+<path d="M380.0,330.0 L380.0,344.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="50.0" y="346.0" width="660.0" height="64.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="70.0" y="372.0" font-size="13.5" fill="#059669" text-anchor="start" font-weight="700">按时间段查询</text>
+<text x="70.0" y="394.0" font-size="12" fill="#64748b" text-anchor="start">查询某段时间的 profile，定位「CPU 占用最高的那段时间花在了哪个函数」。</text>
+<path d="M380.0,412.0 L380.0,426.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="50.0" y="428.0" width="660.0" height="64.0" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.2"/>
+<text x="70.0" y="454.0" font-size="13.5" fill="#ea580c" text-anchor="start" font-weight="700">火焰图下钻</text>
+<text x="70.0" y="476.0" font-size="12" fill="#64748b" text-anchor="start">在 Grafana 的火焰图 panel 里与 metrics、logs、traces 同屏对齐，逐层展开调用栈。</text>
+</svg>

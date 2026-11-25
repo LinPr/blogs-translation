@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 430" width="940" height="430" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="940" height="430" fill="#ffffff"/>
+<text x="470.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">用 Prometheus + Grafana 看 Kubernetes 集群</text>
+<text x="470.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">教程里的三段：先把集群建起来，再拉起抓取与可视化，最后是面板与告警</text>
+<rect x="40.0" y="92.0" width="300.0" height="250.0" rx="10" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="60.0" y="116.0" font-size="13.5" fill="#0d9488" text-anchor="start" font-weight="700">Kubernetes 集群</text>
+<rect x="58.0" y="130.0" width="264.0" height="59.9" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="72.0" y="154.5" font-size="13.5" fill="#0d9488" text-anchor="start" font-weight="700">kubelet / cAdvisor</text>
+<text x="72.0" y="174.5" font-size="12.0" fill="#64748b" text-anchor="start">容器与节点的 CPU、内存、网络</text>
+<rect x="58.0" y="208.0" width="264.0" height="59.9" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="72.0" y="232.5" font-size="13.5" fill="#0d9488" text-anchor="start" font-weight="700">kube-state-metrics</text>
+<text x="72.0" y="252.5" font-size="12.0" fill="#64748b" text-anchor="start">Deployment / Pod 等对象状态</text>
+<rect x="58.0" y="286.0" width="264.0" height="59.9" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="72.0" y="310.5" font-size="13.5" fill="#0d9488" text-anchor="start" font-weight="700">API Server</text>
+<text x="72.0" y="330.5" font-size="12.0" fill="#64748b" text-anchor="start">对象与事件来源</text>
+<path d="M340.0,200.0 L382.0,200.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="382.0" y="120.0" width="200.0" height="90.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="396.0" y="145.0" font-size="14" fill="#2563eb" text-anchor="start" font-weight="700">Prometheus</text>
+<text x="396.0" y="165.0" font-size="12.5" fill="#64748b" text-anchor="start">按 scrape 间隔拉取，时序</text>
+<text x="396.0" y="183.1" font-size="12.5" fill="#64748b" text-anchor="start">数据落在本地 TSDB</text>
+<rect x="435.0" y="232.0" width="217.5" height="26.0" rx="13" fill="#eff6ff" stroke="#2563eb" stroke-width="1"/>
+<text x="543.8" y="249.5" font-size="12.5" fill="#2563eb" text-anchor="middle">pull 模型：Grafana 不参与采集</text>
+<path d="M582.0,160.0 L624.0,160.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="624.0" y="118.0" width="276.0" height="90.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="638.0" y="143.0" font-size="14" fill="#059669" text-anchor="start" font-weight="700">Grafana</text>
+<text x="638.0" y="163.0" font-size="12.5" fill="#64748b" text-anchor="start">PromQL 查询 → 面板 / 告警规则</text>
+<rect x="700.0" y="232.0" width="132.5" height="26.0" rx="13" fill="#ecfdf5" stroke="#059669" stroke-width="1"/>
+<text x="766.2" y="249.5" font-size="12.5" fill="#059669" text-anchor="middle">只查询，不存储指标</text>
+<rect x="40.0" y="366.0" width="860.0" height="44.0" rx="10" fill="#f1f5f9" stroke="#475569" stroke-width="1.2"/>
+<text x="60.0" y="393.0" font-size="12.5" fill="#1e293b" text-anchor="start">关键分工：Prometheus 负责抓取与短期存储，Grafana 只做查询、渲染与告警判定——它从不自己采数。</text>
+</svg>

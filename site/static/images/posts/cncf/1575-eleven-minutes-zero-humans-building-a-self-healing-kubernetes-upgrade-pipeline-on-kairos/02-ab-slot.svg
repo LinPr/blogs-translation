@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 336" width="880" height="336" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="880" height="336" fill="#ffffff"/>
+<text x="440.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">Kairos 的升级不是打补丁，是换分区</text>
+<text x="440.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">新系统镜像写进非活动分区，重启从它引导；回滚就是把引导目标指回旧分区</text>
+<rect x="60.0" y="104.0" width="300.0" height="122.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="78.0" y="130.0" font-size="13" fill="#2563eb" text-anchor="start" font-weight="700">分区 A（活动）</text>
+<text x="78.0" y="154.0" font-size="12" fill="#64748b" text-anchor="start">Hadron v0.3.0</text>
+<text x="78.0" y="174.0" font-size="11.5" fill="#64748b" text-anchor="start">kernel 7.0.10-hadron</text>
+<text x="78.0" y="196.0" font-size="11.5" fill="#059669" text-anchor="start">升级前从这里引导</text>
+<rect x="520.0" y="104.0" width="300.0" height="122.0" rx="8" fill="#f1f5f9" stroke="#475569" stroke-width="1.2"/>
+<text x="538.0" y="130.0" font-size="13" fill="#475569" text-anchor="start" font-weight="700">分区 B（非活动）</text>
+<text x="538.0" y="154.0" font-size="12" fill="#64748b" text-anchor="start">Hadron v0.4.0 写入此处</text>
+<text x="538.0" y="174.0" font-size="11.5" fill="#64748b" text-anchor="start">kernel 7.1.0-hadron</text>
+<text x="538.0" y="196.0" font-size="11.5" fill="#64748b" text-anchor="start">升级前是空闲槽位</text>
+<path d="M368.0,146.0 L512.0,146.0" stroke="#ea580c" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="440.0" y="136.0" font-size="10.5" fill="#64748b" text-anchor="middle">写入镜像</text>
+<path d="M512.0,192.0 L368.0,192.0" stroke="#059669" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="440.0" y="210.0" font-size="10.5" fill="#64748b" text-anchor="middle">重启后从 B 引导</text>
+<text x="440.0" y="272.0" font-size="11.5" fill="#64748b" text-anchor="middle">B 起不来就指回 A —— 回滚不需要重装，也不依赖网络</text>
+</svg>

@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 486" width="880" height="486" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="880" height="486" fill="#ffffff"/>
+<text x="440.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">Go 版本不匹配导致的静默降级</text>
+<text x="440.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">两端都「支持 PQC」，但支持的组名不兼容 → 握手回退到经典曲线</text>
+<rect x="50.0" y="96.0" width="340.0" height="116.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="70.0" y="126.0" font-size="13.5" fill="#2563eb" text-anchor="start" font-weight="700">客户端 kubectl v1.33（Go 1.24）</text>
+<text x="70.0" y="150.0" font-size="12" fill="#64748b" text-anchor="start">只提供标准化的 X25519MLKEM768</text>
+<text x="70.0" y="168.0" font-size="12" fill="#64748b" text-anchor="start">草案组已被移除</text>
+<rect x="490.0" y="96.0" width="340.0" height="116.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="510.0" y="126.0" font-size="13.5" fill="#7c3aed" text-anchor="start" font-weight="700">服务端 API server v1.32（Go 1.23）</text>
+<text x="510.0" y="150.0" font-size="12" fill="#64748b" text-anchor="start">只提供草案版 X25519Kyber768Draft00</text>
+<text x="510.0" y="168.0" font-size="12" fill="#64748b" text-anchor="start">尚无标准组</text>
+<path d="M220.0,214.0 L220.0,252.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<path d="M660.0,214.0 L660.0,252.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="50.0" y="254.0" width="780.0" height="96.0" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.2"/>
+<text x="70.0" y="284.0" font-size="13.5" fill="#ea580c" text-anchor="start" font-weight="700">协商交集：两个组名不相等 → 没有共同的 PQC KEM</text>
+<text x="70.0" y="308.0" font-size="12" fill="#64748b" text-anchor="start">ServerHello 中不含 PQC 组，双方按 RFC 8446 的规则回落到既有的经典曲线</text>
+<text x="70.0" y="328.0" font-size="12" fill="#64748b" text-anchor="start">整个过程不会报错，也不会告警——连接照常建立</text>
+<path d="M440.0,352.0 L440.0,390.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="190.0" y="392.0" width="500.0" height="74.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="440.0" y="422.0" font-size="13.5" fill="#059669" text-anchor="middle" font-weight="700">结果：X25519 经典密钥交换</text>
+<text x="440.0" y="448.0" font-size="12" fill="#64748b" text-anchor="middle">TLS 依然加密，但「先录制、后解密」的保护已失效</text>
+</svg>

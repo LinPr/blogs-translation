@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 244" width="1000" height="244" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="1000" height="244" fill="#ffffff"/>
+<text x="500.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">结构化日志的产出与消费路径</text>
+<text x="500.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">同一次日志调用，输出格式由 --logging-format 决定</text>
+<rect x="13.0" y="100.0" width="210.0" height="74.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="118.0" y="126.0" font-size="13.5" fill="#2563eb" text-anchor="middle" font-weight="700">klog.InfoS / ErrorS</text>
+<text x="118.0" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">调用方传入 (key, value)
+对与 </text>
+<text x="118.0" y="161.0" font-size="11.5" fill="#64748b" text-anchor="middle">KObj 对象引用</text>
+<path d="M229.0,137.0 L389.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="309.0" y="129.0" font-size="11" fill="#64748b" text-anchor="middle">--logging-format=json</text>
+<rect x="395.0" y="100.0" width="210.0" height="74.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="500.0" y="126.0" font-size="13.5" fill="#0d9488" text-anchor="middle" font-weight="700">klog 序列化</text>
+<text x="500.0" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">text：key="value"
+json：字段</text>
+<text x="500.0" y="161.0" font-size="11.5" fill="#64748b" text-anchor="middle">树</text>
+<path d="M611.0,137.0 L771.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="691.0" y="129.0" font-size="11" fill="#64748b" text-anchor="middle">stdout / 文件</text>
+<rect x="777.0" y="100.0" width="210.0" height="74.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="882.0" y="126.0" font-size="13.5" fill="#7c3aed" text-anchor="middle" font-weight="700">下游日志系统</text>
+<text x="882.0" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">按字段过滤 / 聚合
+与 trace 关</text>
+<text x="882.0" y="161.0" font-size="11.5" fill="#64748b" text-anchor="middle">联</text>
+</svg>

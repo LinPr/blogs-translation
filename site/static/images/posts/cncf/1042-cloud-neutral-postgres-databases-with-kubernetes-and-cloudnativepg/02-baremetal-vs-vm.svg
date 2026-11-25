@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 910 342" width="910" height="342" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="910" height="342" fill="#ffffff"/>
+<text x="455.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">同样的 Kubernetes，不同的节点底座</text>
+<text x="455.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">数据库这类有状态负载对 I/O 路径尤其敏感</text>
+<rect x="40.0" y="110.0" width="380.0" height="182.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="60.0" y="138.0" font-size="14" fill="#059669" text-anchor="start" font-weight="700">Bare metal 节点</text>
+<text x="60.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· 容器 → 宿主 Linux 内核 → 硬件</text>
+<text x="60.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· 没有 hypervisor 这一层</text>
+<text x="60.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· 可直接挂本地 NVMe / RAID 盘</text>
+<text x="60.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· I/O 路径最短，适合有状态负载</text>
+<text x="60.0" y="260.0" font-size="12" fill="#64748b" text-anchor="start">· 共享内核，隔离靠 namespace/cgroup</text>
+<rect x="490.0" y="110.0" width="380.0" height="182.0" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.2"/>
+<text x="510.0" y="138.0" font-size="14" fill="#ea580c" text-anchor="start" font-weight="700">虚拟机节点</text>
+<text x="510.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· 容器 → 客户机内核 → hypervisor → 硬件</text>
+<text x="510.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· 多一层虚拟化与 I/O 转发</text>
+<text x="510.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· 存储多为网络卷（EBS / PD 等）</text>
+<text x="510.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· 隔离边界更强，迁移与快照更成熟</text>
+<text x="510.0" y="260.0" font-size="12" fill="#64748b" text-anchor="start">· CPU/内存规格化，弹性更好</text>
+<text x="455.0" y="205.0" font-size="13" fill="#94a3b8" text-anchor="middle" font-weight="700">vs</text>
+</svg>

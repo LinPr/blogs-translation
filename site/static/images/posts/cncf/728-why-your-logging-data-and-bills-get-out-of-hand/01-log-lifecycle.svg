@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 272" width="1000" height="272" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="1000" height="272" fill="#ffffff"/>
+<text x="500.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">日志的四段式成本治理路径</text>
+<text x="500.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">每一段都能做减法；越靠左动手，省下的下游成本越多</text>
+<rect x="-5.5" y="100.0" width="162.0" height="74.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="75.5" y="126.0" font-size="13.5" fill="#2563eb" text-anchor="middle" font-weight="700">应用 logger</text>
+<text x="75.5" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">debug 及以下不产生</text>
+<text x="75.5" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">① 不产生</text>
+<path d="M162.5,137.0 L271.5,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="217.0" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">阈值调至 Info+</text>
+<rect x="277.5" y="100.0" width="162.0" height="74.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="358.5" y="126.0" font-size="13.5" fill="#0d9488" text-anchor="middle" font-weight="700">采集器</text>
+<text x="358.5" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">按级别 / 字段 / 表达式</text>
+<text x="358.5" y="161.0" font-size="11.5" fill="#64748b" text-anchor="middle">丢弃</text>
+<text x="358.5" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">② 不传输</text>
+<path d="M445.5,137.0 L554.5,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="500.0" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">不传输</text>
+<rect x="560.5" y="100.0" width="162.0" height="74.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="641.5" y="126.0" font-size="13.5" fill="#7c3aed" text-anchor="middle" font-weight="700">热存储</text>
+<text x="641.5" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">排障日志 + 完整索引</text>
+<text x="641.5" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">③ 不存全量</text>
+<path d="M728.5,137.0 L837.5,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="783.0" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">轮转 / 归档</text>
+<rect x="843.5" y="100.0" width="162.0" height="74.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="924.5" y="126.0" font-size="13.5" fill="#059669" text-anchor="middle" font-weight="700">冷存储 S3</text>
+<text x="924.5" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">合规审计，按需恢复</text>
+<text x="924.5" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">④ 不久留</text>
+</svg>

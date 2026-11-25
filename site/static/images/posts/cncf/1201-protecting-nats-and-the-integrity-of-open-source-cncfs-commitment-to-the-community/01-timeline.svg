@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 550" width="760" height="550" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="760" height="550" fill="#ffffff"/>
+<text x="380.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">NATS 商标与治理争议的时间线</text>
+<text x="380.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">七年投入、一纸承诺，与一次单方面「收回」的尝试</text>
+<line x1="156.0" y1="100.0" x2="156.0" y2="520.0" stroke="#94a3b8" stroke-width="1.6"/>
+<text x="138.0" y="120.0" font-size="12" fill="#64748b" text-anchor="end" font-weight="700">2018</text>
+<rect x="151.0" y="113.0" width="10.0" height="10.0" rx="5" fill="#eff6ff" stroke="#2563eb" stroke-width="1.4"/>
+<text x="176.0" y="120.0" font-size="13" fill="#2563eb" text-anchor="start" font-weight="700">NATS 捐入 CNCF</text>
+<text x="176.0" y="140.0" font-size="11.5" fill="#64748b" text-anchor="start">Synadia 书面承诺随项目一并转让 NATS 商标，并已先行提交注册申请。</text>
+<text x="138.0" y="204.0" font-size="12" fill="#64748b" text-anchor="end" font-weight="700">2018–2019</text>
+<rect x="151.0" y="197.0" width="10.0" height="10.0" rx="5" fill="#eff6ff" stroke="#2563eb" stroke-width="1.4"/>
+<text x="176.0" y="204.0" font-size="13" fill="#2563eb" text-anchor="start" font-weight="700">与 MLB 的商标争议</text>
+<text x="176.0" y="224.0" font-size="11.5" fill="#64748b" text-anchor="start">CNCF 出资聘请律师与 Synadia 的商标律师协同处理；CNCF 随后向 Synadia 报销 1 万美元注册法</text>
+<text x="176.0" y="240.0" font-size="11.5" fill="#64748b" text-anchor="start">律费用。</text>
+<text x="138.0" y="288.0" font-size="12" fill="#64748b" text-anchor="end" font-weight="700">2025-03</text>
+<rect x="151.0" y="281.0" width="10.0" height="10.0" rx="5" fill="#eff6ff" stroke="#2563eb" stroke-width="1.4"/>
+<text x="176.0" y="288.0" font-size="13" fill="#2563eb" text-anchor="start" font-weight="700">维护者「退出」投票</text>
+<text x="176.0" y="308.0" font-size="11.5" fill="#64748b" text-anchor="start">Synadia 关联维护者举行非公开投票，提出保留独占治理权、独占商标与 GitHub 组织、要回域名。</text>
+<text x="138.0" y="372.0" font-size="12" fill="#64748b" text-anchor="end" font-weight="700">2025-04</text>
+<rect x="151.0" y="365.0" width="10.0" height="10.0" rx="5" fill="#eff6ff" stroke="#2563eb" stroke-width="1.4"/>
+<text x="176.0" y="372.0" font-size="13" fill="#2563eb" text-anchor="start" font-weight="700">律师函与两周期限</text>
+<text x="176.0" y="392.0" font-size="11.5" fill="#64748b" text-anchor="start">Synadia 律师要求 CNCF 在两周内交出 nats.io 域名与 nats-io GitHub 仓库控制权。</text>
+<text x="138.0" y="456.0" font-size="12" fill="#64748b" text-anchor="end" font-weight="700">2025-05-01</text>
+<rect x="151.0" y="449.0" width="10.0" height="10.0" rx="5" fill="#eff6ff" stroke="#2563eb" stroke-width="1.4"/>
+<text x="176.0" y="456.0" font-size="13" fill="#2563eb" text-anchor="start" font-weight="700">双方达成协议</text>
+<text x="176.0" y="476.0" font-size="11.5" fill="#64748b" text-anchor="start">CNCF 与 Synadia 达成一致，NATS 继续留在 CNCF，Synadia 继续参与支持。</text>
+</svg>

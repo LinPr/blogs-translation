@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 938 272" width="938" height="272" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="938" height="272" fill="#ffffff"/>
+<text x="469.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">链式升级：一次声明，逐级执行</text>
+<text x="469.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">控制面按 minor 逐级走，工作节点在版本偏差策略允许时跳级</text>
+<rect x="40.0" y="100.0" width="150.0" height="74.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="115.0" y="126.0" font-size="13.5" fill="#2563eb" text-anchor="middle" font-weight="700">Cluster
+声明 v1.35</text>
+<text x="115.0" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">只改一个字段</text>
+<path d="M196.0,137.0 L270.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="233.0" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">版本变更</text>
+<rect x="276.0" y="100.0" width="150.0" height="74.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="351.0" y="126.0" font-size="13.5" fill="#0d9488" text-anchor="middle" font-weight="700">计算升级计划</text>
+<text x="351.0" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">钩子可介入计算</text>
+<path d="M432.0,137.0 L506.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="469.0" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">plan</text>
+<rect x="512.0" y="100.0" width="150.0" height="74.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="587.0" y="126.0" font-size="13.5" fill="#7c3aed" text-anchor="middle" font-weight="700">升级控制面</text>
+<text x="587.0" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">KubeadmControlPlane</text>
+<path d="M668.0,137.0 L742.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="705.0" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">逐 minor</text>
+<rect x="748.0" y="100.0" width="150.0" height="74.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="823.0" y="126.0" font-size="13.5" fill="#059669" text-anchor="middle" font-weight="700">升级工作节点</text>
+<text x="823.0" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">跳过多余 minor</text>
+</svg>

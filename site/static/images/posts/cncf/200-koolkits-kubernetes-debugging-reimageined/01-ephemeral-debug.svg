@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 244" width="760" height="244" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="760" height="244" fill="#ffffff"/>
+<text x="380.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">kubectl debug 把调试工具注入生产 Pod</text>
+<text x="380.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">临时容器与业务容器共享进程命名空间，排障结束即销毁</text>
+<rect x="41.0" y="100.0" width="170.0" height="74.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="126.0" y="126.0" font-size="13.5" fill="#2563eb" text-anchor="middle" font-weight="700">kubectl debug</text>
+<text x="126.0" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">指定目标 Pod 与 KoolKit</text>
+<text x="126.0" y="161.0" font-size="11.5" fill="#64748b" text-anchor="middle"> 镜像</text>
+<path d="M217.0,137.0 L289.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="253.0" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">创建</text>
+<rect x="295.0" y="100.0" width="170.0" height="74.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="380.0" y="126.0" font-size="13.5" fill="#0d9488" text-anchor="middle" font-weight="700">Ephemeral Container</text>
+<text x="380.0" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">Pod 内新增的临时调试容器</text>
+<path d="M471.0,137.0 L543.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="507.0" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">共享 PID</text>
+<rect x="549.0" y="100.0" width="170.0" height="74.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="634.0" y="126.0" font-size="13.5" fill="#7c3aed" text-anchor="middle" font-weight="700">业务容器</text>
+<text x="634.0" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">薄镜像：无 shell、无工具</text>
+</svg>

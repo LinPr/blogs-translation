@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 470" width="940" height="470" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="940" height="470" fill="#ffffff"/>
+<text x="470.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">Grafana 4.6.1 修的那条插件加载路径</text>
+<text x="470.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">浏览器经鉴权反向代理访问 Grafana：面板数据能通，插件静态资源被拦就白屏</text>
+<rect x="34.0" y="104.0" width="178.0" height="96.0" rx="8" fill="#f1f5f9" stroke="#475569" stroke-width="1.2"/>
+<text x="48.0" y="129.0" font-size="14" fill="#475569" text-anchor="start" font-weight="700">浏览器</text>
+<text x="48.0" y="149.0" font-size="12.5" fill="#64748b" text-anchor="start">加载 dashboard，按需请</text>
+<text x="48.0" y="167.1" font-size="12.5" fill="#64748b" text-anchor="start">求
+插件 module.js</text>
+<rect x="250.0" y="104.0" width="178.0" height="96.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="264.0" y="129.0" font-size="14" fill="#7c3aed" text-anchor="start" font-weight="700">反向代理 / SSO</text>
+<text x="264.0" y="149.0" font-size="12.5" fill="#64748b" text-anchor="start">nginx、oauth2-proxy </text>
+<text x="264.0" y="167.1" font-size="12.5" fill="#64748b" text-anchor="start">等
+校验会话 cookie</text>
+<rect x="466.0" y="104.0" width="178.0" height="96.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="480.0" y="129.0" font-size="14" fill="#2563eb" text-anchor="start" font-weight="700">Grafana 服务端</text>
+<text x="480.0" y="149.0" font-size="12.5" fill="#64748b" text-anchor="start">查询、代理数据源请求
+返</text>
+<text x="480.0" y="167.1" font-size="12.5" fill="#64748b" text-anchor="start">回面板 JSON</text>
+<rect x="682.0" y="104.0" width="178.0" height="96.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="696.0" y="129.0" font-size="14" fill="#0d9488" text-anchor="start" font-weight="700">数据源后端</text>
+<text x="696.0" y="149.0" font-size="12.5" fill="#64748b" text-anchor="start">Prometheus / Azure </text>
+<text x="696.0" y="167.1" font-size="12.5" fill="#64748b" text-anchor="start">等</text>
+<path d="M216.0,152.0 L244.0,152.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<path d="M432.0,152.0 L460.0,152.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<path d="M648.0,152.0 L676.0,152.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="231.0" y="140.0" font-size="11.5" fill="#64748b" text-anchor="middle">① 页面</text>
+<text x="447.0" y="140.0" font-size="11.5" fill="#64748b" text-anchor="middle">② 转发</text>
+<text x="663.0" y="140.0" font-size="11.5" fill="#64748b" text-anchor="middle">③ 查询</text>
+<rect x="32.0" y="258.0" width="424.0" height="150.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="48.0" y="286.0" font-size="14" fill="#059669" text-anchor="start" font-weight="700">修好之后：插件资源被放行</text>
+<text x="48.0" y="314.0" font-size="12.5" fill="#64748b" text-anchor="start">· 浏览器 GET /public/plugins/&lt;id&gt;/module.js</text>
+<text x="48.0" y="332.8" font-size="12.5" fill="#64748b" text-anchor="start">· 代理识别为 Grafana 静态资源，透传</text>
+<text x="48.0" y="351.5" font-size="12.5" fill="#64748b" text-anchor="start">· 插件面板正常渲染，series override 取色可用</text>
+<rect x="484.0" y="258.0" width="424.0" height="150.0" rx="8" fill="#fef2f2" stroke="#dc2626" stroke-width="1.2"/>
+<text x="500.0" y="286.0" font-size="14" fill="#dc2626" text-anchor="start" font-weight="700">4.6.1 之前：请求被当成未登录</text>
+<text x="500.0" y="314.0" font-size="12.5" fill="#64748b" text-anchor="start">· 代理返回登录页或 302，而不是 js</text>
+<text x="500.0" y="332.8" font-size="12.5" fill="#64748b" text-anchor="start">· 面板白屏，Grafana 日志看不出异常</text>
+<text x="500.0" y="351.5" font-size="12.5" fill="#64748b" text-anchor="start">· 后端数据源健康，问题只在「资源取不到」</text>
+<line x1="32.0" y1="430.0" x2="908.0" y2="430.0" stroke="#cbd5e1" stroke-width="1"/>
+<text x="470.0" y="450.0" font-size="12.5" fill="#1e293b" text-anchor="middle">关键区别：面板取数走 Grafana 自己的 HTTP 客户端，插件 js 却由浏览器单独下载，两条路径鉴权口径必须一致</text>
+</svg>

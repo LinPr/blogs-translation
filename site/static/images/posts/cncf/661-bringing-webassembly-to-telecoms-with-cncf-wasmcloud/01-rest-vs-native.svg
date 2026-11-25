@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 342" width="940" height="342" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="940" height="342" fill="#ffffff"/>
+<text x="470.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">两种 ODA Component 集成方式的开销对比</text>
+<text x="470.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">同一份业务逻辑，差别只在「组件之间怎么说话」</text>
+<rect x="40.0" y="110.0" width="395.0" height="182.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="60.0" y="138.0" font-size="14" fill="#2563eb" text-anchor="start" font-weight="700">REST + HTTP 路径（Kubernetes 时代）</text>
+<text x="60.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· 组件间走 TMF Open API（REST / JSON）</text>
+<text x="60.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· 每个 Actor 都要 HTTP server + client provider</text>
+<text x="60.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· 需要外部网络，跨主机再叠加 CNI 开销</text>
+<text x="60.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· 每次调用含序列化、HTTP 头、连接管理</text>
+<text x="60.0" y="260.0" font-size="12" fill="#64748b" text-anchor="start">· 功耗与延迟随跳数上升</text>
+<rect x="505.0" y="110.0" width="395.0" height="182.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="525.0" y="138.0" font-size="14" fill="#059669" text-anchor="start" font-weight="700">wasmCloud 原生契约路径</text>
+<text x="525.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· 用 Smithy 写契约，生成 actor-to-actor 接口</text>
+<text x="525.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· 消息在同一 lattice 内以 circuit 传递</text>
+<text x="525.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· 只有对外暴露时才挂 HTTP provider</text>
+<text x="525.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· Actor 实例微秒级创建、处理完即销毁</text>
+<text x="525.0" y="260.0" font-size="12" fill="#64748b" text-anchor="start">· 保留 TMF Open API 互操作性</text>
+<text x="470.0" y="205.0" font-size="13" fill="#94a3b8" text-anchor="middle" font-weight="700">vs</text>
+</svg>

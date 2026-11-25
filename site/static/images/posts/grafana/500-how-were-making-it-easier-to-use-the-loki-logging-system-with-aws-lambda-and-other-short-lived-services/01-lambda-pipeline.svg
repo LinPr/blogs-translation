@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 244" width="1000" height="244" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="1000" height="244" fill="#ffffff"/>
+<text x="500.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">Lambda 日志进入 Loki 的中间层</text>
+<text x="500.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">promtail 以负载均衡后的多副本接收 push，乱序风险收敛到单副本内</text>
+<rect x="20.5" y="100.0" width="158.0" height="74.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="99.5" y="126.0" font-size="13.5" fill="#2563eb" text-anchor="middle" font-weight="700">CloudWatch Logs</text>
+<text x="99.5" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">log stream 并发暴涨</text>
+<path d="M184.5,137.0 L281.5,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="233.0" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">订阅</text>
+<rect x="287.5" y="100.0" width="158.0" height="74.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="366.5" y="126.0" font-size="13.5" fill="#0d9488" text-anchor="middle" font-weight="700">lambda-promtail</text>
+<text x="366.5" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">订阅并转发</text>
+<path d="M451.5,137.0 L548.5,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="500.0" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">HTTP / gRPC</text>
+<rect x="554.5" y="100.0" width="158.0" height="74.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="633.5" y="126.0" font-size="13.5" fill="#7c3aed" text-anchor="middle" font-weight="700">promtail × N</text>
+<text x="633.5" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">重打时间戳</text>
+<path d="M718.5,137.0 L815.5,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="767.0" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">push</text>
+<rect x="821.5" y="100.0" width="158.0" height="74.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="900.5" y="126.0" font-size="13.5" fill="#059669" text-anchor="middle" font-weight="700">Loki</text>
+<text x="900.5" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">按 log_group 汇聚</text>
+</svg>

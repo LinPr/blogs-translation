@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 968 244" width="968" height="244" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="968" height="244" fill="#ffffff"/>
+<text x="484.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">抢占：用低优先级 Pod 的位置换高优先级上线</text>
+<text x="484.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">节点资源不够时，调度器主动挑一个低优先级 Pod 终止，而不是干等扩容</text>
+<rect x="40.0" y="100.0" width="150.0" height="74.0" rx="8" fill="#fef2f2" stroke="#dc2626" stroke-width="1.2"/>
+<text x="115.0" y="126.0" font-size="13.5" fill="#dc2626" text-anchor="middle" font-weight="700">高优先级 Pod</text>
+<text x="115.0" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">处于 Pending</text>
+<path d="M196.0,137.0 L280.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="238.0" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">0/2 nodes</text>
+<rect x="286.0" y="100.0" width="150.0" height="74.0" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.2"/>
+<text x="361.0" y="126.0" font-size="13.5" fill="#ea580c" text-anchor="middle" font-weight="700">寻找牺牲者</text>
+<text x="361.0" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">低优先级 Pod 列表</text>
+<path d="M442.0,137.0 L526.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="484.0" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">选 victim</text>
+<rect x="532.0" y="100.0" width="150.0" height="74.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="607.0" y="126.0" font-size="13.5" fill="#7c3aed" text-anchor="middle" font-weight="700">抢占</text>
+<text x="607.0" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">驱逐 dev-nginx</text>
+<path d="M688.0,137.0 L772.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="730.0" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">Preempted</text>
+<rect x="778.0" y="100.0" width="150.0" height="74.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="853.0" y="126.0" font-size="13.5" fill="#059669" text-anchor="middle" font-weight="700">调度成功</text>
+<text x="853.0" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">prod 绑定 node01</text>
+</svg>

@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 890 342" width="890" height="342" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="890" height="342" fill="#ffffff"/>
+<text x="445.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">externalIPs 的问题与替代路径</text>
+<text x="445.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">核心差别：IP 写在 .spec（用户可控）还是交给管理员／控制器分配</text>
+<rect x="40.0" y="110.0" width="370.0" height="182.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="60.0" y="138.0" font-size="14" fill="#2563eb" text-anchor="start" font-weight="700">externalIPs（已废弃）</text>
+<text x="60.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· IP 写在 Service 的 .spec 里</text>
+<text x="60.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· 普通用户有 Service 写权限即可设置</text>
+<text x="60.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· kube-proxy 无条件信任并转发</text>
+<text x="60.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· 不对 IP 做归属校验，可劫持他人流量</text>
+<text x="60.0" y="260.0" font-size="12" fill="#64748b" text-anchor="start">· CVE-2020-8554</text>
+<rect x="480.0" y="110.0" width="370.0" height="182.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="500.0" y="138.0" font-size="14" fill="#2563eb" text-anchor="start" font-weight="700">替代方案</text>
+<text x="500.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· LoadBalancer + 手工指定 IP（.status）</text>
+<text x="500.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· MetalLB 等 LB controller 分配地址池</text>
+<text x="500.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· Gateway API 的 .spec.addresses</text>
+<text x="500.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· IP 由管理员或控制器分配</text>
+<text x="500.0" y="260.0" font-size="12" fill="#64748b" text-anchor="start">· RBAC 可只授权给特权用户</text>
+<text x="445.0" y="205.0" font-size="13" fill="#94a3b8" text-anchor="middle" font-weight="700">vs</text>
+</svg>

@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 564" width="760" height="564" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="760" height="564" fill="#ffffff"/>
+<text x="380.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">AI Cloud 的组件栈</text>
+<text x="380.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">自下而上：算力与网络是地基，数据是燃料，MLOps 是流水线</text>
+<rect x="100.0" y="100.0" width="560.0" height="80.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="120.0" y="126.0" font-size="13.5" fill="#2563eb" text-anchor="start" font-weight="700">AI/ML services &amp; frameworks</text>
+<text x="120.0" y="148.0" font-size="12" fill="#64748b" text-anchor="start">训练框架 TensorFlow / PyTorch / JAX；托管服务 SageMaker、Vertex AI；MLOps 工</text>
+<text x="120.0" y="165.0" font-size="12" fill="#64748b" text-anchor="start">具 MLflow、Kubeflow、TFX；预训练 API</text>
+<path d="M380.0,182.0 L380.0,196.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="100.0" y="198.0" width="560.0" height="80.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="120.0" y="224.0" font-size="13.5" fill="#0d9488" text-anchor="start" font-weight="700">数据管理与存储</text>
+<text x="120.0" y="246.0" font-size="12" fill="#64748b" text-anchor="start">data lake / warehouse 存放训练集，摄取与集成工具串联数据源，治理与安全框架保护数据</text>
+<text x="120.0" y="263.0" font-size="12" fill="#64748b" text-anchor="start">完整性与隐私</text>
+<path d="M380.0,280.0 L380.0,294.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="100.0" y="296.0" width="560.0" height="64.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="120.0" y="322.0" font-size="13.5" fill="#7c3aed" text-anchor="start" font-weight="700">计算资源</text>
+<text x="120.0" y="344.0" font-size="12" fill="#64748b" text-anchor="start">HPC 集群 + GPU / TPU + AI 加速器与自研芯片，配套供电与制冷满足高密度机柜</text>
+<path d="M380.0,362.0 L380.0,376.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="100.0" y="378.0" width="560.0" height="64.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="120.0" y="404.0" font-size="13.5" fill="#059669" text-anchor="start" font-weight="700">网络与连接</text>
+<text x="120.0" y="426.0" font-size="12" fill="#64748b" text-anchor="start">低延迟网络架构，支撑分布式训练的参数同步与大规模数据集读取</text>
+<path d="M380.0,444.0 L380.0,458.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="100.0" y="460.0" width="560.0" height="64.0" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.2"/>
+<text x="120.0" y="486.0" font-size="13.5" fill="#ea580c" text-anchor="start" font-weight="700">安全与合规</text>
+<text x="120.0" y="508.0" font-size="12" fill="#64748b" text-anchor="start">加密、访问控制、GDPR / HIPAA 合规，模型公平性与可解释性治理</text>
+</svg>

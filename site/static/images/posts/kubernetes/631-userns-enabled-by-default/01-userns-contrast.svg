@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 450" width="940" height="450" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="940" height="450" fill="#ffffff"/>
+<text x="470.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">有无 user namespace 的权限差异</text>
+<text x="470.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">同一个容器内以 UID 0 运行，逃逸后在节点上的身份完全不同</text>
+<rect x="40.0" y="100.0" width="400.0" height="272.0" rx="8" fill="#fef2f2" stroke="#dc2626" stroke-width="1.2"/>
+<text x="58.0" y="128.0" font-size="14" fill="#dc2626" text-anchor="start" font-weight="700">未启用 user namespace</text>
+<rect x="58.0" y="152.0" width="170.0" height="46.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="143.0" y="181.0" font-size="12.5" fill="#2563eb" text-anchor="middle" font-weight="700">容器内 UID 0</text>
+<text x="245.0" y="181.0" font-size="12" fill="#64748b" text-anchor="start">↓ 直接对应</text>
+<rect x="58.0" y="224.0" width="340.0" height="46.0" rx="8" fill="#fef2f2" stroke="#dc2626" stroke-width="1.2"/>
+<text x="228.0" y="253.0" font-size="12.5" fill="#dc2626" text-anchor="middle" font-weight="700">节点上 UID 0 —— 完整 root 权限</text>
+<text x="58.0" y="290.0" font-size="11.5" fill="#64748b" text-anchor="start">· 逃逸即提权，可读写任意宿主机文件</text>
+<text x="58.0" y="313.0" font-size="11.5" fill="#64748b" text-anchor="start">· 授予的 capability 在节点上同样有效</text>
+<text x="58.0" y="336.0" font-size="11.5" fill="#64748b" text-anchor="start">· 可向任意进程发信号、加载内核模块</text>
+<rect x="500.0" y="100.0" width="400.0" height="272.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="518.0" y="128.0" font-size="14" fill="#059669" text-anchor="start" font-weight="700">启用 user namespace</text>
+<rect x="518.0" y="152.0" width="170.0" height="46.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="603.0" y="181.0" font-size="12.5" fill="#2563eb" text-anchor="middle" font-weight="700">容器内 UID 0</text>
+<text x="700.0" y="181.0" font-size="12" fill="#64748b" text-anchor="start">↓ idmap 映射</text>
+<rect x="518.0" y="224.0" width="340.0" height="46.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="688.0" y="253.0" font-size="12.5" fill="#059669" text-anchor="middle" font-weight="700">节点上一个非特权 UID（如 100000）</text>
+<text x="518.0" y="290.0" font-size="11.5" fill="#64748b" text-anchor="start">· 逃逸后只剩普通用户权限</text>
+<text x="518.0" y="313.0" font-size="11.5" fill="#64748b" text-anchor="start">· capability 仅在本 user namespace 内有效</text>
+<text x="518.0" y="336.0" font-size="11.5" fill="#64748b" text-anchor="start">· 不同 Pod 的 UID 段互不重叠</text>
+<text x="470.0" y="412.0" font-size="12.5" fill="#1e293b" text-anchor="middle">安全边界从「减少漏洞数量」变成「降低漏洞后果」</text>
+</svg>

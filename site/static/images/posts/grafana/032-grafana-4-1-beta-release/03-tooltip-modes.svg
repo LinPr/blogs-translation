@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 320" width="900" height="320" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="900" height="320" fill="#ffffff"/>
+<text x="450.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">shared tooltip 的三种状态</text>
+<text x="450.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">按 CTRL + O / CMD + O 在三者间循环</text>
+<rect x="30.0" y="126.0" width="250.0" height="79.2" rx="8" fill="#f1f5f9" stroke="#475569" stroke-width="1.2"/>
+<text x="44.0" y="151.0" font-size="14" fill="#475569" text-anchor="start" font-weight="700">default</text>
+<text x="44.0" y="171.0" font-size="12.5" fill="#64748b" text-anchor="start">每张图各自维护 hover 状态，只有被</text>
+<text x="44.0" y="189.1" font-size="12.5" fill="#64748b" text-anchor="start">命中的那张显示数值框</text>
+<rect x="325.0" y="126.0" width="250.0" height="61.1" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="339.0" y="151.0" font-size="14" fill="#059669" text-anchor="start" font-weight="700">shared tooltip</text>
+<text x="339.0" y="171.0" font-size="12.5" fill="#64748b" text-anchor="start">所有图按同一个时间戳显示数值框</text>
+<rect x="620.0" y="126.0" width="250.0" height="79.2" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="634.0" y="151.0" font-size="14" fill="#2563eb" text-anchor="start" font-weight="700">shared crosshair</text>
+<text x="634.0" y="171.0" font-size="12.5" fill="#64748b" text-anchor="start">只同步那条竖线，不显示数值，图多时</text>
+<text x="634.0" y="189.1" font-size="12.5" fill="#64748b" text-anchor="start">不糊</text>
+<path d="M280.0,165.6 L322.0,156.6" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<path d="M575.0,156.6 L617.0,165.6" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<path d="M745.0,126.0 L745.0,100.0 L155.0,100.0 L155.0,123.0" stroke="#64748b" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="450.0" y="264.0" font-size="12.5" fill="#64748b" text-anchor="middle">也可在 dashboard settings 里直接开关 shared tooltip</text>
+<text x="450.0" y="288.0" font-size="12.5" fill="#64748b" text-anchor="middle">循环顺序：default → shared tooltip → shared crosshair → default</text>
+</svg>

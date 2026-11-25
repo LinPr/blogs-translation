@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 482" width="760" height="482" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="760" height="482" fill="#ffffff"/>
+<text x="380.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">平台需要补齐的四块能力</text>
+<text x="380.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">裸集群之外，缺哪一块就要靠人肉流程去补，而人肉流程不可扩展</text>
+<rect x="100.0" y="100.0" width="560.0" height="80.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="120.0" y="126.0" font-size="13.5" fill="#2563eb" text-anchor="start" font-weight="700">集群 add-on</text>
+<text x="120.0" y="148.0" font-size="12" fill="#64748b" text-anchor="start">核心 Kubernetes 不负责的外围任务：签发 SSL 证书、把流量接进集群、落地策略、监控资源</text>
+<text x="120.0" y="165.0" font-size="12" fill="#64748b" text-anchor="start">用量</text>
+<path d="M380.0,182.0 L380.0,196.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="100.0" y="198.0" width="560.0" height="64.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="120.0" y="224.0" font-size="13.5" fill="#059669" text-anchor="start" font-weight="700">部署通道</text>
+<text x="120.0" y="246.0" font-size="12" fill="#64748b" text-anchor="start">CI/CD 在每次 push 或打 tag 时触发完整部署流程，底层可以用 Helm 把资源送进集群</text>
+<path d="M380.0,264.0 L380.0,278.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="100.0" y="280.0" width="560.0" height="64.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="120.0" y="306.0" font-size="13.5" fill="#7c3aed" text-anchor="start" font-weight="700">反馈回路</text>
+<text x="120.0" y="328.0" font-size="12" fill="#64748b" text-anchor="start">开发者能排查问题、能给自己应用加环境变量、能在 Slack 或 Jira 上提问</text>
+<path d="M380.0,346.0 L380.0,360.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="100.0" y="362.0" width="560.0" height="80.0" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.2"/>
+<text x="120.0" y="388.0" font-size="13.5" fill="#ea580c" text-anchor="start" font-weight="700">治理机制</text>
+<text x="120.0" y="410.0" font-size="12" fill="#64748b" text-anchor="start">用策略约束「不该做什么」，例如禁止以 root 运行、单 pod 不超过 5 个 CPU，可先警告后</text>
+<text x="120.0" y="427.0" font-size="12" fill="#64748b" text-anchor="start">强制</text>
+</svg>

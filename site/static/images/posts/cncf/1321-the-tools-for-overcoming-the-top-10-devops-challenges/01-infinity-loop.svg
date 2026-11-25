@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 440" width="940" height="440" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="940" height="440" fill="#ffffff"/>
+<text x="470.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">DevOps 无限循环</text>
+<text x="470.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">八个阶段首尾相接：上排左→右，下排右→左，最后回流到 Plan</text>
+<rect x="62.0" y="120.0" width="178.0" height="72.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="151.0" y="163.0" font-size="15" fill="#2563eb" text-anchor="middle" font-weight="700">Plan</text>
+<rect x="282.0" y="120.0" width="178.0" height="72.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="371.0" y="163.0" font-size="15" fill="#2563eb" text-anchor="middle" font-weight="700">Develop</text>
+<rect x="502.0" y="120.0" width="178.0" height="72.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="591.0" y="163.0" font-size="15" fill="#0d9488" text-anchor="middle" font-weight="700">Test</text>
+<rect x="722.0" y="120.0" width="178.0" height="72.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="811.0" y="163.0" font-size="15" fill="#059669" text-anchor="middle" font-weight="700">Release</text>
+<rect x="722.0" y="268.0" width="178.0" height="72.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="811.0" y="311.0" font-size="15" fill="#059669" text-anchor="middle" font-weight="700">Deploy</text>
+<rect x="502.0" y="268.0" width="178.0" height="72.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="591.0" y="311.0" font-size="15" fill="#7c3aed" text-anchor="middle" font-weight="700">Operate</text>
+<rect x="282.0" y="268.0" width="178.0" height="72.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="371.0" y="311.0" font-size="15" fill="#7c3aed" text-anchor="middle" font-weight="700">Monitor</text>
+<rect x="62.0" y="268.0" width="178.0" height="72.0" rx="8" fill="#f1f5f9" stroke="#475569" stroke-width="1.2"/>
+<text x="151.0" y="311.0" font-size="15" fill="#475569" text-anchor="middle" font-weight="700">Feedback</text>
+<path d="M244.0,156.0 L276.0,156.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<path d="M464.0,156.0 L496.0,156.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<path d="M684.0,156.0 L716.0,156.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<path d="M811.0,196.0 L811.0,262.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<path d="M718.0,304.0 L686.0,304.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<path d="M498.0,304.0 L466.0,304.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<path d="M278.0,304.0 L246.0,304.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<path d="M58.0,304.0 L36.0,304.0 L36.0,156.0 L56.0,156.0" stroke="#ea580c" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="470.0" y="380.0" font-size="12" fill="#ea580c" text-anchor="middle">反馈回流：监控数据与故障复盘决定下一轮 Plan 的优先级</text>
+<text x="470.0" y="406.0" font-size="12" fill="#64748b" text-anchor="middle">循环里掉一环，整条链路就卡顿——工具能加速，但只有沟通能让它继续转</text>
+</svg>

@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 991 244" width="991" height="244" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="991" height="244" fill="#ffffff"/>
+<text x="495.5" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">1.21：存储容量追踪 + 分布式供应</text>
+<text x="495.5" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">调度器不再靠 scheduler extender 去问驱动，容量信息变成普通的 API 对象</text>
+<rect x="40.0" y="100.0" width="185.0" height="74.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="132.5" y="126.0" font-size="13.5" fill="#2563eb" text-anchor="middle" font-weight="700">Local CSI driver</text>
+<text x="132.5" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">按节点发布可用容量</text>
+<path d="M231.0,137.0 L276.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="253.5" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">发布</text>
+<rect x="282.0" y="100.0" width="185.0" height="74.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="374.5" y="126.0" font-size="13.5" fill="#0d9488" text-anchor="middle" font-weight="700">CSIStorageCapacity</text>
+<text x="374.5" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">每节点 × 每 StorageClass</text>
+<text x="374.5" y="161.0" font-size="11.5" fill="#64748b" text-anchor="middle"> 一条</text>
+<path d="M473.0,137.0 L518.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="495.5" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">读取</text>
+<rect x="524.0" y="100.0" width="185.0" height="74.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="616.5" y="126.0" font-size="13.5" fill="#7c3aed" text-anchor="middle" font-weight="700">kube-scheduler</text>
+<text x="616.5" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">过滤掉容量不够的节点</text>
+<path d="M715.0,137.0 L760.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="737.5" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">建卷</text>
+<rect x="766.0" y="100.0" width="185.0" height="74.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="858.5" y="126.0" font-size="13.5" fill="#059669" text-anchor="middle" font-weight="700">external-provisioner</text>
+<text x="858.5" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">每节点一个，本地建卷</text>
+</svg>

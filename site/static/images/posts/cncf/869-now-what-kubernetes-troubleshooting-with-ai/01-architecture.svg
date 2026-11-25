@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 985 272" width="985" height="272" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="985" height="272" fill="#ffffff"/>
+<text x="492.5" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">K8sGPT 的一次诊断链路</text>
+<text x="492.5" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">分析器采集异常，AI 后端翻译成人话</text>
+<rect x="40.0" y="100.0" width="170.0" height="74.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="125.0" y="126.0" font-size="13.5" fill="#2563eb" text-anchor="middle" font-weight="700">集群资源与事件</text>
+<text x="125.0" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">Pod / Service / Node</text>
+<path d="M216.0,137.0 L279.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="247.5" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">读取</text>
+<rect x="285.0" y="100.0" width="170.0" height="74.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="370.0" y="126.0" font-size="13.5" fill="#0d9488" text-anchor="middle" font-weight="700">K8sGPT 分析器</text>
+<text x="370.0" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">内置 + 自定义</text>
+<path d="M461.0,137.0 L524.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="492.5" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">可选</text>
+<rect x="530.0" y="100.0" width="170.0" height="74.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="615.0" y="126.0" font-size="13.5" fill="#7c3aed" text-anchor="middle" font-weight="700">anonymise 脱敏</text>
+<text x="615.0" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">发送前处理</text>
+<path d="M706.0,137.0 L769.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="737.5" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">prompt</text>
+<rect x="775.0" y="100.0" width="170.0" height="74.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="860.0" y="126.0" font-size="13.5" fill="#059669" text-anchor="middle" font-weight="700">AI 后端（OpenAI 等）</text>
+<text x="860.0" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">返回解释与建议</text>
+</svg>

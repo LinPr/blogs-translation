@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 500" width="940" height="500" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="940" height="500" fill="#ffffff"/>
+<text x="470.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">OPAL 的组件与两条更新通道</text>
+<text x="470.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">Server 负责发现变更并广播，Client 负责拉取并写入同一台机器上的 OPA</text>
+<text x="40.0" y="108.0" font-size="13" fill="#475569" text-anchor="start" font-weight="700">变更来源</text>
+<rect x="40.0" y="124.0" width="200.0" height="84.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="54.0" y="150.0" font-size="13.5" fill="#2563eb" text-anchor="start" font-weight="700">策略仓库 Git</text>
+<text x="54.0" y="172.0" font-size="11.5" fill="#64748b" text-anchor="start">GitHub / GitLab /</text>
+<text x="54.0" y="189.0" font-size="11.5" fill="#64748b" text-anchor="start">Bitbucket</text>
+<rect x="40.0" y="234.0" width="200.0" height="84.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="54.0" y="260.0" font-size="13.5" fill="#0d9488" text-anchor="start" font-weight="700">数据源</text>
+<text x="54.0" y="282.0" font-size="11.5" fill="#64748b" text-anchor="start">API / DB / S3 /</text>
+<text x="54.0" y="299.0" font-size="11.5" fill="#64748b" text-anchor="start">第三方 SaaS</text>
+<text x="425.0" y="108.0" font-size="13" fill="#7c3aed" text-anchor="start" font-weight="700">OPAL Server（控制面）</text>
+<rect x="320.0" y="124.0" width="210.0" height="214.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="336.0" y="150.0" font-size="13.5" fill="#7c3aed" text-anchor="start" font-weight="700">PAP：策略管理点</text>
+<text x="336.0" y="174.0" font-size="11.5" fill="#64748b" text-anchor="start">· 跟踪策略仓库变更</text>
+<text x="336.0" y="193.0" font-size="11.5" fill="#64748b" text-anchor="start">  webhook 或每 X 秒轮询</text>
+<text x="336.0" y="212.0" font-size="11.5" fill="#64748b" text-anchor="start">· 跟踪数据源变更</text>
+<text x="336.0" y="231.0" font-size="11.5" fill="#64748b" text-anchor="start">· 建 pub/sub 主题，经</text>
+<text x="336.0" y="250.0" font-size="11.5" fill="#64748b" text-anchor="start">  WebSocket 通知订阅者</text>
+<text x="336.0" y="300.0" font-size="11.5" fill="#7c3aed" text-anchor="start">只广播「变更在哪」，</text>
+<text x="336.0" y="319.0" font-size="11.5" fill="#7c3aed" text-anchor="start">不搬运全量数据</text>
+<text x="676.0" y="108.0" font-size="13" fill="#059669" text-anchor="start" font-weight="700">每台业务机 / 每个 Agent</text>
+<rect x="660.0" y="124.0" width="250.0" height="118.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="676.0" y="150.0" font-size="13.5" fill="#059669" text-anchor="start" font-weight="700">OPAL Client</text>
+<text x="676.0" y="174.0" font-size="11.5" fill="#64748b" text-anchor="start">· 只订阅自己需要的主题</text>
+<text x="676.0" y="193.0" font-size="11.5" fill="#64748b" text-anchor="start">· 收到通知后拉取策略与数据</text>
+<text x="676.0" y="212.0" font-size="11.5" fill="#64748b" text-anchor="start">· Data Fetcher 归一化成 JSON</text>
+<path d="M785.0,246.0 L785.0,276.0" stroke="#059669" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="793.0" y="266.0" font-size="11" fill="#64748b" text-anchor="start">本地写入</text>
+<rect x="660.0" y="280.0" width="250.0" height="64.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="676.0" y="306.0" font-size="13.5" fill="#2563eb" text-anchor="start" font-weight="700">OPA（PDP：策略决策点）</text>
+<text x="676.0" y="328.0" font-size="11.5" fill="#64748b" text-anchor="start">用最新策略 + 最新数据回答查询</text>
+<path d="M246.0,166.0 L314.0,166.0" stroke="#2563eb" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="280.0" y="158.0" font-size="10.5" fill="#64748b" text-anchor="middle">webhook</text>
+<path d="M246.0,276.0 L314.0,276.0" stroke="#0d9488" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="280.0" y="268.0" font-size="10.5" fill="#64748b" text-anchor="middle">webhook</text>
+<path d="M536.0,158.0 L654.0,158.0" stroke="#7c3aed" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="595.0" y="150.0" font-size="10.5" fill="#64748b" text-anchor="middle">WS 通知</text>
+<path d="M654.0,214.0 L536.0,214.0" stroke="#ea580c" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="595.0" y="230.0" font-size="10.5" fill="#ea580c" text-anchor="middle">按需拉取</text>
+<rect x="40.0" y="396.0" width="860.0" height="76.0" rx="8" fill="#f1f5f9" stroke="#475569" stroke-width="1.2"/>
+<text x="58.0" y="420.0" font-size="12.5" fill="#475569" text-anchor="start" font-weight="700">两条通道</text>
+<text x="58.0" y="441.0" font-size="11.5" fill="#64748b" text-anchor="start">策略通道：仓库 → Server → Client → OPA，变更秒级落到决策点</text>
+<text x="58.0" y="461.0" font-size="11.5" fill="#64748b" text-anchor="start">数据通道：Server 只发「变更指针」，Client 自己回源拉取，避免大对象挤过 Server</text>
+</svg>

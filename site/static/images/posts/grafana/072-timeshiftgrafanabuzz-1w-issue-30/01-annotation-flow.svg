@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 272" width="1000" height="272" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="1000" height="272" fill="#ffffff"/>
+<text x="500.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">部署事件如何进入面板</text>
+<text x="500.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">annotation 存的是时间戳，渲染时与指标查询并列，画成贯穿面板的竖线</text>
+<rect x="-11.0" y="100.0" width="170.0" height="74.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="74.0" y="126.0" font-size="13.5" fill="#2563eb" text-anchor="middle" font-weight="700">Ansible
+playbook</text>
+<text x="74.0" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">部署开始/结束</text>
+<path d="M165.0,137.0 L267.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="216.0" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">POST 打点</text>
+<rect x="273.0" y="100.0" width="170.0" height="74.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="358.0" y="126.0" font-size="13.5" fill="#0d9488" text-anchor="middle" font-weight="700">Grafana API</text>
+<text x="358.0" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">带 tags 区分环境</text>
+<path d="M449.0,137.0 L551.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="500.0" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">写入 tag</text>
+<rect x="557.0" y="100.0" width="170.0" height="74.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="642.0" y="126.0" font-size="13.5" fill="#7c3aed" text-anchor="middle" font-weight="700">annotation store</text>
+<text x="642.0" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">只存事件不参与计算</text>
+<path d="M733.0,137.0 L835.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="784.0" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">按时间范围取回</text>
+<rect x="841.0" y="100.0" width="170.0" height="74.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="926.0" y="126.0" font-size="13.5" fill="#059669" text-anchor="middle" font-weight="700">panel 时间轴</text>
+<text x="926.0" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">曲线 + 竖线对齐</text>
+</svg>

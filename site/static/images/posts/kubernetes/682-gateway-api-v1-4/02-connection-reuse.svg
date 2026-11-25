@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 460" width="940" height="460" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="940" height="460" fill="#ffffff"/>
+<text x="470.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">连接复用如何绕过 listener 的 mTLS 要求</text>
+<text x="470.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">同一个 TLS 连接被复用到另一个 listener，客户端证书不再重新校验</text>
+<text x="46.0" y="104.0" font-size="13" fill="#64748b" text-anchor="start">顺序 A：先连 foo（严格 listener），再连 bar</text>
+<rect x="46.0" y="118.0" width="250.0" height="79.2" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="60.0" y="143.0" font-size="14" fill="#7c3aed" text-anchor="start" font-weight="700">foo.example.com</text>
+<text x="60.0" y="163.0" font-size="12.5" fill="#64748b" text-anchor="start">要求客户端证书 foo-example-com-</text>
+<text x="60.0" y="181.1" font-size="12.5" fill="#64748b" text-anchor="start">cert</text>
+<rect x="360.0" y="118.0" width="250.0" height="79.2" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="374.0" y="143.0" font-size="14" fill="#2563eb" text-anchor="start" font-weight="700">bar.example.com</text>
+<text x="374.0" y="163.0" font-size="12.5" fill="#64748b" text-anchor="start">wildcard listener，接受 *.exam</text>
+<text x="374.0" y="181.1" font-size="12.5" fill="#64748b" text-anchor="start">ple.com</text>
+<rect x="660.0" y="118.0" width="180.0" height="26.0" rx="13" fill="#ecfdf5" stroke="#059669" stroke-width="1"/>
+<text x="750.0" y="135.5" font-size="12.5" fill="#059669" text-anchor="middle">新 TLS 握手 → 证书被校验</text>
+<path d="M300.0,160.0 L356.0,160.0" stroke="#059669" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="46.0" y="254.0" font-size="13" fill="#64748b" text-anchor="start">顺序 B：先连 bar，再复用同一连接访问 foo</text>
+<rect x="46.0" y="268.0" width="250.0" height="79.2" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="60.0" y="293.0" font-size="14" fill="#2563eb" text-anchor="start" font-weight="700">bar.example.com</text>
+<text x="60.0" y="313.0" font-size="12.5" fill="#64748b" text-anchor="start">第一跳就在 wildcard listener 上</text>
+<text x="60.0" y="331.1" font-size="12.5" fill="#64748b" text-anchor="start">完成校验</text>
+<rect x="360.0" y="268.0" width="250.0" height="79.2" rx="8" fill="#fef2f2" stroke="#dc2626" stroke-width="1.2"/>
+<text x="374.0" y="293.0" font-size="14" fill="#dc2626" text-anchor="start" font-weight="700">foo.example.com</text>
+<text x="374.0" y="313.0" font-size="12.5" fill="#64748b" text-anchor="start">被复用连接接入，不再重新校验客户端</text>
+<text x="374.0" y="331.1" font-size="12.5" fill="#64748b" text-anchor="start">证书</text>
+<rect x="660.0" y="268.0" width="200.0" height="26.0" rx="13" fill="#fef2f2" stroke="#dc2626" stroke-width="1"/>
+<text x="760.0" y="285.5" font-size="12.5" fill="#dc2626" text-anchor="middle">绕过 foo listener 的 mTLS</text>
+<path d="M300.0,310.0 L356.0,310.0" stroke="#dc2626" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="46.0" y="404.0" font-size="12" fill="#64748b" text-anchor="start">v1.4 的解法：在 Gateway .spec.tls 里定义全局默认客户端证书校验，再按 port 覆盖，而不是依赖 SNI 区分。</text>
+<text x="46.0" y="428.0" font-size="12" fill="#64748b" text-anchor="start">因为 SNI 只影响「选了哪张服务端证书」，不影响「这个连接已经过了谁的认证」。</text>
+</svg>

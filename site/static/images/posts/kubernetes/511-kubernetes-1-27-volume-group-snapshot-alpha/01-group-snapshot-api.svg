@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 368" width="780" height="368" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="780" height="368" fill="#ffffff"/>
+<text x="390.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">卷组快照的控制面链路</text>
+<text x="390.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">用户只声明「哪些 PVC 要一起打」，对象创建与 CSI 调用由控制器和 sidecar 接力完成</text>
+<rect x="40.0" y="100.0" width="700.0" height="64.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="60.0" y="126.0" font-size="13.5" fill="#2563eb" text-anchor="start" font-weight="700">VolumeGroupSnapshot</text>
+<text x="60.0" y="148.0" font-size="12" fill="#64748b" text-anchor="start">用户（或其自动化）创建，用 spec.source.selector 按 label 选中一组 PVC；也可指向已存在的 Content</text>
+<path d="M390.0,166.0 L390.0,180.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="40.0" y="182.0" width="700.0" height="64.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="60.0" y="208.0" font-size="13.5" fill="#7c3aed" text-anchor="start" font-weight="700">VolumeGroupSnapshotContent</text>
+<text x="60.0" y="230.0" font-size="12" fill="#64748b" text-anchor="start">由 snapshot controller 动态创建，与 VolumeGroupSnapshot 一对一绑定，记录存储系统上的组快照 ID</text>
+<path d="M390.0,248.0 L390.0,262.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="40.0" y="264.0" width="700.0" height="64.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="60.0" y="290.0" font-size="13.5" fill="#0d9488" text-anchor="start" font-weight="700">external-snapshotter（sidecar）</text>
+<text x="60.0" y="312.0" font-size="12" fill="#64748b" text-anchor="start">watch 到 Content 后向 CSI 驱动发起 CreateVolumeGroupSnapshot / DeleteVolumeGroupSnapshot</text>
+</svg>

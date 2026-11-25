@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 552" width="980" height="552" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="980" height="552" fill="#ffffff"/>
+<rect x="0.0" y="0.0" width="980.0" height="552.0" rx="0" fill="#ffffff" stroke="#475569" stroke-width="0"/>
+<text x="490.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">vCluster 在宿主集群里的位置</text>
+<text x="490.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">虚拟控制面跑在 vCluster Pod 内，工作负载经 Syncer 落到宿主 namespace</text>
+<rect x="30.0" y="78.0" width="920.0" height="434.0" rx="8" fill="#f1f5f9" stroke="#475569" stroke-width="1.2" stroke-dasharray="5 4"/>
+<text x="50.0" y="104.0" font-size="14" fill="#475569" text-anchor="start" font-weight="700">宿主集群（物理集群）</text>
+<text x="930.0" y="104.0" font-size="11.5" fill="#64748b" text-anchor="end">节点 / 网络 / 存储都来自这一层</text>
+<rect x="56.0" y="124.0" width="470.0" height="380.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="76.0" y="150.0" font-size="13.5" fill="#0d9488" text-anchor="start" font-weight="700">namespace: tenant-a</text>
+<rect x="80.0" y="166.0" width="424.0" height="196.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="100.0" y="192.0" font-size="13" fill="#2563eb" text-anchor="start" font-weight="700">Pod: tenant-a-vcluster</text>
+<text x="100.0" y="210.0" font-size="10.5" fill="#64748b" text-anchor="start">（vCluster 实例 = 宿主里一个普通 Pod）</text>
+<rect x="96.0" y="220.0" width="126.0" height="62.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="159.0" y="240.0" font-size="11.5" fill="#2563eb" text-anchor="middle" font-weight="700">API server</text>
+<text x="159.0" y="259.0" font-size="10.5" fill="#64748b" text-anchor="middle">处理虚拟集群内</text>
+<text x="159.0" y="274.0" font-size="10.5" fill="#64748b" text-anchor="middle">全部 API 请求</text>
+<rect x="234.0" y="220.0" width="126.0" height="62.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="297.0" y="240.0" font-size="11.5" fill="#2563eb" text-anchor="middle" font-weight="700">controller-mgr</text>
+<text x="297.0" y="259.0" font-size="10.5" fill="#64748b" text-anchor="middle">维持资源状态</text>
+<text x="297.0" y="274.0" font-size="10.5" fill="#64748b" text-anchor="middle">一致（可选自带）</text>
+<rect x="372.0" y="220.0" width="126.0" height="62.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="435.0" y="240.0" font-size="11.5" fill="#2563eb" text-anchor="middle" font-weight="700">scheduler</text>
+<text x="435.0" y="259.0" font-size="10.5" fill="#64748b" text-anchor="middle">可选，默认用</text>
+<text x="435.0" y="274.0" font-size="10.5" fill="#64748b" text-anchor="middle">宿主调度器</text>
+<rect x="96.0" y="290.0" width="126.0" height="56.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="159.0" y="310.0" font-size="11" fill="#7c3aed" text-anchor="middle" font-weight="700">data store</text>
+<text x="159.0" y="328.0" font-size="10" fill="#64748b" text-anchor="middle">SQLite / etcd 等</text>
+<text x="159.0" y="343.0" font-size="10" fill="#64748b" text-anchor="middle">存虚拟集群状态</text>
+<rect x="240.0" y="290.0" width="248.0" height="56.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="256.0" y="310.0" font-size="11" fill="#7c3aed" text-anchor="start" font-weight="700">syncer</text>
+<text x="256.0" y="328.0" font-size="10" fill="#64748b" text-anchor="start">Pod / ConfigMap / Secret / Service</text>
+<text x="256.0" y="343.0" font-size="10" fill="#64748b" text-anchor="start">默认只同步这几类低层资源 → 宿主</text>
+<text x="76.0" y="390.0" font-size="11.5" fill="#64748b" text-anchor="start">宿主侧被同步出来的实际工作负载：</text>
+<rect x="80.0" y="402.0" width="146.0" height="54.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="153.0" y="423.0" font-size="10.5" fill="#7c3aed" text-anchor="middle">nginx-x-default-</text>
+<text x="153.0" y="437.0" font-size="10.5" fill="#7c3aed" text-anchor="middle">x-tenant-a-vcluster</text>
+<text x="153.0" y="451.0" font-size="9.5" fill="#64748b" text-anchor="middle">普通 Pod，跑在宿主节点上</text>
+<rect x="238.0" y="402.0" width="146.0" height="54.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="311.0" y="423.0" font-size="10.5" fill="#7c3aed" text-anchor="middle">coredns-x-</text>
+<text x="311.0" y="437.0" font-size="10.5" fill="#7c3aed" text-anchor="middle">tenant-a</text>
+<text x="311.0" y="451.0" font-size="9.5" fill="#64748b" text-anchor="middle">普通 Pod，跑在宿主节点上</text>
+<rect x="396.0" y="402.0" width="108.0" height="54.0" rx="8" fill="#f1f5f9" stroke="#475569" stroke-width="1.2" stroke-dasharray="5 4"/>
+<text x="450.0" y="423.0" font-size="10.5" fill="#475569" text-anchor="middle">CRD / CR</text>
+<text x="450.0" y="437.0" font-size="9.5" fill="#64748b" text-anchor="middle">只存在于虚拟侧</text>
+<text x="450.0" y="451.0" font-size="9.5" fill="#64748b" text-anchor="middle">不落宿主</text>
+<path d="M430.0,348.0 L430.0,398.0" stroke="#7c3aed" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="556.0" y="124.0" width="392.0" height="186.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="574.0" y="150.0" font-size="12.5" fill="#2563eb" text-anchor="start" font-weight="700">租户视角（kubeconfig 指向虚拟集群）</text>
+<text x="574.0" y="176.0" font-size="11.5" fill="#64748b" text-anchor="start">· kubectl get ns → default / kube-system …</text>
+<text x="574.0" y="200.0" font-size="11.5" fill="#64748b" text-anchor="start">· kubectl apply -f crd.yaml → 成功</text>
+<text x="574.0" y="224.0" font-size="11.5" fill="#64748b" text-anchor="start">· 可自建任意 namespace、任意 CRD</text>
+<text x="574.0" y="248.0" font-size="11.5" fill="#64748b" text-anchor="start">· 看不到同宿主的 tenant-b / tenant-c</text>
+<text x="574.0" y="288.0" font-size="10.5" fill="#059669" text-anchor="start">控制面隔离成立：namespace 边界之外还有一层 API server</text>
+<rect x="556.0" y="330.0" width="392.0" height="174.0" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.2"/>
+<text x="574.0" y="356.0" font-size="12.5" fill="#ea580c" text-anchor="start" font-weight="700">宿主侧平台组件（Falco / Kyverno 等）</text>
+<text x="574.0" y="382.0" font-size="11.5" fill="#64748b" text-anchor="start">· 看到的是同步后的普通 Pod，无需改配置</text>
+<text x="574.0" y="406.0" font-size="11.5" fill="#64748b" text-anchor="start">· 校验 / 变更只对「被同步的对象」生效</text>
+<text x="574.0" y="430.0" font-size="11.5" fill="#64748b" text-anchor="start">· Deployment 等未同步对象上的策略不生效</text>
+<text x="574.0" y="454.0" font-size="11.5" fill="#64748b" text-anchor="start">· events 可从宿主回传，但属性回写有限</text>
+</svg>

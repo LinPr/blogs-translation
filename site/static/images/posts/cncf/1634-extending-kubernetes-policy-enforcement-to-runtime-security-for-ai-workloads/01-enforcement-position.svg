@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 342" width="900" height="342" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="900" height="342" fill="#ffffff"/>
+<text x="450.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">执行位置决定可信度</text>
+<text x="450.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">同一个判定，放在哪一层决定它能不能被绕过</text>
+<rect x="40.0" y="110.0" width="380.0" height="182.0" rx="8" fill="#fff7ed" stroke=" #ea580c" stroke-width="1.2"/>
+<text x="60.0" y="138.0" font-size="14" fill=" #ea580c" text-anchor="start" font-weight="700">旁侧控制：sidecar / agent / 用户态代理</text>
+<text x="60.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· 与工作负载同处一个信任域</text>
+<text x="60.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· 失陷后可以看到、拖住、绕过</text>
+<text x="60.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· 判定与执行之间有时间窗</text>
+<text x="60.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· 需要在镜像或 pod 里注入组件</text>
+<text x="60.0" y="260.0" font-size="12" fill="#64748b" text-anchor="start">· 依赖工作负载自身配合</text>
+<rect x="480.0" y="110.0" width="380.0" height="182.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="500.0" y="138.0" font-size="14" fill="#2563eb" text-anchor="start" font-weight="700">内核控制：BPF-LSM + cgroup eBPF</text>
+<text x="500.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· 运行在工作负载下方</text>
+<text x="500.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· 进程无法争辩、推理绕过或关闭</text>
+<text x="500.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· 与系统调用同一条指令上同步执行</text>
+<text x="500.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· 按 pod 挂载，无需修改镜像</text>
+<text x="500.0" y="260.0" font-size="12" fill="#64748b" text-anchor="start">· 不假设 agent 自带护栏有效</text>
+<text x="450.0" y="205.0" font-size="13" fill="#94a3b8" text-anchor="middle" font-weight="700">vs</text>
+</svg>

@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 976 286" width="976" height="286" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="976" height="286" fill="#ffffff"/>
+<text x="488.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">扩容的三个阶段（失败则停在 Infeasible）</text>
+<text x="488.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">把 PVC 改小后流程重新开始，完成后 allocatedResourceStatus 变空</text>
+<rect x="40.0" y="100.0" width="230.0" height="88.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="155.0" y="126.0" font-size="13.5" fill="#0d9488" text-anchor="middle" font-weight="700">ControllerResize
+InProgress</text>
+<text x="155.0" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">外部 resizer 扩后端卷</text>
+<text x="155.0" y="210.0" font-size="11.5" fill="#64748b" text-anchor="middle">失败 → ControllerResizeInfeasible</text>
+<path d="M276.0,144.0 L367.0,144.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="321.5" y="136.0" font-size="11.5" fill="#64748b" text-anchor="middle">控制器侧完成</text>
+<rect x="373.0" y="100.0" width="230.0" height="88.0" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.2"/>
+<text x="488.0" y="126.0" font-size="13.5" fill="#ea580c" text-anchor="middle" font-weight="700">NodeResize
+Pending</text>
+<text x="488.0" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">等 kubelet 扩文件系统</text>
+<text x="488.0" y="210.0" font-size="11.5" fill="#64748b" text-anchor="middle">失败 → NodeResizeInfeasible</text>
+<path d="M609.0,144.0 L700.0,144.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="654.5" y="136.0" font-size="11.5" fill="#64748b" text-anchor="middle">节点侧开始</text>
+<rect x="706.0" y="100.0" width="230.0" height="88.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="821.0" y="126.0" font-size="13.5" fill="#059669" text-anchor="middle" font-weight="700">NodeResize
+InProgress</text>
+<text x="821.0" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">节点侧执行扩容</text>
+<text x="821.0" y="210.0" font-size="11.5" fill="#64748b" text-anchor="middle">完成后 status 置空</text>
+</svg>

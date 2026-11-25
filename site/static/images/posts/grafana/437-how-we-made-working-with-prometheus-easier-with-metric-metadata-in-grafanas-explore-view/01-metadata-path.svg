@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 286" width="1000" height="286" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="1000" height="286" fill="#ffffff"/>
+<text x="500.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">指标元数据从埋点到补全的路径</text>
+<text x="500.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">元数据早就存在，缺的只是把它接到 UI 上</text>
+<rect x="16.0" y="100.0" width="155.0" height="88.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="93.5" y="126.0" font-size="13.5" fill="#2563eb" text-anchor="middle" font-weight="700">Client library</text>
+<text x="93.5" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">埋点时声明类型与说明</text>
+<text x="93.5" y="210.0" font-size="11.5" fill="#64748b" text-anchor="middle">Counter / Gauge / Histogram</text>
+<path d="M177.0,144.0 L281.0,144.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="229.0" y="136.0" font-size="11.5" fill="#64748b" text-anchor="middle">scrape</text>
+<rect x="287.0" y="100.0" width="155.0" height="88.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="364.5" y="126.0" font-size="13.5" fill="#0d9488" text-anchor="middle" font-weight="700">/metrics</text>
+<text x="364.5" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">随抓取暴露元数据</text>
+<text x="364.5" y="210.0" font-size="11.5" fill="#64748b" text-anchor="middle">HELP、TYPE、UNIT</text>
+<path d="M448.0,144.0 L552.0,144.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="500.0" y="136.0" font-size="11.5" fill="#64748b" text-anchor="middle">metadata API</text>
+<rect x="558.0" y="100.0" width="155.0" height="88.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="635.5" y="126.0" font-size="13.5" fill="#7c3aed" text-anchor="middle" font-weight="700">Prometheus</text>
+<text x="635.5" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">v2.15+ 存储元数据</text>
+<text x="635.5" y="210.0" font-size="11.5" fill="#64748b" text-anchor="middle">HELP / TYPE / UNIT</text>
+<path d="M719.0,144.0 L823.0,144.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="771.0" y="136.0" font-size="11.5" fill="#64748b" text-anchor="middle">datasource</text>
+<rect x="829.0" y="100.0" width="155.0" height="88.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="906.5" y="126.0" font-size="13.5" fill="#059669" text-anchor="middle" font-weight="700">Grafana Explore</text>
+<text x="906.5" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">v6.6+ 补全中展示</text>
+<text x="906.5" y="210.0" font-size="11.5" fill="#64748b" text-anchor="middle">Type / Help / Unit 三项</text>
+</svg>

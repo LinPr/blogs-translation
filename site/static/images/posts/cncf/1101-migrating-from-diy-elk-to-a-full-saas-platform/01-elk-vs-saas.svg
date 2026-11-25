@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 870 342" width="870" height="342" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="870" height="342" fill="#ffffff"/>
+<text x="435.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">DIY ELK 与 SaaS 观测平台的取舍</text>
+<text x="435.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">迁移的本质是把「维持系统活着」的工作从团队身上卸下来</text>
+<rect x="40.0" y="110.0" width="360.0" height="182.0" rx="8" fill="#f1f5f9" stroke="#475569" stroke-width="1.2"/>
+<text x="60.0" y="138.0" font-size="14" fill="#475569" text-anchor="start" font-weight="700">DIY ELK（自建）</text>
+<text x="60.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· 日志/指标/trace 各一套工具</text>
+<text x="60.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· 扩容靠人工加节点、调分片</text>
+<text x="60.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· 升级、补丁、rebalance 自己扛</text>
+<text x="60.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· 成本随数据量线性上涨且不可预测</text>
+<text x="60.0" y="260.0" font-size="12" fill="#64748b" text-anchor="start">· SOC 2 / GDPR 需自行证明</text>
+<rect x="470.0" y="110.0" width="360.0" height="182.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="490.0" y="138.0" font-size="14" fill="#2563eb" text-anchor="start" font-weight="700">SaaS 观测平台</text>
+<text x="490.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· 日志/指标/trace 统一界面</text>
+<text x="490.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· 平台侧自动弹性伸缩</text>
+<text x="490.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· 运维由服务商在后台完成</text>
+<text x="490.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· 按用量计费、预算可预测</text>
+<text x="490.0" y="260.0" font-size="12" fill="#64748b" text-anchor="start">· 合规认证随平台继承</text>
+<text x="435.0" y="205.0" font-size="13" fill="#94a3b8" text-anchor="middle" font-weight="700">vs</text>
+</svg>

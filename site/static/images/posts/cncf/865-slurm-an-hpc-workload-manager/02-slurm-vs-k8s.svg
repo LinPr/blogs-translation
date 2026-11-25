@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 384" width="940" height="384" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="940" height="384" fill="#ffffff"/>
+<text x="470.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">同一个 MPI 作业的两种落地方式</text>
+<text x="470.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">左侧 Slurm 原生路径，右侧 Kubernetes 今天需要拼装的部分</text>
+<rect x="53.0" y="112.0" width="380.0" height="194.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="71.0" y="142.0" font-size="13.5" fill="#2563eb" text-anchor="start" font-weight="700">Slurm：专用 HPC 调度器</text>
+<text x="71.0" y="172.0" font-size="12" fill="#1e293b" text-anchor="start">· 作业用 #SBATCH 脚本声明资源需求</text>
+<text x="71.0" y="198.0" font-size="12" fill="#1e293b" text-anchor="start">· 进程直接跑在节点上，无容器要求</text>
+<text x="71.0" y="224.0" font-size="12" fill="#1e293b" text-anchor="start">· MPI 是原生能力，mpirun 直连节点</text>
+<text x="71.0" y="250.0" font-size="12" fill="#1e293b" text-anchor="start">· 资源分区 / GRES / GPU 分片细粒度可控</text>
+<text x="71.0" y="276.0" font-size="12" fill="#1e293b" text-anchor="start">· 无集群节点弹性伸缩能力</text>
+<rect x="507.0" y="112.0" width="380.0" height="194.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="525.0" y="142.0" font-size="13.5" fill="#0d9488" text-anchor="start" font-weight="700">Kubernetes：通用容器编排</text>
+<text x="525.0" y="172.0" font-size="12" fill="#1e293b" text-anchor="start">· 作业用 MPIJob 等 CRD 描述</text>
+<text x="525.0" y="198.0" font-size="12" fill="#1e293b" text-anchor="start">· 代码必须跑在容器内（硬性要求）</text>
+<text x="525.0" y="224.0" font-size="12" fill="#1e293b" text-anchor="start">· 需先装 Kubeflow + beta 版 mpi-operator</text>
+<text x="525.0" y="250.0" font-size="12" fill="#1e293b" text-anchor="start">· 容器内要有 sshd，供 mpirun 连 worker</text>
+<text x="525.0" y="276.0" font-size="12" fill="#1e293b" text-anchor="start">· 原生节点伸缩：可按工作流扩缩容</text>
+<text x="470.0" y="214.0" font-size="13" fill="#94a3b8" text-anchor="middle" font-weight="700">vs</text>
+<text x="470.0" y="358.0" font-size="12" fill="#64748b" text-anchor="middle">两者的强项几乎互补：Slurm 缺弹性伸缩，Kubernetes 缺细粒度分区与原生 MPI</text>
+</svg>

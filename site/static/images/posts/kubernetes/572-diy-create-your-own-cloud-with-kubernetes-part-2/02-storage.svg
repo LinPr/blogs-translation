@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 910 318" width="910" height="318" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="910" height="318" fill="#ffffff"/>
+<text x="455.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">虚拟机的数据放在哪</text>
+<text x="455.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">KubeVirt 走 CSI，存储选型与 Kubernetes 自身一致；关键是要能提供块设备</text>
+<rect x="40.0" y="110.0" width="380.0" height="158.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="60.0" y="138.0" font-size="14" fill="#2563eb" text-anchor="start" font-weight="700">外部存储</text>
+<text x="60.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· 数据与计算节点分离，系统更稳</text>
+<text x="60.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· 由存储厂商或独立团队运维</text>
+<text x="60.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· 集群里只装一个 CSI driver</text>
+<text x="60.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· TrueNAS + democratic-csi 是纯开源做法</text>
+<rect x="490.0" y="110.0" width="380.0" height="158.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="510.0" y="138.0" font-size="14" fill="#0d9488" text-anchor="start" font-weight="700">超融合本地存储</text>
+<text x="510.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· 本地盘 + 软件定义存储，数据局部性好</text>
+<text x="510.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· 不必额外采购存储阵列</text>
+<text x="510.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· 运维复杂度更高，故障域更集中</text>
+<text x="510.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· Rook/Ceph、OpenEBS、Longhorn、LINSTOR</text>
+<text x="455.0" y="193.0" font-size="13" fill="#94a3b8" text-anchor="middle" font-weight="700">vs</text>
+</svg>

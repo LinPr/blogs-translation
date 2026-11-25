@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 368" width="840" height="368" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="840" height="368" fill="#ffffff"/>
+<text x="420.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">kubeception：用 Kubernetes 承载 Kubernetes</text>
+<text x="420.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">garden 是 API 层，seed 是管理面，shoot 是交付物</text>
+<rect x="40.0" y="100.0" width="760.0" height="64.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="60.0" y="126.0" font-size="13.5" fill="#2563eb" text-anchor="start" font-weight="700">Garden cluster</text>
+<text x="60.0" y="148.0" font-size="12" fill="#64748b" text-anchor="start">Gardener API（Shoot、Seed）、controller-manager、scheduler；只声明期望状态，不直接管节点</text>
+<path d="M420.0,166.0 L420.0,180.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="40.0" y="182.0" width="760.0" height="64.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="60.0" y="208.0" font-size="13.5" fill="#0d9488" text-anchor="start" font-weight="700">Seed cluster</text>
+<text x="60.0" y="230.0" font-size="12" fill="#64748b" text-anchor="start">用 Kubernetes 自身承载 shoot 控制平面：etcd、kube-apiserver 以 Pod 运行；extension controller 也在这里</text>
+<path d="M420.0,248.0 L420.0,262.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="40.0" y="264.0" width="760.0" height="64.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="60.0" y="290.0" font-size="13.5" fill="#059669" text-anchor="start" font-weight="700">Shoot cluster</text>
+<text x="60.0" y="312.0" font-size="12" fill="#64748b" text-anchor="start">用户拿到的标准 Kubernetes 集群，跑业务工作负载；控制平面在 seed 里，不在自己身上</text>
+</svg>

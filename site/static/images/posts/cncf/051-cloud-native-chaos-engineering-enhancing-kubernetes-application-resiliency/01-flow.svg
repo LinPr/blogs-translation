@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 931 244" width="931" height="244" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="931" height="244" fill="#ffffff"/>
+<text x="465.5" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">Litmus 的混沌实验执行链路</text>
+<text x="465.5" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">开发者与 SRE 只声明 CR，注入与编排由 Operator 和 Executor 完成</text>
+<rect x="40.0" y="100.0" width="170.0" height="74.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="125.0" y="126.0" font-size="13.5" fill="#2563eb" text-anchor="middle" font-weight="700">ChaosEngine +
+ChaosExperiment</text>
+<text x="125.0" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">声明「测哪个应用」
+与「测</text>
+<text x="125.0" y="161.0" font-size="11.5" fill="#64748b" text-anchor="middle">什么故障」</text>
+<path d="M216.0,137.0 L261.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="238.5" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">监听</text>
+<rect x="267.0" y="100.0" width="170.0" height="74.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="352.0" y="126.0" font-size="13.5" fill="#0d9488" text-anchor="middle" font-weight="700">Chaos Operator</text>
+<text x="352.0" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">监听 CR，驱动实验
+生命周</text>
+<text x="352.0" y="161.0" font-size="11.5" fill="#64748b" text-anchor="middle">期</text>
+<path d="M443.0,137.0 L488.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="465.5" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">调用</text>
+<rect x="494.0" y="100.0" width="170.0" height="74.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="579.0" y="126.0" font-size="13.5" fill="#7c3aed" text-anchor="middle" font-weight="700">Chaos Executor</text>
+<text x="579.0" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">真正注入故障
+LitmusLib </text>
+<text x="579.0" y="161.0" font-size="11.5" fill="#64748b" text-anchor="middle">/ Pumba</text>
+<path d="M670.0,137.0 L715.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="692.5" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">写回</text>
+<rect x="721.0" y="100.0" width="170.0" height="74.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="806.0" y="126.0" font-size="13.5" fill="#059669" text-anchor="middle" font-weight="700">ChaosResult</text>
+<text x="806.0" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">判定与留档
+每个 Engine </text>
+<text x="806.0" y="161.0" font-size="11.5" fill="#64748b" text-anchor="middle">一份</text>
+</svg>

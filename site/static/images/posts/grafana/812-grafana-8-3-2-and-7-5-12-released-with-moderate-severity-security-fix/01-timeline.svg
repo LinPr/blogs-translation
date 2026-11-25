@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 634" width="760" height="634" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="760" height="634" fill="#ffffff"/>
+<text x="380.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">CVE-2021-43813 / 43815 处置时间线</text>
+<text x="380.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">从收到通报到公开发布，全程约 24 小时</text>
+<line x1="156.0" y1="100.0" x2="156.0" y2="604.0" stroke="#94a3b8" stroke-width="1.6"/>
+<text x="138.0" y="120.0" font-size="12" fill="#64748b" text-anchor="end" font-weight="700">12-09 14:32</text>
+<rect x="151.0" y="113.0" width="10.0" height="10.0" rx="5" fill="#eff6ff" stroke="#2563eb" stroke-width="1.4"/>
+<text x="176.0" y="120.0" font-size="13" fill="#2563eb" text-anchor="start" font-weight="700">GitHub Security Lab 通报</text>
+<text x="176.0" y="140.0" font-size="11.5" fill="#64748b" text-anchor="start">告知存在可读取 .md 文件的目录穿越漏洞</text>
+<text x="138.0" y="204.0" font-size="12" fill="#64748b" text-anchor="end" font-weight="700">12-09 15:22</text>
+<rect x="151.0" y="197.0" width="10.0" height="10.0" rx="5" fill="#eff6ff" stroke="#2563eb" stroke-width="1.4"/>
+<text x="176.0" y="204.0" font-size="13" fill="#2563eb" text-anchor="start" font-weight="700">复现并确认范围</text>
+<text x="176.0" y="224.0" font-size="11.5" fill="#64748b" text-anchor="start">漏洞仅影响 .md 文件；确认 Hosted Grafana 有反向代理保护</text>
+<text x="138.0" y="288.0" font-size="12" fill="#64748b" text-anchor="end" font-weight="700">12-09 16:07</text>
+<rect x="151.0" y="281.0" width="10.0" height="10.0" rx="5" fill="#eff6ff" stroke="#2563eb" stroke-width="1.4"/>
+<text x="176.0" y="288.0" font-size="13" fill="#2563eb" text-anchor="start" font-weight="700">发现旁支</text>
+<text x="176.0" y="308.0" font-size="11.5" fill="#64748b" text-anchor="start">怀疑 /api/ds/query 可通过穿越读取 .csv 文件</text>
+<text x="138.0" y="372.0" font-size="12" fill="#64748b" text-anchor="end" font-weight="700">12-09 19:05</text>
+<rect x="151.0" y="365.0" width="10.0" height="10.0" rx="5" fill="#eff6ff" stroke="#2563eb" stroke-width="1.4"/>
+<text x="176.0" y="372.0" font-size="13" fill="#2563eb" text-anchor="start" font-weight="700">修复确认</text>
+<text x="176.0" y="392.0" font-size="11.5" fill="#64748b" text-anchor="start">私有镜像仓库中的 markdown 路径穿越修复通过验证</text>
+<text x="138.0" y="456.0" font-size="12" fill="#64748b" text-anchor="end" font-weight="700">12-10 10:11</text>
+<rect x="151.0" y="449.0" width="10.0" height="10.0" rx="5" fill="#eff6ff" stroke="#2563eb" stroke-width="1.4"/>
+<text x="176.0" y="456.0" font-size="13" fill="#2563eb" text-anchor="start" font-weight="700">拆分 CVE</text>
+<text x="176.0" y="476.0" font-size="11.5" fill="#64748b" text-anchor="start">决定把 .csv 漏洞拆成独立的 CVE-2021-43815</text>
+<text x="138.0" y="540.0" font-size="12" fill="#64748b" text-anchor="end" font-weight="700">12-10</text>
+<rect x="151.0" y="533.0" width="10.0" height="10.0" rx="5" fill="#eff6ff" stroke="#2563eb" stroke-width="1.4"/>
+<text x="176.0" y="540.0" font-size="13" fill="#2563eb" text-anchor="start" font-weight="700">公开发布</text>
+<text x="176.0" y="560.0" font-size="11.5" fill="#64748b" text-anchor="start">8.3.2 与 7.5.12 发布，仅包含安全修复</text>
+</svg>

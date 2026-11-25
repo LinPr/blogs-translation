@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 366" width="920" height="366" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="920" height="366" fill="#ffffff"/>
+<text x="460.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">职责切分：一个产出事实，一个产出裁决</text>
+<text x="460.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">Trivy 把「有哪些漏洞」写成结构化事实，OPA 把「能不能放行」写成策略</text>
+<rect x="40.0" y="110.0" width="380.0" height="206.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="60.0" y="138.0" font-size="14" fill="#2563eb" text-anchor="start" font-weight="700">Trivy — 检测面</text>
+<text x="60.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· 扫描镜像、文件系统、代码仓库</text>
+<text x="60.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· 识别多生态的已知 CVE</text>
+<text x="60.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· 按许可证标记包</text>
+<text x="60.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· 生成 SPDX / CycloneDX SBOM</text>
+<text x="60.0" y="260.0" font-size="12" fill="#64748b" text-anchor="start">· 输出 CVSS 分值、修复版本</text>
+<text x="60.0" y="284.0" font-size="12" fill="#64748b" text-anchor="start">· 结果写入制品元数据</text>
+<rect x="500.0" y="110.0" width="380.0" height="206.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="520.0" y="138.0" font-size="14" fill="#7c3aed" text-anchor="start" font-weight="700">OPA — 裁决面</text>
+<text x="520.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· 通用策略引擎，policy-as-code</text>
+<text x="520.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· Rego 声明式语言写规则</text>
+<text x="520.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· 对制品元数据求值</text>
+<text x="520.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· 返回 match / reason 集合</text>
+<text x="520.0" y="260.0" font-size="12" fill="#64748b" text-anchor="start">· 可先模拟、再强制执行</text>
+<text x="460.0" y="217.0" font-size="13" fill="#94a3b8" text-anchor="middle" font-weight="700">vs</text>
+</svg>

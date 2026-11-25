@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 866 272" width="866" height="272" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="866" height="272" fill="#ffffff"/>
+<text x="433.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">KubeEdge 的 SLSA 3 发布链路</text>
+<text x="433.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">构建在托管服务上完成，产物与不可伪造的 provenance 一起发布</text>
+<rect x="40.0" y="100.0" width="150.0" height="74.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="115.0" y="126.0" font-size="13.5" fill="#2563eb" text-anchor="middle" font-weight="700">GitHub Actions</text>
+<text x="115.0" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">托管构建服务</text>
+<path d="M196.0,137.0 L246.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="221.0" y="129.0" font-size="9.583333333333334" fill="#64748b" text-anchor="middle">workflow</text>
+<rect x="252.0" y="100.0" width="150.0" height="74.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="327.0" y="126.0" font-size="13.5" fill="#0d9488" text-anchor="middle" font-weight="700">slsa-generator</text>
+<text x="327.0" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">SLSA L3 builder</text>
+<path d="M408.0,137.0 L458.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="433.0" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">签名</text>
+<rect x="464.0" y="100.0" width="150.0" height="74.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="539.0" y="126.0" font-size="13.5" fill="#7c3aed" text-anchor="middle" font-weight="700">provenance</text>
+<text x="539.0" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">intoto.jsonl</text>
+<path d="M620.0,137.0 L670.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="645.0" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">随包发布</text>
+<rect x="676.0" y="100.0" width="150.0" height="74.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="751.0" y="126.0" font-size="13.5" fill="#059669" text-anchor="middle" font-weight="700">release 制品</text>
+<text x="751.0" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">binary + image</text>
+</svg>

@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 382" width="1000" height="382" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="1000" height="382" fill="#ffffff"/>
+<text x="500.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">用 ServiceAccount token 换取镜像凭据的路径</text>
+<text x="500.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">token 只交给节点上的 credential provider，长期凭据不再需要落盘</text>
+<rect x="15.0" y="104.0" width="190.0" height="104.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="110.0" y="130.0" font-size="12" fill="#2563eb" text-anchor="middle" font-weight="700">Pod 的 ServiceAccount</text>
+<text x="110.0" y="166.0" font-size="11" fill="#64748b" text-anchor="middle">namespace / name / UID</text>
+<text x="110.0" y="181.0" font-size="11" fill="#64748b" text-anchor="middle">与受控 audience</text>
+<path d="M210.0,138.0 L270.0,138.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="240.0" y="129.0" font-size="10.5" fill="#64748b" text-anchor="middle">token</text>
+<rect x="275.0" y="104.0" width="190.0" height="104.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="370.0" y="130.0" font-size="12" fill="#0d9488" text-anchor="middle" font-weight="700">kubelet</text>
+<text x="370.0" y="166.0" font-size="11" fill="#64748b" text-anchor="middle">按 cacheType 查缓存</text>
+<text x="370.0" y="181.0" font-size="11" fill="#64748b" text-anchor="middle">必要时申请 token</text>
+<path d="M470.0,138.0 L530.0,138.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="500.0" y="129.0" font-size="10.5" fill="#64748b" text-anchor="middle">token</text>
+<rect x="535.0" y="104.0" width="190.0" height="104.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="630.0" y="130.0" font-size="12" fill="#7c3aed" text-anchor="middle" font-weight="700">credential provider</text>
+<text x="630.0" y="166.0" font-size="11" fill="#64748b" text-anchor="middle">把 token 换成</text>
+<text x="630.0" y="181.0" font-size="11" fill="#64748b" text-anchor="middle">registry 用户名/密码</text>
+<path d="M730.0,138.0 L790.0,138.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="760.0" y="129.0" font-size="10.5" fill="#64748b" text-anchor="middle">credentials</text>
+<rect x="795.0" y="104.0" width="190.0" height="104.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="890.0" y="130.0" font-size="12" fill="#059669" text-anchor="middle" font-weight="700">registry</text>
+<text x="890.0" y="166.0" font-size="11" fill="#64748b" text-anchor="middle">校验凭据，返回</text>
+<text x="890.0" y="181.0" font-size="11" fill="#64748b" text-anchor="middle">manifest 与 layer</text>
+<rect x="15.0" y="266.0" width="970.0" height="82.0" rx="8" fill="#ffffff" stroke="#475569" stroke-width="1.2"/>
+<text x="33.0" y="290.0" font-size="12.5" fill="#475569" text-anchor="start" font-weight="700">镜像已在本地的情形（image pull credential verification）</text>
+<text x="33.0" y="312.0" font-size="11.5" fill="#64748b" text-anchor="start">kubelet 比对「本次使用镜像的 Pod 的 SA 坐标」与「当初拉取该镜像时记录的 SA 坐标」：完全一致才复用本地镜像，不一致就重新拉取。删除并重建 ServiceAccount 会</text>
+<text x="33.0" y="328.7" font-size="11.5" fill="#64748b" text-anchor="start">改变 UID，等于一次性收回所有已缓存镜像的使用权。</text>
+</svg>

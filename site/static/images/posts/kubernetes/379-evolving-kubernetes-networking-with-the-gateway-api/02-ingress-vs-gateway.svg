@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 870 342" width="870" height="342" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="870" height="342" fill="#ffffff"/>
+<text x="435.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">Ingress 与 Gateway API 的表达能力对比</text>
+<text x="435.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">同样是标准化，前者靠约定，后者靠 API 结构与一致性级别</text>
+<rect x="40.0" y="110.0" width="360.0" height="182.0" rx="8" fill="#f1f5f9" stroke="#475569" stroke-width="1.2"/>
+<text x="60.0" y="138.0" font-size="14" fill="#475569" text-anchor="start" font-weight="700">Ingress</text>
+<text x="60.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· 只有 host / path 匹配与 TLS</text>
+<text x="60.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· header 改写、权重、镜像靠注解</text>
+<text x="60.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· 不同 controller 的注解互不兼容</text>
+<text x="60.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· 没有角色划分，一个对象混住权限</text>
+<text x="60.0" y="260.0" font-size="12" fill="#64748b" text-anchor="start">· 一致性无级别，实现差异靠文档</text>
+<rect x="470.0" y="110.0" width="360.0" height="182.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="490.0" y="138.0" font-size="14" fill="#2563eb" text-anchor="start" font-weight="700">Gateway API</text>
+<text x="490.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· HTTP / TCP / UDP / TLS 按协议拆资源</text>
+<text x="490.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· header 改写、weight、mirror 是一等字段</text>
+<text x="490.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· 一致性分级：core / extended / custom</text>
+<text x="490.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· GatewayClass / Gateway / Route 分权</text>
+<text x="490.0" y="260.0" font-size="12" fill="#64748b" text-anchor="start">· 扩展点内建在 API 各层，不靠注解</text>
+<text x="435.0" y="205.0" font-size="13" fill="#94a3b8" text-anchor="middle" font-weight="700">vs</text>
+</svg>

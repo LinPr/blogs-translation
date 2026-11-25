@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 726" width="960" height="726" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="960" height="726" fill="#ffffff"/>
+<text x="480.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">KubeEdge 云边架构</text>
+<text x="480.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">云侧 CloudCore 监听 Kubernetes API，经 CloudHub 与 EdgeHub 的长连接下发；边缘侧 EdgeCore 本地自治</text>
+<rect x="34.0" y="112.0" width="354.0" height="340.0" rx="12" fill="#f1f5f9" stroke="#475569" stroke-width="1.2" stroke-dasharray="5 4"/>
+<text x="52.0" y="138.0" font-size="12.5" fill="#475569" text-anchor="start" font-weight="700">Cloud 侧（Kubernetes 控制面）</text>
+<rect x="52.0" y="152.0" width="318.0" height="76.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="70.0" y="178.0" font-size="13.5" fill="#2563eb" text-anchor="start" font-weight="700">CloudHub</text>
+<text x="70.0" y="197.0" font-size="11.5" fill="#64748b" text-anchor="start">与边缘保持 websocket，把变更下发</text>
+<rect x="52.0" y="244.0" width="318.0" height="76.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="70.0" y="270.0" font-size="13.5" fill="#0d9488" text-anchor="start" font-weight="700">EdgeController</text>
+<text x="70.0" y="289.0" font-size="11.5" fill="#64748b" text-anchor="start">纳管边缘节点与 Pod 的元数据</text>
+<rect x="52.0" y="336.0" width="318.0" height="76.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="70.0" y="362.0" font-size="13.5" fill="#0d9488" text-anchor="start" font-weight="700">DeviceController</text>
+<text x="70.0" y="381.0" font-size="11.5" fill="#64748b" text-anchor="start">纳管设备元数据，云边同步</text>
+<rect x="506.0" y="112.0" width="420.0" height="560.0" rx="12" fill="#f1f5f9" stroke="#475569" stroke-width="1.2" stroke-dasharray="5 4"/>
+<text x="524.0" y="138.0" font-size="12.5" fill="#475569" text-anchor="start" font-weight="700">Edge 侧（边缘节点，EdgeCore）</text>
+<rect x="524.0" y="152.0" width="384.0" height="58.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="542.0" y="176.0" font-size="13" fill="#2563eb" text-anchor="start" font-weight="700">EdgeHub</text>
+<text x="542.0" y="195.0" font-size="11.5" fill="#64748b" text-anchor="start">接云端长连接，缓存并重传消息</text>
+<rect x="524.0" y="222.0" width="384.0" height="58.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="542.0" y="246.0" font-size="13" fill="#7c3aed" text-anchor="start" font-weight="700">MetaManager</text>
+<text x="542.0" y="265.0" font-size="11.5" fill="#64748b" text-anchor="start">Edged 与 EdgeHub 之间的消息处理 + SQLite 持久化</text>
+<rect x="524.0" y="292.0" width="384.0" height="58.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="542.0" y="316.0" font-size="13" fill="#059669" text-anchor="start" font-weight="700">Edged</text>
+<text x="542.0" y="335.0" font-size="11.5" fill="#64748b" text-anchor="start">管理边缘上实际运行的容器与 Pod</text>
+<rect x="524.0" y="362.0" width="384.0" height="58.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="542.0" y="386.0" font-size="13" fill="#0d9488" text-anchor="start" font-weight="700">DeviceTwin</text>
+<text x="542.0" y="405.0" font-size="11.5" fill="#64748b" text-anchor="start">设备状态存储，并与云端同步</text>
+<rect x="524.0" y="432.0" width="384.0" height="58.0" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.2"/>
+<text x="542.0" y="456.0" font-size="13" fill="#ea580c" text-anchor="start" font-weight="700">EventBus</text>
+<text x="542.0" y="475.0" font-size="11.5" fill="#64748b" text-anchor="start">MQTT 客户端，提供 pub/sub</text>
+<rect x="524.0" y="502.0" width="384.0" height="58.0" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.2"/>
+<text x="542.0" y="526.0" font-size="13" fill="#ea580c" text-anchor="start" font-weight="700">ServiceBus</text>
+<text x="542.0" y="545.0" font-size="11.5" fill="#64748b" text-anchor="start">HTTP 客户端，访问其他服务</text>
+<rect x="524.0" y="572.0" width="384.0" height="58.0" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.2"/>
+<text x="542.0" y="596.0" font-size="13" fill="#ea580c" text-anchor="start" font-weight="700">Mappers</text>
+<text x="542.0" y="615.0" font-size="11.5" fill="#64748b" text-anchor="start">Modbus / OPC-UA / Bluetooth 协议接入</text>
+<path d="M700.0,211.0 L700.0,219.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<path d="M700.0,281.0 L700.0,289.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<path d="M372.0,190.0 L446.0,190.0 L446.0,181.0 L520.0,181.0" stroke="#2563eb" stroke-width="2" fill="none" marker-end="url(#a)"/>
+<text x="446.0" y="210.0" font-size="10.5" fill="#2563eb" text-anchor="middle">websocket</text>
+<text x="446.0" y="226.0" font-size="10.5" fill="#2563eb" text-anchor="middle">长连接</text>
+<text x="40.0" y="700.0" font-size="11.5" fill="#64748b" text-anchor="start">注：设备数据经 EventBus（MQTT）与 DeviceTwin 回流云端；Mappers 负责把非 IP 协议翻译成 KubeEdge 能懂的数字孪生模型。</text>
+</svg>

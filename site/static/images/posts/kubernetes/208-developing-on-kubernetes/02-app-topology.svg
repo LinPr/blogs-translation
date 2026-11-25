@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 360" width="900" height="360" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="900" height="360" fill="#ffffff"/>
+<text x="450.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">实战应用：两个微服务 + 一条到本机的隧道</text>
+<text x="450.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">三个方案改的都是同一处代码：stock-con 的 /healthz endpoint</text>
+<rect x="40.0" y="108.0" width="620.0" height="200.0" rx="12" fill="#ffffff" stroke="#475569" stroke-width="1.1" stroke-dasharray="5 4"/>
+<text x="58.0" y="130.0" font-size="11.5" fill="#475569" text-anchor="start" font-weight="700">Kubernetes 集群（namespace: dok）</text>
+<rect x="70.0" y="150.0" width="240.0" height="126.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="190.0" y="178.0" font-size="13.5" fill="#2563eb" text-anchor="middle" font-weight="700">stock-gen (Go)</text>
+<text x="190.0" y="202.0" font-size="11.5" fill="#64748b" text-anchor="middle">随机生成股票数据</text>
+<text x="190.0" y="222.0" font-size="11.5" fill="#64748b" text-anchor="middle">GET /stockdata</text>
+<text x="190.0" y="248.0" font-size="11" fill="#64748b" text-anchor="middle">Deployment，直接 apply</text>
+<rect x="400.0" y="150.0" width="240.0" height="126.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="520.0" y="178.0" font-size="13.5" fill="#059669" text-anchor="middle" font-weight="700">stock-con (Node.js)</text>
+<text x="520.0" y="202.0" font-size="11.5" fill="#64748b" text-anchor="middle">消费数据流，算移动平均</text>
+<text x="520.0" y="222.0" font-size="11.5" fill="#64748b" text-anchor="middle">GET /average/$SYMBOL</text>
+<text x="520.0" y="240.0" font-size="11.5" fill="#059669" text-anchor="middle">GET /healthz ← 我们改这里</text>
+<text x="520.0" y="258.0" font-size="11" fill="#64748b" text-anchor="middle">Deployment，各方案处理对象</text>
+<path d="M316.0,212.0 L394.0,212.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="355.0" y="202.0" font-size="11" fill="#64748b" text-anchor="middle">HTTP</text>
+<rect x="710.0" y="150.0" width="160.0" height="126.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="790.0" y="178.0" font-size="13" fill="#7c3aed" text-anchor="middle" font-weight="700">开发者本机</text>
+<text x="790.0" y="202.0" font-size="11.5" fill="#64748b" text-anchor="middle">kubectl port-forward</text>
+<text x="790.0" y="222.0" font-size="11.5" fill="#64748b" text-anchor="middle">POD 9898:9898</text>
+<text x="790.0" y="248.0" font-size="11.5" fill="#64748b" text-anchor="middle">watch curl /healthz</text>
+<path d="M645.0,200.0 L704.0,200.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<path d="M704.0,226.0 L645.0,226.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="674.0" y="190.0" font-size="10.5" fill="#64748b" text-anchor="middle">9898</text>
+<text x="450.0" y="332.0" font-size="11.5" fill="#64748b" text-anchor="middle">本地端口转发是三个方案的共同前提：改完代码后靠它观察 /healthz 的响应变化</text>
+</svg>

@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 870 318" width="870" height="318" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="870" height="318" fill="#ffffff"/>
+<text x="435.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">IfC 的四种实现路径，按「是否要改代码」分两类</text>
+<text x="435.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">左边两条要求应用按 IfC 的方式写，右边两条用现有代码推导出基础设施</text>
+<rect x="40.0" y="110.0" width="360.0" height="158.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="60.0" y="138.0" font-size="14" fill="#2563eb" text-anchor="start" font-weight="700">要按 IfC 的方式写应用</text>
+<text x="60.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· SDK 方案：代码里调用 SDK 声明所需资源</text>
+<text x="60.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· 新编程语言：语言本身把基础设施当一等公民</text>
+<text x="60.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· IfC 从应用诞生的第一行代码就介入</text>
+<text x="60.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· 适合可以从头设计的新项目</text>
+<rect x="470.0" y="110.0" width="360.0" height="158.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="490.0" y="138.0" font-size="14" fill="#0d9488" text-anchor="start" font-weight="700">复用现有代码</text>
+<text x="490.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· 代码注解：在已有代码上打标注</text>
+<text x="490.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· 静态代码扫描：扫出代码隐含的资源需求</text>
+<text x="490.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· 不需要换语言、换工具链</text>
+<text x="490.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· 适合已经跑着的大量存量应用</text>
+<text x="435.0" y="193.0" font-size="13" fill="#94a3b8" text-anchor="middle" font-weight="700">vs</text>
+</svg>

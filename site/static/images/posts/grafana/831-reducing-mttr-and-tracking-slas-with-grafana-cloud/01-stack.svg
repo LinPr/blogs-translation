@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 870 342" width="870" height="342" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="870" height="342" fill="#ffffff"/>
+<text x="435.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">TomTom 的可观测性整合：从分散视图到单一业务大盘</text>
+<text x="435.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">同一批数据，从「谁也说不清」变成「所有人看同一块屏」</text>
+<rect x="40.0" y="110.0" width="360.0" height="182.0" rx="8" fill="#fef2f2" stroke="#dc2626" stroke-width="1.2"/>
+<text x="60.0" y="138.0" font-size="14" fill="#dc2626" text-anchor="start" font-weight="700">整合前：各自为政</text>
+<text x="60.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· 各工程团队自建视图，彼此不可共享</text>
+<text x="60.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· 有的团队用 Prometheus，有的用别的工具</text>
+<text x="60.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· 同一服务在不同工具里结论互相矛盾</text>
+<text x="60.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· 缺少跨服务的端到端业务视图</text>
+<text x="60.0" y="260.0" font-size="12" fill="#64748b" text-anchor="start">· SLA 状态只能靠人问、靠人拼</text>
+<rect x="470.0" y="110.0" width="360.0" height="182.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="490.0" y="138.0" font-size="14" fill="#059669" text-anchor="start" font-weight="700">整合后：单一业务大盘</text>
+<text x="490.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· Prometheus 等数据源统一接入 Grafana Cloud</text>
+<text x="490.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· 两周内产出第一张端到端业务大盘</text>
+<text x="490.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· 同一块屏承载 SLA 追踪与事故处理</text>
+<text x="490.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· blackbox 监控指标与业务指标并列</text>
+<text x="490.0" y="260.0" font-size="12" fill="#64748b" text-anchor="start">· 大盘可共享，成为周会评审的讨论起点</text>
+<text x="435.0" y="205.0" font-size="13" fill="#94a3b8" text-anchor="middle" font-weight="700">vs</text>
+</svg>

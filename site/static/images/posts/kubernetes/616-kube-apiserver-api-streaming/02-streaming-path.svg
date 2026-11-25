@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 244" width="1000" height="244" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="1000" height="244" fill="#ffffff"/>
+<text x="500.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">watch list 的数据路径</text>
+<text x="500.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">请求从「一次性 list」改为「流式 watch」，响应边生成边发送</text>
+<rect x="18.0" y="100.0" width="172.0" height="74.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="104.0" y="126.0" font-size="13.5" fill="#2563eb" text-anchor="middle" font-weight="700">client-go</text>
+<text x="104.0" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">开启特性门控
+把 list 换</text>
+<text x="104.0" y="161.0" font-size="11.5" fill="#64748b" text-anchor="middle">成 watch</text>
+<path d="M196.0,137.0 L276.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="236.0" y="129.0" font-size="9.5" fill="#64748b" text-anchor="middle">WatchListClient</text>
+<rect x="282.0" y="100.0" width="172.0" height="74.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="368.0" y="126.0" font-size="13.5" fill="#0d9488" text-anchor="middle" font-weight="700">kube-apiserver</text>
+<text x="368.0" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">按 watch 语义处理
+不再物</text>
+<text x="368.0" y="161.0" font-size="11.5" fill="#64748b" text-anchor="middle">化整个集合</text>
+<path d="M460.0,137.0 L540.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="500.0" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">增量读</text>
+<rect x="546.0" y="100.0" width="172.0" height="74.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="632.0" y="126.0" font-size="13.5" fill="#7c3aed" text-anchor="middle" font-weight="700">watch cache</text>
+<text x="632.0" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">内存缓存
+按资源版本连续读</text>
+<text x="632.0" y="161.0" font-size="11.5" fill="#64748b" text-anchor="middle">出</text>
+<path d="M724.0,137.0 L804.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="764.0" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">flush</text>
+<rect x="810.0" y="100.0" width="172.0" height="74.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="896.0" y="126.0" font-size="13.5" fill="#059669" text-anchor="middle" font-weight="700">响应流</text>
+<text x="896.0" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">逐条 item 写出
+内存开销</text>
+<text x="896.0" y="161.0" font-size="11.5" fill="#64748b" text-anchor="middle">恒定</text>
+</svg>

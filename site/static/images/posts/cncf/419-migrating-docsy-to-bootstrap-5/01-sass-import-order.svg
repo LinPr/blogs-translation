@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 931 272" width="931" height="272" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="931" height="272" fill="#ffffff"/>
+<text x="465.5" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">Bootstrap 5 的 Sass 导入顺序</text>
+<text x="465.5" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">变量覆盖必须落在 functions 之后、variables 之前，否则 Sass map 初始化失败</text>
+<rect x="40.0" y="100.0" width="170.0" height="74.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="125.0" y="126.0" font-size="13.5" fill="#2563eb" text-anchor="middle" font-weight="700">@import "functions"</text>
+<text x="125.0" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">函数先就位</text>
+<path d="M216.0,137.0 L261.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="238.5" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">先入</text>
+<rect x="267.0" y="100.0" width="170.0" height="74.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="352.0" y="126.0" font-size="13.5" fill="#0d9488" text-anchor="middle" font-weight="700">项目变量覆盖</text>
+<text x="352.0" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">$ 变量自定义</text>
+<path d="M443.0,137.0 L488.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="465.5" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">然后</text>
+<rect x="494.0" y="100.0" width="170.0" height="74.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="579.0" y="126.0" font-size="13.5" fill="#7c3aed" text-anchor="middle" font-weight="700">@import "variables"</text>
+<text x="579.0" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">map 依赖已满足</text>
+<path d="M670.0,137.0 L715.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="692.5" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">最后</text>
+<rect x="721.0" y="100.0" width="170.0" height="74.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="806.0" y="126.0" font-size="13.5" fill="#059669" text-anchor="middle" font-weight="700">其余 Bootstrap 组件</text>
+<text x="806.0" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">layout / components / utilities</text>
+</svg>

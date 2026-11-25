@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 520" width="940" height="520" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="940" height="520" fill="#ffffff"/>
+<text x="470.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">StatefulSet PVC 保留策略矩阵</text>
+<text x="470.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">whenDeleted 管「整个 StatefulSet 被删」，whenScaled 管「副本被缩容」</text>
+<text x="357.0" y="128.0" font-size="13" fill="#2563eb" text-anchor="middle" font-weight="700">whenScaled: Retain</text>
+<text x="705.0" y="128.0" font-size="13" fill="#ea580c" text-anchor="middle" font-weight="700">whenScaled: Delete</text>
+<text x="110.0" y="205.0" font-size="11.5" fill="#64748b" text-anchor="middle">whenDeleted:</text>
+<text x="110.0" y="225.0" font-size="13" fill="#2563eb" text-anchor="middle" font-weight="700">Retain</text>
+<text x="110.0" y="367.0" font-size="11.5" fill="#64748b" text-anchor="middle">whenDeleted:</text>
+<text x="110.0" y="387.0" font-size="13" fill="#ea580c" text-anchor="middle" font-weight="700">Delete</text>
+<rect x="192.0" y="144.0" width="330.0" height="146.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="208.0" y="174.0" font-size="13.5" fill="#059669" text-anchor="start" font-weight="700">默认 = 旧行为</text>
+<text x="208.0" y="202.0" font-size="11.5" fill="#64748b" text-anchor="start">谁都不删。数据不可替代时用。</text>
+<text x="208.0" y="221.0" font-size="11.5" fill="#64748b" text-anchor="start">升级到 1.23 不改变任何行为，</text>
+<text x="208.0" y="239.9" font-size="11.5" fill="#64748b" text-anchor="start">因为不新增 owner reference。</text>
+<rect x="540.0" y="144.0" width="330.0" height="146.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="556.0" y="174.0" font-size="13.5" fill="#7c3aed" text-anchor="start" font-weight="700">只删缩容的</text>
+<text x="556.0" y="202.0" font-size="11.5" fill="#64748b" text-anchor="start">缩容删 PVC，删 StatefulSet 保留。</text>
+<text x="556.0" y="221.0" font-size="11.5" fill="#64748b" text-anchor="start">适合按需扩缩的 Elasticsearch：</text>
+<text x="556.0" y="239.9" font-size="11.5" fill="#64748b" text-anchor="start">下线维护后重建即可接回旧卷。</text>
+<rect x="192.0" y="306.0" width="330.0" height="146.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="208.0" y="336.0" font-size="13.5" fill="#0d9488" text-anchor="start" font-weight="700">只删整个 StatefulSet</text>
+<text x="208.0" y="364.0" font-size="11.5" fill="#64748b" text-anchor="start">删 StatefulSet 才删 PVC；缩容保留。</text>
+<text x="208.0" y="383.0" font-size="11.5" fill="#64748b" text-anchor="start">适合 CI / ETL 这类短命集群：</text>
+<text x="208.0" y="401.9" font-size="11.5" fill="#64748b" text-anchor="start">缩容再扩容能接回中间数据。</text>
+<rect x="540.0" y="306.0" width="330.0" height="146.0" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.2"/>
+<text x="556.0" y="336.0" font-size="13.5" fill="#ea580c" text-anchor="start" font-weight="700">都删</text>
+<text x="556.0" y="364.0" font-size="11.5" fill="#64748b" text-anchor="start">副本不需要就立刻删 PVC。</text>
+<text x="556.0" y="383.0" font-size="11.5" fill="#64748b" text-anchor="start">注意：节点 drain 后重新调度</text>
+<text x="556.0" y="401.9" font-size="11.5" fill="#64748b" text-anchor="start">不算缩容，PVC 不会被删。</text>
+<text x="470.0" y="494.0" font-size="12" fill="#1e293b" text-anchor="middle">删除走标准对象删除路径，底层 PV 的 reclaim policy 依然生效</text>
+</svg>

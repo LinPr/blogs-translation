@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 520" width="960" height="520" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="960" height="520" fill="#ffffff"/>
+<text x="480.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">调度决策三段式与执行侧分工</text>
+<text x="480.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">决策在 Scheduler，落地与冲突消解在 Binder</text>
+<rect x="30.0" y="130.0" width="150.0" height="130.0" rx="8" fill="#f1f5f9" stroke="#475569" stroke-width="1.2"/>
+<text x="46.0" y="156.0" font-size="12.5" fill="#475569" text-anchor="start" font-weight="700">待调度单元</text>
+<text x="46.0" y="180.0" font-size="11" fill="#64748b" text-anchor="start">SchedulingUnit</text>
+<text x="46.0" y="198.0" font-size="11" fill="#64748b" text-anchor="start">（一组 Pod）</text>
+<text x="46.0" y="226.0" font-size="10.5" fill="#64748b" text-anchor="start">已在 Dispatcher</text>
+<text x="46.0" y="244.0" font-size="10.5" fill="#64748b" text-anchor="start">的队列中排好序</text>
+<rect x="210.0" y="130.0" width="220.0" height="160.0" rx="9" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="224.0" y="154.0" font-size="12.5" fill="#2563eb" text-anchor="start" font-weight="700">① Node Organizing</text>
+<text x="224.0" y="180.0" font-size="10.5" fill="#64748b" text-anchor="start">Locating Plugins</text>
+<text x="224.0" y="196.0" font-size="10.5" fill="#64748b" text-anchor="start">按应用信息滤节点</text>
+<text x="224.0" y="212.0" font-size="10.5" fill="#64748b" text-anchor="start"></text>
+<text x="224.0" y="228.0" font-size="10.5" fill="#64748b" text-anchor="start">Grouping Plugins</text>
+<text x="224.0" y="244.0" font-size="10.5" fill="#64748b" text-anchor="start">按资源 / 亲和性分组</text>
+<path d="M434.0,210.0 L472.0,210.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="476.0" y="130.0" width="220.0" height="160.0" rx="9" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="490.0" y="154.0" font-size="12.5" fill="#0d9488" text-anchor="start" font-weight="700">② Unit Scheduling</text>
+<text x="490.0" y="180.0" font-size="10.5" fill="#64748b" text-anchor="start">Filtering Plugins</text>
+<text x="490.0" y="196.0" font-size="10.5" fill="#64748b" text-anchor="start">按请求约束滤节点</text>
+<text x="490.0" y="212.0" font-size="10.5" fill="#64748b" text-anchor="start"></text>
+<text x="490.0" y="228.0" font-size="10.5" fill="#64748b" text-anchor="start">Scoring Plugins</text>
+<text x="490.0" y="244.0" font-size="10.5" fill="#64748b" text-anchor="start">给候选节点打分</text>
+<path d="M700.0,210.0 L738.0,210.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="742.0" y="130.0" width="220.0" height="160.0" rx="9" fill="#fff7ed" stroke="#ea580c" stroke-width="1.2"/>
+<text x="756.0" y="154.0" font-size="12.5" fill="#ea580c" text-anchor="start" font-weight="700">③ Unit Preempting</text>
+<text x="756.0" y="180.0" font-size="10.5" fill="#64748b" text-anchor="start">Victims Searching</text>
+<text x="756.0" y="196.0" font-size="10.5" fill="#64748b" text-anchor="start">找可抢占的受害者</text>
+<text x="756.0" y="212.0" font-size="10.5" fill="#64748b" text-anchor="start"></text>
+<text x="756.0" y="228.0" font-size="10.5" fill="#64748b" text-anchor="start">Candidates Sorting</text>
+<text x="756.0" y="244.0" font-size="10.5" fill="#64748b" text-anchor="start">对节点与受害者排序</text>
+<path d="M182.0,195.0 L206.0,195.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<path d="M586.0,294.0 L586.0,330.0 L852.0,330.0 L852.0,294.0" stroke="#ea580c" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="776.0" y="324.0" font-size="10.5" fill="#ea580c" text-anchor="end">无合适节点时才进入抢占</text>
+<rect x="210.0" y="366.0" width="752.0" height="74.0" rx="9" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="226.0" y="390.0" font-size="12.5" fill="#059669" text-anchor="start" font-weight="700">Binder（单实例）</text>
+<text x="226.0" y="412.0" font-size="10.5" fill="#64748b" text-anchor="start">ConflictResolver 判冲突 → PreemptionOperator 删受害者 → UnitBinder 建卷并绑定</text>
+<path d="M320.0,294.0 L320.0,362.0" stroke="#059669" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="328.0" y="354.0" font-size="10.5" fill="#059669" text-anchor="start">决策结果</text>
+<path d="M330.0,440.0 L330.0,470.0" stroke="#059669" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="340.0" y="462.0" font-size="10.5" fill="#059669" text-anchor="start">绑定成功 → kubelet 拉起 Pod</text>
+<path d="M700.0,440.0 L700.0,470.0" stroke="#dc2626" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="710.0" y="462.0" font-size="10.5" fill="#dc2626" text-anchor="start">检测到冲突 → 立即拒绝、重新入队</text>
+</svg>

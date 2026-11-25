@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 520" width="1000" height="520" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="1000" height="520" fill="#ffffff"/>
+<text x="500.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">Grafana 与 Graphite 的分层，以及 raintank 2016 年想补的短板</text>
+<text x="500.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">Grafana 只做查询与展示，存储与查询语言都在 Graphite 一侧；右侧虚线框是本文宣布要动手的地方</text>
+<rect x="36.0" y="116.0" width="230.0" height="97.4" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="50.0" y="141.0" font-size="14" fill="#2563eb" text-anchor="start" font-weight="700">Grafana</text>
+<text x="50.0" y="161.0" font-size="12.5" fill="#64748b" text-anchor="start">dashboard 与图表渲染；2013 年</text>
+<text x="50.0" y="179.1" font-size="12.5" fill="#64748b" text-anchor="start">作为 Graphite 的 front-end </text>
+<text x="50.0" y="197.2" font-size="12.5" fill="#64748b" text-anchor="start">诞生，此时已支持数十种 TSDB</text>
+<text x="547.0" y="106.0" font-size="12.5" fill="#475569" text-anchor="middle" font-weight="700">Graphite（2006 年起，Orbitz）</text>
+<rect x="372.0" y="124.0" width="350.0" height="79.2" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="386.0" y="149.0" font-size="14" fill="#059669" text-anchor="start" font-weight="700">graphite-web（查询 API）</text>
+<text x="386.0" y="169.0" font-size="12.5" fill="#64748b" text-anchor="start">对外提供 /render 等接口；本文点名可重写的 CPU 密</text>
+<text x="386.0" y="187.1" font-size="12.5" fill="#64748b" text-anchor="start">集部分，讨论过用 Go 改写</text>
+<rect x="372.0" y="225.2" width="350.0" height="79.2" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="386.0" y="250.2" font-size="14" fill="#059669" text-anchor="start" font-weight="700">carbon（接收与聚合）</text>
+<text x="386.0" y="270.2" font-size="12.5" fill="#64748b" text-anchor="start">按 plaintext / pickle 协议收写入，做完聚合再交</text>
+<text x="386.0" y="288.4" font-size="12.5" fill="#64748b" text-anchor="start">给存储层</text>
+<rect x="372.0" y="326.5" width="350.0" height="79.2" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="386.0" y="351.5" font-size="14" fill="#059669" text-anchor="start" font-weight="700">whisper（存储）</text>
+<text x="386.0" y="371.5" font-size="12.5" fill="#64748b" text-anchor="start">固定大小的 .wsp 文件，按精度分层落盘；本文提出可整</text>
+<text x="386.0" y="389.6" font-size="12.5" fill="#64748b" text-anchor="start">体替换</text>
+<path d="M547.0,203.2 L547.0,221.2" stroke="#059669" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<path d="M547.0,304.5 L547.0,322.5" stroke="#059669" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<path d="M266.0,166.0 L364.0,166.0" stroke="#2563eb" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="319.0" y="151.0" font-size="10.5" fill="#64748b" text-anchor="middle">HTTP</text>
+<text x="319.0" y="162.0" font-size="10.5" fill="#64748b" text-anchor="middle">查询</text>
+<text x="874.0" y="106.0" font-size="12.5" fill="#ea580c" text-anchor="middle" font-weight="700">raintank 想推的方向</text>
+<rect x="776.0" y="124.0" width="196.0" height="75.3" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.2"/>
+<text x="790.0" y="148.0" font-size="13" fill="#ea580c" text-anchor="start" font-weight="700">缺 tags / 维度</text>
+<text x="790.0" y="168.0" font-size="11.5" fill="#64748b" text-anchor="start">一切都编码进序列名，无法按标</text>
+<text x="790.0" y="184.7" font-size="11.5" fill="#64748b" text-anchor="start">签拆查</text>
+<rect x="776.0" y="217.3" width="196.0" height="75.3" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.2"/>
+<text x="790.0" y="241.3" font-size="13" fill="#ea580c" text-anchor="start" font-weight="700">查询 API 偏慢</text>
+<text x="790.0" y="261.4" font-size="11.5" fill="#64748b" text-anchor="start">CPU 密集，可借鉴 Gorilla </text>
+<text x="790.0" y="278.0" font-size="11.5" fill="#64748b" text-anchor="start">论文</text>
+<rect x="776.0" y="310.7" width="196.0" height="58.7" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.2"/>
+<text x="790.0" y="334.7" font-size="13" fill="#ea580c" text-anchor="start" font-weight="700">集群难装难调</text>
+<text x="790.0" y="354.7" font-size="11.5" fill="#64748b" text-anchor="start">新手和超大规模用户都吃力</text>
+<path d="M726.0,163.6 L764.0,163.6 L764.0,161.7" stroke="#ea580c" stroke-width="1.6" fill="none" marker-end="url(#a)" stroke-dasharray="5 4"/>
+<path d="M726.0,264.9 L764.0,264.9 L764.0,255.0" stroke="#ea580c" stroke-width="1.6" fill="none" marker-end="url(#a)" stroke-dasharray="5 4"/>
+<path d="M726.0,366.1 L764.0,366.1 L764.0,340.0" stroke="#ea580c" stroke-width="1.6" fill="none" marker-end="url(#a)" stroke-dasharray="5 4"/>
+<rect x="36.0" y="424.0" width="122.5" height="26.0" rx="13" fill="#f1f5f9" stroke="#475569" stroke-width="1"/>
+<text x="97.2" y="441.5" font-size="12.5" fill="#475569" text-anchor="middle">raintank 11 人</text>
+<rect x="206.0" y="424.0" width="112.5" height="26.0" rx="13" fill="#ecfdf5" stroke="#059669" stroke-width="1"/>
+<text x="262.2" y="441.5" font-size="12.5" fill="#059669" text-anchor="middle">Graphite 开源</text>
+<rect x="366.0" y="424.0" width="105.0" height="26.0" rx="13" fill="#eff6ff" stroke="#2563eb" stroke-width="1"/>
+<text x="418.5" y="441.5" font-size="12.5" fill="#2563eb" text-anchor="middle">Grafana 开源</text>
+<text x="36.0" y="478.0" font-size="12" fill="#64748b" text-anchor="start">实线 = 查询链路，虚线 = 本文提出的改造方向；Graphite 不由 raintank 拥有，只做社区贡献。</text>
+</svg>

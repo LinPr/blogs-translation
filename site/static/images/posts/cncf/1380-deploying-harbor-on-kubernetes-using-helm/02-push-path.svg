@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 272" width="980" height="272" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="980" height="272" fill="#ffffff"/>
+<text x="490.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">一次镜像推送经过哪些组件</text>
+<text x="490.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">鉴权在前，数据落在 Registry，元数据落在数据库，扫描异步触发</text>
+<rect x="40.0" y="100.0" width="140.0" height="74.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="110.0" y="126.0" font-size="13.5" fill="#2563eb" text-anchor="middle" font-weight="700">docker push</text>
+<text x="110.0" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">客户端</text>
+<path d="M186.0,137.0 L224.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="205.0" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">鉴权</text>
+<rect x="230.0" y="100.0" width="140.0" height="74.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="300.0" y="126.0" font-size="13.5" fill="#0d9488" text-anchor="middle" font-weight="700">Harbor Core</text>
+<text x="300.0" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">认证 / 授权</text>
+<path d="M376.0,137.0 L414.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="395.0" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">blob</text>
+<rect x="420.0" y="100.0" width="140.0" height="74.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="490.0" y="126.0" font-size="13.5" fill="#7c3aed" text-anchor="middle" font-weight="700">Registry</text>
+<text x="490.0" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">实际存储</text>
+<path d="M566.0,137.0 L604.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="585.0" y="129.0" font-size="11.333333333333334" fill="#64748b" text-anchor="middle">元数据</text>
+<rect x="610.0" y="100.0" width="140.0" height="74.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="680.0" y="126.0" font-size="13.5" fill="#059669" text-anchor="middle" font-weight="700">PostgreSQL</text>
+<text x="680.0" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">镜像元数据</text>
+<path d="M756.0,137.0 L794.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="775.0" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">扫描</text>
+<rect x="800.0" y="100.0" width="140.0" height="74.0" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.2"/>
+<text x="870.0" y="126.0" font-size="13.5" fill="#ea580c" text-anchor="middle" font-weight="700">Job Service</text>
+<text x="870.0" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">异步任务</text>
+</svg>

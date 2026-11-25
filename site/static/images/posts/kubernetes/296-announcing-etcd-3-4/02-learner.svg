@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 870 318" width="870" height="318" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="870" height="318" fill="#ffffff"/>
+<text x="435.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">成员变更：learner 把风险关在 quorum 之外</text>
+<text x="435.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">etcd 3.4 新增的第四种节点状态，本质是用「先同步、后投票」换稳定性</text>
+<rect x="40.0" y="110.0" width="360.0" height="158.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="60.0" y="138.0" font-size="14" fill="#2563eb" text-anchor="start" font-weight="700">没有 learner 时</text>
+<text x="60.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· member add 立即改变 quorum 大小</text>
+<text x="60.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· 新成员先追全量日志，leader 带宽被打满</text>
+<text x="60.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· 心跳被挤掉 → follower 选举超时 → 换主</text>
+<text x="60.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· peer URL 写错则永久丢 quorum，无法回滚</text>
+<rect x="470.0" y="110.0" width="360.0" height="158.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="490.0" y="138.0" font-size="14" fill="#2563eb" text-anchor="start" font-weight="700">引入 learner 后</text>
+<text x="490.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· learner 不计入 quorum，只收日志</text>
+<text x="490.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· 追平 leader 日志后才被提升为 voting member</text>
+<text x="490.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· 成员变更期间 quorum 不变，可用性不受影响</text>
+<text x="490.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· 提升失败只损失一个只读备节点</text>
+<text x="435.0" y="193.0" font-size="13" fill="#94a3b8" text-anchor="middle" font-weight="700">vs</text>
+</svg>

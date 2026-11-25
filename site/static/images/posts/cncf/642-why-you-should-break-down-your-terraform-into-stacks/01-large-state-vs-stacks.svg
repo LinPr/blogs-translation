@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 850 366" width="850" height="366" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="850" height="366" fill="#ffffff"/>
+<text x="425.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">大 state 与 stack 化拆分</text>
+<text x="425.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">拆分的不是代码风格，而是「一次变更能波及多大范围」</text>
+<rect x="40.0" y="110.0" width="350.0" height="206.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="60.0" y="138.0" font-size="14" fill="#2563eb" text-anchor="start" font-weight="700">单个大 state</text>
+<text x="60.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· 一次 plan 覆盖全部资源</text>
+<text x="60.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· state 锁粒度 = 全公司</text>
+<text x="60.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· plan 输出长到没人读</text>
+<text x="60.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· CI 凭据必须能改一切</text>
+<text x="60.0" y="260.0" font-size="12" fill="#64748b" text-anchor="start">· 爆炸半径 = 整个基础设施</text>
+<text x="60.0" y="284.0" font-size="12" fill="#64748b" text-anchor="start">· 跨团队冲突靠聊天解决</text>
+<rect x="460.0" y="110.0" width="350.0" height="206.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="480.0" y="138.0" font-size="14" fill="#059669" text-anchor="start" font-weight="700">按边界拆成多个 stack</text>
+<text x="480.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· 每次 plan 只涉及本 stack</text>
+<text x="480.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· 锁粒度 = 单个 stack</text>
+<text x="480.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· plan 输出可以读完</text>
+<text x="480.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· CI 凭据按 stack 授权</text>
+<text x="480.0" y="260.0" font-size="12" fill="#64748b" text-anchor="start">· 爆炸半径收敛到单一边界</text>
+<text x="480.0" y="284.0" font-size="12" fill="#64748b" text-anchor="start">· 变更归属清晰可追溯</text>
+<text x="425.0" y="217.0" font-size="13" fill="#94a3b8" text-anchor="middle" font-weight="700">vs</text>
+</svg>

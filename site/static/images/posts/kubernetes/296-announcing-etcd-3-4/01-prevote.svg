@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 968 244" width="968" height="244" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="968" height="244" fill="#ffffff"/>
+<text x="484.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">Pre-Vote：先问再选</text>
+<text x="484.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">旧行为直接 term++ 抢主，分区节点回归即可推翻健康 leader</text>
+<rect x="40.0" y="100.0" width="156.0" height="74.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="118.0" y="126.0" font-size="13.5" fill="#2563eb" text-anchor="middle" font-weight="700">follower</text>
+<text x="118.0" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">选举超时到期</text>
+<path d="M202.0,137.0 L278.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="240.0" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">预投票</text>
+<rect x="284.0" y="100.0" width="156.0" height="74.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="362.0" y="126.0" font-size="13.5" fill="#0d9488" text-anchor="middle" font-weight="700">pre-candidate</text>
+<text x="362.0" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">term 不变，先探路</text>
+<path d="M446.0,137.0 L522.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="484.0" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">不改 term</text>
+<rect x="528.0" y="100.0" width="156.0" height="74.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="606.0" y="126.0" font-size="13.5" fill="#7c3aed" text-anchor="middle" font-weight="700">询问 quorum</text>
+<text x="606.0" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">我的日志够新吗？</text>
+<path d="M690.0,137.0 L766.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="728.0" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">多数同意</text>
+<rect x="772.0" y="100.0" width="156.0" height="74.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="850.0" y="126.0" font-size="13.5" fill="#059669" text-anchor="middle" font-weight="700">candidate</text>
+<text x="850.0" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">拿到多数票才 term++</text>
+</svg>

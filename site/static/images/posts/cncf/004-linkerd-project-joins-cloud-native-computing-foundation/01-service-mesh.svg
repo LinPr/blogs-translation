@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 580" width="940" height="580" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="940" height="580" fill="#ffffff"/>
+<text x="470.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">Linkerd 在 2017 年的典型位置</text>
+<text x="470.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">应用只连本机代理；可靠性策略与可观测性都收敛到 mesh 层</text>
+<rect x="40.0" y="100.0" width="356.0" height="300.0" rx="8" fill="#f1f5f9" stroke="#475569" stroke-width="1.2"/>
+<text x="56.0" y="126.0" font-size="12.5" fill="#475569" text-anchor="start" font-weight="700">主机 A（Kubernetes node / DC-OS agent）</text>
+<rect x="60.0" y="146.0" width="150.0" height="74.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="74.0" y="170.0" font-size="13" fill="#2563eb" text-anchor="start" font-weight="700">Application</text>
+<text x="74.0" y="190.0" font-size="11.5" fill="#1e293b" text-anchor="start">业务代码</text>
+<text x="74.0" y="206.0" font-size="11.5" fill="#64748b" text-anchor="start">不引入 mesh SDK</text>
+<rect x="236.0" y="146.0" width="140.0" height="190.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="250.0" y="170.0" font-size="13" fill="#7c3aed" text-anchor="start" font-weight="700">Linkerd</text>
+<text x="250.0" y="192.0" font-size="11.5" fill="#1e293b" text-anchor="start">· 延迟感知 LB</text>
+<text x="250.0" y="211.0" font-size="11.5" fill="#1e293b" text-anchor="start">· 连接池</text>
+<text x="250.0" y="230.0" font-size="11.5" fill="#1e293b" text-anchor="start">· 自动重试</text>
+<text x="250.0" y="249.0" font-size="11.5" fill="#1e293b" text-anchor="start">· 熔断</text>
+<text x="250.0" y="268.0" font-size="11.5" fill="#1e293b" text-anchor="start">· 透明 TLS</text>
+<text x="250.0" y="287.0" font-size="11.5" fill="#1e293b" text-anchor="start">· 请求级路由</text>
+<text x="250.0" y="306.0" font-size="11.5" fill="#1e293b" text-anchor="start">· 指标 / 追踪</text>
+<path d="M210.0,183.0 L232.0,183.0" stroke="#2563eb" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="544.0" y="100.0" width="356.0" height="300.0" rx="8" fill="#f1f5f9" stroke="#475569" stroke-width="1.2"/>
+<text x="560.0" y="126.0" font-size="12.5" fill="#475569" text-anchor="start" font-weight="700">主机 B</text>
+<rect x="744.0" y="146.0" width="140.0" height="190.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="758.0" y="170.0" font-size="13" fill="#7c3aed" text-anchor="start" font-weight="700">Linkerd</text>
+<text x="758.0" y="192.0" font-size="11.5" fill="#1e293b" text-anchor="start">· 延迟感知 LB</text>
+<text x="758.0" y="211.0" font-size="11.5" fill="#1e293b" text-anchor="start">· 连接池</text>
+<text x="758.0" y="230.0" font-size="11.5" fill="#1e293b" text-anchor="start">· 自动重试</text>
+<text x="758.0" y="249.0" font-size="11.5" fill="#1e293b" text-anchor="start">· 熔断</text>
+<text x="758.0" y="268.0" font-size="11.5" fill="#1e293b" text-anchor="start">· 透明 TLS</text>
+<text x="758.0" y="287.0" font-size="11.5" fill="#1e293b" text-anchor="start">· 请求级路由</text>
+<text x="758.0" y="306.0" font-size="11.5" fill="#1e293b" text-anchor="start">· 指标 / 追踪</text>
+<rect x="568.0" y="146.0" width="150.0" height="74.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="582.0" y="170.0" font-size="13" fill="#2563eb" text-anchor="start" font-weight="700">Application</text>
+<text x="582.0" y="190.0" font-size="11.5" fill="#1e293b" text-anchor="start">业务代码</text>
+<text x="582.0" y="206.0" font-size="11.5" fill="#64748b" text-anchor="start">不引入 mesh SDK</text>
+<path d="M740.0,183.0 L718.0,183.0" stroke="#2563eb" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<path d="M376.0,220.0 L548.0,220.0" stroke="#7c3aed" stroke-width="2" fill="none" marker-end="url(#a)"/>
+<text x="460.0" y="208.0" font-size="11.5" fill="#7c3aed" text-anchor="middle">mTLS + 重试 + 追踪</text>
+<rect x="40.0" y="426.0" width="400.0" height="96.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="56.0" y="450.0" font-size="12.5" fill="#0d9488" text-anchor="start" font-weight="700">服务发现（沿用既有注册中心）</text>
+<rect x="56.0" y="464.0" width="89.0" height="26.0" rx="13" fill="#f0fdfa" stroke="#0d9488" stroke-width="1"/>
+<text x="100.5" y="481.5" font-size="11.5" fill="#0d9488" text-anchor="middle">Kubernetes</text>
+<rect x="166.0" y="464.0" width="82.1" height="26.0" rx="13" fill="#f0fdfa" stroke="#0d9488" stroke-width="1"/>
+<text x="207.1" y="481.5" font-size="11.5" fill="#0d9488" text-anchor="middle">ZooKeeper</text>
+<rect x="266.0" y="464.0" width="61.4" height="26.0" rx="13" fill="#f0fdfa" stroke="#0d9488" stroke-width="1"/>
+<text x="296.7" y="481.5" font-size="11.5" fill="#0d9488" text-anchor="middle">Consul</text>
+<rect x="356.0" y="464.0" width="47.6" height="26.0" rx="13" fill="#f0fdfa" stroke="#0d9488" stroke-width="1"/>
+<text x="379.8" y="481.5" font-size="11.5" fill="#0d9488" text-anchor="middle">etcd</text>
+<text x="56.0" y="510.0" font-size="11" fill="#64748b" text-anchor="start">不要求先完成 Kubernetes 化</text>
+<rect x="470.0" y="426.0" width="430.0" height="96.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="486.0" y="450.0" font-size="12.5" fill="#059669" text-anchor="start" font-weight="700">可观测性出口</text>
+<rect x="486.0" y="464.0" width="141.9" height="26.0" rx="13" fill="#ecfdf5" stroke="#059669" stroke-width="1"/>
+<text x="557.0" y="481.5" font-size="11.5" fill="#059669" text-anchor="middle">Prometheus 格式指标</text>
+<rect x="666.0" y="464.0" width="112.0" height="26.0" rx="13" fill="#ecfdf5" stroke="#059669" stroke-width="1"/>
+<text x="722.0" y="481.5" font-size="11.5" fill="#059669" text-anchor="middle">分布式追踪 span</text>
+<text x="486.0" y="510.0" font-size="11" fill="#64748b" text-anchor="start">在代理层采集，业务代码零改造</text>
+<path d="M306.0,336.0 L306.0,422.0" stroke="#0d9488" stroke-width="1.6" fill="none" marker-end="url(#a)" stroke-dasharray="5 4"/>
+<path d="M814.0,336.0 L814.0,422.0" stroke="#059669" stroke-width="1.6" fill="none" marker-end="url(#a)" stroke-dasharray="5 4"/>
+</svg>

@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 400" width="900" height="400" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="900" height="400" fill="#ffffff"/>
+<text x="450.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">Pod 级资源：一个信封包住所有容器</text>
+<text x="450.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">Pod 级 limits/requests 决定调度与硬上限；容器级 request 只在信封内排序</text>
+<rect x="60.0" y="100.0" width="780.0" height="240.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.6" stroke-dasharray="5 4"/>
+<text x="78.0" y="126.0" font-size="13.5" fill="#2563eb" text-anchor="start" font-weight="700">Pod「pod-resources-demo」</text>
+<text x="78.0" y="148.0" font-size="11.5" fill="#64748b" text-anchor="start">limits: cpu 1 / memory 200Mi</text>
+<text x="78.0" y="166.0" font-size="11.5" fill="#64748b" text-anchor="start">requests: cpu 1 / memory 100Mi</text>
+<text x="822.0" y="126.0" font-size="11.5" fill="#2563eb" text-anchor="end">硬天花板</text>
+<rect x="84.0" y="196.0" width="340.0" height="112.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="104.0" y="222.0" font-size="13" fill="#059669" text-anchor="start" font-weight="700">main-app-container</text>
+<text x="104.0" y="244.0" font-size="11.5" fill="#64748b" text-anchor="start">requests: cpu 0.5 / memory 50Mi</text>
+<text x="104.0" y="262.0" font-size="11.5" fill="#64748b" text-anchor="start">有显式 request → 资源竞争时优先</text>
+<text x="104.0" y="284.0" font-size="11.5" fill="#64748b" text-anchor="start">可突发借走未被使用的额度</text>
+<rect x="472.0" y="196.0" width="340.0" height="112.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="492.0" y="222.0" font-size="13" fill="#0d9488" text-anchor="start" font-weight="700">auxiliary-container</text>
+<text x="492.0" y="244.0" font-size="11.5" fill="#64748b" text-anchor="start">未声明任何 requests / limits</text>
+<text x="492.0" y="262.0" font-size="11.5" fill="#64748b" text-anchor="start">无显式声明 → 压力下让位给前者</text>
+<text x="492.0" y="284.0" font-size="11.5" fill="#64748b" text-anchor="start">仍可借用 Pod 内空闲容量</text>
+<text x="450.0" y="372.0" font-size="12" fill="#ea580c" text-anchor="middle" font-weight="700">两容器合计用量 ≤ Pod 级 limit（即使各自 limit 之和更大）</text>
+</svg>

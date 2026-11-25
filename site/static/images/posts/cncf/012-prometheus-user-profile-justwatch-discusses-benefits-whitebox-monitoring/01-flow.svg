@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 272" width="920" height="272" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="920" height="272" fill="#ffffff"/>
+<text x="460.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">JustWatch 的指标采集链路</text>
+<text x="460.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">白盒监控：应用自己暴露指标，Prometheus 主动拉取</text>
+<rect x="40.0" y="100.0" width="170.0" height="74.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="125.0" y="126.0" font-size="13.5" fill="#2563eb" text-anchor="middle" font-weight="700">被监控目标</text>
+<text x="125.0" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">Go 服务 /metrics、node</text>
+<text x="125.0" y="161.0" font-size="11.5" fill="#64748b" text-anchor="middle">_exporter、云 API expo</text>
+<text x="125.0" y="176.0" font-size="11.5" fill="#64748b" text-anchor="middle">rter</text>
+<text x="125.0" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">每个服务加一条 annotation 即可纳管</text>
+<path d="M216.0,137.0 L369.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="292.5" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">HTTP pull（固定周期）</text>
+<rect x="375.0" y="100.0" width="170.0" height="74.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="460.0" y="126.0" font-size="13.5" fill="#0d9488" text-anchor="middle" font-weight="700">Prometheus server</text>
+<text x="460.0" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">服务发现 + 周期性抓取 + </text>
+<text x="460.0" y="161.0" font-size="11.5" fill="#64748b" text-anchor="middle">本地 TSDB</text>
+<text x="460.0" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">label 自带业务语义，便于聚合</text>
+<path d="M551.0,137.0 L704.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="627.5" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">PromQL 查询</text>
+<rect x="710.0" y="100.0" width="170.0" height="74.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="795.0" y="126.0" font-size="13.5" fill="#7c3aed" text-anchor="middle" font-weight="700">Grafana / Alertmanager</text>
+<text x="795.0" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">看板与告警</text>
+<text x="795.0" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">Grafana 与 Prometheus 天然契合</text>
+</svg>

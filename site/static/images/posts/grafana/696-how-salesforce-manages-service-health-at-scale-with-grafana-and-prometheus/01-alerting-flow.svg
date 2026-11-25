@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 890 466" width="890" height="466" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="890" height="466" fill="#ffffff"/>
+<text x="445.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">Salesforce 服务健康与告警链路</text>
+<text x="445.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">Prometheus + Grafana + Alertmanager 打包成近实时的告警底座，Argus 补长期时序</text>
+<rect x="40.0" y="217.0" width="240.0" height="92.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="160.0" y="247.0" font-size="14" fill="#2563eb" text-anchor="middle" font-weight="700">HLO</text>
+<text x="160.0" y="271.0" font-size="11.5" fill="#64748b" text-anchor="middle">hyperlocal observability</text>
+<text x="160.0" y="289.0" font-size="11.5" fill="#64748b" text-anchor="middle">Prometheus / Grafana / Alertmanager</text>
+<rect x="470.0" y="110.0" width="380.0" height="66.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="488.0" y="137.0" font-size="13.5" fill="#0d9488" text-anchor="start" font-weight="700">Grafana 告警</text>
+<text x="488.0" y="159.0" font-size="11.5" fill="#64748b" text-anchor="start">与自研告警服务协同，12 万条告警/分钟</text>
+<path d="M284.0,263.0 L365.5,263.0 L365.5,143.0 L464.0,143.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="373.5" y="207.0" font-size="11" fill="#64748b" text-anchor="start">规则评估</text>
+<rect x="470.0" y="190.0" width="380.0" height="66.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="488.0" y="217.0" font-size="13.5" fill="#7c3aed" text-anchor="start" font-weight="700">Argus 时序平台</text>
+<text x="488.0" y="239.0" font-size="11.5" fill="#64748b" text-anchor="start">长期时序存储与查询</text>
+<path d="M284.0,263.0 L365.5,263.0 L365.5,223.0 L464.0,223.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="373.5" y="247.0" font-size="11" fill="#64748b" text-anchor="start">查询</text>
+<rect x="470.0" y="270.0" width="380.0" height="66.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="488.0" y="297.0" font-size="13.5" fill="#059669" text-anchor="start" font-weight="700">自动修复 / 扩缩容</text>
+<text x="488.0" y="319.0" font-size="11.5" fill="#64748b" text-anchor="start">由低延迟告警直接触发动作</text>
+<path d="M284.0,263.0 L365.5,263.0 L365.5,303.0 L464.0,303.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="373.5" y="287.0" font-size="11" fill="#64748b" text-anchor="start">触发</text>
+<rect x="470.0" y="350.0" width="380.0" height="66.0" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.2"/>
+<text x="488.0" y="377.0" font-size="13.5" fill="#ea580c" text-anchor="start" font-weight="700">根因分析</text>
+<text x="488.0" y="399.0" font-size="11.5" fill="#64748b" text-anchor="start">dashboard 首屏 6 张图共同定位</text>
+<path d="M284.0,263.0 L365.5,263.0 L365.5,383.0 L464.0,383.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="373.5" y="327.0" font-size="11" fill="#64748b" text-anchor="start">下钻</text>
+</svg>

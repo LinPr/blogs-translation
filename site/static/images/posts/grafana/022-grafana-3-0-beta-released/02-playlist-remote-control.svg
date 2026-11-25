@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 340" width="900" height="340" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="900" height="340" fill="#ffffff"/>
+<text x="450.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">Playlist 的远程控制模型</text>
+<text x="450.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">大堂那台机器只是停在一个 URL 上的浏览器；改配置不用碰它，也不用按 F5</text>
+<rect x="40.0" y="104.0" width="225.0" height="75.3" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="53.0" y="127.5" font-size="13.5" fill="#7c3aed" text-anchor="start" font-weight="700">编辑者：Playlist 配置</text>
+<text x="53.0" y="147.5" font-size="12.0" fill="#64748b" text-anchor="start">Lobby 里放哪些 dashboard；也</text>
+<text x="53.0" y="164.9" font-size="12.0" fill="#64748b" text-anchor="start">可以用 tag 动态定义</text>
+<rect x="340.0" y="104.0" width="230.0" height="75.3" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="353.0" y="127.5" font-size="13.5" fill="#2563eb" text-anchor="start" font-weight="700">Grafana：Playlist 运行态</text>
+<text x="353.0" y="147.5" font-size="12.0" fill="#64748b" text-anchor="start">URL /playlists/lobby，按周期挑</text>
+<text x="353.0" y="164.9" font-size="12.0" fill="#64748b" text-anchor="start">选下一个 dashboard</text>
+<rect x="645.0" y="104.0" width="215.0" height="75.3" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="658.0" y="127.5" font-size="13.5" fill="#059669" text-anchor="start" font-weight="700">大堂电视</text>
+<text x="658.0" y="147.5" font-size="12.0" fill="#64748b" text-anchor="start">一个停在 Playlist URL 上的浏</text>
+<text x="658.0" y="164.9" font-size="12.0" fill="#64748b" text-anchor="start">览器</text>
+<path d="M267.0,141.7 L334.0,141.7" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="300.0" y="131.7" font-size="11.5" fill="#64748b" text-anchor="middle">保存</text>
+<path d="M572.0,141.7 L639.0,141.7" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="605.0" y="131.7" font-size="11.5" fill="#64748b" text-anchor="middle">每轮推下一个</text>
+<path d="M752.0,181.3 L752.0,225.3 L152.0,225.3 L152.0,187.3" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)" stroke-dasharray="5 4"/>
+<text x="452.0" y="213.3" font-size="11.5" fill="#64748b" text-anchor="middle">改完不必操作电视：下一个轮播周期自动生效</text>
+<rect x="40.0" y="249.3" width="820.0" height="60.0" rx="10" fill="#f1f5f9" stroke="#475569" stroke-width="1.2"/>
+<text x="60.0" y="273.3" font-size="13" fill="#475569" text-anchor="start" font-weight="700">只放一个 dashboard 也是合法用法</text>
+<text x="60.0" y="295.3" font-size="11.5" fill="#64748b" text-anchor="start">每轮重载同一个 dashboard = 远程定时刷新整页（连 Grafana 前端一起刷新）</text>
+</svg>

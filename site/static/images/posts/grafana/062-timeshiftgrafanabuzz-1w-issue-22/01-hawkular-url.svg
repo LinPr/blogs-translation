@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 430" width="920" height="430" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="920" height="430" fill="#ffffff"/>
+<text x="460.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">Hawkular 数据源为何要改 server URL</text>
+<text x="460.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">4.x 起该插件同时取 Metrics 与 Alerts，配置项必须上移到共同父路径</text>
+<rect x="40.0" y="92.0" width="400.0" height="246.0" rx="10" fill="#f1f5f9" stroke="#475569" stroke-width="1.2"/>
+<text x="60.0" y="116.0" font-size="13.5" fill="#475569" text-anchor="start" font-weight="700">旧配置：指向 Metrics 端点</text>
+<rect x="60.0" y="128.0" width="360.0" height="61.1" rx="8" fill="#f1f5f9" stroke="#475569" stroke-width="1.2"/>
+<text x="74.0" y="153.0" font-size="14" fill="#475569" text-anchor="start" font-weight="700">Grafana · Hawkular 数据源</text>
+<text x="74.0" y="173.0" font-size="12.5" fill="#64748b" text-anchor="start">URL 尾部为 /hawkular/metrics</text>
+<path d="M240.0,189.0 L240.0,207.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="60.0" y="207.0" width="360.0" height="61.1" rx="8" fill="#f1f5f9" stroke="#475569" stroke-width="1.2"/>
+<text x="74.0" y="232.0" font-size="14" fill="#475569" text-anchor="start" font-weight="700">Hawkular Metrics</text>
+<text x="74.0" y="252.0" font-size="12.5" fill="#64748b" text-anchor="start">只够查询指标，告警与事件拿不到</text>
+<text x="60.0" y="300.0" font-size="12.5" fill="#64748b" text-anchor="start">Annotations 只能用 string metrics 构造</text>
+<text x="60.0" y="320.0" font-size="12.5" fill="#64748b" text-anchor="start">每查询租户在配置里写死</text>
+<rect x="480.0" y="92.0" width="400.0" height="246.0" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="500.0" y="116.0" font-size="13.5" fill="#2563eb" text-anchor="start" font-weight="700">新配置：指向父路径</text>
+<rect x="500.0" y="128.0" width="360.0" height="61.1" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="514.0" y="153.0" font-size="14" fill="#2563eb" text-anchor="start" font-weight="700">Grafana · Hawkular 数据源</text>
+<text x="514.0" y="173.0" font-size="12.5" fill="#64748b" text-anchor="start">URL 尾部为 /hawkular</text>
+<path d="M540.0,200.0 L540.0,210.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<path d="M820.0,200.0 L820.0,210.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="500.0" y="210.0" width="170.0" height="59.9" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="514.0" y="234.5" font-size="13.5" fill="#2563eb" text-anchor="start" font-weight="700">Metrics</text>
+<text x="514.0" y="254.5" font-size="12.0" fill="#64748b" text-anchor="start">指标查询</text>
+<rect x="690.0" y="210.0" width="170.0" height="59.9" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="704.0" y="234.5" font-size="13.5" fill="#2563eb" text-anchor="start" font-weight="700">Alerts</text>
+<text x="704.0" y="254.5" font-size="12.0" fill="#64748b" text-anchor="start">告警与事件</text>
+<text x="500.0" y="300.0" font-size="12.5" fill="#64748b" text-anchor="start">Annotations 可用 Availability metrics + Alerts events</text>
+<text x="500.0" y="320.0" font-size="12.5" fill="#64748b" text-anchor="start">租户可按查询单独指定</text>
+<text x="460.0" y="372.0" font-size="12.5" fill="#1e293b" text-anchor="start">改 URL 不是可选项：插件要先拿到子资源列表，前缀少一层就 404</text>
+</svg>

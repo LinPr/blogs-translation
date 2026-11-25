@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 870 342" width="870" height="342" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="870" height="342" fill="#ffffff"/>
+<text x="435.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">Meshery 拆分后的双组织治理对照</text>
+<text x="435.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">核心求稳，扩展求快；支持承诺与治理强度按仓库归属分级</text>
+<rect x="40.0" y="110.0" width="360.0" height="182.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="60.0" y="138.0" font-size="14" fill="#2563eb" text-anchor="start" font-weight="700">github.com/meshery（核心平台）</text>
+<text x="60.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· 由核心维护者治理，角色与晋升流程明确</text>
+<text x="60.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· 提名 + 现有维护者 2/3 多数投票</text>
+<text x="60.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· 维护者之间以共识决策</text>
+<text x="60.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· 公开会议、Slack、论坛</text>
+<text x="60.0" y="260.0" font-size="12" fill="#64748b" text-anchor="start">· 完整支持：常规更新、修 bug、发版</text>
+<rect x="470.0" y="110.0" width="360.0" height="182.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="490.0" y="138.0" font-size="14" fill="#0d9488" text-anchor="start" font-weight="700">github.com/meshery-extensions（扩展）</text>
+<text x="490.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· 每个扩展可有自己的治理，结构更轻</text>
+<text x="490.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· 社区提名或自荐，核心团队批准</text>
+<text x="490.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· 扩展团队共识 + 核心团队监督</text>
+<text x="490.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· 公开 issue、Slack、可选会议</text>
+<text x="490.0" y="260.0" font-size="12" fill="#64748b" text-anchor="start">· 支持力度不一，需在文档中标明级别</text>
+<text x="435.0" y="205.0" font-size="13" fill="#94a3b8" text-anchor="middle" font-weight="700">vs</text>
+</svg>

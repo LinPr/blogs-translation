@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 342" width="940" height="342" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="940" height="342" fill="#ffffff"/>
+<text x="470.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">把对象转换从 O(policies) 降到 O(1)</text>
+<text x="470.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">50 KB Pod、Pod Security Standards 策略集；引擎内部耗时，不含 webhook 往返与 etcd</text>
+<rect x="40.0" y="110.0" width="400.0" height="182.0" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.2"/>
+<text x="60.0" y="138.0" font-size="14" fill="#ea580c" text-anchor="start" font-weight="700">修复前：转换发生在策略循环内</text>
+<text x="60.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· 每个匹配策略各解析一次 JSON</text>
+<text x="60.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· 16 个 PSS 策略 → 同一个 Pod 解析 16 次</text>
+<text x="60.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· 输入输出完全相同，纯重复劳动</text>
+<text x="60.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· 成本 O(policies)，随策略数线性增长</text>
+<text x="60.0" y="260.0" font-size="12" fill="#64748b" text-anchor="start">· 16 策略：37,055 次分配 / 4.91 ms</text>
+<rect x="500.0" y="110.0" width="400.0" height="182.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="520.0" y="138.0" font-size="14" fill="#059669" text-anchor="start" font-weight="700">修复后：每个请求只转换一次</text>
+<text x="520.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· 进入策略循环前构建一次 request value</text>
+<text x="520.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· 各策略复用同一份已转换结果</text>
+<text x="520.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· 成本 O(1)，与策略数基本无关</text>
+<text x="520.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· 残余增长全部来自 CEL 求值本身</text>
+<text x="520.0" y="260.0" font-size="12" fill="#64748b" text-anchor="start">· 16 策略：2,718 次分配 / 0.16 ms</text>
+<text x="470.0" y="205.0" font-size="13" fill="#94a3b8" text-anchor="middle" font-weight="700">vs</text>
+</svg>

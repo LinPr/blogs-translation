@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 430" width="920" height="430" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="920" height="430" fill="#ffffff"/>
+<text x="460.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">物理节点的 PXE 引导链路</text>
+<text x="460.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">节点上电到 kubeadm join，全程无需本地磁盘</text>
+<rect x="16.0" y="122.0" width="128.0" height="104.0" rx="8" fill="#f1f5f9" stroke="#475569" stroke-width="1.2"/>
+<text x="80.0" y="152.0" font-size="12" fill="#475569" text-anchor="middle" font-weight="700">上电 / BIOS</text>
+<text x="80.0" y="178.0" font-size="10.5" fill="#64748b" text-anchor="middle">网卡按 MAC</text>
+<text x="80.0" y="196.0" font-size="10.5" fill="#64748b" text-anchor="middle">发 DHCP 请求</text>
+<path d="M146.0,174.0 L166.0,174.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="168.0" y="122.0" width="128.0" height="104.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="232.0" y="152.0" font-size="12" fill="#0d9488" text-anchor="middle" font-weight="700">DHCP</text>
+<text x="232.0" y="178.0" font-size="10.5" fill="#64748b" text-anchor="middle">按 CRD 配置下发</text>
+<text x="232.0" y="196.0" font-size="10.5" fill="#64748b" text-anchor="middle">IP 与 PXE 位置</text>
+<path d="M298.0,174.0 L318.0,174.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="320.0" y="122.0" width="128.0" height="104.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="384.0" y="152.0" font-size="12" fill="#7c3aed" text-anchor="middle" font-weight="700">TFTP</text>
+<text x="384.0" y="178.0" font-size="10.5" fill="#64748b" text-anchor="middle">下载</text>
+<text x="384.0" y="196.0" font-size="10.5" fill="#64748b" text-anchor="middle">kernel + initrd</text>
+<path d="M450.0,174.0 L470.0,174.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="472.0" y="122.0" width="128.0" height="104.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="536.0" y="152.0" font-size="12" fill="#2563eb" text-anchor="middle" font-weight="700">HTTP</text>
+<text x="536.0" y="178.0" font-size="10.5" fill="#64748b" text-anchor="middle">下载</text>
+<text x="536.0" y="196.0" font-size="10.5" fill="#64748b" text-anchor="middle">rootfs 镜像</text>
+<path d="M602.0,174.0 L622.0,174.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="624.0" y="122.0" width="128.0" height="104.0" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.2"/>
+<text x="688.0" y="152.0" font-size="12" fill="#ea580c" text-anchor="middle" font-weight="700">systemd</text>
+<text x="688.0" y="178.0" font-size="10.5" fill="#64748b" text-anchor="middle">overlayfs 挂根</text>
+<text x="688.0" y="196.0" font-size="10.5" fill="#64748b" text-anchor="middle">tmpfs 挂数据</text>
+<path d="M754.0,174.0 L774.0,174.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="776.0" y="122.0" width="128.0" height="104.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="840.0" y="152.0" font-size="12" fill="#059669" text-anchor="middle" font-weight="700">kubeadm join</text>
+<text x="840.0" y="178.0" font-size="10.5" fill="#64748b" text-anchor="middle">加入目标集群</text>
+<text x="840.0" y="196.0" font-size="10.5" fill="#64748b" text-anchor="middle">开始接活</text>
+<rect x="40.0" y="278.0" width="400.0" height="96.0" rx="8" fill="#f1f5f9" stroke="#475569" stroke-width="1.2"/>
+<text x="58.0" y="304.0" font-size="12" fill="#475569" text-anchor="start" font-weight="700">引导完成后</text>
+<text x="58.0" y="326.0" font-size="11" fill="#64748b" text-anchor="start">PXE 服务器可以随便重启——</text>
+<text x="58.0" y="346.0" font-size="11" fill="#64748b" text-anchor="start">镜像已在内存里，节点不再依赖它</text>
+<rect x="464.0" y="278.0" width="416.0" height="96.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="482.0" y="304.0" font-size="12" fill="#059669" text-anchor="start" font-weight="700">更新节点 == 重启节点</text>
+<text x="482.0" y="326.0" font-size="10.5" fill="#64748b" text-anchor="start">根分区 overlayfs，/var/lib/docker 与 kubelet 走 tmpfs</text>
+<text x="482.0" y="346.0" font-size="10.5" fill="#64748b" text-anchor="start">本地改动不跨重启保留，镜像一换就是新系统</text>
+</svg>

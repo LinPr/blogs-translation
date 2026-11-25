@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 470" width="940" height="470" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="940" height="470" fill="#ffffff"/>
+<text x="470.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">Volume health monitor：两路独立上报</text>
+<text x="470.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">controller 侧写 PVC 状态，节点侧写 Pod / CSINode 状态</text>
+<rect x="60.0" y="120.0" width="230.0" height="96.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="175.0" y="148.0" font-size="13" fill="#0d9488" text-anchor="middle" font-weight="700">controller-side monitor</text>
+<text x="175.0" y="170.0" font-size="11.5" fill="#64748b" text-anchor="middle">轮询 CSI controller 插件</text>
+<text x="175.0" y="188.0" font-size="11.5" fill="#64748b" text-anchor="middle">聚合各卷健康结果</text>
+<rect x="360.0" y="100.0" width="240.0" height="70.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="480.0" y="124.0" font-size="12" fill="#2563eb" text-anchor="middle" font-weight="700">ControllerListVolumeHealth</text>
+<text x="480.0" y="144.0" font-size="11" fill="#64748b" text-anchor="middle">列出不健康的卷</text>
+<rect x="360.0" y="190.0" width="240.0" height="70.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="480.0" y="214.0" font-size="12" fill="#2563eb" text-anchor="middle" font-weight="700">ControllerGetVolumeHealth</text>
+<text x="480.0" y="234.0" font-size="11" fill="#64748b" text-anchor="middle">检查某个特定卷</text>
+<rect x="690.0" y="145.0" width="200.0" height="70.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="790.0" y="169.0" font-size="13" fill="#059669" text-anchor="middle" font-weight="700">PVC.status</text>
+<text x="790.0" y="191.0" font-size="11.5" fill="#64748b" text-anchor="middle">healthStatus</text>
+<path d="M292.0,158.0 L352.0,135.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<path d="M292.0,178.0 L352.0,220.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<path d="M602.0,135.0 L682.0,172.0" stroke="#059669" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<path d="M602.0,225.0 L682.0,190.0" stroke="#059669" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="60.0" y="300.0" width="230.0" height="96.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="175.0" y="328.0" font-size="13" fill="#0d9488" text-anchor="middle" font-weight="700">kubelet</text>
+<text x="175.0" y="350.0" font-size="11.5" fill="#64748b" text-anchor="middle">节点侧调用</text>
+<text x="175.0" y="368.0" font-size="11.5" fill="#64748b" text-anchor="middle">Node* 系列 RPC</text>
+<rect x="360.0" y="290.0" width="240.0" height="60.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="480.0" y="314.0" font-size="12" fill="#2563eb" text-anchor="middle" font-weight="700">NodeGetVolumeHealth</text>
+<text x="480.0" y="334.0" font-size="11" fill="#64748b" text-anchor="middle">单个卷的健康</text>
+<rect x="360.0" y="364.0" width="240.0" height="60.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="480.0" y="388.0" font-size="12" fill="#2563eb" text-anchor="middle" font-weight="700">NodeGetStorageHealth</text>
+<text x="480.0" y="408.0" font-size="11" fill="#64748b" text-anchor="middle">节点上 driver 的健康</text>
+<rect x="690.0" y="290.0" width="200.0" height="60.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="790.0" y="314.0" font-size="13" fill="#7c3aed" text-anchor="middle" font-weight="700">Pod.status</text>
+<text x="790.0" y="334.0" font-size="11.5" fill="#64748b" text-anchor="middle">volumeHealth</text>
+<rect x="690.0" y="364.0" width="200.0" height="60.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="790.0" y="388.0" font-size="13" fill="#7c3aed" text-anchor="middle" font-weight="700">CSINode.status</text>
+<text x="790.0" y="408.0" font-size="11.5" fill="#64748b" text-anchor="middle">storageHealth</text>
+<path d="M292.0,320.0 L352.0,320.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<path d="M292.0,376.0 L352.0,390.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<path d="M602.0,320.0 L682.0,320.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<path d="M602.0,390.0 L682.0,390.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<line x1="40.0" y1="280.0" x2="900.0" y2="280.0" stroke="#94a3b8" stroke-width="1.0" stroke-dasharray="5 4"/>
+</svg>

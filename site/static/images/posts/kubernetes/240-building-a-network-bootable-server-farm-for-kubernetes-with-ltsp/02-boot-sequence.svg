@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 646" width="920" height="646" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="920" height="646" fill="#ffffff"/>
+<text x="460.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">节点启动时序</text>
+<text x="460.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">前五步在 initramfs 里完成，ltsp-init 接管后交给 systemd</text>
+<text x="178.0" y="130.0" font-size="12" fill="#64748b" text-anchor="end" font-weight="700">DHCP</text>
+<rect x="194.0" y="122.0" width="12.0" height="12.0" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="1.4"/>
+<text x="220.0" y="132.0" font-size="11" fill="#64748b" text-anchor="start">1</text>
+<text x="250.0" y="132.0" font-size="12" fill="#1e293b" text-anchor="start">拿到 IP、next-server、filename</text>
+<text x="178.0" y="184.0" font-size="12" fill="#64748b" text-anchor="end" font-weight="700">引导器</text>
+<rect x="194.0" y="176.0" width="12.0" height="12.0" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="1.4"/>
+<text x="220.0" y="186.0" font-size="11" fill="#64748b" text-anchor="start">2</text>
+<text x="250.0" y="186.0" font-size="12" fill="#1e293b" text-anchor="start">下载 pxelinux / grub，读取 kernel 与 initramfs 配置</text>
+<text x="178.0" y="238.0" font-size="12" fill="#64748b" text-anchor="end" font-weight="700">initramfs</text>
+<rect x="194.0" y="230.0" width="12.0" height="12.0" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="1.4"/>
+<text x="220.0" y="240.0" font-size="11" fill="#64748b" text-anchor="start">3</text>
+<text x="250.0" y="240.0" font-size="12" fill="#1e293b" text-anchor="start">下载 kernel + initramfs，按 cmdline 执行</text>
+<text x="178.0" y="292.0" font-size="12" fill="#64748b" text-anchor="end" font-weight="700">initramfs</text>
+<rect x="194.0" y="284.0" width="12.0" height="12.0" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="1.4"/>
+<text x="220.0" y="294.0" font-size="11" fill="#64748b" text-anchor="start">4</text>
+<text x="250.0" y="294.0" font-size="12" fill="#1e293b" text-anchor="start">连接 NBD 设备，squashfs 作 lowerdir，准备 overlay 根</text>
+<text x="178.0" y="346.0" font-size="12" fill="#64748b" text-anchor="end" font-weight="700">ltsp-init</text>
+<rect x="194.0" y="338.0" width="12.0" height="12.0" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="1.4"/>
+<text x="220.0" y="348.0" font-size="11" fill="#64748b" text-anchor="start">5</text>
+<text x="250.0" y="348.0" font-size="12" fill="#1e293b" text-anchor="start">读 lts.conf：写 fstab、rc.local，执行 PREINIT_* 命令</text>
+<text x="178.0" y="518.0" font-size="12" fill="#64748b" text-anchor="end" font-weight="700">systemd</text>
+<rect x="194.0" y="510.0" width="12.0" height="12.0" rx="6" fill="#ecfdf5" stroke="#059669" stroke-width="1.4"/>
+<text x="220.0" y="520.0" font-size="11" fill="#64748b" text-anchor="start">6</text>
+<text x="250.0" y="520.0" font-size="12" fill="#1e293b" text-anchor="start">挂载 fstab 里的共享，启动 target 与服务</text>
+<text x="178.0" y="572.0" font-size="12" fill="#64748b" text-anchor="end" font-weight="700">rc.local</text>
+<rect x="194.0" y="564.0" width="12.0" height="12.0" rx="6" fill="#ecfdf5" stroke="#059669" stroke-width="1.4"/>
+<text x="220.0" y="574.0" font-size="11" fill="#64748b" text-anchor="start">7</text>
+<text x="250.0" y="574.0" font-size="12" fill="#1e293b" text-anchor="start">加载内核模块、sysctl 调优、kubeadm join 入集群</text>
+<line x1="200.0" y1="104.0" x2="200.0" y2="568.0" stroke="#cbd5e1" stroke-width="1.4"/>
+<line x1="110.0" y1="402.0" x2="870.0" y2="402.0" stroke="#cbd5e1" stroke-width="1.2" stroke-dasharray="5 4"/>
+<text x="118.0" y="388.0" font-size="11.5" fill="#2563eb" text-anchor="start" font-weight="700">initramfs 阶段：镜像决定一切，节点上没有可写状态</text>
+<text x="118.0" y="428.0" font-size="11.5" fill="#059669" text-anchor="start" font-weight="700">正常系统阶段：lts.conf 里的挂载与命令在这里生效</text>
+<text x="460.0" y="624.0" font-size="12" fill="#64748b" text-anchor="middle">第 5 步之后系统已「装好」，因此任何持久化都必须显式落在 FSTAB_* 上</text>
+</svg>

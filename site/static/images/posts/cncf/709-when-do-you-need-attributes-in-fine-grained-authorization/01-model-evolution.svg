@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 946 244" width="946" height="244" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="946" height="244" fill="#ffffff"/>
+<text x="473.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">授权模型的演进：每一步解决上一层的规模问题</text>
+<text x="473.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">属性没有被取代，它退回到自己擅长的那三类场景</text>
+<rect x="40.0" y="100.0" width="170.0" height="74.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="125.0" y="126.0" font-size="13.5" fill="#2563eb" text-anchor="middle" font-weight="700">RBAC</text>
+<text x="125.0" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">角色 → 权限</text>
+<path d="M216.0,137.0 L266.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="241.0" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">角色爆炸</text>
+<rect x="272.0" y="100.0" width="170.0" height="74.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="357.0" y="126.0" font-size="13.5" fill="#0d9488" text-anchor="middle" font-weight="700">ABAC</text>
+<text x="357.0" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">用户属性 vs
+资源属性</text>
+<path d="M448.0,137.0 L498.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="473.0" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">层级传递</text>
+<rect x="504.0" y="100.0" width="170.0" height="74.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="589.0" y="126.0" font-size="13.5" fill="#7c3aed" text-anchor="middle" font-weight="700">ReBAC</text>
+<text x="589.0" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">关系图 +
+传递求值</text>
+<path d="M680.0,137.0 L730.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="705.0" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">条件补位</text>
+<rect x="736.0" y="100.0" width="170.0" height="74.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="821.0" y="126.0" font-size="13.5" fill="#059669" text-anchor="middle" font-weight="700">关系 + 属性</text>
+<text x="821.0" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">一次策略里
+同时求值</text>
+</svg>

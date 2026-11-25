@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 300" width="960" height="300" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="960" height="300" fill="#ffffff"/>
+<text x="480.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">wait for first consumer 模式下的调度协商</text>
+<text x="480.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">调度器只负责挑节点，资源到底能不能用由驱动的应答决定</text>
+<rect x="44.0" y="112.0" width="176.0" height="84.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="132.0" y="136.0" font-size="13" fill="#2563eb" text-anchor="middle" font-weight="700">Pod</text>
+<text x="132.0" y="156.0" font-size="11" fill="#64748b" text-anchor="middle">spec.resourceClaims</text>
+<text x="132.0" y="174.0" font-size="11" fill="#64748b" text-anchor="middle">引用一条 Claim</text>
+<path d="M225.0,154.0 L271.0,154.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="276.0" y="112.0" width="176.0" height="84.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="364.0" y="136.0" font-size="13" fill="#0d9488" text-anchor="middle" font-weight="700">kube-scheduler</text>
+<text x="364.0" y="156.0" font-size="11" fill="#64748b" text-anchor="middle">创建 PodScheduling</text>
+<text x="364.0" y="174.0" font-size="11" fill="#64748b" text-anchor="middle">并带上候选节点</text>
+<path d="M457.0,154.0 L503.0,154.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="508.0" y="112.0" width="176.0" height="84.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="596.0" y="136.0" font-size="13" fill="#7c3aed" text-anchor="middle" font-weight="700">resource driver</text>
+<text x="596.0" y="156.0" font-size="11" fill="#64748b" text-anchor="middle">排除不满足的节点</text>
+<text x="596.0" y="174.0" font-size="11" fill="#64748b" text-anchor="middle">回写可调度集合</text>
+<path d="M689.0,154.0 L735.0,154.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="740.0" y="112.0" width="176.0" height="84.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="828.0" y="136.0" font-size="13" fill="#059669" text-anchor="middle" font-weight="700">resource driver</text>
+<text x="828.0" y="156.0" font-size="11" fill="#64748b" text-anchor="middle">在选定节点上</text>
+<text x="828.0" y="174.0" font-size="11" fill="#64748b" text-anchor="middle">分配并预留资源</text>
+<path d="M828.0,199.0 L828.0,248.0 L132.0,248.0 L132.0,199.0" stroke="#ea580c" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="480.0" y="239.0" font-size="11.5" fill="#ea580c" text-anchor="middle">节点在此期间被别的 Pod 抢占 → 回收已分配资源，换节点重试</text>
+</svg>

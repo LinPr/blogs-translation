@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 380" width="960" height="380" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="960" height="380" fill="#ffffff"/>
+<text x="480.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">WorldMap Panel：以最后一个 geohash 为地图中心</text>
+<text x="480.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">配合自动刷新，把「移动中的目标」留在视野里</text>
+<rect x="30.0" y="100.0" width="210.0" height="96.0" rx="8" fill="#f1f5f9" stroke="#475569" stroke-width="1.2"/>
+<text x="44.0" y="124.0" font-size="13" fill="#475569" text-anchor="start" font-weight="700">Elasticsearch</text>
+<text x="44.0" y="144.0" font-size="11.5" fill="#64748b" text-anchor="start">存着带 geohash 字段的文档，按</text>
+<text x="44.0" y="160.7" font-size="11.5" fill="#64748b" text-anchor="start">时间写入</text>
+<rect x="285.0" y="100.0" width="200.0" height="96.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="299.0" y="124.0" font-size="13" fill="#2563eb" text-anchor="start" font-weight="700">WorldMap Panel</text>
+<text x="299.0" y="144.0" font-size="11.5" fill="#64748b" text-anchor="start">查最近一批文档，解出 geohash</text>
+<rect x="530.0" y="100.0" width="210.0" height="96.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="544.0" y="124.0" font-size="13" fill="#0d9488" text-anchor="start" font-weight="700">地图视图</text>
+<text x="544.0" y="144.0" font-size="11.5" fill="#64748b" text-anchor="start">居中到最后一个 geohash 位置</text>
+<rect x="785.0" y="100.0" width="150.0" height="96.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="799.0" y="124.0" font-size="13" fill="#7c3aed" text-anchor="start" font-weight="700">自动刷新</text>
+<text x="799.0" y="144.0" font-size="11.5" fill="#64748b" text-anchor="start">定时重跑查询</text>
+<path d="M240.0,148.0 L285.0,148.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<path d="M485.0,148.0 L530.0,148.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<path d="M740.0,148.0 L785.0,148.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<path d="M860.0,196.0 L860.0,250.0 L170.0,250.0 L170.0,196.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)" stroke-dasharray="5 4"/>
+<rect x="30.0" y="275.0" width="320.0" height="26.0" rx="13" fill="#eff6ff" stroke="#2563eb" stroke-width="1"/>
+<text x="190.0" y="292.5" font-size="12.5" fill="#2563eb" text-anchor="middle">geohash = 把经纬度编成一个可前缀比较的短字符串</text>
+<text x="30.0" y="325.0" font-size="12" fill="#64748b" text-anchor="start">前缀越长精度越高：给定时长内只写新文档的话，字典序最后一个 geohash 基本就是最新位置。</text>
+<text x="30.0" y="342.4" font-size="12" fill="#64748b" text-anchor="start">所以「以最后一个 geohash 为中心」不是聚合，而是一个假设——目标在动、且最新一条就是它现在的位置。</text>
+</svg>

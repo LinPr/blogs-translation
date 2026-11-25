@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 930 318" width="930" height="318" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="930" height="318" fill="#ffffff"/>
+<text x="465.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">补充组（supplementary groups）的两种计算策略</text>
+<text x="465.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">同一份 Pod manifest，Strict 会砍掉镜像里隐含的组成员关系</text>
+<rect x="40.0" y="110.0" width="390.0" height="158.0" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.2"/>
+<text x="60.0" y="138.0" font-size="14" fill="#ea580c" text-anchor="start" font-weight="700">Merge（默认，保持兼容）</text>
+<text x="60.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· 附加 runAsGroup / supplementalGroups / fsGroup</text>
+<text x="60.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· 再合并镜像 /etc/group 中主用户的组</text>
+<text x="60.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· id 结果多出 50000 这类隐式 gid</text>
+<text x="60.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· 策略引擎在 manifest 里看不到这些 gid</text>
+<rect x="500.0" y="110.0" width="390.0" height="158.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="520.0" y="138.0" font-size="14" fill="#2563eb" text-anchor="start" font-weight="700">Strict（v1.31 alpha）</text>
+<text x="520.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· 只附加 fsGroup / supplementalGroups / runAsGroup</text>
+<text x="520.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· 不合并镜像 /etc/group 的隐式成员关系</text>
+<text x="520.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· id 结果只剩 3000,4000</text>
+<text x="520.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· 需 SupplementalGroupsPolicy 门控 + 新版 CRI</text>
+<text x="465.0" y="193.0" font-size="13" fill="#94a3b8" text-anchor="middle" font-weight="700">vs</text>
+</svg>

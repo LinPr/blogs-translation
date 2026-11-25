@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 268" width="960" height="268" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="960" height="268" fill="#ffffff"/>
+<text x="480.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">服务账号被冒充后的提权链路</text>
+<text x="480.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">盲点在于审计日志只落到服务账号，追不回真实操作者</text>
+<rect x="40.0" y="100.0" width="160.0" height="70.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="120.0" y="126.0" font-size="13.5" fill="#2563eb" text-anchor="middle" font-weight="700">低权限身份</text>
+<text x="120.0" y="192.0" font-size="11.5" fill="#64748b" text-anchor="middle">攻击者的落脚点</text>
+<path d="M206.0,135.0 L274.0,135.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="240.0" y="127.0" font-size="11.5" fill="#64748b" text-anchor="middle">凭据泄露</text>
+<rect x="280.0" y="100.0" width="160.0" height="70.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="360.0" y="126.0" font-size="13.5" fill="#0d9488" text-anchor="middle" font-weight="700">高权限服务账号</text>
+<text x="360.0" y="192.0" font-size="11.5" fill="#64748b" text-anchor="middle">被盯上的目标</text>
+<path d="M446.0,135.0 L514.0,135.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="480.0" y="127.0" font-size="11.5" fill="#64748b" text-anchor="middle">冒充</text>
+<rect x="520.0" y="100.0" width="160.0" height="70.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="600.0" y="126.0" font-size="13.5" fill="#7c3aed" text-anchor="middle" font-weight="700">冒名完成认证</text>
+<text x="600.0" y="192.0" font-size="11.5" fill="#64748b" text-anchor="middle">以服务账号身份通过校验</text>
+<path d="M686.0,135.0 L754.0,135.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="720.0" y="127.0" font-size="11.5" fill="#64748b" text-anchor="middle">提权</text>
+<rect x="760.0" y="100.0" width="160.0" height="70.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="840.0" y="126.0" font-size="13.5" fill="#059669" text-anchor="middle" font-weight="700">权限横向扩大</text>
+<text x="840.0" y="192.0" font-size="11.5" fill="#64748b" text-anchor="middle">获得该账号的全部授权</text>
+</svg>

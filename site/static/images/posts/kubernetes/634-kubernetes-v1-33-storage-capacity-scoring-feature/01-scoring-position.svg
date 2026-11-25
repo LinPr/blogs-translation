@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 430" width="980" height="430" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="980" height="430" fill="#ffffff"/>
+<text x="490.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">VolumeBinding 插件的 Filter 与 Score</text>
+<text x="490.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">StorageCapacityScoring 补上的是「都可行之后偏好谁」这一步</text>
+<rect x="50.0" y="112.0" width="190.0" height="92.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="145.0" y="140.0" font-size="13.5" fill="#2563eb" text-anchor="middle" font-weight="700">待调度 Pod</text>
+<text x="145.0" y="164.0" font-size="11" fill="#64748b" text-anchor="middle">请求 node-local PV</text>
+<text x="145.0" y="181.0" font-size="11" fill="#64748b" text-anchor="middle">100Gi</text>
+<path d="M245.0,158.0 L275.0,158.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="280.0" y="112.0" width="190.0" height="92.0" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.2"/>
+<text x="375.0" y="140.0" font-size="13.5" fill="#ea580c" text-anchor="middle" font-weight="700">Filter</text>
+<text x="375.0" y="164.0" font-size="11" fill="#64748b" text-anchor="middle">Storage Capacity</text>
+<text x="375.0" y="181.0" font-size="11" fill="#64748b" text-anchor="middle">容量不足出局</text>
+<path d="M475.0,158.0 L505.0,158.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="510.0" y="112.0" width="190.0" height="92.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="605.0" y="140.0" font-size="13.5" fill="#059669" text-anchor="middle" font-weight="700">Score</text>
+<text x="605.0" y="164.0" font-size="11" fill="#64748b" text-anchor="middle">按剩余容量打分</text>
+<text x="605.0" y="181.0" font-size="11" fill="#64748b" text-anchor="middle">shape 配置曲线</text>
+<path d="M705.0,158.0 L735.0,158.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="740.0" y="112.0" width="190.0" height="92.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="835.0" y="140.0" font-size="13.5" fill="#0d9488" text-anchor="middle" font-weight="700">Bind</text>
+<text x="835.0" y="164.0" font-size="11" fill="#64748b" text-anchor="middle">选定节点并供应 PV</text>
+<text x="605.0" y="98.0" font-size="11.5" fill="#059669" text-anchor="middle" font-weight="700">▲ v1.33 新增</text>
+<text x="490.0" y="244.0" font-size="12" fill="#1e293b" text-anchor="middle">通过 Filter 的候选节点，在 Score 阶段按剩余容量排序</text>
+<rect x="44.0" y="266.0" width="280.0" height="40.0" rx="6" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="58.0" y="291.0" font-size="12.5" fill="#059669" text-anchor="start" font-weight="700">node-a</text>
+<text x="136.0" y="291.0" font-size="11.5" fill="#64748b" text-anchor="start">剩余 800Gi</text>
+<text x="310.0" y="291.0" font-size="11.5" fill="#059669" text-anchor="end" font-weight="700">score 9.4</text>
+<rect x="350.0" y="266.0" width="280.0" height="40.0" rx="6" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="364.0" y="291.0" font-size="12.5" fill="#0d9488" text-anchor="start" font-weight="700">node-b</text>
+<text x="442.0" y="291.0" font-size="11.5" fill="#64748b" text-anchor="start">剩余 300Gi</text>
+<text x="616.0" y="291.0" font-size="11.5" fill="#0d9488" text-anchor="end" font-weight="700">score 5.1</text>
+<rect x="656.0" y="266.0" width="280.0" height="40.0" rx="6" fill="#fff7ed" stroke="#ea580c" stroke-width="1.2"/>
+<text x="670.0" y="291.0" font-size="12.5" fill="#ea580c" text-anchor="start" font-weight="700">node-c</text>
+<text x="748.0" y="291.0" font-size="11.5" fill="#64748b" text-anchor="start">剩余 120Gi</text>
+<text x="922.0" y="291.0" font-size="11.5" fill="#ea580c" text-anchor="end" font-weight="700">score 1.8</text>
+<text x="390.0" y="328.0" font-size="12" fill="#059669" text-anchor="middle" font-weight="700">→  优先选中 node-a</text>
+<text x="490.0" y="408.0" font-size="11.5" fill="#1e293b" text-anchor="middle">默认 shape 偏好剩余容量最多的节点；翻转两个 score 端点即可偏好最满的节点</text>
+</svg>

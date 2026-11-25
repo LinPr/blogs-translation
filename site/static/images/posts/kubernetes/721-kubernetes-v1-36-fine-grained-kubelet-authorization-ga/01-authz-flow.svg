@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 530" width="980" height="530" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="980" height="530" fill="#ffffff"/>
+<text x="490.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">kubelet 授权的双重检查</text>
+<text x="490.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">先按细粒度子资源做 SubjectAccessReview，失败再回退到 nodes/proxy</text>
+<rect x="44.0" y="100.0" width="360.0" height="68.0" rx="8" fill="#f1f5f9" stroke="#475569" stroke-width="1.2"/>
+<text x="58.0" y="126.0" font-size="13.5" fill="#475569" text-anchor="start" font-weight="700">请求到达 kubelet :10250</text>
+<text x="58.0" y="146.0" font-size="12" fill="#64748b" text-anchor="start">GET /metrics、/stats/summary 等，或 WebSocket </text>
+<text x="58.0" y="162.0" font-size="12" fill="#64748b" text-anchor="start">升级到 /exec</text>
+<rect x="44.0" y="204.0" width="360.0" height="68.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="58.0" y="230.0" font-size="13.5" fill="#2563eb" text-anchor="start" font-weight="700">1. 该路径有专属子资源吗？</text>
+<text x="58.0" y="250.0" font-size="12" fill="#64748b" text-anchor="start">stats、metrics、log、spec、checkpoint、pods 等各</text>
+<text x="58.0" y="266.0" font-size="12" fill="#64748b" text-anchor="start">有子资源</text>
+<rect x="44.0" y="308.0" width="360.0" height="58.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="58.0" y="334.0" font-size="13.5" fill="#2563eb" text-anchor="start" font-weight="700">2. SubjectAccessReview（细粒度）</text>
+<text x="58.0" y="354.0" font-size="12" fill="#64748b" text-anchor="start">按该路径对应的子资源判定，如 nodes/metrics + get</text>
+<rect x="44.0" y="402.0" width="360.0" height="58.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="58.0" y="428.0" font-size="13.5" fill="#7c3aed" text-anchor="start" font-weight="700">3. 回退检查（nodes/proxy）</text>
+<text x="58.0" y="448.0" font-size="12" fill="#64748b" text-anchor="start">为向后兼容保留：旧 RBAC 只有 nodes/proxy 时依然放行</text>
+<path d="M224.0,172.0 L224.0,200.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<path d="M224.0,276.0 L224.0,304.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<path d="M224.0,370.0 L224.0,398.0" stroke="#ea580c" stroke-width="1.6" fill="none" marker-end="url(#a)" stroke-dasharray="5 4"/>
+<text x="232.0" y="388.0" font-size="11.5" fill="#ea580c" text-anchor="start">细粒度检查失败</text>
+<path d="M408.0,134.0 L490.0,134.0" stroke="#059669" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="496.0" y="100.0" width="360.0" height="68.0" rx="8" fill="#f1f5f9" stroke="#475569" stroke-width="1.2"/>
+<text x="510.0" y="126.0" font-size="13" fill="#475569" text-anchor="start" font-weight="700">无专属子资源</text>
+<text x="510.0" y="146.0" font-size="11.5" fill="#64748b" text-anchor="start">按 nodes/proxy 判定，行为与 v1.35 及更早版本一致</text>
+<path d="M408.0,238.0 L490.0,238.0" stroke="#059669" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="496.0" y="204.0" width="360.0" height="68.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="510.0" y="230.0" font-size="13" fill="#059669" text-anchor="start" font-weight="700">授权通过：最小权限</text>
+<text x="510.0" y="250.0" font-size="11.5" fill="#64748b" text-anchor="start">只读指标只需 nodes/metrics，拿不到 /exec 的执行能力</text>
+<path d="M408.0,337.0 L490.0,337.0" stroke="#ea580c" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="496.0" y="303.0" width="360.0" height="68.0" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.2"/>
+<text x="510.0" y="329.0" font-size="13" fill="#ea580c" text-anchor="start" font-weight="700">通过：旧配置继续可用</text>
+<text x="510.0" y="349.0" font-size="11.5" fill="#64748b" text-anchor="start">两步都失败则返回 403</text>
+<text x="44.0" y="498.0" font-size="11.5" fill="#64748b" text-anchor="start">注：/pods、/runningPods/、/healthz、/configz 自 v1.33 起同时接受新旧子资源，两条路径都可能命中。</text>
+</svg>

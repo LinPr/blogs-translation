@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 554" width="960" height="554" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="960" height="554" fill="#ffffff"/>
+<text x="480.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">两个数据中心的复制方式</text>
+<text x="480.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">每一种信号各选一种复制策略，没有统一的「双活」开关</text>
+<text x="154.0" y="92.0" font-size="12.5" fill="#2563eb" text-anchor="middle" font-weight="700">DC1</text>
+<text x="806.0" y="92.0" font-size="12.5" fill="#2563eb" text-anchor="middle" font-weight="700">DC2</text>
+<text x="480.0" y="92.0" font-size="12.5" fill="#ea580c" text-anchor="middle" font-weight="700">复制机制</text>
+<rect x="36.0" y="108.0" width="236.0" height="66.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="52.0" y="134.0" font-size="13" fill="#2563eb" text-anchor="start" font-weight="700">Grafana  (DC1)</text>
+<text x="52.0" y="153.0" font-size="11" fill="#64748b" text-anchor="start">两侧都写本地 MySQL，再互相同步</text>
+<rect x="318.0" y="108.0" width="324.0" height="66.0" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.2"/>
+<text x="480.0" y="138.0" font-size="12" fill="#ea580c" text-anchor="middle" font-weight="700">MySQL 主主复制</text>
+<path d="M276.0,141.0 L312.0,141.0" stroke="#" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<path d="M648.0,141.0 L684.0,141.0" stroke="#" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="688.0" y="108.0" width="236.0" height="66.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="704.0" y="134.0" font-size="13" fill="#2563eb" text-anchor="start" font-weight="700">Grafana  (DC2)</text>
+<text x="704.0" y="153.0" font-size="11" fill="#64748b" text-anchor="start">与左侧对称部署</text>
+<rect x="36.0" y="190.0" width="236.0" height="66.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="52.0" y="216.0" font-size="13" fill="#2563eb" text-anchor="start" font-weight="700">Prometheus  (DC1)</text>
+<text x="52.0" y="235.0" font-size="11" fill="#64748b" text-anchor="start">consul_sd 只发现本 DC 带 metrics</text>
+<text x="52.0" y="249.0" font-size="11" fill="#64748b" text-anchor="start"> tag 的服务</text>
+<rect x="318.0" y="190.0" width="324.0" height="66.0" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.2"/>
+<text x="480.0" y="220.0" font-size="12" fill="#ea580c" text-anchor="middle" font-weight="700">各抓本地，不复制</text>
+<path d="M276.0,223.0 L312.0,223.0" stroke="#" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<path d="M648.0,223.0 L684.0,223.0" stroke="#" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="688.0" y="190.0" width="236.0" height="66.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="704.0" y="216.0" font-size="13" fill="#2563eb" text-anchor="start" font-weight="700">Prometheus  (DC2)</text>
+<text x="704.0" y="235.0" font-size="11" fill="#64748b" text-anchor="start">与左侧对称部署</text>
+<rect x="36.0" y="272.0" width="236.0" height="66.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="52.0" y="298.0" font-size="13" fill="#2563eb" text-anchor="start" font-weight="700">Loki  (DC1)</text>
+<text x="52.0" y="317.0" font-size="11" fill="#64748b" text-anchor="start">同一份日志同时推两个 push 端点</text>
+<rect x="318.0" y="272.0" width="324.0" height="66.0" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.2"/>
+<text x="480.0" y="302.0" font-size="12" fill="#ea580c" text-anchor="middle" font-weight="700">Promtail 双写</text>
+<path d="M276.0,305.0 L312.0,305.0" stroke="#" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<path d="M648.0,305.0 L684.0,305.0" stroke="#" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="688.0" y="272.0" width="236.0" height="66.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="704.0" y="298.0" font-size="13" fill="#2563eb" text-anchor="start" font-weight="700">Loki  (DC2)</text>
+<text x="704.0" y="317.0" font-size="11" fill="#64748b" text-anchor="start">与左侧对称部署</text>
+<rect x="36.0" y="354.0" width="236.0" height="66.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="52.0" y="380.0" font-size="13" fill="#2563eb" text-anchor="start" font-weight="700">Tempo  (DC1)</text>
+<text x="52.0" y="399.0" font-size="11" fill="#64748b" text-anchor="start">Grafana Agent 作 proxy，接收后写</text>
+<text x="52.0" y="413.0" font-size="11" fill="#64748b" text-anchor="start">两处</text>
+<rect x="318.0" y="354.0" width="324.0" height="66.0" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.2"/>
+<text x="480.0" y="384.0" font-size="12" fill="#ea580c" text-anchor="middle" font-weight="700">Agent remote_write 双写</text>
+<path d="M276.0,387.0 L312.0,387.0" stroke="#" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<path d="M648.0,387.0 L684.0,387.0" stroke="#" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="688.0" y="354.0" width="236.0" height="66.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="704.0" y="380.0" font-size="13" fill="#2563eb" text-anchor="start" font-weight="700">Tempo  (DC2)</text>
+<text x="704.0" y="399.0" font-size="11" fill="#64748b" text-anchor="start">与左侧对称部署</text>
+<rect x="36.0" y="436.0" width="236.0" height="66.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="52.0" y="462.0" font-size="13" fill="#2563eb" text-anchor="start" font-weight="700">Alertmanager  (DC1)</text>
+<text x="52.0" y="481.0" font-size="11" fill="#64748b" text-anchor="start">互相通告告警并去重，不会重复通知</text>
+<rect x="318.0" y="436.0" width="324.0" height="66.0" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.2"/>
+<text x="480.0" y="466.0" font-size="12" fill="#ea580c" text-anchor="middle" font-weight="700">cluster peer 去重</text>
+<path d="M276.0,469.0 L312.0,469.0" stroke="#" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<path d="M648.0,469.0 L684.0,469.0" stroke="#" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="688.0" y="436.0" width="236.0" height="66.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="704.0" y="462.0" font-size="13" fill="#2563eb" text-anchor="start" font-weight="700">Alertmanager  (DC2)</text>
+<text x="704.0" y="481.0" font-size="11" fill="#64748b" text-anchor="start">与左侧对称部署</text>
+</svg>

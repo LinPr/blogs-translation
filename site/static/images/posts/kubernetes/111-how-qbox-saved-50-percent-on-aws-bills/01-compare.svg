@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 870 318" width="870" height="318" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="870" height="318" fill="#ffffff"/>
+<text x="435.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">从 1:1 到 1:11：节点打包如何把账单砍半</text>
+<text x="435.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">Qbox 用 Kubernetes 的 requests/limits 把「一节点一 VM」换成多租户共享大机型</text>
+<rect x="40.0" y="110.0" width="360.0" height="158.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="60.0" y="138.0" font-size="14" fill="#2563eb" text-anchor="start" font-weight="700">虚拟机独占模式（1:1）</text>
+<text x="60.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· 一个 Elasticsearch 节点独占一台 VM</text>
+<text x="60.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· 需要 2 核却只能买到 4 核机型</text>
+<text x="60.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· 数千台服务器整体 CPU 利用率低于 5%</text>
+<text x="60.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· 隔离靠 VM 边界，代价是长期闲置</text>
+<rect x="470.0" y="110.0" width="360.0" height="158.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="490.0" y="138.0" font-size="14" fill="#2563eb" text-anchor="start" font-weight="700">Kubernetes 打包模式（1:11）</text>
+<text x="490.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· 多个容器共享同一台更大的宿主 VM</text>
+<text x="490.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· requests/limits 把 CPU 与内存切细</text>
+<text x="490.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· 大机型上塞下大量小实例而不掉性能</text>
+<text x="490.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· 保留隔离，同时把闲置资源收回</text>
+<text x="435.0" y="193.0" font-size="13" fill="#94a3b8" text-anchor="middle" font-weight="700">vs</text>
+</svg>

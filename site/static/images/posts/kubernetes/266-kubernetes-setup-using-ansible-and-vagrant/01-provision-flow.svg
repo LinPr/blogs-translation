@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 914 244" width="914" height="244" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="914" height="244" fill="#ffffff"/>
+<text x="457.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">单机搭出多节点集群的顺序</text>
+<text x="457.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">Vagrant 提供虚拟机，Ansible 负责机器里的一切</text>
+<rect x="40.0" y="100.0" width="168.0" height="74.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="124.0" y="126.0" font-size="13.5" fill="#2563eb" text-anchor="middle" font-weight="700">vagrant up</text>
+<text x="124.0" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">按 Vagrantfile 起 VM</text>
+<path d="M214.0,137.0 L256.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="262.0" y="100.0" width="168.0" height="74.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="346.0" y="126.0" font-size="13.5" fill="#0d9488" text-anchor="middle" font-weight="700">Ansible 预置</text>
+<text x="346.0" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">装 docker / kubelet</text>
+<path d="M436.0,137.0 L478.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="484.0" y="100.0" width="168.0" height="74.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="568.0" y="126.0" font-size="13.5" fill="#7c3aed" text-anchor="middle" font-weight="700">kubeadm init</text>
+<text x="568.0" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">初始化控制面 + Calico</text>
+<path d="M658.0,137.0 L700.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="706.0" y="100.0" width="168.0" height="74.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="790.0" y="126.0" font-size="13.5" fill="#059669" text-anchor="middle" font-weight="700">join worker</text>
+<text x="790.0" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">用 join 命令接入节点</text>
+</svg>

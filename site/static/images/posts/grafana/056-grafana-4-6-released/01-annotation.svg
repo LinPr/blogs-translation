@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 400" width="880" height="400" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="880" height="400" fill="#ffffff"/>
+<text x="440.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">Annotation：事件点与时间区间</text>
+<text x="440.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">4.6 起可以直接在 Graph 面板上 CTRL/CMD + click 打点，或拖拽出区间</text>
+<rect x="70.0" y="108.0" width="740.0" height="150.0" rx="6" fill="#ffffff" stroke="#475569" stroke-width="1.2"/>
+<line x1="70.0" y1="133.0" x2="810.0" y2="133.0" stroke="#e2e8f0" stroke-width="1"/>
+<line x1="70.0" y1="158.0" x2="810.0" y2="158.0" stroke="#e2e8f0" stroke-width="1"/>
+<line x1="70.0" y1="183.0" x2="810.0" y2="183.0" stroke="#e2e8f0" stroke-width="1"/>
+<line x1="70.0" y1="208.0" x2="810.0" y2="208.0" stroke="#e2e8f0" stroke-width="1"/>
+<line x1="70.0" y1="233.0" x2="810.0" y2="233.0" stroke="#e2e8f0" stroke-width="1"/>
+<path d="M70.0,182.5 L88.5,178.6 L107.0,175.7 L125.5,173.7 L144.0,172.5 L162.5,172.0 L181.0,172.0 L199.5,172.1 L218.0,172.3 L236.5,172.5 L255.0,172.5 L273.5,172.3 L292.0,172.1 L310.5,171.9 L329.0,172.1 L347.5,172.7 L366.0,174.0 L384.5,176.1 L403.0,179.1 L421.5,183.2 L440.0,188.0 L458.5,193.6 L477.0,199.6 L495.5,205.6 L514.0,211.3 L532.5,216.4 L551.0,220.5 L569.5,223.2 L588.0,224.4 L606.5,224.1 L625.0,222.1 L643.5,218.8 L662.0,214.2 L680.5,208.8 L699.0,202.9 L717.5,196.8 L736.0,191.0 L754.5,185.7 L773.0,181.2 L791.5,177.6 L810.0,175.0" fill="none" stroke="#2563eb" stroke-width="2"/>
+<rect x="277.2" y="108" width="111.0" height="150" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2" stroke-dasharray="5 4"/>
+<text x="332.7" y="98.0" font-size="12" fill="#7c3aed" text-anchor="middle" font-weight="700">region（拖拽）</text>
+<line x1="558.4" y1="108.0" x2="558.4" y2="258.0" stroke="#ea580c" stroke-width="1.6" stroke-dasharray="5 4"/>
+<circle cx="558.4" cy="150.0" r="4" fill="#ea580c"/>
+<text x="566.4" y="98.0" font-size="12" fill="#ea580c" text-anchor="start" font-weight="700">event（CTRL/CMD + click）</text>
+<line x1="70.0" y1="276.0" x2="810.0" y2="276.0" stroke="#94a3b8" stroke-width="1.2"/>
+<text x="70.0" y="294.0" font-size="11.5" fill="#64748b" text-anchor="start">时间轴 →</text>
+<rect x="70.0" y="320.0" width="94.0" height="30.0" rx="15" fill="#eff6ff" stroke="#2563eb" stroke-width="1"/>
+<text x="117.0" y="339.5" font-size="12.5" fill="#2563eb" text-anchor="middle">Graph 面板</text>
+<rect x="198.0" y="320.0" width="161.5" height="30.0" rx="15" fill="#eff6ff" stroke="#2563eb" stroke-width="1"/>
+<text x="278.8" y="339.5" font-size="12.5" fill="#2563eb" text-anchor="middle">Add Annotation 视图</text>
+<path d="M164.0,335.0 L194.0,335.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="393.5" y="320.0" width="136.5" height="30.0" rx="15" fill="#f1f5f9" stroke="#475569" stroke-width="1"/>
+<text x="461.8" y="339.5" font-size="12.5" fill="#475569" text-anchor="middle">annotations API</text>
+<path d="M359.5,335.0 L389.5,335.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="564.0" y="320.0" width="124.0" height="30.0" rx="15" fill="#ecfdf5" stroke="#059669" stroke-width="1"/>
+<text x="626.0" y="339.5" font-size="12.5" fill="#059669" text-anchor="middle">dashboard 渲染</text>
+<path d="M530.0,335.0 L560.0,335.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="70.0" y="382.0" font-size="12" fill="#64748b" text-anchor="start">标注只是带时间戳的记录：event 是一个时刻，region 是一段 [from, to] 区间，两者最终都渲染成图上的竖线或色块。</text>
+</svg>

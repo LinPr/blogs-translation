@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 400" width="880" height="400" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="880" height="400" fill="#ffffff"/>
+<text x="440.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">Shuffle Sharding：每条 flow 只能看见一部分队列</text>
+<text x="440.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">hand size=2、队列数=4 的示意；蓝色胶囊表示这条 flow 的请求可以进入该队列</text>
+<text x="420.0" y="96.0" font-size="12.5" fill="#64748b" text-anchor="middle" font-weight="700">Q1</text>
+<text x="530.0" y="96.0" font-size="12.5" fill="#64748b" text-anchor="middle" font-weight="700">Q2</text>
+<text x="640.0" y="96.0" font-size="12.5" fill="#64748b" text-anchor="middle" font-weight="700">Q3</text>
+<text x="750.0" y="96.0" font-size="12.5" fill="#64748b" text-anchor="middle" font-weight="700">Q4</text>
+<line x1="340.0" y1="106.0" x2="800.0" y2="106.0" stroke="#94a3b8" stroke-width="1.2"/>
+<text x="60.0" y="126.0" font-size="12.5" fill="#2563eb" text-anchor="start">flow A（elephant，重请求）</text>
+<line x1="340.0" y1="142.0" x2="800.0" y2="142.0" stroke="#94a3b8" stroke-width="0.8"/>
+<rect x="394.0" y="108.0" width="52.0" height="30.0" rx="15" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="420.0" y="129.0" font-size="11.5" fill="#2563eb" text-anchor="middle">进入</text>
+<rect x="504.0" y="108.0" width="52.0" height="30.0" rx="15" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="530.0" y="129.0" font-size="11.5" fill="#2563eb" text-anchor="middle">进入</text>
+<text x="640.0" y="132.0" font-size="13" fill="#475569" text-anchor="middle">—</text>
+<text x="750.0" y="132.0" font-size="13" fill="#475569" text-anchor="middle">—</text>
+<text x="60.0" y="206.0" font-size="12.5" fill="#2563eb" text-anchor="start">flow B（mice，轻请求）</text>
+<line x1="340.0" y1="222.0" x2="800.0" y2="222.0" stroke="#94a3b8" stroke-width="0.8"/>
+<text x="420.0" y="212.0" font-size="13" fill="#475569" text-anchor="middle">—</text>
+<rect x="504.0" y="188.0" width="52.0" height="30.0" rx="15" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="530.0" y="209.0" font-size="11.5" fill="#2563eb" text-anchor="middle">进入</text>
+<rect x="614.0" y="188.0" width="52.0" height="30.0" rx="15" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="640.0" y="209.0" font-size="11.5" fill="#2563eb" text-anchor="middle">进入</text>
+<text x="750.0" y="212.0" font-size="13" fill="#475569" text-anchor="middle">—</text>
+<text x="60.0" y="286.0" font-size="12.5" fill="#2563eb" text-anchor="start">flow C（mice，轻请求）</text>
+<line x1="340.0" y1="302.0" x2="800.0" y2="302.0" stroke="#94a3b8" stroke-width="0.8"/>
+<text x="420.0" y="292.0" font-size="13" fill="#475569" text-anchor="middle">—</text>
+<text x="530.0" y="292.0" font-size="13" fill="#475569" text-anchor="middle">—</text>
+<rect x="614.0" y="268.0" width="52.0" height="30.0" rx="15" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="640.0" y="289.0" font-size="11.5" fill="#2563eb" text-anchor="middle">进入</text>
+<rect x="724.0" y="268.0" width="52.0" height="30.0" rx="15" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="750.0" y="289.0" font-size="11.5" fill="#2563eb" text-anchor="middle">进入</text>
+<text x="440.0" y="344.0" font-size="12" fill="#64748b" text-anchor="middle">两条 flow 的队列子集只部分重叠 ⇒ elephant 打满自己的队列，也挤不掉别人的全部容量</text>
+<text x="440.0" y="368.0" font-size="12" fill="#64748b" text-anchor="middle">同一优先级内，各队列以同等公平份额竞争；每个请求进入自己子集里最短的那个队列</text>
+</svg>

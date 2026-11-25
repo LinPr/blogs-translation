@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 550" width="760" height="550" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="760" height="550" fill="#ffffff"/>
+<text x="380.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">五个 edge 版本的演进</text>
+<text x="380.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">Gateway API 能力逐步叠加，两个关键修复落在 23.7.3 与 23.8.1</text>
+<line x1="156.0" y1="100.0" x2="156.0" y2="520.0" stroke="#94a3b8" stroke-width="1.6"/>
+<text x="138.0" y="120.0" font-size="12" fill="#64748b" text-anchor="end" font-weight="700">6/30</text>
+<rect x="151.0" y="113.0" width="10.0" height="10.0" rx="5" fill="#eff6ff" stroke="#2563eb" stroke-width="1.4"/>
+<text x="176.0" y="120.0" font-size="13" fill="#2563eb" text-anchor="start" font-weight="700">edge-23.6.3</text>
+<text x="176.0" y="140.0" font-size="11.5" fill="#64748b" text-anchor="start">社区贡献：viz tap 支持 JSONpath 输出；修 admin-port 注解导致的代理启动失败</text>
+<text x="138.0" y="204.0" font-size="12" fill="#64748b" text-anchor="end" font-weight="700">7/7</text>
+<rect x="151.0" y="197.0" width="10.0" height="10.0" rx="5" fill="#eff6ff" stroke="#2563eb" stroke-width="1.4"/>
+<text x="176.0" y="204.0" font-size="13" fill="#2563eb" text-anchor="start" font-weight="700">edge-23.7.1</text>
+<text x="176.0" y="224.0" font-size="11.5" fill="#64748b" text-anchor="start">引入 gateway.networking.k8s.io APIGroup，向 Mesh profile 一致性迈进</text>
+<text x="138.0" y="288.0" font-size="12" fill="#64748b" text-anchor="end" font-weight="700">7/13</text>
+<rect x="151.0" y="281.0" width="10.0" height="10.0" rx="5" fill="#eff6ff" stroke="#2563eb" stroke-width="1.4"/>
+<text x="176.0" y="288.0" font-size="13" fill="#2563eb" text-anchor="start" font-weight="700">edge-23.7.2</text>
+<text x="176.0" y="308.0" font-size="11.5" fill="#64748b" text-anchor="start">HTTPRoute 过滤器起步：RequestHeaderModifier、RequestRedirect</text>
+<text x="138.0" y="372.0" font-size="12" fill="#64748b" text-anchor="end" font-weight="700">7/28</text>
+<rect x="151.0" y="365.0" width="10.0" height="10.0" rx="5" fill="#eff6ff" stroke="#2563eb" stroke-width="1.4"/>
+<text x="176.0" y="372.0" font-size="13" fill="#2563eb" text-anchor="start" font-weight="700">edge-23.7.3</text>
+<text x="176.0" y="392.0" font-size="11.5" fill="#64748b" text-anchor="start">最大版本：消费者路由、parentRefs 端口可选、ResponseHeaderModifier；修 panic 竞态</text>
+<text x="138.0" y="456.0" font-size="12" fill="#64748b" text-anchor="end" font-weight="700">8/3</text>
+<rect x="151.0" y="449.0" width="10.0" height="10.0" rx="5" fill="#eff6ff" stroke="#2563eb" stroke-width="1.4"/>
+<text x="176.0" y="456.0" font-size="13" fill="#2563eb" text-anchor="start" font-weight="700">edge-23.8.1</text>
+<text x="176.0" y="476.0" font-size="11.5" fill="#64748b" text-anchor="start">HTTP 请求队列默认容量恢复 10,000；linkerd-cni 不再依赖 host networking</text>
+</svg>

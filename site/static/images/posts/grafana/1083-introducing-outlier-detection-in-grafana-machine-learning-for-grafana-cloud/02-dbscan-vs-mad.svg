@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 930 366" width="930" height="366" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="930" height="366" fill="#ffffff"/>
+<text x="465.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">DBSCAN vs MAD：两种 outlier 判定视角</text>
+<text x="465.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">同一份数据，横向比较找「离群的序列」，纵向比较找「离群的时刻」</text>
+<rect x="40.0" y="110.0" width="390.0" height="206.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="60.0" y="138.0" font-size="14" fill="#2563eb" text-anchor="start" font-weight="700">DBSCAN：按同一时刻横向比</text>
+<text x="60.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· 逐时间戳比较各序列的位置</text>
+<text x="60.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· 先找主簇（primary clusters）</text>
+<text x="60.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· 再找落在簇外的序列</text>
+<text x="60.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· 正常带随数据趋势移动</text>
+<text x="60.0" y="260.0" font-size="12" fill="#64748b" text-anchor="start">· 适合：序列走势贴合、有趋势</text>
+<text x="60.0" y="284.0" font-size="12" fill="#64748b" text-anchor="start">· 弱项：整体一起漂移时看不出异常</text>
+<rect x="500.0" y="110.0" width="390.0" height="206.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="520.0" y="138.0" font-size="14" fill="#7c3aed" text-anchor="start" font-weight="700">MAD：按自身历史纵向比</text>
+<text x="520.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· 比较当前行为与历史行为</text>
+<text x="520.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· 以稳定带为基准</text>
+<text x="520.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· 找显著偏离中位数的点</text>
+<text x="520.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· 正常带固定，不跟随趋势</text>
+<text x="520.0" y="260.0" font-size="12" fill="#64748b" text-anchor="start">· 适合：序列落在稳定带内</text>
+<text x="520.0" y="284.0" font-size="12" fill="#64748b" text-anchor="start">· 弱项：趋势宽带的异常会被漏掉</text>
+<text x="465.0" y="217.0" font-size="13" fill="#94a3b8" text-anchor="middle" font-weight="700">vs</text>
+</svg>

@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 272" width="1000" height="272" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="1000" height="272" fill="#ffffff"/>
+<text x="500.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">rktnetes 的写路径：准备与运行分成两步</text>
+<text x="500.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">kubelet 先把容器与环境交给 rkt，再由 systemd 接管 Pod 生命周期</text>
+<rect x="-8.0" y="100.0" width="170.0" height="74.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="77.0" y="126.0" font-size="13.5" fill="#2563eb" text-anchor="middle" font-weight="700">kubelet</text>
+<text x="77.0" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">每节点一个</text>
+<path d="M168.0,137.0 L268.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="218.0" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">镜像+环境</text>
+<rect x="274.0" y="100.0" width="170.0" height="74.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="359.0" y="126.0" font-size="13.5" fill="#0d9488" text-anchor="middle" font-weight="700">rkt prepare</text>
+<text x="359.0" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">只做「一件事」</text>
+<path d="M450.0,137.0 L550.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="500.0" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">dbus 启停</text>
+<rect x="556.0" y="100.0" width="170.0" height="74.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="641.0" y="126.0" font-size="13.5" fill="#7c3aed" text-anchor="middle" font-weight="700">systemd</text>
+<text x="641.0" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">PID 1 / cgroup</text>
+<path d="M732.0,137.0 L832.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="782.0" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">journal 日志</text>
+<rect x="838.0" y="100.0" width="170.0" height="74.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="923.0" y="126.0" font-size="13.5" fill="#059669" text-anchor="middle" font-weight="700">Pod 进程</text>
+<text x="923.0" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">容器隔离在 stage1</text>
+</svg>

@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 882 272" width="882" height="272" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="882" height="272" fill="#ffffff"/>
+<text x="441.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">子查询的求值顺序</text>
+<text x="441.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">先算函数，再把函数结果当成时间序列去取 range vector</text>
+<rect x="40.0" y="100.0" width="170.0" height="74.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="125.0" y="126.0" font-size="13.5" fill="#2563eb" text-anchor="middle" font-weight="700">内层 rate</text>
+<text x="125.0" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">先算每秒速率</text>
+<text x="125.0" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">PromQL 内层表达式</text>
+<path d="M216.0,137.0 L350.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="283.0" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">每个 step 一个样本</text>
+<rect x="356.0" y="100.0" width="170.0" height="74.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="441.0" y="126.0" font-size="13.5" fill="#0d9488" text-anchor="middle" font-weight="700">子查询 [7d:]</text>
+<text x="441.0" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">把结果当成新序列</text>
+<text x="441.0" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">Prometheus 2.7 新增</text>
+<path d="M532.0,137.0 L666.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="599.0" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">转成 range vector</text>
+<rect x="672.0" y="100.0" width="170.0" height="74.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="757.0" y="126.0" font-size="13.5" fill="#7c3aed" text-anchor="middle" font-weight="700">外层聚合</text>
+<text x="757.0" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">再取 30 天 P95</text>
+<text x="757.0" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">沿用 _over_time 函数</text>
+</svg>

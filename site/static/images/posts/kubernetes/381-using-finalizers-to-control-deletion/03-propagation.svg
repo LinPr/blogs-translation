@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 470" width="940" height="470" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="940" height="470" fill="#ffffff"/>
+<text x="470.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">三种传播策略的删除顺序</text>
+<text x="470.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">同一棵 parent → child 的树，删除时机完全不同</text>
+<rect x="15.0" y="120.0" width="270.0" height="60.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="150.0" y="146.0" font-size="14" fill="#2563eb" text-anchor="middle" font-weight="700">Foreground</text>
+<text x="150.0" y="166.0" font-size="11.5" fill="#64748b" text-anchor="middle">后序：子先走完，父才走</text>
+<line x1="150.0" y1="186.0" x2="150.0" y2="362.0" stroke="#94a3b8" stroke-width="1.4"/>
+<rect x="145.0" y="202.0" width="10.0" height="10.0" rx="5" fill="#eff6ff" stroke="#2563eb" stroke-width="1.4"/>
+<text x="164.0" y="210.0" font-size="11" fill="#64748b" text-anchor="start">收到 delete</text>
+<text x="134.0" y="210.0" font-size="10.5" fill="#94a3b8" text-anchor="end">t0</text>
+<rect x="145.0" y="250.0" width="10.0" height="10.0" rx="5" fill="#eff6ff" stroke="#2563eb" stroke-width="1.4"/>
+<text x="164.0" y="258.0" font-size="11" fill="#64748b" text-anchor="start">父对象加 foregroundDeletion finalizer，仍可见</text>
+<text x="134.0" y="258.0" font-size="10.5" fill="#94a3b8" text-anchor="end">t1</text>
+<rect x="145.0" y="298.0" width="10.0" height="10.0" rx="5" fill="#eff6ff" stroke="#2563eb" stroke-width="1.4"/>
+<text x="164.0" y="306.0" font-size="11" fill="#64748b" text-anchor="start">子对象先被删除</text>
+<text x="134.0" y="306.0" font-size="10.5" fill="#94a3b8" text-anchor="end">t2</text>
+<rect x="145.0" y="346.0" width="10.0" height="10.0" rx="5" fill="#eff6ff" stroke="#2563eb" stroke-width="1.4"/>
+<text x="164.0" y="354.0" font-size="11" fill="#64748b" text-anchor="start">finalizer 摘除，父对象消失</text>
+<text x="134.0" y="354.0" font-size="10.5" fill="#94a3b8" text-anchor="end">t3</text>
+<rect x="335.0" y="120.0" width="270.0" height="60.0" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.2"/>
+<text x="470.0" y="146.0" font-size="14" fill="#ea580c" text-anchor="middle" font-weight="700">Background</text>
+<text x="470.0" y="166.0" font-size="11.5" fill="#64748b" text-anchor="middle">前序：父先走，子随后</text>
+<line x1="470.0" y1="186.0" x2="470.0" y2="362.0" stroke="#94a3b8" stroke-width="1.4"/>
+<rect x="465.0" y="202.0" width="10.0" height="10.0" rx="5" fill="#fff7ed" stroke="#ea580c" stroke-width="1.4"/>
+<text x="484.0" y="210.0" font-size="11" fill="#64748b" text-anchor="start">收到 delete</text>
+<text x="454.0" y="210.0" font-size="10.5" fill="#94a3b8" text-anchor="end">t0</text>
+<rect x="465.0" y="250.0" width="10.0" height="10.0" rx="5" fill="#fff7ed" stroke="#ea580c" stroke-width="1.4"/>
+<text x="484.0" y="258.0" font-size="11" fill="#64748b" text-anchor="start">父对象立即消失</text>
+<text x="454.0" y="258.0" font-size="10.5" fill="#94a3b8" text-anchor="end">t1</text>
+<rect x="465.0" y="298.0" width="10.0" height="10.0" rx="5" fill="#fff7ed" stroke="#ea580c" stroke-width="1.4"/>
+<text x="484.0" y="306.0" font-size="11" fill="#64748b" text-anchor="start">子对象异步回收</text>
+<text x="454.0" y="306.0" font-size="10.5" fill="#94a3b8" text-anchor="end">t2</text>
+<rect x="465.0" y="346.0" width="10.0" height="10.0" rx="5" fill="#fff7ed" stroke="#ea580c" stroke-width="1.4"/>
+<text x="484.0" y="354.0" font-size="11" fill="#64748b" text-anchor="start">过程中树可能暂时残缺</text>
+<text x="454.0" y="354.0" font-size="10.5" fill="#94a3b8" text-anchor="end">t3</text>
+<rect x="655.0" y="120.0" width="270.0" height="60.0" rx="8" fill="#f1f5f9" stroke="#475569" stroke-width="1.2"/>
+<text x="790.0" y="146.0" font-size="14" fill="#475569" text-anchor="middle" font-weight="700">Orphan</text>
+<text x="790.0" y="166.0" font-size="11.5" fill="#64748b" text-anchor="middle">忽略 owner reference</text>
+<line x1="790.0" y1="186.0" x2="790.0" y2="362.0" stroke="#94a3b8" stroke-width="1.4"/>
+<rect x="785.0" y="202.0" width="10.0" height="10.0" rx="5" fill="#f1f5f9" stroke="#475569" stroke-width="1.4"/>
+<text x="804.0" y="210.0" font-size="11" fill="#64748b" text-anchor="start">收到 delete</text>
+<text x="774.0" y="210.0" font-size="10.5" fill="#94a3b8" text-anchor="end">t0</text>
+<rect x="785.0" y="250.0" width="10.0" height="10.0" rx="5" fill="#f1f5f9" stroke="#475569" stroke-width="1.4"/>
+<text x="804.0" y="258.0" font-size="11" fill="#64748b" text-anchor="start">父对象被删除</text>
+<text x="774.0" y="258.0" font-size="10.5" fill="#94a3b8" text-anchor="end">t1</text>
+<rect x="785.0" y="298.0" width="10.0" height="10.0" rx="5" fill="#f1f5f9" stroke="#475569" stroke-width="1.4"/>
+<text x="804.0" y="306.0" font-size="11" fill="#64748b" text-anchor="start">子对象保留，引用被切断</text>
+<text x="774.0" y="306.0" font-size="10.5" fill="#94a3b8" text-anchor="end">t2</text>
+<rect x="785.0" y="346.0" width="10.0" height="10.0" rx="5" fill="#f1f5f9" stroke="#475569" stroke-width="1.4"/>
+<text x="804.0" y="354.0" font-size="11" fill="#64748b" text-anchor="start">子树成为孤儿，需自行清理</text>
+<text x="774.0" y="354.0" font-size="10.5" fill="#94a3b8" text-anchor="end">t3</text>
+</svg>

@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 416" width="800" height="416" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="800" height="416" fill="#ffffff"/>
+<text x="400.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">Kubernetes 的三层加固顺序</text>
+<text x="400.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">从攻击者视角自内向外：先守 API server 与 etcd，再守容器边界与 Pod 间流量</text>
+<rect x="40.0" y="100.0" width="720.0" height="80.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="60.0" y="126.0" font-size="13.5" fill="#2563eb" text-anchor="start" font-weight="700">① 控制平面 control plane</text>
+<text x="60.0" y="148.0" font-size="12" fill="#64748b" text-anchor="start">TLS 全覆盖 · RBAC 最小权限 / 关闭 ABAC · API server 接第三方认证 · etcd 独立节点 + peer/client TLS +</text>
+<text x="60.0" y="165.0" font-size="12" fill="#64748b" text-anchor="start"> 防火墙 · 轮换加密密钥</text>
+<path d="M400.0,182.0 L400.0,196.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="40.0" y="198.0" width="720.0" height="80.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="60.0" y="224.0" font-size="13.5" fill="#0d9488" text-anchor="start" font-weight="700">② 工作负载 workloads</text>
+<text x="60.0" y="246.0" font-size="12" fill="#64748b" text-anchor="start">Linux 安全扩展（capabilities / SELinux / AppArmor / seccomp-bpf）+ PodSecurityPolicy · YAML 静态</text>
+<text x="60.0" y="263.0" font-size="12" fill="#64748b" text-anchor="start">分析 · 非 root 运行容器 · NetworkPolicy 默认拒绝 · 镜像扫描 + IDS</text>
+<path d="M400.0,280.0 L400.0,294.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="40.0" y="296.0" width="720.0" height="80.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="60.0" y="322.0" font-size="13.5" fill="#7c3aed" text-anchor="start" font-weight="700">③ 未来 the future</text>
+<text x="60.0" y="344.0" font-size="12" fill="#64748b" text-anchor="start">Service Mesh（Envoy / Linkerd sidecar）· Istio + SPIFFE 提供逐 Pod 密码学身份 · mTLS 让每次交互都验</text>
+<text x="60.0" y="361.0" font-size="12" fill="#64748b" text-anchor="start">证双方身份</text>
+</svg>

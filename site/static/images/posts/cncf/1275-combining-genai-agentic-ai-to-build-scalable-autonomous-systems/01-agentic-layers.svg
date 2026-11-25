@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 498" width="760" height="498" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="760" height="498" fill="#ffffff"/>
+<text x="380.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">Agentic AI 的分层结构</text>
+<text x="380.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">感知 → 认知 → 执行，再由学习机制闭环修正</text>
+<rect x="100.0" y="100.0" width="560.0" height="80.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="120.0" y="126.0" font-size="13.5" fill="#2563eb" text-anchor="start" font-weight="700">Perception 感知层</text>
+<text x="120.0" y="148.0" font-size="12" fill="#64748b" text-anchor="start">从传感器、摄像头、麦克风与各类数字输入采集数据，判断环境当前状态；落到业务上就是实时监</text>
+<text x="120.0" y="165.0" font-size="12" fill="#64748b" text-anchor="start">控运营、客户交互与市场趋势。</text>
+<path d="M380.0,182.0 L380.0,196.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="100.0" y="198.0" width="560.0" height="80.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="120.0" y="224.0" font-size="13.5" fill="#0d9488" text-anchor="start" font-weight="700">Cognition 认知层</text>
+<text x="120.0" y="246.0" font-size="12" fill="#64748b" text-anchor="start">对采集到的信息做上下文理解、模式识别并决定最优动作，把复杂决策自动化，减少人工介入与人</text>
+<text x="120.0" y="263.0" font-size="12" fill="#64748b" text-anchor="start">为失误。</text>
+<path d="M380.0,280.0 L380.0,294.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="100.0" y="296.0" width="560.0" height="64.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="120.0" y="322.0" font-size="13.5" fill="#7c3aed" text-anchor="start" font-weight="700">Action 执行层</text>
+<text x="120.0" y="344.0" font-size="12" fill="#64748b" text-anchor="start">执行已确定的决策：调整系统参数、触发工作流、通知相关方，让决策快速落地。</text>
+<path d="M380.0,362.0 L380.0,376.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="100.0" y="378.0" width="560.0" height="80.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="120.0" y="404.0" font-size="13.5" fill="#059669" text-anchor="start" font-weight="700">Learning 学习机制</text>
+<text x="120.0" y="426.0" font-size="12" fill="#64748b" text-anchor="start">通过强化学习（从动作结果中学习）与监督/无监督学习（从数据中识别模式）持续修正上述各层</text>
+<text x="120.0" y="443.0" font-size="12" fill="#64748b" text-anchor="start">的判断。</text>
+</svg>

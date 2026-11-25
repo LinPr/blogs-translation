@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 932 244" width="932" height="244" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="932" height="244" fill="#ffffff"/>
+<text x="466.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">心跳链路：证明告警链路还活着</text>
+<text x="466.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">任何一环断掉，心跳就停，最后一环负责喊人</text>
+<rect x="40.0" y="100.0" width="150.0" height="74.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="115.0" y="126.0" font-size="13.5" fill="#2563eb" text-anchor="middle" font-weight="700">Prometheus</text>
+<text x="115.0" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">AlwaysFiringAlert</text>
+<path d="M196.0,137.0 L268.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="232.0" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">重复 15m</text>
+<rect x="274.0" y="100.0" width="150.0" height="74.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="349.0" y="126.0" font-size="13.5" fill="#0d9488" text-anchor="middle" font-weight="700">Alertmanager</text>
+<text x="349.0" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">全局去重</text>
+<path d="M430.0,137.0 L502.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="466.0" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">自动解决</text>
+<rect x="508.0" y="100.0" width="150.0" height="74.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="583.0" y="126.0" font-size="13.5" fill="#7c3aed" text-anchor="middle" font-weight="700">PagerDuty</text>
+<text x="583.0" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">转发 + 自动解决</text>
+<path d="M664.0,137.0 L736.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="742.0" y="100.0" width="150.0" height="74.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="817.0" y="126.0" font-size="13.5" fill="#059669" text-anchor="middle" font-weight="700">Dead Man's Snitch</text>
+<text x="817.0" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">超时未收到即报警</text>
+</svg>

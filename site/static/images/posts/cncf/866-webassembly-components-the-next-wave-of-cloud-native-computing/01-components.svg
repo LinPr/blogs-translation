@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 476" width="940" height="476" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="940" height="476" fill="#ffffff"/>
+<text x="470.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">组件模型的两项能力</text>
+<text x="470.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">互操作解决「能否对接」，组合解决「边界画在哪」</text>
+<text x="52.0" y="94.0" font-size="12.5" fill="#2563eb" text-anchor="start" font-weight="700">① 互操作：两个组件按同一份接口描述对接</text>
+<rect x="52.0" y="106.0" width="250.0" height="84.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="68.0" y="131.0" font-size="13" fill="#059669" text-anchor="start" font-weight="700">Rust 组件</text>
+<text x="68.0" y="152.0" font-size="11" fill="#64748b" text-anchor="start">export wasi:http/handler</text>
+<text x="68.0" y="170.0" font-size="11" fill="#64748b" text-anchor="start">编译到 wasm32-wasip2</text>
+<rect x="638.0" y="106.0" width="250.0" height="84.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="654.0" y="131.0" font-size="13" fill="#0d9488" text-anchor="start" font-weight="700">JS 组件</text>
+<text x="654.0" y="152.0" font-size="11" fill="#64748b" text-anchor="start">import wasi:http/handler</text>
+<text x="654.0" y="170.0" font-size="11" fill="#64748b" text-anchor="start">由 jco 编译产出</text>
+<rect x="356.0" y="116.0" width="228.0" height="64.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2" stroke-dasharray="5 4"/>
+<text x="470.0" y="140.0" font-size="12" fill="#7c3aed" text-anchor="middle" font-weight="700">WIT 接口定义</text>
+<text x="470.0" y="159.0" font-size="10.5" fill="#64748b" text-anchor="middle">名字、类型、方向都写死</text>
+<path d="M308.0,148.0 L351.0,148.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<path d="M589.0,148.0 L632.0,148.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="329.0" y="140.0" font-size="10.5" fill="#64748b" text-anchor="middle">导出</text>
+<text x="611.0" y="140.0" font-size="10.5" fill="#64748b" text-anchor="middle">导入</text>
+<text x="52.0" y="234.0" font-size="12.5" fill="#0d9488" text-anchor="start" font-weight="700">② 组合：同一份代码，边界画在编译期还是部署期</text>
+<rect x="52.0" y="254.0" width="208.0" height="116.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="68.0" y="282.0" font-size="13" fill="#2563eb" text-anchor="start" font-weight="700">同一个组件组合</text>
+<text x="68.0" y="304.0" font-size="11" fill="#64748b" text-anchor="start">A 与 B 靠 WIT 接口相连，源码不</text>
+<text x="68.0" y="319.0" font-size="11" fill="#64748b" text-anchor="start">变</text>
+<rect x="470.0" y="254.0" width="420.0" height="58.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="486.0" y="278.0" font-size="12.5" fill="#059669" text-anchor="start" font-weight="700">编译期组合：单个 .wasm 二进制</text>
+<text x="486.0" y="297.0" font-size="11" fill="#64748b" text-anchor="start">调用是同进程函数调用（纳秒级），无序列化、无协议栈</text>
+<rect x="470.0" y="330.0" width="420.0" height="58.0" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.2"/>
+<text x="486.0" y="354.0" font-size="12.5" fill="#ea580c" text-anchor="start" font-weight="700">部署期拆开：分布式组件经 wRPC 通信</text>
+<text x="486.0" y="373.0" font-size="11" fill="#64748b" text-anchor="start">调用是跨网络请求（毫秒级），换来独立扩缩与隔离</text>
+<path d="M265.0,312.0 L304.0,312.0 L304.0,283.0 L464.0,283.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="312.0" y="277.0" font-size="10.5" fill="#64748b" text-anchor="start">组合</text>
+<path d="M265.0,312.0 L304.0,312.0 L304.0,359.0 L464.0,359.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="312.0" y="353.0" font-size="10.5" fill="#64748b" text-anchor="start">拆开</text>
+<text x="470.0" y="458.0" font-size="11.5" fill="#64748b" text-anchor="middle">容器时代「进程边界 = 架构边界」是被迫成立的；组件模型让这条等式变成可选</text>
+</svg>

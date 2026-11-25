@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 593" width="880" height="593" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="880" height="593" fill="#ffffff"/>
+<text x="440.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">Pod 级成本归因链</text>
+<text x="440.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">每一层都靠一个 Kubernetes 原生对象把「资源份额」翻译成「钱」；任何一层缺失，下游只能估算</text>
+<rect x="60.0" y="92.0" width="700.0" height="61.1" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="74.0" y="117.0" font-size="14" fill="#7c3aed" text-anchor="start" font-weight="700">① 云账单 / CUR</text>
+<text x="74.0" y="137.0" font-size="12.5" fill="#64748b" text-anchor="start">按实例、存储、网络出账；此时还不知道钱花在哪个应用上</text>
+<path d="M410.0,155.1 L410.0,177.1" stroke="#" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="60.0" y="179.1" width="700.0" height="61.1" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="74.0" y="204.1" font-size="14" fill="#2563eb" text-anchor="start" font-weight="700">② 集群</text>
+<text x="74.0" y="224.1" font-size="12.5" fill="#64748b" text-anchor="start">节点 = 实例；可用容量由 allocatable 决定，调度器只按 requests 分配</text>
+<path d="M410.0,242.2 L410.0,264.2" stroke="#" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="60.0" y="266.2" width="700.0" height="61.1" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="74.0" y="291.2" font-size="14" fill="#0d9488" text-anchor="start" font-weight="700">③ Namespace</text>
+<text x="74.0" y="311.2" font-size="12.5" fill="#64748b" text-anchor="start">ResourceQuota 限定 CPU / 内存的 request 与 limit 总额，把集群切成租户份额</text>
+<path d="M410.0,329.4 L410.0,351.4" stroke="#" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="60.0" y="353.4" width="700.0" height="61.1" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="74.0" y="378.4" font-size="14" fill="#059669" text-anchor="start" font-weight="700">④ Pod</text>
+<text x="74.0" y="398.4" font-size="12.5" fill="#64748b" text-anchor="start">聚合所有容器的 requests 决定分摊权重，limits 决定运行时隔离与驱逐</text>
+<path d="M410.0,416.5 L410.0,438.5" stroke="#" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="60.0" y="440.5" width="700.0" height="61.1" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.2"/>
+<text x="74.0" y="465.5" font-size="14" fill="#ea580c" text-anchor="start" font-weight="700">⑤ Label → 业务单元</text>
+<text x="74.0" y="485.5" font-size="12.5" fill="#64748b" text-anchor="start">team / app / env 等键值对，把 Pod 成本映射回团队、服务或业务线</text>
+<text x="60.0" y="549.6" font-size="12" fill="#64748b" text-anchor="start">换算方向：越往下越接近「谁该为这笔钱负责」；越往上越接近「钱实际怎么付出去」。</text>
+<text x="60.0" y="571.6" font-size="12" fill="#64748b" text-anchor="start">成本优化只能发生在 ③ 以下：调整 request 与配额，账单才会变化。</text>
+</svg>

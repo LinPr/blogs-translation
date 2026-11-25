@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 830 318" width="830" height="318" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="830" height="318" fill="#ffffff"/>
+<text x="415.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">为什么要另立一套 Windows 测试</text>
+<text x="415.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">同一批 e2e 用例，两种不同的认证诉求</text>
+<rect x="40.0" y="110.0" width="340.0" height="158.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="60.0" y="138.0" font-size="14" fill="#2563eb" text-anchor="start" font-weight="700">官方 Conformance 套件</text>
+<text x="60.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· 定义于 Linux 是唯一支持系统的时期</text>
+<text x="60.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· 面向集群级认证，结果公开可查</text>
+<text x="60.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· 难以按 OS 拆分，不便扩展 Windows 特性</text>
+<text x="60.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· 不应被 GMSA、多 OS 等特性污染</text>
+<rect x="450.0" y="110.0" width="340.0" height="158.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="470.0" y="138.0" font-size="14" fill="#059669" text-anchor="start" font-weight="700">Windows Operational Readiness</text>
+<text x="470.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· 只针对 Windows 节点的运维就绪度</text>
+<text x="470.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· KEP-2578，独立于 conformance 演进</text>
+<text x="470.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· 分区 Core / Extend，按能力裁剪</text>
+<text x="470.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· 与 conformance 并行，不替代它</text>
+<text x="415.0" y="193.0" font-size="13" fill="#94a3b8" text-anchor="middle" font-weight="700">vs</text>
+</svg>

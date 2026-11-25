@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 882 272" width="882" height="272" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="882" height="272" fill="#ffffff"/>
+<text x="441.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">API 网关在调用链上的位置</text>
+<text x="441.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">消费者只认识一个稳定入口；鉴权、限流、版本路由、指标都在这一层完成</text>
+<rect x="40.0" y="100.0" width="170.0" height="74.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="125.0" y="126.0" font-size="13.5" fill="#2563eb" text-anchor="middle" font-weight="700">API Consumers</text>
+<text x="125.0" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">Web / 移动 App / 合作伙</text>
+<text x="125.0" y="161.0" font-size="11.5" fill="#64748b" text-anchor="middle">伴</text>
+<text x="125.0" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">同一套契约对内外一致</text>
+<path d="M216.0,137.0 L350.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="283.0" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">HTTPS 请求</text>
+<rect x="356.0" y="100.0" width="170.0" height="74.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="441.0" y="126.0" font-size="13.5" fill="#0d9488" text-anchor="middle" font-weight="700">API Gateway</text>
+<text x="441.0" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">认证·限流·路由·指标</text>
+<text x="441.0" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">横切关注点集中于此</text>
+<path d="M532.0,137.0 L666.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="599.0" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">转发（路由 / 熔断）</text>
+<rect x="672.0" y="100.0" width="170.0" height="74.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="757.0" y="126.0" font-size="13.5" fill="#7c3aed" text-anchor="middle" font-weight="700">API Services</text>
+<text x="757.0" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">后端服务的统一门面</text>
+<text x="757.0" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">单体 / 容器 / Serverless 对调用方透明</text>
+</svg>

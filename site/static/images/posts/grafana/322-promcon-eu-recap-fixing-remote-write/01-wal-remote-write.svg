@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 907 272" width="907" height="272" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="907" height="272" fill="#ffffff"/>
+<text x="453.5" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">WAL-based remote write 的数据路径</text>
+<text x="453.5" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">磁盘当缓冲：buffer 满则暂停读 WAL，而不是丢样本</text>
+<rect x="40.0" y="100.0" width="140.0" height="74.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="110.0" y="126.0" font-size="13.5" fill="#2563eb" text-anchor="middle" font-weight="700">scrape 目标</text>
+<text x="110.0" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">每 15s 一次</text>
+<path d="M186.0,137.0 L263.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="224.5" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">写入</text>
+<rect x="269.0" y="100.0" width="140.0" height="74.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="339.0" y="126.0" font-size="13.5" fill="#0d9488" text-anchor="middle" font-weight="700">本地 WAL</text>
+<text x="339.0" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">约 2h 窗口</text>
+<path d="M415.0,137.0 L492.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="453.5" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">tail</text>
+<rect x="498.0" y="100.0" width="140.0" height="74.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="568.0" y="126.0" font-size="13.5" fill="#7c3aed" text-anchor="middle" font-weight="700">remote write</text>
+<text x="568.0" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">定长 buffer</text>
+<path d="M644.0,137.0 L721.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="682.5" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">protobuf</text>
+<rect x="727.0" y="100.0" width="140.0" height="74.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="797.0" y="126.0" font-size="13.5" fill="#059669" text-anchor="middle" font-weight="700">远端存储</text>
+<text x="797.0" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">长期存储</text>
+</svg>

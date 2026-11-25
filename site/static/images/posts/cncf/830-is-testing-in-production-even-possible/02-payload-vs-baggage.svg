@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 870 318" width="870" height="318" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="870" height="318" fill="#ffffff"/>
+<text x="435.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">两种上下文传递方式的取舍</text>
+<text x="435.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">同样的信息，差别在于「中间的服务是否需要知道它」</text>
+<rect x="40.0" y="110.0" width="360.0" height="158.0" rx="8" fill="#f1f5f9" stroke="#475569" stroke-width="1.2"/>
+<text x="60.0" y="138.0" font-size="14" fill="#475569" text-anchor="start" font-weight="700">payload 字段</text>
+<text x="60.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· svc2 必须解析该字段</text>
+<text x="60.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· 路由细节被写进业务协议</text>
+<text x="60.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· 跨语言需逐层对齐</text>
+<text x="60.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· 任一跳改协议就断链</text>
+<rect x="470.0" y="110.0" width="360.0" height="158.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="490.0" y="138.0" font-size="14" fill="#059669" text-anchor="start" font-weight="700">W3C baggage 头</text>
+<text x="490.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· 与业务负载解耦</text>
+<text x="490.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· 追踪库自动透传</text>
+<text x="490.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· mesh 可直接按头匹配路由</text>
+<text x="490.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· 新增字段无需改代码</text>
+<text x="435.0" y="193.0" font-size="13" fill="#94a3b8" text-anchor="middle" font-weight="700">vs</text>
+</svg>

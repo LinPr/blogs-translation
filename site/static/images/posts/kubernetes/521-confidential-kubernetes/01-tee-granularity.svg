@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 342" width="880" height="342" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="880" height="342" fill="#ffffff"/>
+<text x="440.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">两类硬件 TEE 的隔离粒度</text>
+<text x="440.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">选型的分水岭：保护一个进程，还是保护一整个节点</text>
+<rect x="40.0" y="110.0" width="360.0" height="182.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="60.0" y="138.0" font-size="14" fill="#2563eb" text-anchor="start" font-weight="700">进程级 TEE（Intel SGX）</text>
+<text x="60.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· 以 enclave 为单位隔离单个进程</text>
+<text x="60.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· OS、固件、hypervisor 都在信任边界外</text>
+<text x="60.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· enclave 内存对外不可读写</text>
+<text x="60.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· 需专用 SDK 重编应用</text>
+<text x="60.0" y="260.0" font-size="12" fill="#64748b" text-anchor="start">· TCB 极小，但改造代价高</text>
+<rect x="480.0" y="110.0" width="360.0" height="182.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="500.0" y="138.0" font-size="14" fill="#2563eb" text-anchor="start" font-weight="700">虚拟机级 TEE（AMD SEV-SNP / Intel TDX）</text>
+<text x="500.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· 以整台 VM 为单位隔离</text>
+<text x="500.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· hypervisor 也在信任边界外</text>
+<text x="500.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· 内存按 VM 唯一密钥透明加密</text>
+<text x="500.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· 应用与 OS 无需修改</text>
+<text x="500.0" y="260.0" font-size="12" fill="#64748b" text-anchor="start">· 可直接跑现有 Kubernetes 节点</text>
+<text x="440.0" y="205.0" font-size="13" fill="#94a3b8" text-anchor="middle" font-weight="700">vs</text>
+</svg>

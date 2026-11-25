@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 244" width="1000" height="244" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="1000" height="244" fill="#ffffff"/>
+<text x="500.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">新模型：Pod 加入 ambient mesh 的过程</text>
+<rect x="3.0" y="100.0" width="190.0" height="74.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="98.0" y="126.0" font-size="13.5" fill="#2563eb" text-anchor="middle" font-weight="700">istio-cni</text>
+<text x="98.0" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">检测带 ambient 标签的 Pod</text>
+<path d="M199.0,137.0 L265.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="232.0" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">触发</text>
+<rect x="271.0" y="100.0" width="190.0" height="74.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="366.0" y="126.0" font-size="13.5" fill="#0d9488" text-anchor="middle" font-weight="700">CNI 插件</text>
+<text x="366.0" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">进 Pod netns 写重定向规则</text>
+<path d="M467.0,137.0 L533.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="500.0" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">写规则</text>
+<rect x="539.0" y="100.0" width="190.0" height="74.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="634.0" y="126.0" font-size="13.5" fill="#7c3aed" text-anchor="middle" font-weight="700">Unix socket</text>
+<text x="634.0" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">把 netns fd 交给 ztunnel</text>
+<path d="M735.0,137.0 L801.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="768.0" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">传 fd</text>
+<rect x="807.0" y="100.0" width="190.0" height="74.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="902.0" y="126.0" font-size="13.5" fill="#059669" text-anchor="middle" font-weight="700">ztunnel</text>
+<text x="902.0" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">在 Pod netns 内监听 15008</text>
+<text x="902.0" y="161.0" font-size="11.5" fill="#64748b" text-anchor="middle">/15006/15001</text>
+</svg>

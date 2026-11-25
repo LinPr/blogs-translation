@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 382" width="760" height="382" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="760" height="382" fill="#ffffff"/>
+<text x="380.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">三块拼图：读请求如何彻底离开 etcd</text>
+<text x="380.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">逐版本补一块，v1.34 补上最后的历史版本读取</text>
+<line x1="156.0" y1="100.0" x2="156.0" y2="352.0" stroke="#94a3b8" stroke-width="1.6"/>
+<text x="138.0" y="120.0" font-size="12" fill="#64748b" text-anchor="end" font-weight="700">v1.31</text>
+<rect x="151.0" y="113.0" width="10.0" height="10.0" rx="5" fill="#eff6ff" stroke="#2563eb" stroke-width="1.4"/>
+<text x="176.0" y="120.0" font-size="13" fill="#2563eb" text-anchor="start" font-weight="700">一致性读走缓存（Beta）</text>
+<text x="176.0" y="140.0" font-size="11.5" fill="#64748b" text-anchor="start">watch cache 首次可用于强一致读，过滤型集合（如某节点上的 Pod 列表）不再打到 etcd</text>
+<text x="138.0" y="204.0" font-size="12" fill="#64748b" text-anchor="end" font-weight="700">v1.33</text>
+<rect x="151.0" y="197.0" width="10.0" height="10.0" rx="5" fill="#eff6ff" stroke="#2563eb" stroke-width="1.4"/>
+<text x="176.0" y="204.0" font-size="13" fill="#2563eb" text-anchor="start" font-weight="700">流式编码器（Beta）</text>
+<text x="176.0" y="224.0" font-size="11.5" fill="#64748b" text-anchor="start">列表项逐条发送，不必把数 GB 响应整体缓冲在内存里，发送侧内存开销可预测</text>
+<text x="138.0" y="288.0" font-size="12" fill="#64748b" text-anchor="end" font-weight="700">v1.34</text>
+<rect x="151.0" y="281.0" width="10.0" height="10.0" rx="5" fill="#eff6ff" stroke="#2563eb" stroke-width="1.4"/>
+<text x="176.0" y="288.0" font-size="13" fill="#2563eb" text-anchor="start" font-weight="700">可快照缓存（Beta，默认开启）</text>
+<text x="176.0" y="308.0" font-size="11.5" fill="#64748b" text-anchor="start">为每个版本生成懒拷贝快照，历史 resourceVersion 的 LIST 也能由缓存直接服务</text>
+</svg>

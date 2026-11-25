@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 870 318" width="870" height="318" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="870" height="318" fill="#ffffff"/>
+<text x="435.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">label 查询：从「读 chunk」改成「读 index」</text>
+<text x="435.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">cortex#1346 / #1337 与 loki#521 的核心改动，是把 label 的真相来源从 chunk 挪到 index</text>
+<rect x="40.0" y="110.0" width="360.0" height="158.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="60.0" y="138.0" font-size="14" fill="#2563eb" text-anchor="start" font-weight="700">旧：label 查询靠 chunk</text>
+<text x="60.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· label 名与值不在 index 里</text>
+<text x="60.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· 必须加载 chunk 才能读出</text>
+<text x="60.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· chunk 常驻内存 15 分钟</text>
+<text x="60.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· 单机版内存占用高</text>
+<rect x="470.0" y="110.0" width="360.0" height="158.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="490.0" y="138.0" font-size="14" fill="#2563eb" text-anchor="start" font-weight="700">新：label 查询靠 index</text>
+<text x="490.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· 用后端 index 反查 label</text>
+<text x="490.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· chunk 写满即 flush</text>
+<text x="490.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· 内存占用显著下降</text>
+<text x="490.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· 下一步：series→labels 索引</text>
+<text x="435.0" y="193.0" font-size="13" fill="#94a3b8" text-anchor="middle" font-weight="700">vs</text>
+</svg>

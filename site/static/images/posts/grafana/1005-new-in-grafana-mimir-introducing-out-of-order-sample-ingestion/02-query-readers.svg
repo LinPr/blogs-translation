@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 400" width="900" height="400" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="900" height="400" fill="#ffffff"/>
+<text x="450.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">查询侧：head block 表现为两个 block reader</text>
+<text x="450.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">两个 reader 各自产出有序 chunk，由 querier 统一归并</text>
+<rect x="30.0" y="168.0" width="180.0" height="100.0" rx="8" fill="#f1f5f9" stroke="#475569" stroke-width="1.2"/>
+<text x="46.0" y="192.0" font-size="13.5" fill="#475569" text-anchor="start" font-weight="700">querier</text>
+<text x="46.0" y="216.0" font-size="11.5" fill="#64748b" text-anchor="start">只认 block reader 抽象，</text>
+<text x="46.0" y="233.0" font-size="11.5" fill="#64748b" text-anchor="start">不关心数据在内存还是磁盘。</text>
+<rect x="290.0" y="92.0" width="250.0" height="104.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="306.0" y="116.0" font-size="13.5" fill="#2563eb" text-anchor="start" font-weight="700">in-order block reader</text>
+<text x="306.0" y="140.0" font-size="11.5" fill="#64748b" text-anchor="start">包装 head block，读取固定</text>
+<text x="306.0" y="157.0" font-size="11.5" fill="#64748b" text-anchor="start">时间范围内的顺序 chunk。</text>
+<rect x="290.0" y="240.0" width="250.0" height="104.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="306.0" y="264.0" font-size="13.5" fill="#7c3aed" text-anchor="start" font-weight="700">OOO block reader</text>
+<text x="306.0" y="288.0" font-size="11.5" fill="#64748b" text-anchor="start">只读乱序 chunk；查询时在</text>
+<text x="306.0" y="305.0" font-size="11.5" fill="#64748b" text-anchor="start">in-flight 合并重叠部分，</text>
+<text x="306.0" y="322.0" font-size="11.5" fill="#64748b" text-anchor="start">chunk 本身不重建。</text>
+<rect x="620.0" y="168.0" width="240.0" height="100.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="636.0" y="192.0" font-size="13.5" fill="#0d9488" text-anchor="start" font-weight="700">head block</text>
+<text x="636.0" y="216.0" font-size="11.5" fill="#64748b" text-anchor="start">同一份内存索引，被两个</text>
+<text x="636.0" y="233.0" font-size="11.5" fill="#64748b" text-anchor="start">wrapper 从不同视角读取。</text>
+<path d="M214.0,218.0 L250.0,218.0 L250.0,144.0 L286.0,144.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<path d="M214.0,218.0 L250.0,218.0 L250.0,292.0 L286.0,292.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<path d="M544.0,144.0 L580.0,144.0 L580.0,206.0 L616.0,206.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<path d="M544.0,292.0 L580.0,292.0 L580.0,230.0 L616.0,230.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="30.0" y="312.0" font-size="10.5" fill="#64748b" text-anchor="start">两个 wrapper 实现同一套 block reader 接口</text>
+<text x="30.0" y="372.0" font-size="11.5" fill="#64748b" text-anchor="start">契约：两个 reader 都必须输出「按时间有序、互不重叠」的 chunk —— 重叠只能在这一层被消化。</text>
+</svg>

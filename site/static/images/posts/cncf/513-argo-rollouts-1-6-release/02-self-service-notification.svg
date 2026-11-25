@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 930 318" width="930" height="318" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="930" height="318" fill="#ffffff"/>
+<text x="465.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">通知配置从「集群管理员」下放到「namespace 自助」</text>
+<text x="465.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">同一个 controller 可以服务多个团队，配置随 Rollout 走</text>
+<rect x="40.0" y="110.0" width="390.0" height="158.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="60.0" y="138.0" font-size="14" fill="#2563eb" text-anchor="start" font-weight="700">1.6 之前：只有集群管理员能配置</text>
+<text x="60.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· configmap / secret 必须放在 controller 所在 namespace</text>
+<text x="60.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· 业务团队无权创建 notification 配置</text>
+<text x="60.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· 想自定义 trigger 与 template 只能找管理员</text>
+<rect x="500.0" y="110.0" width="390.0" height="158.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="520.0" y="138.0" font-size="14" fill="#2563eb" text-anchor="start" font-weight="700">1.6 之后：namespace 自助</text>
+<text x="520.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· controller 到 Rollout 自己所在的 namespace 找配置</text>
+<text x="520.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· configmap：argo-rollouts-notification-configmap</text>
+<text x="520.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· secret：argo-rollouts-notification-secret</text>
+<text x="520.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· 团队在 namespace 边界内自助配置</text>
+<text x="465.0" y="193.0" font-size="13" fill="#94a3b8" text-anchor="middle" font-weight="700">vs</text>
+</svg>

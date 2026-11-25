@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 470" width="960" height="470" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="960" height="470" fill="#ffffff"/>
+<text x="480.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">两套参考架构：强一致 vs 最终一致</text>
+<text x="480.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">同样的 GSLB + 无状态前端 + 东西向复制，差别在站点数量与 RPO</text>
+<rect x="50.0" y="104.0" width="400.0" height="306.0" rx="10" fill="#ffffff" stroke="#7c3aed" stroke-width="1.4"/>
+<text x="250.0" y="132.0" font-size="13.5" fill="#7c3aed" text-anchor="middle" font-weight="700">强一致（CAP 选 C）</text>
+<line x1="66.0" y1="148.0" x2="434.0" y2="148.0" stroke="#7c3aed" stroke-width="1"/>
+<text x="72.0" y="180.0" font-size="11.5" fill="#64748b" text-anchor="start">· 至少 3 个数据中心 / 故障域</text>
+<text x="72.0" y="208.0" font-size="11.5" fill="#64748b" text-anchor="start">· 写请求需跨站复制并凑足严格多数</text>
+<text x="72.0" y="236.0" font-size="11.5" fill="#64748b" text-anchor="start">· RTO 接近零</text>
+<text x="72.0" y="264.0" font-size="11.5" fill="#64748b" text-anchor="start">· RPO 严格为零</text>
+<text x="72.0" y="292.0" font-size="11.5" fill="#64748b" text-anchor="start">· 代价：写延迟随跨站 RTT 上升，</text>
+<text x="72.0" y="320.0" font-size="11.5" fill="#64748b" text-anchor="start">·       对延迟敏感的应用不适用</text>
+<text x="72.0" y="348.0" font-size="11.5" fill="#64748b" text-anchor="start">· DC 整体失效 → GSLB 摘除该 DC</text>
+<text x="72.0" y="376.0" font-size="11.5" fill="#64748b" text-anchor="start">· 网络分区 → 少数派侧自停服务</text>
+<rect x="510.0" y="104.0" width="400.0" height="306.0" rx="10" fill="#ffffff" stroke="#0d9488" stroke-width="1.4"/>
+<text x="710.0" y="132.0" font-size="13.5" fill="#0d9488" text-anchor="middle" font-weight="700">最终一致（CAP 选 A）</text>
+<line x1="526.0" y1="148.0" x2="894.0" y2="148.0" stroke="#0d9488" stroke-width="1"/>
+<text x="532.0" y="180.0" font-size="11.5" fill="#64748b" text-anchor="start">· 2 个数据中心即可</text>
+<text x="532.0" y="208.0" font-size="11.5" fill="#64748b" text-anchor="start">· 先本地持久化，再异步传播给对端</text>
+<text x="532.0" y="236.0" font-size="11.5" fill="#64748b" text-anchor="start">· RTO 接近零</text>
+<text x="532.0" y="264.0" font-size="11.5" fill="#64748b" text-anchor="start">· RPO 不为零，正常时≈跨站延迟量级</text>
+<text x="532.0" y="292.0" font-size="11.5" fill="#64748b" text-anchor="start">· 压力下未同步事务堆积 → 理论无界</text>
+<text x="532.0" y="320.0" font-size="11.5" fill="#64748b" text-anchor="start">· 分区期间两侧均可读写 → 状态发散</text>
+<text x="532.0" y="348.0" font-size="11.5" fill="#64748b" text-anchor="start">· 分区解除后按冲突解决逻辑收敛</text>
+<text x="532.0" y="376.0" font-size="11.5" fill="#64748b" text-anchor="start">· 注意：收敛 ≠ 业务语义上正确</text>
+<text x="480.0" y="261.0" font-size="13" fill="#94a3b8" text-anchor="middle" font-weight="700">vs</text>
+<text x="480.0" y="440.0" font-size="11.5" fill="#64748b" text-anchor="middle">两者都要求带健康检查的全局负载均衡器与跨集群东西向连通；真正要决策的是「能接受多大 RPO」与「愿意维护几个站点」</text>
+</svg>

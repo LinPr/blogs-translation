@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 540" width="1000" height="540" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="1000" height="540" fill="#ffffff"/>
+<text x="500.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">CSI 把存储逻辑从 Kubernetes 核心仓库里拆了出来</text>
+<text x="500.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">蓝线 = watch / 调用（经 API server）；红线 = gRPC 调用 Volume Driver</text>
+<rect x="36.0" y="96.0" width="236.0" height="360.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2" stroke-dasharray="5 4"/>
+<text x="54.0" y="120.0" font-size="13" fill="#2563eb" text-anchor="True">Kubernetes</text>
+<rect x="54.0" y="136.0" width="200.0" height="76.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="68.0" y="160.0" font-size="12.5" fill="#2563eb" text-anchor="True">kube-apiserver</text>
+<text x="68.0" y="180.0" font-size="10.5" fill="#64748b" text-anchor="start">PV / PVC / StorageClass</text>
+<text x="68.0" y="197.0" font-size="10.5" fill="#64748b" text-anchor="start">持久化声明都在这里</text>
+<rect x="54.0" y="366.0" width="200.0" height="74.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="68.0" y="390.0" font-size="12.5" fill="#2563eb" text-anchor="True">kubelet</text>
+<text x="68.0" y="410.0" font-size="10.5" fill="#64748b" text-anchor="start">节点上 stage / mount 卷</text>
+<text x="68.0" y="427.0" font-size="10.5" fill="#64748b" text-anchor="start">并触发文件系统扩容</text>
+<text x="54.0" y="262.0" font-size="11" fill="#64748b" text-anchor="start">控制面还负责调度，</text>
+<text x="54.0" y="280.0" font-size="11" fill="#64748b" text-anchor="start">把 Pod 与 PVC</text>
+<text x="54.0" y="298.0" font-size="11" fill="#64748b" text-anchor="start">绑到同一个节点上</text>
+<rect x="300.0" y="136.0" width="240.0" height="84.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="314.0" y="160.0" font-size="12.5" fill="#0d9488" text-anchor="True">external-provisioner</text>
+<text x="314.0" y="182.0" font-size="10.5" fill="#64748b" text-anchor="start">watch 未绑定的 PVC</text>
+<text x="314.0" y="200.0" font-size="10.5" fill="#64748b" text-anchor="start">调 CreateVolume 与扩容 RPC</text>
+<rect x="300.0" y="256.0" width="240.0" height="84.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="314.0" y="280.0" font-size="12.5" fill="#0d9488" text-anchor="True">external-attacher</text>
+<text x="314.0" y="302.0" font-size="10.5" fill="#64748b" text-anchor="start">调 ControllerPublishVolume</text>
+<text x="314.0" y="320.0" font-size="10.5" fill="#64748b" text-anchor="start">把卷 attach 到目标节点</text>
+<rect x="600.0" y="96.0" width="364.0" height="360.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2" stroke-dasharray="5 4"/>
+<text x="618.0" y="120.0" font-size="13" fill="#7c3aed" text-anchor="True">存储厂商（out-of-tree CSI 驱动）</text>
+<rect x="618.0" y="136.0" width="328.0" height="96.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="632.0" y="160.0" font-size="12.5" fill="#7c3aed" text-anchor="True">CSI Controller 服务</text>
+<text x="632.0" y="180.0" font-size="10.5" fill="#64748b" text-anchor="start">CreateVolume / DeleteVolume</text>
+<text x="632.0" y="198.0" font-size="10.5" fill="#64748b" text-anchor="start">ControllerResizeVolume / RequiresFSResize</text>
+<text x="632.0" y="216.0" font-size="10.5" fill="#64748b" text-anchor="start">ListVolumes / GetCapacity …</text>
+<rect x="618.0" y="256.0" width="328.0" height="96.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="632.0" y="280.0" font-size="12.5" fill="#7c3aed" text-anchor="True">CSI Node 服务</text>
+<text x="632.0" y="300.0" font-size="10.5" fill="#64748b" text-anchor="start">NodeStageVolume / NodeUnstageVolume</text>
+<text x="632.0" y="318.0" font-size="10.5" fill="#64748b" text-anchor="start">NodeResizeVolume</text>
+<text x="632.0" y="338.0" font-size="10.5" fill="#64748b" text-anchor="start">每个节点上跑一份</text>
+<rect x="618.0" y="380.0" width="328.0" height="66.0" rx="8" fill="#f1f5f9" stroke="#475569" stroke-width="1.2"/>
+<text x="632.0" y="404.0" font-size="12.5" fill="#475569" text-anchor="True">真实存储后端</text>
+<text x="632.0" y="424.0" font-size="10.5" fill="#64748b" text-anchor="start">云盘、SAN、分布式文件系统……</text>
+<path d="M782.0,354.0 L782.0,374.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<path d="M256.0,174.0 L296.0,174.0" stroke="#2563eb" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<path d="M256.0,296.0 L296.0,296.0" stroke="#2563eb" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<path d="M542.0,178.0 L614.0,178.0" stroke="#dc2626" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="578.0" y="170.0" font-size="10.5" fill="#dc2626" text-anchor="middle">gRPC</text>
+<path d="M542.0,298.0 L614.0,298.0" stroke="#dc2626" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="578.0" y="290.0" font-size="10.5" fill="#dc2626" text-anchor="middle">gRPC</text>
+<path d="M256.0,404.0 L582.0,404.0 L582.0,330.0 L614.0,330.0" stroke="#dc2626" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="266.0" y="396.0" font-size="10.5" fill="#dc2626" text-anchor="start">gRPC，kubelet 直连 Node 服务</text>
+<text x="36.0" y="496.0" font-size="12" fill="#64748b" text-anchor="start">三个外部组件让 Kubernetes 只依赖驱动暴露的标准接口，驱动不必写进 Kubernetes 仓库、也不必被发版节奏绑架：</text>
+<text x="36.0" y="516.0" font-size="12" fill="#64748b" text-anchor="start">这正是「扩容」这类新能力可以先在驱动侧实现，再由 CSI 规范与 Kubernetes 逐步吸收的原因。</text>
+</svg>

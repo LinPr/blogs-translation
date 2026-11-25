@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 318" width="920" height="318" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="920" height="318" fill="#ffffff"/>
+<text x="460.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">删除顺序如何影响 PV 回收策略</text>
+<text x="460.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">reclaimPolicy=Delete 在旧版本里只在「PVC 先删」时才会被真正执行</text>
+<rect x="40.0" y="110.0" width="390.0" height="158.0" rx="8" fill="#fef2f2" stroke="#dc2626" stroke-width="1.2"/>
+<text x="60.0" y="138.0" font-size="14" fill="#dc2626" text-anchor="start" font-weight="700">先删 PV（旧行为，会泄漏）</text>
+<text x="60.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· kubectl delete pv → PV 立刻从 API 消失</text>
+<text x="60.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· 回收动作失去触发点：没有对象可挂重试</text>
+<text x="60.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· 后端云盘仍被占用，账单继续计费</text>
+<text x="60.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· 只能到云控制台手工删除这块卷</text>
+<rect x="490.0" y="110.0" width="390.0" height="158.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="510.0" y="138.0" font-size="14" fill="#059669" text-anchor="start" font-weight="700">先删 PVC / 开启 HonorPVReclaim</text>
+<text x="510.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· PV 进入 Terminating，finalizer 仍挂着</text>
+<text x="510.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· external-provisioner 调 CSI DeleteVolume</text>
+<text x="510.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· 后端删除成功后摘掉 finalizer</text>
+<text x="510.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· PV 对象这时才真正消失，无残留</text>
+<text x="460.0" y="193.0" font-size="13" fill="#94a3b8" text-anchor="middle" font-weight="700">vs</text>
+</svg>

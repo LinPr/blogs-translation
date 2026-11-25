@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 870 342" width="870" height="342" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="870" height="342" fill="#ffffff"/>
+<text x="435.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">准入策略的两条实现路径</text>
+<text x="435.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">v1.26 的 alpha 特性把「校验」从外部服务搬进了 API server 进程内</text>
+<rect x="40.0" y="110.0" width="360.0" height="182.0" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.2"/>
+<text x="60.0" y="138.0" font-size="14" fill="#ea580c" text-anchor="start" font-weight="700">Admission webhook（旧路）</text>
+<text x="60.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· 独立服务，要按生产标准维护</text>
+<text x="60.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· 多一次网络跳跃，计入准入延迟</text>
+<text x="60.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· failurePolicy=Fail 降可用性，Ignore 等于放行</text>
+<text x="60.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· 策略用 Rego 等外部语言表达</text>
+<text x="60.0" y="260.0" font-size="12" fill="#64748b" text-anchor="start">· 需要证书、Service、高可用部署</text>
+<rect x="470.0" y="110.0" width="360.0" height="182.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="490.0" y="138.0" font-size="14" fill="#2563eb" text-anchor="start" font-weight="700">ValidatingAdmissionPolicy（新路）</text>
+<text x="490.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· 进程内执行，无独立服务</text>
+<text x="490.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· 无网络跳跃，CEL 求值在微秒级</text>
+<text x="490.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· 失败语义由 API 对象声明</text>
+<text x="490.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· 策略用 CEL 表达，天然沙箱化</text>
+<text x="490.0" y="260.0" font-size="12" fill="#64748b" text-anchor="start">· 随 API server 一起部署与升级</text>
+<text x="435.0" y="205.0" font-size="13" fill="#94a3b8" text-anchor="middle" font-weight="700">vs</text>
+</svg>

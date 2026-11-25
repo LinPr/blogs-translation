@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 564" width="760" height="564" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="760" height="564" fill="#ffffff"/>
+<text x="380.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">LINBIT SDS 的组件分层</text>
+<text x="380.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">上层只用 PVC，副本放置和跨节点复制全部下沉到 LINSTOR + DRBD</text>
+<rect x="100.0" y="100.0" width="560.0" height="64.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="120.0" y="126.0" font-size="13.5" fill="#2563eb" text-anchor="start" font-weight="700">Kubernetes 工作负载（K3s）</text>
+<text x="120.0" y="148.0" font-size="12" fill="#64748b" text-anchor="start">MinIO 等有状态 Pod 通过 PVC 申请存储，不关心底层是本地盘还是远程盘</text>
+<path d="M380.0,166.0 L380.0,180.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="100.0" y="182.0" width="560.0" height="80.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="120.0" y="208.0" font-size="13.5" fill="#0d9488" text-anchor="start" font-weight="700">LINSTOR CSI 驱动 + Operator</text>
+<text x="120.0" y="230.0" font-size="12" fill="#64748b" text-anchor="start">把 PVC 翻译成 LINSTOR 卷；operator 管理 controller / satellite / CSI 各组件</text>
+<text x="120.0" y="247.0" font-size="12" fill="#64748b" text-anchor="start">的生命周期</text>
+<path d="M380.0,264.0 L380.0,278.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="100.0" y="280.0" width="560.0" height="80.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="120.0" y="306.0" font-size="13.5" fill="#7c3aed" text-anchor="start" font-weight="700">LINSTOR controller + satellites</text>
+<text x="120.0" y="328.0" font-size="12" fill="#64748b" text-anchor="start">controller 做卷的放置决策（副本数、节点选择）；每个节点上的 satellite 执行本地磁盘</text>
+<text x="120.0" y="345.0" font-size="12" fill="#64748b" text-anchor="start">操作</text>
+<path d="M380.0,362.0 L380.0,376.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="100.0" y="378.0" width="560.0" height="64.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="120.0" y="404.0" font-size="13.5" fill="#059669" text-anchor="start" font-weight="700">DRBD 复制层</text>
+<text x="120.0" y="426.0" font-size="12" fill="#64748b" text-anchor="start">把同一份块设备同步复制到多个节点，主机级故障时由副本节点接管</text>
+<path d="M380.0,444.0 L380.0,458.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="100.0" y="460.0" width="560.0" height="64.0" rx="8" fill="#f1f5f9" stroke="#475569" stroke-width="1.2"/>
+<text x="120.0" y="486.0" font-size="13.5" fill="#475569" text-anchor="start" font-weight="700">边缘节点的本地磁盘（LVM thin）</text>
+<text x="120.0" y="508.0" font-size="12" fill="#64748b" text-anchor="start">廉价、可替换的 ARM SBC 硬件，单节点故障属于常态而非例外</text>
+</svg>

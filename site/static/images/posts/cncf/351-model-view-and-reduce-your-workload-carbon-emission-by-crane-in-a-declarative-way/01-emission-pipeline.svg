@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 992 244" width="992" height="244" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="992" height="244" fill="#ffffff"/>
+<text x="496.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">Crane 的碳排放推算链路</text>
+<text x="496.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">每一步都能用 PromQL 在集群内实时算出，不需要额外计量硬件</text>
+<rect x="40.0" y="100.0" width="180.0" height="74.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="130.0" y="126.0" font-size="13.5" fill="#2563eb" text-anchor="middle" font-weight="700">Prometheus 用量</text>
+<text x="130.0" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">cpu / mem / storage</text>
+<path d="M226.0,137.0 L278.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="252.0" y="129.0" font-size="9.6" fill="#64748b" text-anchor="middle">按资源折算</text>
+<rect x="284.0" y="100.0" width="180.0" height="74.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="374.0" y="126.0" font-size="13.5" fill="#0d9488" text-anchor="middle" font-weight="700">单机功耗（W）</text>
+<text x="374.0" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">MinWatts + 利用率 × 区间</text>
+<path d="M470.0,137.0 L522.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="496.0" y="129.0" font-size="9.6" fill="#64748b" text-anchor="middle">按机房折算</text>
+<rect x="528.0" y="100.0" width="180.0" height="74.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="618.0" y="126.0" font-size="13.5" fill="#7c3aed" text-anchor="middle" font-weight="700">机房总能耗</text>
+<text x="618.0" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">IT 设备能耗 ÷ PUE</text>
+<path d="M714.0,137.0 L766.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="740.0" y="129.0" font-size="9.6" fill="#64748b" text-anchor="middle">乘区域系数</text>
+<rect x="772.0" y="100.0" width="180.0" height="74.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="862.0" y="126.0" font-size="13.5" fill="#059669" text-anchor="middle" font-weight="700">碳排放</text>
+<text x="862.0" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">× EmissionFactor</text>
+</svg>

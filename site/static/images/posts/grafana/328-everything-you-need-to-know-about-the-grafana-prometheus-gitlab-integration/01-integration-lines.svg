@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 958 342" width="958" height="342" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="958" height="342" fill="#ffffff"/>
+<text x="479.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">GitLab 与 Prometheus 集成的两条线</text>
+<text x="479.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">同一套 Grafana / Prometheus 技术栈，监控对象完全不同</text>
+<rect x="40.0" y="110.0" width="404.0" height="182.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="60.0" y="138.0" font-size="14" fill="#2563eb" text-anchor="start" font-weight="700">Omnibus：监控 GitLab 自身</text>
+<text x="60.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· 对象：gitlab-rails / sidekiq / gitaly 等组件</text>
+<text x="60.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· 方式：组件暴露 /metrics，同机 Prometheus 抓取</text>
+<text x="60.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· 存储：单机本地 TSDB，无远程写入 / 降采样</text>
+<text x="60.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· 可视化：11.9 起 Grafana 一并打包，datasource 预配置</text>
+<text x="60.0" y="260.0" font-size="12" fill="#64748b" text-anchor="start">· 适用：看清单台实例的运行状况</text>
+<rect x="514.0" y="110.0" width="404.0" height="182.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="534.0" y="138.0" font-size="14" fill="#0d9488" text-anchor="start" font-weight="700">Kubernetes：监控你部署的应用</text>
+<text x="534.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· 对象：用 GitLab CI 构建并部署的应用</text>
+<text x="534.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· 方式：部署时注入一套 Prometheus 到集群</text>
+<text x="534.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· 入口：GitLab.com 用 API key 连接集群</text>
+<text x="534.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· 可视化：同一套 Grafana 里看应用指标</text>
+<text x="534.0" y="260.0" font-size="12" fill="#64748b" text-anchor="start">· 适用：把监控作为 CI/CD 的默认产物</text>
+<text x="479.0" y="205.0" font-size="13" fill="#94a3b8" text-anchor="middle" font-weight="700">vs</text>
+</svg>

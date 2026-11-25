@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" width="960" height="640" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="960" height="640" fill="#ffffff"/>
+<text x="480.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">nodefs 与 imagefs 的分工</text>
+<text x="480.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">容器运行时被配置到独立磁盘后，kubelet 同时监控两块文件系统</text>
+<rect x="56.0" y="96.0" width="372.0" height="288.0" rx="8" fill="#f1f5f9" stroke="#475569" stroke-width="1.2"/>
+<text x="74.0" y="126.0" font-size="13.5" fill="#475569" text-anchor="start" font-weight="700">节点文件系统（nodefs）</text>
+<text x="74.0" y="146.0" font-size="11.5" fill="#64748b" text-anchor="start">/ 或 /var/lib/kubelet 所在磁盘</text>
+<rect x="74.0" y="168.0" width="336.0" height="58.7" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="88.0" y="192.0" font-size="13" fill="#2563eb" text-anchor="start" font-weight="700">kubelet 数据</text>
+<text x="88.0" y="212.0" font-size="11.5" fill="#64748b" text-anchor="start">/var/lib/kubelet：pod 目录、卷</text>
+<rect x="74.0" y="238.7" width="336.0" height="58.7" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="88.0" y="262.7" font-size="13" fill="#2563eb" text-anchor="start" font-weight="700">日志</text>
+<text x="88.0" y="282.7" font-size="11.5" fill="#64748b" text-anchor="start">/var/log/containers/*.log</text>
+<rect x="74.0" y="309.4" width="336.0" height="58.7" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="88.0" y="333.4" font-size="13" fill="#2563eb" text-anchor="start" font-weight="700">emptyDir</text>
+<text x="88.0" y="353.4" font-size="11.5" fill="#64748b" text-anchor="start">pod 的临时卷落在这里</text>
+<rect x="532.0" y="96.0" width="372.0" height="288.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="550.0" y="126.0" font-size="13.5" fill="#7c3aed" text-anchor="start" font-weight="700">容器运行时文件系统（imagefs）</text>
+<text x="550.0" y="146.0" font-size="11.5" fill="#64748b" text-anchor="start">/var/lib/containers 或 /var/lib/containerd</text>
+<rect x="550.0" y="168.0" width="336.0" height="58.7" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="564.0" y="192.0" font-size="13" fill="#7c3aed" text-anchor="start" font-weight="700">只读镜像层</text>
+<text x="564.0" y="212.0" font-size="11.5" fill="#64748b" text-anchor="start">多层合并，容器运行期间不变</text>
+<rect x="550.0" y="238.7" width="336.0" height="58.7" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="564.0" y="262.7" font-size="13" fill="#7c3aed" text-anchor="start" font-weight="700">可写层</text>
+<text x="564.0" y="282.7" font-size="11.5" fill="#64748b" text-anchor="start">overlayfs 上层，容器写根文件系统落这里</text>
+<rect x="550.0" y="309.4" width="336.0" height="58.7" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="564.0" y="333.4" font-size="13" fill="#7c3aed" text-anchor="start" font-weight="700">镜像缓存</text>
+<text x="564.0" y="353.4" font-size="11.5" fill="#64748b" text-anchor="start">GC 时优先删除未使用的镜像</text>
+<rect x="236.0" y="434.0" width="488.0" height="74.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="480.0" y="462.0" font-size="13.5" fill="#059669" text-anchor="middle" font-weight="700">kubelet（eviction manager）</text>
+<text x="480.0" y="484.0" font-size="11.5" fill="#64748b" text-anchor="middle">nodefs.available / inodesfree、imagefs.available / inodesfree</text>
+<path d="M242.0,430.0 L242.0,392.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<path d="M718.0,430.0 L718.0,392.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="242.0" y="418.0" font-size="11" fill="#64748b" text-anchor="start"></text>
+<rect x="56.0" y="536.0" width="848.0" height="84.0" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.2" stroke-dasharray="5 4"/>
+<text x="76.0" y="560.0" font-size="12.5" fill="#ea580c" text-anchor="start" font-weight="700">常见误解：ephemeral storage 的容量与用量始终按 nodefs 统计</text>
+<text x="76.0" y="584.0" font-size="11.5" fill="#64748b" text-anchor="start">可写层即使实际落在 imagefs，也不计入 pod 的 ephemeral-storage 使用量。这正是 KEP-4191 想拆开可写层与只读层的原因。</text>
+</svg>

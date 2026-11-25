@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 870 342" width="870" height="342" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="870" height="342" fill="#ffffff"/>
+<text x="435.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">RangeStream：大结果集的读取路径对比</text>
+<text x="435.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">同一个 Range 请求，内存与延迟的形态完全不同</text>
+<rect x="40.0" y="110.0" width="360.0" height="182.0" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.2"/>
+<text x="60.0" y="138.0" font-size="14" fill="#ea580c" text-anchor="start" font-weight="700">v3.6 及更早：整包缓冲</text>
+<text x="60.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· 服务端从 bbolt 读出全部匹配项</text>
+<text x="60.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· 序列化成一个巨大的 gRPC 响应</text>
+<text x="60.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· 客户端一次性反序列化到内存</text>
+<text x="60.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· 峰值内存 ≈ 结果集大小</text>
+<text x="60.0" y="260.0" font-size="12" fill="#64748b" text-anchor="start">· 先缓冲、后发送，延迟不可预测</text>
+<rect x="470.0" y="110.0" width="360.0" height="182.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="490.0" y="138.0" font-size="14" fill="#2563eb" text-anchor="start" font-weight="700">v3.7 RangeStream：分块流式</text>
+<text x="490.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· 按 chunk 读、按 chunk 发</text>
+<text x="490.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· 客户端逐 chunk 消费</text>
+<text x="490.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· 峰值内存 ≈ 单个 chunk 大小</text>
+<text x="490.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· 首字节更早到达，延迟可预测</text>
+<text x="490.0" y="260.0" font-size="12" fill="#64748b" text-anchor="start">· 需 feature gate 显式开启</text>
+<text x="435.0" y="205.0" font-size="13" fill="#94a3b8" text-anchor="middle" font-weight="700">vs</text>
+</svg>

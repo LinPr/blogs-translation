@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 470" width="900" height="470" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="900" height="470" fill="#ffffff"/>
+<text x="450.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">PID 限额的分层保护</text>
+<text x="450.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">同一台节点上的 32,768 个 PID 如何被切分（示意，未按比例）</text>
+<text x="40.0" y="158.0" font-size="13.5" fill="#1e293b" text-anchor="start" font-weight="700">1.13 及以前</text>
+<text x="40.0" y="178.0" font-size="11.5" fill="#64748b" text-anchor="start">无任何限制</text>
+<rect x="268.0" y="140.0" width="566.0" height="46.0" rx="8" fill="#fef2f2" stroke="#dc2626" stroke-width="1.2"/>
+<text x="551.0" y="168.0" font-size="12.5" fill="#dc2626" text-anchor="middle">任意一个 Pod 都可能占满全部 PID → 节点 fork() 失败</text>
+<text x="40.0" y="256.0" font-size="13.5" fill="#1e293b" text-anchor="start" font-weight="700">1.14：Pod 限额</text>
+<text x="40.0" y="276.0" font-size="11.5" fill="#64748b" text-anchor="start">单 Pod 最多 300</text>
+<rect x="268.0" y="238.0" width="518.2" height="46.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="527.1" y="266.0" font-size="12.5" fill="#2563eb" text-anchor="middle" font-weight="700">100 个 Pod × 300 = 30,000</text>
+<rect x="786.2" y="238.0" width="47.8" height="46.0" rx="8" fill="#f1f5f9" stroke="#475569" stroke-width="1.2"/>
+<text x="810.1" y="266.0" font-size="11" fill="#475569" text-anchor="middle">余量</text>
+<text x="40.0" y="354.0" font-size="13.5" fill="#1e293b" text-anchor="start" font-weight="700">1.14 alpha：加代理预留</text>
+<text x="40.0" y="374.0" font-size="11.5" fill="#64748b" text-anchor="start">代理 PID 永不被 Pod 占用</text>
+<rect x="268.0" y="336.0" width="120.0" height="46.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="328.0" y="364.0" font-size="11.5" fill="#7c3aed" text-anchor="middle" font-weight="700">代理预留</text>
+<rect x="388.0" y="336.0" width="446.0" height="46.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="611.0" y="364.0" font-size="12.5" fill="#2563eb" text-anchor="middle">Pod 预算（其余全部）</text>
+<text x="450.0" y="424.0" font-size="12" fill="#64748b" text-anchor="middle">Pod 级限额只保证「一个 Pod 拖不垮整机」；所有 Pod 合起来仍可能吃光 PID，</text>
+<text x="450.0" y="444.0" font-size="12" fill="#64748b" text-anchor="middle">把 kubelet、runtime 一起拖下水。alpha 特性为此预留一段 Pod 永远碰不到的配额。</text>
+</svg>

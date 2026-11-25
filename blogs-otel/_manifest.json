@@ -1,0 +1,1738 @@
+{
+ "2019": [
+  {
+   "title": "OpenTelemetry Governance Committee Explained",
+   "url": "https://opentelemetry.io/blog/2019/opentelemetry-governance-committee-explained/index.md",
+   "page_url": "https://opentelemetry.io/blog/2019/opentelemetry-governance-committee-explained/",
+   "slug": "opentelemetry-governance-committee-explained"
+  }
+ ],
+ "2021": [
+  {
+   "title": "Using OpenTelemetry auto-instrumentation/agents in Kubernetes (Medium)",
+   "url": "https://opentelemetry.io/blog/2021/auto-instrumentation-k8s/index.md",
+   "page_url": "https://opentelemetry.io/blog/2021/auto-instrumentation-k8s/",
+   "slug": "auto-instrumentation-k8s"
+  },
+  {
+   "title": "Welcome to the incoming 2021 OpenTelemetry Governance Committee (Medium)",
+   "url": "https://opentelemetry.io/blog/2021/otel-gc/index.md",
+   "page_url": "https://opentelemetry.io/blog/2021/otel-gc/",
+   "slug": "otel-gc"
+  },
+  {
+   "title": "OpenTelemetry C++ v1.0 — what’s there, and what next (Medium)",
+   "url": "https://opentelemetry.io/blog/2021/cpp/index.md",
+   "page_url": "https://opentelemetry.io/blog/2021/cpp/",
+   "slug": "cpp"
+  },
+  {
+   "title": "Trace-Based Testing with OpenTelemetry: Meet Open Source Malabi (Medium)",
+   "url": "https://opentelemetry.io/blog/2021/malabi/index.md",
+   "page_url": "https://opentelemetry.io/blog/2021/malabi/",
+   "slug": "malabi"
+  },
+  {
+   "title": "Announcing the 2021 OpenTelemetry Governance Committee Election (Medium)",
+   "url": "https://opentelemetry.io/blog/2021/gc-election/index.md",
+   "page_url": "https://opentelemetry.io/blog/2021/gc-election/",
+   "slug": "gc-election"
+  },
+  {
+   "title": "OpenTelemetry Collector achieves Tracing stability milestone (Medium)",
+   "url": "https://opentelemetry.io/blog/2021/collector/index.md",
+   "page_url": "https://opentelemetry.io/blog/2021/collector/",
+   "slug": "collector"
+  },
+  {
+   "title": "OpenTelemetry Swift 1.0 Beta (Medium)",
+   "url": "https://opentelemetry.io/blog/2021/swift/index.md",
+   "page_url": "https://opentelemetry.io/blog/2021/swift/",
+   "slug": "swift"
+  },
+  {
+   "title": "Announcing OpenTelemetry Python 1.0 (Medium)",
+   "url": "https://opentelemetry.io/blog/2021/python/index.md",
+   "page_url": "https://opentelemetry.io/blog/2021/python/",
+   "slug": "python"
+  },
+  {
+   "title": "OpenTelemetry Observes International Women's Day 2021 (Medium)",
+   "url": "https://opentelemetry.io/blog/2021/womens-day/index.md",
+   "page_url": "https://opentelemetry.io/blog/2021/womens-day/",
+   "slug": "womens-day"
+  }
+ ],
+ "2022": [
+  {
+   "title": "Why and How eBay Pivoted to OpenTelemetry",
+   "url": "https://opentelemetry.io/blog/2022/why-and-how-ebay-pivoted-to-opentelemetry/index.md",
+   "page_url": "https://opentelemetry.io/blog/2022/why-and-how-ebay-pivoted-to-opentelemetry/",
+   "slug": "why-and-how-ebay-pivoted-to-opentelemetry"
+  },
+  {
+   "title": "Running the OpenTelemetry Demo App on HashiCorp Nomad",
+   "url": "https://opentelemetry.io/blog/2022/otel-demo-app-nomad/index.md",
+   "page_url": "https://opentelemetry.io/blog/2022/otel-demo-app-nomad/",
+   "slug": "otel-demo-app-nomad"
+  },
+  {
+   "title": "End User Discussion Group: New APAC Sessions Announcement!",
+   "url": "https://opentelemetry.io/blog/2022/end-user-discussion-group-apac/index.md",
+   "page_url": "https://opentelemetry.io/blog/2022/end-user-discussion-group-apac/",
+   "slug": "end-user-discussion-group-apac"
+  },
+  {
+   "title": "Front-end Overhaul of the OpenTelemetry Demo (Go to Next.js)",
+   "url": "https://opentelemetry.io/blog/2022/frontend-overhaul/index.md",
+   "page_url": "https://opentelemetry.io/blog/2022/frontend-overhaul/",
+   "slug": "frontend-overhaul"
+  },
+  {
+   "title": "Supporting Jaeger with native OTLP",
+   "url": "https://opentelemetry.io/blog/2022/jaeger-native-otlp/index.md",
+   "page_url": "https://opentelemetry.io/blog/2022/jaeger-native-otlp/",
+   "slug": "jaeger-native-otlp"
+  },
+  {
+   "title": "OpenTelemetry Project and Roadmap Update from Kubecon",
+   "url": "https://opentelemetry.io/blog/2022/kubecon-na-project-update/index.md",
+   "page_url": "https://opentelemetry.io/blog/2022/kubecon-na-project-update/",
+   "slug": "kubecon-na-project-update"
+  },
+  {
+   "title": "OpenTelemetry Demo now Generally Available!",
+   "url": "https://opentelemetry.io/blog/2022/announcing-opentelemetry-demo-release/index.md",
+   "page_url": "https://opentelemetry.io/blog/2022/announcing-opentelemetry-demo-release/",
+   "slug": "announcing-opentelemetry-demo-release"
+  },
+  {
+   "title": "Announcing the 2022 Governance Committee Election Results",
+   "url": "https://opentelemetry.io/blog/2022/gc-election-results/index.md",
+   "page_url": "https://opentelemetry.io/blog/2022/gc-election-results/",
+   "slug": "gc-election-results"
+  },
+  {
+   "title": "Using OpenTelemetry OpAMP to modify service telemetry on the go",
+   "url": "https://opentelemetry.io/blog/2022/opamp/index.md",
+   "page_url": "https://opentelemetry.io/blog/2022/opamp/",
+   "slug": "opamp"
+  },
+  {
+   "title": "Using the Collector Builder with Sample Configs on GCP",
+   "url": "https://opentelemetry.io/blog/2022/collector-builder-sample/index.md",
+   "page_url": "https://opentelemetry.io/blog/2022/collector-builder-sample/",
+   "slug": "collector-builder-sample"
+  },
+  {
+   "title": "Final list of candidates for the 2022 OpenTelemetry Governance Committee",
+   "url": "https://opentelemetry.io/blog/2022/gc-candidates/index.md",
+   "page_url": "https://opentelemetry.io/blog/2022/gc-candidates/",
+   "slug": "gc-candidates"
+  },
+  {
+   "title": "Join us for OpenTelemetry Talks and Activities at Kubecon NA 2022",
+   "url": "https://opentelemetry.io/blog/2022/kubecon-na/index.md",
+   "page_url": "https://opentelemetry.io/blog/2022/kubecon-na/",
+   "slug": "kubecon-na"
+  },
+  {
+   "title": "OTel Unplugged at KubeCon NA 2022!",
+   "url": "https://opentelemetry.io/blog/2022/otel-unplugged-kubecon-na/index.md",
+   "page_url": "https://opentelemetry.io/blog/2022/otel-unplugged-kubecon-na/",
+   "slug": "otel-unplugged-kubecon-na"
+  },
+  {
+   "title": "Announcing the OpenTelemetry Community Manager",
+   "url": "https://opentelemetry.io/blog/2022/announcing-community-manager/index.md",
+   "page_url": "https://opentelemetry.io/blog/2022/announcing-community-manager/",
+   "slug": "announcing-community-manager"
+  },
+  {
+   "title": "Tail Sampling with OpenTelemetry: Why it’s useful, how to do it, and what to consider",
+   "url": "https://opentelemetry.io/blog/2022/tail-sampling/index.md",
+   "page_url": "https://opentelemetry.io/blog/2022/tail-sampling/",
+   "slug": "tail-sampling"
+  },
+  {
+   "title": "How we used OpenTelemetry to fix a bug in OpenTelemetry",
+   "url": "https://opentelemetry.io/blog/2022/debug-otel-with-otel/index.md",
+   "page_url": "https://opentelemetry.io/blog/2022/debug-otel-with-otel/",
+   "slug": "debug-otel-with-otel"
+  },
+  {
+   "title": "Announcing the 2022 OpenTelemetry Governance Committee Election",
+   "url": "https://opentelemetry.io/blog/2022/gc-elections/index.md",
+   "page_url": "https://opentelemetry.io/blog/2022/gc-elections/",
+   "slug": "gc-elections"
+  },
+  {
+   "title": "Exposing a Collector for cross cluster communication",
+   "url": "https://opentelemetry.io/blog/2022/k8s-otel-expose/index.md",
+   "page_url": "https://opentelemetry.io/blog/2022/k8s-otel-expose/",
+   "slug": "k8s-otel-expose"
+  },
+  {
+   "title": "Instrumenting Apache Kafka clients with OpenTelemetry",
+   "url": "https://opentelemetry.io/blog/2022/instrument-kafka-clients/index.md",
+   "page_url": "https://opentelemetry.io/blog/2022/instrument-kafka-clients/",
+   "slug": "instrument-kafka-clients"
+  },
+  {
+   "title": "Exponential Histograms: Better Data, Zero Configuration",
+   "url": "https://opentelemetry.io/blog/2022/exponential-histograms/index.md",
+   "page_url": "https://opentelemetry.io/blog/2022/exponential-histograms/",
+   "slug": "exponential-histograms"
+  },
+  {
+   "title": "Go Web-app Instrumentation",
+   "url": "https://opentelemetry.io/blog/2022/go-web-app-instrumentation/index.md",
+   "page_url": "https://opentelemetry.io/blog/2022/go-web-app-instrumentation/",
+   "slug": "go-web-app-instrumentation"
+  },
+  {
+   "title": "Learn how to instrument NGINX with OpenTelemetry",
+   "url": "https://opentelemetry.io/blog/2022/instrument-nginx/index.md",
+   "page_url": "https://opentelemetry.io/blog/2022/instrument-nginx/",
+   "slug": "instrument-nginx"
+  },
+  {
+   "title": "OpenTelemetry in Practice: Kubernetes & the Collector",
+   "url": "https://opentelemetry.io/blog/2022/otel-in-practice/index.md",
+   "page_url": "https://opentelemetry.io/blog/2022/otel-in-practice/",
+   "slug": "otel-in-practice"
+  },
+  {
+   "title": "OpenTelemetry .NET Automatic Instrumentation metric signal support",
+   "url": "https://opentelemetry.io/blog/2022/dotnet-instrumentation-metrics/index.md",
+   "page_url": "https://opentelemetry.io/blog/2022/dotnet-instrumentation-metrics/",
+   "slug": "dotnet-instrumentation-metrics"
+  },
+  {
+   "title": "Introducing new resources for OpenTelemetry end users to connect and discover best practices",
+   "url": "https://opentelemetry.io/blog/2022/new-end-user-resources/index.md",
+   "page_url": "https://opentelemetry.io/blog/2022/new-end-user-resources/",
+   "slug": "new-end-user-resources"
+  },
+  {
+   "title": "Improved troubleshooting using k8s metadata",
+   "url": "https://opentelemetry.io/blog/2022/k8s-metadata/index.md",
+   "page_url": "https://opentelemetry.io/blog/2022/k8s-metadata/",
+   "slug": "k8s-metadata"
+  },
+  {
+   "title": "Announcing a Community Demo for OpenTelemetry",
+   "url": "https://opentelemetry.io/blog/2022/demo-announcement/index.md",
+   "page_url": "https://opentelemetry.io/blog/2022/demo-announcement/",
+   "slug": "demo-announcement"
+  },
+  {
+   "title": "Learn how to instrument Apache Http Server with OpenTelemetry",
+   "url": "https://opentelemetry.io/blog/2022/instrument-apache-httpd-server/index.md",
+   "page_url": "https://opentelemetry.io/blog/2022/instrument-apache-httpd-server/",
+   "slug": "instrument-apache-httpd-server"
+  },
+  {
+   "title": "OpenTelemetry Metrics Release Candidates",
+   "url": "https://opentelemetry.io/blog/2022/metrics-announcement/index.md",
+   "page_url": "https://opentelemetry.io/blog/2022/metrics-announcement/",
+   "slug": "metrics-announcement"
+  },
+  {
+   "title": "OpenTelemetry .NET Automatic Instrumentation Releases its first Beta",
+   "url": "https://opentelemetry.io/blog/2022/dotnet-instrumentation-first-beta/index.md",
+   "page_url": "https://opentelemetry.io/blog/2022/dotnet-instrumentation-first-beta/",
+   "slug": "dotnet-instrumentation-first-beta"
+  },
+  {
+   "title": "Distributed tracing in Knative",
+   "url": "https://opentelemetry.io/blog/2022/knative/index.md",
+   "page_url": "https://opentelemetry.io/blog/2022/knative/",
+   "slug": "knative"
+  },
+  {
+   "title": "Apache APISIX Integrates with OpenTelemetry to Collect Tracing Data",
+   "url": "https://opentelemetry.io/blog/2022/apisix/index.md",
+   "page_url": "https://opentelemetry.io/blog/2022/apisix/",
+   "slug": "apisix"
+  },
+  {
+   "title": "OpenTelemetry Tuesdays, Signing Off!",
+   "url": "https://opentelemetry.io/blog/2022/otel-tuesday-v1-sunset/index.md",
+   "page_url": "https://opentelemetry.io/blog/2022/otel-tuesday-v1-sunset/",
+   "slug": "otel-tuesday-v1-sunset"
+  },
+  {
+   "title": "Checklist for TroublesShooting OpenTelemetry Node.js Tracing Issues",
+   "url": "https://opentelemetry.io/blog/2022/troubleshooting-nodejs/index.md",
+   "page_url": "https://opentelemetry.io/blog/2022/troubleshooting-nodejs/",
+   "slug": "troubleshooting-nodejs"
+  },
+  {
+   "title": "Welcome to the OpenTelemetry blog",
+   "url": "https://opentelemetry.io/blog/2022/welcome/index.md",
+   "page_url": "https://opentelemetry.io/blog/2022/welcome/",
+   "slug": "welcome"
+  },
+  {
+   "title": "OpenTelemetry Erlang/Elixir, JavaScript, and Ruby v1.0 (Medium)",
+   "url": "https://opentelemetry.io/blog/2022/v1.0-trio/index.md",
+   "page_url": "https://opentelemetry.io/blog/2022/v1.0-trio/",
+   "slug": "v1.0-trio"
+  }
+ ],
+ "2023": [
+  {
+   "title": "The Humans of OpenTelemetry",
+   "url": "https://opentelemetry.io/blog/2023/humans-of-otel/index.md",
+   "page_url": "https://opentelemetry.io/blog/2023/humans-of-otel/",
+   "slug": "humans-of-otel"
+  },
+  {
+   "title": "Observe your Spring Native Image application with OpenTelemetry",
+   "url": "https://opentelemetry.io/blog/2023/spring-native/index.md",
+   "page_url": "https://opentelemetry.io/blog/2023/spring-native/",
+   "slug": "spring-native"
+  },
+  {
+   "title": "OpenTelemetry in Focus: Wrapping Up a Successful 2023",
+   "url": "https://opentelemetry.io/blog/2023/otel-in-focus-break/index.md",
+   "page_url": "https://opentelemetry.io/blog/2023/otel-in-focus-break/",
+   "slug": "otel-in-focus-break"
+  },
+  {
+   "title": "Receive any custom metric with the OpenTelemetry Collector",
+   "url": "https://opentelemetry.io/blog/2023/any-metric-receiver/index.md",
+   "page_url": "https://opentelemetry.io/blog/2023/any-metric-receiver/",
+   "slug": "any-metric-receiver"
+  },
+  {
+   "title": "OTel component performance benchmarks",
+   "url": "https://opentelemetry.io/blog/2023/perf-testing/index.md",
+   "page_url": "https://opentelemetry.io/blog/2023/perf-testing/",
+   "slug": "perf-testing"
+  },
+  {
+   "title": "Collecting Logs with OpenTelemetry Python",
+   "url": "https://opentelemetry.io/blog/2023/logs-collection/index.md",
+   "page_url": "https://opentelemetry.io/blog/2023/logs-collection/",
+   "slug": "logs-collection"
+  },
+  {
+   "title": "Adding OpenTelemetry support to the Otterize network mapper",
+   "url": "https://opentelemetry.io/blog/2023/otterize-otel/index.md",
+   "page_url": "https://opentelemetry.io/blog/2023/otterize-otel/",
+   "slug": "otterize-otel"
+  },
+  {
+   "title": "Achieve a 10x Reduction in Telemetry Traffic Using OpenTelemetry Protocol with Apache Arrow",
+   "url": "https://opentelemetry.io/blog/2023/otel-arrow/index.md",
+   "page_url": "https://opentelemetry.io/blog/2023/otel-arrow/",
+   "slug": "otel-arrow"
+  },
+  {
+   "title": "OpenTelemetry Contribfest at KubeCon North America 2023",
+   "url": "https://opentelemetry.io/blog/2023/contribfest-na/index.md",
+   "page_url": "https://opentelemetry.io/blog/2023/contribfest-na/",
+   "slug": "contribfest-na"
+  },
+  {
+   "title": "Experience Report: Adopting OpenTelemetry for Metrics in Cloud Foundry",
+   "url": "https://opentelemetry.io/blog/2023/cloud-foundry/index.md",
+   "page_url": "https://opentelemetry.io/blog/2023/cloud-foundry/",
+   "slug": "cloud-foundry"
+  },
+  {
+   "title": "OpenTelemetry Demo 1.6 released",
+   "url": "https://opentelemetry.io/blog/2023/otel-demo-16/index.md",
+   "page_url": "https://opentelemetry.io/blog/2023/otel-demo-16/",
+   "slug": "otel-demo-16"
+  },
+  {
+   "title": "Tyk API Gateway's Native OpenTelemetry Integration",
+   "url": "https://opentelemetry.io/blog/2023/tyk-api-gateway/index.md",
+   "page_url": "https://opentelemetry.io/blog/2023/tyk-api-gateway/",
+   "slug": "tyk-api-gateway"
+  },
+  {
+   "title": "HTTP semantic conventions declared stable",
+   "url": "https://opentelemetry.io/blog/2023/http-conventions-declared-stable/index.md",
+   "page_url": "https://opentelemetry.io/blog/2023/http-conventions-declared-stable/",
+   "slug": "http-conventions-declared-stable"
+  },
+  {
+   "title": "OpenTelemetry Integrations Welcome!",
+   "url": "https://opentelemetry.io/blog/2023/integrations/index.md",
+   "page_url": "https://opentelemetry.io/blog/2023/integrations/",
+   "slug": "integrations"
+  },
+  {
+   "title": "OpenTelemetry in Focus, October 2023",
+   "url": "https://opentelemetry.io/blog/2023/otel-in-focus-10/index.md",
+   "page_url": "https://opentelemetry.io/blog/2023/otel-in-focus-10/",
+   "slug": "otel-in-focus-10"
+  },
+  {
+   "title": "Announcing the 2023 Governance Committee Election Results",
+   "url": "https://opentelemetry.io/blog/2023/gc-election-results/index.md",
+   "page_url": "https://opentelemetry.io/blog/2023/gc-election-results/",
+   "slug": "gc-election-results"
+  },
+  {
+   "title": "Open Agent Management Protocol (OpAMP) State of the Nation 2023",
+   "url": "https://opentelemetry.io/blog/2023/opamp-status/index.md",
+   "page_url": "https://opentelemetry.io/blog/2023/opamp-status/",
+   "slug": "opamp-status"
+  },
+  {
+   "title": "OTel End User Working Group Presents: The Future of Observability Panel Discussion",
+   "url": "https://opentelemetry.io/blog/2023/euwg-future-of-observability-panel/index.md",
+   "page_url": "https://opentelemetry.io/blog/2023/euwg-future-of-observability-panel/",
+   "slug": "euwg-future-of-observability-panel"
+  },
+  {
+   "title": "Final list of candidates for the 2023 OpenTelemetry Governance Committee",
+   "url": "https://opentelemetry.io/blog/2023/gc-candidates/index.md",
+   "page_url": "https://opentelemetry.io/blog/2023/gc-candidates/",
+   "slug": "gc-candidates"
+  },
+  {
+   "title": "Portable Synthetic HTTP Testing with OpenTelemetry",
+   "url": "https://opentelemetry.io/blog/2023/synthetic-testing/index.md",
+   "page_url": "https://opentelemetry.io/blog/2023/synthetic-testing/",
+   "slug": "synthetic-testing"
+  },
+  {
+   "title": "First stable release of OTel Go metric SDK",
+   "url": "https://opentelemetry.io/blog/2023/otel-go-metrics-sdk-stable/index.md",
+   "page_url": "https://opentelemetry.io/blog/2023/otel-go-metrics-sdk-stable/",
+   "slug": "otel-go-metrics-sdk-stable"
+  },
+  {
+   "title": "Join us for OpenTelemetry Talks and Activities at KubeCon NA 2023",
+   "url": "https://opentelemetry.io/blog/2023/kubecon-na/index.md",
+   "page_url": "https://opentelemetry.io/blog/2023/kubecon-na/",
+   "slug": "kubecon-na"
+  },
+  {
+   "title": "OpenTelemetry in Focus, September 2023",
+   "url": "https://opentelemetry.io/blog/2023/otel-in-focus-09/index.md",
+   "page_url": "https://opentelemetry.io/blog/2023/otel-in-focus-09/",
+   "slug": "otel-in-focus-09"
+  },
+  {
+   "title": "Announcing the 2023 OpenTelemetry Governance Committee Election",
+   "url": "https://opentelemetry.io/blog/2023/gc-elections/index.md",
+   "page_url": "https://opentelemetry.io/blog/2023/gc-elections/",
+   "slug": "gc-elections"
+  },
+  {
+   "title": "Thinking about contributing to OpenTelemetry? Here's how I did it.",
+   "url": "https://opentelemetry.io/blog/2023/contributing-to-otel/index.md",
+   "page_url": "https://opentelemetry.io/blog/2023/contributing-to-otel/",
+   "slug": "contributing-to-otel"
+  },
+  {
+   "title": "OpenTelemetry .NET Automatic Instrumentation reaches version 1.0.0",
+   "url": "https://opentelemetry.io/blog/2023/otel-dotnet-auto-instrumentation/index.md",
+   "page_url": "https://opentelemetry.io/blog/2023/otel-dotnet-auto-instrumentation/",
+   "slug": "otel-dotnet-auto-instrumentation"
+  },
+  {
+   "title": "Migrating away from the Jaeger exporter in the Collector",
+   "url": "https://opentelemetry.io/blog/2023/jaeger-exporter-collector-migration/index.md",
+   "page_url": "https://opentelemetry.io/blog/2023/jaeger-exporter-collector-migration/",
+   "slug": "jaeger-exporter-collector-migration"
+  },
+  {
+   "title": "Opentelemetry PHP Release Candidate",
+   "url": "https://opentelemetry.io/blog/2023/php-rc-release/index.md",
+   "page_url": "https://opentelemetry.io/blog/2023/php-rc-release/",
+   "slug": "php-rc-release"
+  },
+  {
+   "title": "OpenTelemetry in Focus, August 2023",
+   "url": "https://opentelemetry.io/blog/2023/otel-in-focus-08/index.md",
+   "page_url": "https://opentelemetry.io/blog/2023/otel-in-focus-08/",
+   "slug": "otel-in-focus-08"
+  },
+  {
+   "title": "OpenTelemetry in Focus, July 2023",
+   "url": "https://opentelemetry.io/blog/2023/otel-in-focus-07/index.md",
+   "page_url": "https://opentelemetry.io/blog/2023/otel-in-focus-07/",
+   "slug": "otel-in-focus-07"
+  },
+  {
+   "title": "Trace-based Testing the OpenTelemetry Demo",
+   "url": "https://opentelemetry.io/blog/2023/testing-otel-demo/index.md",
+   "page_url": "https://opentelemetry.io/blog/2023/testing-otel-demo/",
+   "slug": "testing-otel-demo"
+  },
+  {
+   "title": "End-User Q&A Series: Migrating to OTel at Lightstep",
+   "url": "https://opentelemetry.io/blog/2023/end-user-q-and-a-04/index.md",
+   "page_url": "https://opentelemetry.io/blog/2023/end-user-q-and-a-04/",
+   "slug": "end-user-q-and-a-04"
+  },
+  {
+   "title": "OpenTelemetry in Focus, June 2023",
+   "url": "https://opentelemetry.io/blog/2023/otel-in-focus-06/index.md",
+   "page_url": "https://opentelemetry.io/blog/2023/otel-in-focus-06/",
+   "slug": "otel-in-focus-06"
+  },
+  {
+   "title": "End-User Q&A Series: Using OTel at Farfetch",
+   "url": "https://opentelemetry.io/blog/2023/end-user-q-and-a-03/index.md",
+   "page_url": "https://opentelemetry.io/blog/2023/end-user-q-and-a-03/",
+   "slug": "end-user-q-and-a-03"
+  },
+  {
+   "title": "Creating a Kubernetes Cluster with Runtime Observability",
+   "url": "https://opentelemetry.io/blog/2023/k8s-runtime-observability/index.md",
+   "page_url": "https://opentelemetry.io/blog/2023/k8s-runtime-observability/",
+   "slug": "k8s-runtime-observability"
+  },
+  {
+   "title": "OpenTelemetry in Focus, May 2023",
+   "url": "https://opentelemetry.io/blog/2023/otel-in-focus-05/index.md",
+   "page_url": "https://opentelemetry.io/blog/2023/otel-in-focus-05/",
+   "slug": "otel-in-focus-05"
+  },
+  {
+   "title": "OpenTelemetry Updates Lambda Support",
+   "url": "https://opentelemetry.io/blog/2023/lambda-release/index.md",
+   "page_url": "https://opentelemetry.io/blog/2023/lambda-release/",
+   "slug": "lambda-release"
+  },
+  {
+   "title": "Exponential Histograms",
+   "url": "https://opentelemetry.io/blog/2023/exponential-histograms/index.md",
+   "page_url": "https://opentelemetry.io/blog/2023/exponential-histograms/",
+   "slug": "exponential-histograms"
+  },
+  {
+   "title": "Histograms vs Summaries",
+   "url": "https://opentelemetry.io/blog/2023/histograms-vs-summaries/index.md",
+   "page_url": "https://opentelemetry.io/blog/2023/histograms-vs-summaries/",
+   "slug": "histograms-vs-summaries"
+  },
+  {
+   "title": "OpenTelemetry End-User Discussions Summary for April 2023",
+   "url": "https://opentelemetry.io/blog/2023/end-user-discussions-04/index.md",
+   "page_url": "https://opentelemetry.io/blog/2023/end-user-discussions-04/",
+   "slug": "end-user-discussions-04"
+  },
+  {
+   "title": "Why Histograms?",
+   "url": "https://opentelemetry.io/blog/2023/why-histograms/index.md",
+   "page_url": "https://opentelemetry.io/blog/2023/why-histograms/",
+   "slug": "why-histograms"
+  },
+  {
+   "title": "OpenTelemetry in Focus, April 2023",
+   "url": "https://opentelemetry.io/blog/2023/otel-in-focus-04/index.md",
+   "page_url": "https://opentelemetry.io/blog/2023/otel-in-focus-04/",
+   "slug": "otel-in-focus-04"
+  },
+  {
+   "title": "Sunsetting OpenCensus",
+   "url": "https://opentelemetry.io/blog/2023/sunsetting-opencensus/index.md",
+   "page_url": "https://opentelemetry.io/blog/2023/sunsetting-opencensus/",
+   "slug": "sunsetting-opencensus"
+  },
+  {
+   "title": "The OpenTelemetry Demo Turns 1(.4)",
+   "url": "https://opentelemetry.io/blog/2023/demo-birthday/index.md",
+   "page_url": "https://opentelemetry.io/blog/2023/demo-birthday/",
+   "slug": "demo-birthday"
+  },
+  {
+   "title": "Announcing the Elastic Common Schema (ECS) and OpenTelemetry Semantic Convention Convergence",
+   "url": "https://opentelemetry.io/blog/2023/ecs-otel-semconv-convergence/index.md",
+   "page_url": "https://opentelemetry.io/blog/2023/ecs-otel-semconv-convergence/",
+   "slug": "ecs-otel-semconv-convergence"
+  },
+  {
+   "title": "Join us for OpenTelemetry Talks and Activities at KubeCon EU 2023",
+   "url": "https://opentelemetry.io/blog/2023/kubecon-eu/index.md",
+   "page_url": "https://opentelemetry.io/blog/2023/kubecon-eu/",
+   "slug": "kubecon-eu"
+  },
+  {
+   "title": "OpenTelemetry in Focus, March 2023",
+   "url": "https://opentelemetry.io/blog/2023/otel-in-focus-03/index.md",
+   "page_url": "https://opentelemetry.io/blog/2023/otel-in-focus-03/",
+   "slug": "otel-in-focus-03"
+  },
+  {
+   "title": "OpenTelemetry End-User Discussions Summary for March 2023",
+   "url": "https://opentelemetry.io/blog/2023/end-user-discussions-03/index.md",
+   "page_url": "https://opentelemetry.io/blog/2023/end-user-discussions-03/",
+   "slug": "end-user-discussions-03"
+  },
+  {
+   "title": "OpenTelemetry PHP Auto-Instrumentation",
+   "url": "https://opentelemetry.io/blog/2023/php-auto-instrumentation/index.md",
+   "page_url": "https://opentelemetry.io/blog/2023/php-auto-instrumentation/",
+   "slug": "php-auto-instrumentation"
+  },
+  {
+   "title": "End-User Q&A Series: Using OTel at Uplight",
+   "url": "https://opentelemetry.io/blog/2023/end-user-q-and-a-02/index.md",
+   "page_url": "https://opentelemetry.io/blog/2023/end-user-q-and-a-02/",
+   "slug": "end-user-q-and-a-02"
+  },
+  {
+   "title": "OpenTelemetry End-User Discussions Summary for February 2023",
+   "url": "https://opentelemetry.io/blog/2023/end-user-discussions-02/index.md",
+   "page_url": "https://opentelemetry.io/blog/2023/end-user-discussions-02/",
+   "slug": "end-user-discussions-02"
+  },
+  {
+   "title": "OpenTelemetry in Focus, February 2023",
+   "url": "https://opentelemetry.io/blog/2023/otel-in-focus-02/index.md",
+   "page_url": "https://opentelemetry.io/blog/2023/otel-in-focus-02/",
+   "slug": "otel-in-focus-02"
+  },
+  {
+   "title": "New APAC Collector-SIG meetings",
+   "url": "https://opentelemetry.io/blog/2023/new-apac-meetings/index.md",
+   "page_url": "https://opentelemetry.io/blog/2023/new-apac-meetings/",
+   "slug": "new-apac-meetings"
+  },
+  {
+   "title": "End-User Q&A Series: Using OTel with GraphQL",
+   "url": "https://opentelemetry.io/blog/2023/end-user-q-and-a-01/index.md",
+   "page_url": "https://opentelemetry.io/blog/2023/end-user-q-and-a-01/",
+   "slug": "end-user-q-and-a-01"
+  },
+  {
+   "title": "Submitting Your First Conference Talk",
+   "url": "https://opentelemetry.io/blog/2023/submitting-your-first-conference-talk/index.md",
+   "page_url": "https://opentelemetry.io/blog/2023/submitting-your-first-conference-talk/",
+   "slug": "submitting-your-first-conference-talk"
+  },
+  {
+   "title": "Call for participation - Outreachy May 2023",
+   "url": "https://opentelemetry.io/blog/2023/outreachy-may-cohort/index.md",
+   "page_url": "https://opentelemetry.io/blog/2023/outreachy-may-cohort/",
+   "slug": "outreachy-may-cohort"
+  },
+  {
+   "title": "OpenTelemetry in Focus, January 2023",
+   "url": "https://opentelemetry.io/blog/2023/otel-in-focus-01/index.md",
+   "page_url": "https://opentelemetry.io/blog/2023/otel-in-focus-01/",
+   "slug": "otel-in-focus-01"
+  },
+  {
+   "title": "Final push to HTTP semantic convention stability",
+   "url": "https://opentelemetry.io/blog/2023/http-conventions-stability/index.md",
+   "page_url": "https://opentelemetry.io/blog/2023/http-conventions-stability/",
+   "slug": "http-conventions-stability"
+  },
+  {
+   "title": "Opentelemetry PHP Beta Release",
+   "url": "https://opentelemetry.io/blog/2023/php-beta-release/index.md",
+   "page_url": "https://opentelemetry.io/blog/2023/php-beta-release/",
+   "slug": "php-beta-release"
+  },
+  {
+   "title": "OpenTelemetry End-User Discussions Summary for January 2023",
+   "url": "https://opentelemetry.io/blog/2023/end-user-discussions-01/index.md",
+   "page_url": "https://opentelemetry.io/blog/2023/end-user-discussions-01/",
+   "slug": "end-user-discussions-01"
+  },
+  {
+   "title": "Gaining JMX Metric Insights with the OpenTelemetry Java Agent",
+   "url": "https://opentelemetry.io/blog/2023/jmx-metric-insight/index.md",
+   "page_url": "https://opentelemetry.io/blog/2023/jmx-metric-insight/",
+   "slug": "jmx-metric-insight"
+  }
+ ],
+ "2024": [
+  {
+   "title": "OpenTelemetry Collector Completes Fuzzing Audit",
+   "url": "https://opentelemetry.io/blog/2024/fuzzing-audit-results/index.md",
+   "page_url": "https://opentelemetry.io/blog/2024/fuzzing-audit-results/",
+   "slug": "fuzzing-audit-results"
+  },
+  {
+   "title": "The Humans of OpenTelemetry - KubeCon NA 2024",
+   "url": "https://opentelemetry.io/blog/2024/humans-of-otel-na-2024/index.md",
+   "page_url": "https://opentelemetry.io/blog/2024/humans-of-otel-na-2024/",
+   "slug": "humans-of-otel-na-2024"
+  },
+  {
+   "title": "Insights from the OpenTelemetry Docs Usability Survey",
+   "url": "https://opentelemetry.io/blog/2024/otel-docs-survey/index.md",
+   "page_url": "https://opentelemetry.io/blog/2024/otel-docs-survey/",
+   "slug": "otel-docs-survey"
+  },
+  {
+   "title": "OpenTelemetry.io 2024 review",
+   "url": "https://opentelemetry.io/blog/2024/year-in-review/index.md",
+   "page_url": "https://opentelemetry.io/blog/2024/year-in-review/",
+   "slug": "year-in-review"
+  },
+  {
+   "title": "Collecting OpenTelemetry-compliant Java logs from files",
+   "url": "https://opentelemetry.io/blog/2024/collecting-otel-compliant-java-logs-from-files/index.md",
+   "page_url": "https://opentelemetry.io/blog/2024/collecting-otel-compliant-java-logs-from-files/",
+   "slug": "collecting-otel-compliant-java-logs-from-files"
+  },
+  {
+   "title": "OpenTelemetry for Generative AI",
+   "url": "https://opentelemetry.io/blog/2024/otel-generative-ai/index.md",
+   "page_url": "https://opentelemetry.io/blog/2024/otel-generative-ai/",
+   "slug": "otel-generative-ai"
+  },
+  {
+   "title": "Announcing 2024 OpenTelemetry Community Awards Winners",
+   "url": "https://opentelemetry.io/blog/2024/community-awards-winners/index.md",
+   "page_url": "https://opentelemetry.io/blog/2024/community-awards-winners/",
+   "slug": "community-awards-winners"
+  },
+  {
+   "title": "Join us for OpenTelemetry Talks and Activities at KubeCon NA 2024",
+   "url": "https://opentelemetry.io/blog/2024/kubecon-na/index.md",
+   "page_url": "https://opentelemetry.io/blog/2024/kubecon-na/",
+   "slug": "kubecon-na"
+  },
+  {
+   "title": "2024 OpenTelemetry Community Awards",
+   "url": "https://opentelemetry.io/blog/2024/community-awards/index.md",
+   "page_url": "https://opentelemetry.io/blog/2024/community-awards/",
+   "slug": "community-awards"
+  },
+  {
+   "title": "The State of Profiling",
+   "url": "https://opentelemetry.io/blog/2024/state-profiling/index.md",
+   "page_url": "https://opentelemetry.io/blog/2024/state-profiling/",
+   "slug": "state-profiling"
+  },
+  {
+   "title": "Announcing the 2024 Governance Committee Election Results",
+   "url": "https://opentelemetry.io/blog/2024/gc-election-results/index.md",
+   "page_url": "https://opentelemetry.io/blog/2024/gc-election-results/",
+   "slug": "gc-election-results"
+  },
+  {
+   "title": "Announcing the 2024 OpenTelemetry Governance Committee Election Candidates",
+   "url": "https://opentelemetry.io/blog/2024/gc-candidates/index.md",
+   "page_url": "https://opentelemetry.io/blog/2024/gc-candidates/",
+   "slug": "gc-candidates"
+  },
+  {
+   "title": "The OpenTelemetry Spring Boot starter is now stable",
+   "url": "https://opentelemetry.io/blog/2024/spring-starter-stable/index.md",
+   "page_url": "https://opentelemetry.io/blog/2024/spring-starter-stable/",
+   "slug": "spring-starter-stable"
+  },
+  {
+   "title": "OpenTelemetry Protocol with Apache Arrow in Production",
+   "url": "https://opentelemetry.io/blog/2024/otel-arrow-production/index.md",
+   "page_url": "https://opentelemetry.io/blog/2024/otel-arrow-production/",
+   "slug": "otel-arrow-production"
+  },
+  {
+   "title": "Prometheus and OpenTelemetry - Better Together",
+   "url": "https://opentelemetry.io/blog/2024/prom-and-otel/index.md",
+   "page_url": "https://opentelemetry.io/blog/2024/prom-and-otel/",
+   "slug": "prom-and-otel"
+  },
+  {
+   "title": "Announcing the 2024 OpenTelemetry Governance Committee Election",
+   "url": "https://opentelemetry.io/blog/2024/gc-elections/index.md",
+   "page_url": "https://opentelemetry.io/blog/2024/gc-elections/",
+   "slug": "gc-elections"
+  },
+  {
+   "title": "Planned Migration for go.opentelemetry.io",
+   "url": "https://opentelemetry.io/blog/2024/go-opentelemetry-io/index.md",
+   "page_url": "https://opentelemetry.io/blog/2024/go-opentelemetry-io/",
+   "slug": "go-opentelemetry-io"
+  },
+  {
+   "title": "OpenTelemetry website goes multilingual!",
+   "url": "https://opentelemetry.io/blog/2024/docs-localized/index.md",
+   "page_url": "https://opentelemetry.io/blog/2024/docs-localized/",
+   "slug": "docs-localized"
+  },
+  {
+   "title": "Behind the scenes of the OpenTelemetry Governance Committee",
+   "url": "https://opentelemetry.io/blog/2024/otel-governance/index.md",
+   "page_url": "https://opentelemetry.io/blog/2024/otel-governance/",
+   "slug": "otel-governance"
+  },
+  {
+   "title": "Insights from the Prometheus Compatibility Survey",
+   "url": "https://opentelemetry.io/blog/2024/prometheus-compatibility-survey/index.md",
+   "page_url": "https://opentelemetry.io/blog/2024/prometheus-compatibility-survey/",
+   "slug": "prometheus-compatibility-survey"
+  },
+  {
+   "title": "OpenTelemetry Security Audit Published",
+   "url": "https://opentelemetry.io/blog/2024/security-audit-results/index.md",
+   "page_url": "https://opentelemetry.io/blog/2024/security-audit-results/",
+   "slug": "security-audit-results"
+  },
+  {
+   "title": "OpenTelemetry Talks at KubeCon China 2024",
+   "url": "https://opentelemetry.io/blog/2024/kubecon-china/index.md",
+   "page_url": "https://opentelemetry.io/blog/2024/kubecon-china/",
+   "slug": "kubecon-china"
+  },
+  {
+   "title": "Hardening the Collector Episode 1: A new default bind address",
+   "url": "https://opentelemetry.io/blog/2024/hardening-the-collector-one/index.md",
+   "page_url": "https://opentelemetry.io/blog/2024/hardening-the-collector-one/",
+   "slug": "hardening-the-collector-one"
+  },
+  {
+   "title": "Insights from the OpenTelemetry Getting Started Survey",
+   "url": "https://opentelemetry.io/blog/2024/otel-get-started-survey/index.md",
+   "page_url": "https://opentelemetry.io/blog/2024/otel-get-started-survey/",
+   "slug": "otel-get-started-survey"
+  },
+  {
+   "title": "The Humans OpenTelemetry - KubeCon EU 2024",
+   "url": "https://opentelemetry.io/blog/2024/humans-of-otel-eu-2024/index.md",
+   "page_url": "https://opentelemetry.io/blog/2024/humans-of-otel-eu-2024/",
+   "slug": "humans-of-otel-eu-2024"
+  },
+  {
+   "title": "Elastic Contributes its Continuous Profiling Agent to OpenTelemetry",
+   "url": "https://opentelemetry.io/blog/2024/elastic-contributes-continuous-profiling-agent/index.md",
+   "page_url": "https://opentelemetry.io/blog/2024/elastic-contributes-continuous-profiling-agent/",
+   "slug": "elastic-contributes-continuous-profiling-agent"
+  },
+  {
+   "title": "Observability at the Edge: New OTel features in Envoy and Istio",
+   "url": "https://opentelemetry.io/blog/2024/new-otel-features-envoy-istio/index.md",
+   "page_url": "https://opentelemetry.io/blog/2024/new-otel-features-envoy-istio/",
+   "slug": "new-otel-features-envoy-istio"
+  },
+  {
+   "title": "Security vulnerability in OTel Collector confighttp and configgrpc (CVE-2024-36129)",
+   "url": "https://opentelemetry.io/blog/2024/cve-2024-36129/index.md",
+   "page_url": "https://opentelemetry.io/blog/2024/cve-2024-36129/",
+   "slug": "cve-2024-36129"
+  },
+  {
+   "title": "An Introduction to Observability for LLM-based applications using OpenTelemetry",
+   "url": "https://opentelemetry.io/blog/2024/llm-observability/index.md",
+   "page_url": "https://opentelemetry.io/blog/2024/llm-observability/",
+   "slug": "llm-observability"
+  },
+  {
+   "title": "Abandoned Go Contrib modules need code owners or will be removed",
+   "url": "https://opentelemetry.io/blog/2024/go-contrib-removal/index.md",
+   "page_url": "https://opentelemetry.io/blog/2024/go-contrib-removal/",
+   "slug": "go-contrib-removal"
+  },
+  {
+   "title": "OpenTelemetry Java Metrics Performance Comparison",
+   "url": "https://opentelemetry.io/blog/2024/java-metric-systems-compared/index.md",
+   "page_url": "https://opentelemetry.io/blog/2024/java-metric-systems-compared/",
+   "slug": "java-metric-systems-compared"
+  },
+  {
+   "title": "Introducing the new container log parser for OpenTelemetry Collector",
+   "url": "https://opentelemetry.io/blog/2024/otel-collector-container-log-parser/index.md",
+   "page_url": "https://opentelemetry.io/blog/2024/otel-collector-container-log-parser/",
+   "slug": "otel-collector-container-log-parser"
+  },
+  {
+   "title": "Things You Might Not Have Known About the OpenTelemetry Operator - An OTel Operator Q&A",
+   "url": "https://opentelemetry.io/blog/2024/otel-operator-q-and-a/index.md",
+   "page_url": "https://opentelemetry.io/blog/2024/otel-operator-q-and-a/",
+   "slug": "otel-operator-q-and-a"
+  },
+  {
+   "title": "Insights from the OpenTelemetry Collector Survey",
+   "url": "https://opentelemetry.io/blog/2024/otel-collector-survey/index.md",
+   "page_url": "https://opentelemetry.io/blog/2024/otel-collector-survey/",
+   "slug": "otel-collector-survey"
+  },
+  {
+   "title": "The roadmap to v1 for the OpenTelemetry Collector",
+   "url": "https://opentelemetry.io/blog/2024/collector-roadmap/index.md",
+   "page_url": "https://opentelemetry.io/blog/2024/collector-roadmap/",
+   "slug": "collector-roadmap"
+  },
+  {
+   "title": "Dude, where's my error? How OpenTelemetry records errors",
+   "url": "https://opentelemetry.io/blog/2024/otel-errors/index.md",
+   "page_url": "https://opentelemetry.io/blog/2024/otel-errors/",
+   "slug": "otel-errors"
+  },
+  {
+   "title": "Manage OpenTelemetry Collectors at scale with Ansible",
+   "url": "https://opentelemetry.io/blog/2024/scaling-collectors/index.md",
+   "page_url": "https://opentelemetry.io/blog/2024/scaling-collectors/",
+   "slug": "scaling-collectors"
+  },
+  {
+   "title": "OpenTelemetry announces support for profiling",
+   "url": "https://opentelemetry.io/blog/2024/profiling/index.md",
+   "page_url": "https://opentelemetry.io/blog/2024/profiling/",
+   "slug": "profiling"
+  },
+  {
+   "title": "Getting started with otelsql, the OpenTelemetry instrumentation for Go SQL",
+   "url": "https://opentelemetry.io/blog/2024/getting-started-with-otelsql/index.md",
+   "page_url": "https://opentelemetry.io/blog/2024/getting-started-with-otelsql/",
+   "slug": "getting-started-with-otelsql"
+  },
+  {
+   "title": "OpenTelemetry Collector Antipatterns",
+   "url": "https://opentelemetry.io/blog/2024/otel-collector-anti-patterns/index.md",
+   "page_url": "https://opentelemetry.io/blog/2024/otel-collector-anti-patterns/",
+   "slug": "otel-collector-anti-patterns"
+  },
+  {
+   "title": "Join us for OpenTelemetry Talks and Activities at KubeCon + CloudNativeCon Europe 2024",
+   "url": "https://opentelemetry.io/blog/2024/kubecon-eu/index.md",
+   "page_url": "https://opentelemetry.io/blog/2024/kubecon-eu/",
+   "slug": "kubecon-eu"
+  },
+  {
+   "title": "Making observability fun: How we increased engineers' confidence in incident management using a game",
+   "url": "https://opentelemetry.io/blog/2024/demo-skyscanner/index.md",
+   "page_url": "https://opentelemetry.io/blog/2024/demo-skyscanner/",
+   "slug": "demo-skyscanner"
+  },
+  {
+   "title": "Outreachy - How, When & Why?",
+   "url": "https://opentelemetry.io/blog/2024/outreachy-how-why-sakshi/index.md",
+   "page_url": "https://opentelemetry.io/blog/2024/outreachy-how-why-sakshi/",
+   "slug": "outreachy-how-why-sakshi"
+  }
+ ],
+ "2025": [
+  {
+   "title": "New Configuration Schema release candidate",
+   "url": "https://opentelemetry.io/blog/2025/declarative-config-rc3/index.md",
+   "page_url": "https://opentelemetry.io/blog/2025/declarative-config-rc3/",
+   "slug": "declarative-config-rc3"
+  },
+  {
+   "title": "Calling New Contributors - Help Us Improve the OpenTelemetry Onboarding Experience",
+   "url": "https://opentelemetry.io/blog/2025/calling-new-contributors/index.md",
+   "page_url": "https://opentelemetry.io/blog/2025/calling-new-contributors/",
+   "slug": "calling-new-contributors"
+  },
+  {
+   "title": "Deprecating Zipkin Exporter",
+   "url": "https://opentelemetry.io/blog/2025/deprecating-zipkin-exporters/index.md",
+   "page_url": "https://opentelemetry.io/blog/2025/deprecating-zipkin-exporters/",
+   "slug": "deprecating-zipkin-exporters"
+  },
+  {
+   "title": "Is the OTCA Exam Right for You? Insights for Both Newcomers and Advanced Users",
+   "url": "https://opentelemetry.io/blog/2025/otca-for-newcomers-and-advanced-users/index.md",
+   "page_url": "https://opentelemetry.io/blog/2025/otca-for-newcomers-and-advanced-users/",
+   "slug": "otca-for-newcomers-and-advanced-users"
+  },
+  {
+   "title": "Announcing 2025 OpenTelemetry Community Awards Winners",
+   "url": "https://opentelemetry.io/blog/2025/community-awards-winners/index.md",
+   "page_url": "https://opentelemetry.io/blog/2025/community-awards-winners/",
+   "slug": "community-awards-winners"
+  },
+  {
+   "title": "Evolving OpenTelemetry's Stabilization and Release Practices",
+   "url": "https://opentelemetry.io/blog/2025/stability-proposal-announcement/index.md",
+   "page_url": "https://opentelemetry.io/blog/2025/stability-proposal-announcement/",
+   "slug": "stability-proposal-announcement"
+  },
+  {
+   "title": "Contributing the Unroll Processor to the OpenTelemetry Collector Contrib",
+   "url": "https://opentelemetry.io/blog/2025/contrib-unroll-processor/index.md",
+   "page_url": "https://opentelemetry.io/blog/2025/contrib-unroll-processor/",
+   "slug": "contrib-unroll-processor"
+  },
+  {
+   "title": "Announcing Support for Complex Attribute Types in OTel",
+   "url": "https://opentelemetry.io/blog/2025/complex-attribute-types/index.md",
+   "page_url": "https://opentelemetry.io/blog/2025/complex-attribute-types/",
+   "slug": "complex-attribute-types"
+  },
+  {
+   "title": "OpenTelemetry eBPF Instrumentation Marks the First Release",
+   "url": "https://opentelemetry.io/blog/2025/obi-announcing-first-release/index.md",
+   "page_url": "https://opentelemetry.io/blog/2025/obi-announcing-first-release/",
+   "slug": "obi-announcing-first-release"
+  },
+  {
+   "title": "Announcing the 2025 Governance Committee Election Results",
+   "url": "https://opentelemetry.io/blog/2025/gc-elections-results/index.md",
+   "page_url": "https://opentelemetry.io/blog/2025/gc-elections-results/",
+   "slug": "gc-elections-results"
+  },
+  {
+   "title": "Announcing the 2025 OpenTelemetry Governance Committee Election Candidates",
+   "url": "https://opentelemetry.io/blog/2025/gc-candidates/index.md",
+   "page_url": "https://opentelemetry.io/blog/2025/gc-candidates/",
+   "slug": "gc-candidates"
+  },
+  {
+   "title": "The Declarative configuration journey: Why it took 5 years to ignore health check endpoints in tracing",
+   "url": "https://opentelemetry.io/blog/2025/declarative-config/index.md",
+   "page_url": "https://opentelemetry.io/blog/2025/declarative-config/",
+   "slug": "declarative-config"
+  },
+  {
+   "title": "OpenTelemetry Sampling update",
+   "url": "https://opentelemetry.io/blog/2025/sampling-milestones/index.md",
+   "page_url": "https://opentelemetry.io/blog/2025/sampling-milestones/",
+   "slug": "sampling-milestones"
+  },
+  {
+   "title": "Exploring OpenTelemetry Priorities for Mainframes - Insights from Survey Responses",
+   "url": "https://opentelemetry.io/blog/2025/mainframe-survey/index.md",
+   "page_url": "https://opentelemetry.io/blog/2025/mainframe-survey/",
+   "slug": "mainframe-survey"
+  },
+  {
+   "title": "OTel Unplugged EU at FOSDEM 2026",
+   "url": "https://opentelemetry.io/blog/2025/otel-unplugged-fosdem/index.md",
+   "page_url": "https://opentelemetry.io/blog/2025/otel-unplugged-fosdem/",
+   "slug": "otel-unplugged-fosdem"
+  },
+  {
+   "title": "Demystifying Automatic Instrumentation: How the Magic Actually Works",
+   "url": "https://opentelemetry.io/blog/2025/demystifying-auto-instrumentation/index.md",
+   "page_url": "https://opentelemetry.io/blog/2025/demystifying-auto-instrumentation/",
+   "slug": "demystifying-auto-instrumentation"
+  },
+  {
+   "title": "A day in the life of an OpenTelemetry maintainer",
+   "url": "https://opentelemetry.io/blog/2025/day-opentelemetry-maintainer/index.md",
+   "page_url": "https://opentelemetry.io/blog/2025/day-opentelemetry-maintainer/",
+   "slug": "day-opentelemetry-maintainer"
+  },
+  {
+   "title": "2025 OpenTelemetry Community Awards",
+   "url": "https://opentelemetry.io/blog/2025/community-awards/index.md",
+   "page_url": "https://opentelemetry.io/blog/2025/community-awards/",
+   "slug": "community-awards"
+  },
+  {
+   "title": "Join us for OpenTelemetry Talks and Activities at KubeCon NA 2025",
+   "url": "https://opentelemetry.io/blog/2025/kubecon-na/index.md",
+   "page_url": "https://opentelemetry.io/blog/2025/kubecon-na/",
+   "slug": "kubecon-na"
+  },
+  {
+   "title": "OpenTelemetry Android: Road to Stable",
+   "url": "https://opentelemetry.io/blog/2025/android-road-to-stable/index.md",
+   "page_url": "https://opentelemetry.io/blog/2025/android-road-to-stable/",
+   "slug": "android-road-to-stable"
+  },
+  {
+   "title": "Announcing OpenTelemetry Technical Committee Election Results",
+   "url": "https://opentelemetry.io/blog/2025/tc-election-results/index.md",
+   "page_url": "https://opentelemetry.io/blog/2025/tc-election-results/",
+   "slug": "tc-election-results"
+  },
+  {
+   "title": "Call for Contributors: OpenTelemetry for Kotlin",
+   "url": "https://opentelemetry.io/blog/2025/kotlin-multiplatform-opentelemetry/index.md",
+   "page_url": "https://opentelemetry.io/blog/2025/kotlin-multiplatform-opentelemetry/",
+   "slug": "kotlin-multiplatform-opentelemetry"
+  },
+  {
+   "title": "Announcing the 2025 OpenTelemetry Governance Committee Election",
+   "url": "https://opentelemetry.io/blog/2025/gc-elections/index.md",
+   "page_url": "https://opentelemetry.io/blog/2025/gc-elections/",
+   "slug": "gc-elections"
+  },
+  {
+   "title": "Retrospective of September 25th go.opentelemetry.io incident",
+   "url": "https://opentelemetry.io/blog/2025/go-opentelemetry-io-expired-certificate/index.md",
+   "page_url": "https://opentelemetry.io/blog/2025/go-opentelemetry-io-expired-certificate/",
+   "slug": "go-opentelemetry-io-expired-certificate"
+  },
+  {
+   "title": "How to Contribute to OpenTelemetry",
+   "url": "https://opentelemetry.io/blog/2025/contribute-to-otel/index.md",
+   "page_url": "https://opentelemetry.io/blog/2025/contribute-to-otel/",
+   "slug": "contribute-to-otel"
+  },
+  {
+   "title": "How to Name Your Metrics",
+   "url": "https://opentelemetry.io/blog/2025/how-to-name-your-metrics/index.md",
+   "page_url": "https://opentelemetry.io/blog/2025/how-to-name-your-metrics/",
+   "slug": "how-to-name-your-metrics"
+  },
+  {
+   "title": "Your Critical Legacy App is a Black Box? Let's Change That in 5 Minutes!",
+   "url": "https://opentelemetry.io/blog/2025/opentelemetry-for-legacy-app/index.md",
+   "page_url": "https://opentelemetry.io/blog/2025/opentelemetry-for-legacy-app/",
+   "slug": "opentelemetry-for-legacy-app"
+  },
+  {
+   "title": "How to Name Your Span Attributes",
+   "url": "https://opentelemetry.io/blog/2025/how-to-name-your-span-attributes/index.md",
+   "page_url": "https://opentelemetry.io/blog/2025/how-to-name-your-span-attributes/",
+   "slug": "how-to-name-your-span-attributes"
+  },
+  {
+   "title": "More Signal, Less Noise: How GitHub Issue Reactions Help Prioritize",
+   "url": "https://opentelemetry.io/blog/2025/issue-participation/index.md",
+   "page_url": "https://opentelemetry.io/blog/2025/issue-participation/",
+   "slug": "issue-participation"
+  },
+  {
+   "title": "How to Name Your Spans",
+   "url": "https://opentelemetry.io/blog/2025/how-to-name-your-spans/index.md",
+   "page_url": "https://opentelemetry.io/blog/2025/how-to-name-your-spans/",
+   "slug": "how-to-name-your-spans"
+  },
+  {
+   "title": "OTel in Practice: Alibaba's OpenTelemetry Journey",
+   "url": "https://opentelemetry.io/blog/2025/otip-alibaba/index.md",
+   "page_url": "https://opentelemetry.io/blog/2025/otip-alibaba/",
+   "slug": "otip-alibaba"
+  },
+  {
+   "title": "How Should Prometheus Handle OpenTelemetry Resource Attributes? - A UX Research Report",
+   "url": "https://opentelemetry.io/blog/2025/ux-research-prometheus-otel/index.md",
+   "page_url": "https://opentelemetry.io/blog/2025/ux-research-prometheus-otel/",
+   "slug": "ux-research-prometheus-otel"
+  },
+  {
+   "title": "Observability by Design: Unlocking Consistency with OpenTelemetry Weaver",
+   "url": "https://opentelemetry.io/blog/2025/otel-weaver/index.md",
+   "page_url": "https://opentelemetry.io/blog/2025/otel-weaver/",
+   "slug": "otel-weaver"
+  },
+  {
+   "title": "Adding Automatic Instrumentation to Your App, Made Easy with the OpenTelemetry Injector",
+   "url": "https://opentelemetry.io/blog/2025/otel-injector/index.md",
+   "page_url": "https://opentelemetry.io/blog/2025/otel-injector/",
+   "slug": "otel-injector"
+  },
+  {
+   "title": "Action Required - Slack Workspace Changes are Coming Friday, June 20",
+   "url": "https://opentelemetry.io/blog/2025/slack-workspace-changes/index.md",
+   "page_url": "https://opentelemetry.io/blog/2025/slack-workspace-changes/",
+   "slug": "slack-workspace-changes"
+  },
+  {
+   "title": "OpenTelemetry Celebrates Pride",
+   "url": "https://opentelemetry.io/blog/2025/recognizing-pride-month/index.md",
+   "page_url": "https://opentelemetry.io/blog/2025/recognizing-pride-month/",
+   "slug": "recognizing-pride-month"
+  },
+  {
+   "title": "OTel Community Day + Open Observability Summit: One Big Day for Open Source Observability",
+   "url": "https://opentelemetry.io/blog/2025/otel-day/index.md",
+   "page_url": "https://opentelemetry.io/blog/2025/otel-day/",
+   "slug": "otel-day"
+  },
+  {
+   "title": "Insights from the OpenTelemetry Contributor Experience Survey",
+   "url": "https://opentelemetry.io/blog/2025/contribex-survey-results/index.md",
+   "page_url": "https://opentelemetry.io/blog/2025/contribex-survey-results/",
+   "slug": "contribex-survey-results"
+  },
+  {
+   "title": "Exposing OTel Collector in Kubernetes with Gateway API & mTLS",
+   "url": "https://opentelemetry.io/blog/2025/expose-otel-collector-gateway-api/index.md",
+   "page_url": "https://opentelemetry.io/blog/2025/expose-otel-collector-gateway-api/",
+   "slug": "expose-otel-collector-gateway-api"
+  },
+  {
+   "title": "Announcing the RPC Semantic Conventions stabilization project",
+   "url": "https://opentelemetry.io/blog/2025/stabilizing-rpc-conventions/index.md",
+   "page_url": "https://opentelemetry.io/blog/2025/stabilizing-rpc-conventions/",
+   "slug": "stabilizing-rpc-conventions"
+  },
+  {
+   "title": "Kubernetes CPU Metrics in the kubeletstats Receiver: Transition from .cpu.utilization to .cpu.usage",
+   "url": "https://opentelemetry.io/blog/2025/kubeletstats-receiver-metrics-deprecation/index.md",
+   "page_url": "https://opentelemetry.io/blog/2025/kubeletstats-receiver-metrics-deprecation/",
+   "slug": "kubeletstats-receiver-metrics-deprecation"
+  },
+  {
+   "title": "Join us for OpenTelemetry Talks and Activities at KubeCon + CloudNativeCon Japan 2025",
+   "url": "https://opentelemetry.io/blog/2025/kubecon-japan/index.md",
+   "page_url": "https://opentelemetry.io/blog/2025/kubecon-japan/",
+   "slug": "kubecon-japan"
+  },
+  {
+   "title": "Join us for OpenTelemetry Talks and Activities at KubeCon + CloudNativeCon China 2025",
+   "url": "https://opentelemetry.io/blog/2025/kubecon-china/index.md",
+   "page_url": "https://opentelemetry.io/blog/2025/kubecon-china/",
+   "slug": "kubecon-china"
+  },
+  {
+   "title": "OpenTelemetry Protocol with Apache Arrow - Phase 2 Announcement",
+   "url": "https://opentelemetry.io/blog/2025/otel-arrow-phase-2/index.md",
+   "page_url": "https://opentelemetry.io/blog/2025/otel-arrow-phase-2/",
+   "slug": "otel-arrow-phase-2"
+  },
+  {
+   "title": "The Humans of OpenTelemetry - KubeCon EU 2025",
+   "url": "https://opentelemetry.io/blog/2025/humans-of-otel-eu/index.md",
+   "page_url": "https://opentelemetry.io/blog/2025/humans-of-otel-eu/",
+   "slug": "humans-of-otel-eu"
+  },
+  {
+   "title": "OpenTelemetry Logging and You",
+   "url": "https://opentelemetry.io/blog/2025/opentelemetry-logging-and-you/index.md",
+   "page_url": "https://opentelemetry.io/blog/2025/opentelemetry-logging-and-you/",
+   "slug": "opentelemetry-logging-and-you"
+  },
+  {
+   "title": "OTel Sucks (But Also Rocks!)",
+   "url": "https://opentelemetry.io/blog/2025/otel-rocks/index.md",
+   "page_url": "https://opentelemetry.io/blog/2025/otel-rocks/",
+   "slug": "otel-rocks"
+  },
+  {
+   "title": "Insights from the OpenTelemetry Developer Experience Survey",
+   "url": "https://opentelemetry.io/blog/2025/devex-survey/index.md",
+   "page_url": "https://opentelemetry.io/blog/2025/devex-survey/",
+   "slug": "devex-survey"
+  },
+  {
+   "title": "Announcing the OpenTelemetry JavaScript SDK 2.0",
+   "url": "https://opentelemetry.io/blog/2025/otel-js-sdk-2-0/index.md",
+   "page_url": "https://opentelemetry.io/blog/2025/otel-js-sdk-2-0/",
+   "slug": "otel-js-sdk-2-0"
+  },
+  {
+   "title": "Reflecting on my Outreachy Journey",
+   "url": "https://opentelemetry.io/blog/2025/outreachy-internship/index.md",
+   "page_url": "https://opentelemetry.io/blog/2025/outreachy-internship/",
+   "slug": "outreachy-internship"
+  },
+  {
+   "title": "AI Agent Observability - Evolving Standards and Best Practices",
+   "url": "https://opentelemetry.io/blog/2025/ai-agent-observability/index.md",
+   "page_url": "https://opentelemetry.io/blog/2025/ai-agent-observability/",
+   "slug": "ai-agent-observability"
+  },
+  {
+   "title": "Join us for OpenTelemetry Talks and Activities at KubeCon + CloudNativeCon Europe 2025",
+   "url": "https://opentelemetry.io/blog/2025/kubecon-eu/index.md",
+   "page_url": "https://opentelemetry.io/blog/2025/kubecon-eu/",
+   "slug": "kubecon-eu"
+  },
+  {
+   "title": "OpenTelemetry Is Expanding Into CI/CD Observability",
+   "url": "https://opentelemetry.io/blog/2025/otel-cicd-sig/index.md",
+   "page_url": "https://opentelemetry.io/blog/2025/otel-cicd-sig/",
+   "slug": "otel-cicd-sig"
+  },
+  {
+   "title": "Announcing the OpenTelemetry Demo 2.0",
+   "url": "https://opentelemetry.io/blog/2025/otel-demo-2/index.md",
+   "page_url": "https://opentelemetry.io/blog/2025/otel-demo-2/",
+   "slug": "otel-demo-2"
+  },
+  {
+   "title": "OTTL contexts just got easier with context inference",
+   "url": "https://opentelemetry.io/blog/2025/ottl-contexts-just-got-easier/index.md",
+   "page_url": "https://opentelemetry.io/blog/2025/ottl-contexts-just-got-easier/",
+   "slug": "ottl-contexts-just-got-easier"
+  },
+  {
+   "title": "The OpenTelemetry Contributor Experience Survey is open!",
+   "url": "https://opentelemetry.io/blog/2025/contribex-survey/index.md",
+   "page_url": "https://opentelemetry.io/blog/2025/contribex-survey/",
+   "slug": "contribex-survey"
+  },
+  {
+   "title": "Observing Lambdas using the OpenTelemetry Collector Extension Layer",
+   "url": "https://opentelemetry.io/blog/2025/observing-lambdas/index.md",
+   "page_url": "https://opentelemetry.io/blog/2025/observing-lambdas/",
+   "slug": "observing-lambdas"
+  },
+  {
+   "title": "OpenTelemetry on Mainframe Priorities Survey",
+   "url": "https://opentelemetry.io/blog/2025/otel-mainframe-priorities-survey/index.md",
+   "page_url": "https://opentelemetry.io/blog/2025/otel-mainframe-priorities-survey/",
+   "slug": "otel-mainframe-priorities-survey"
+  },
+  {
+   "title": "Announcing the Beta Release of OpenTelemetry Go Auto-Instrumentation using eBPF",
+   "url": "https://opentelemetry.io/blog/2025/go-auto-instrumentation-beta/index.md",
+   "page_url": "https://opentelemetry.io/blog/2025/go-auto-instrumentation-beta/",
+   "slug": "go-auto-instrumentation-beta"
+  },
+  {
+   "title": "Kubernetes annotation-based discovery for the OpenTelemetry Collector",
+   "url": "https://opentelemetry.io/blog/2025/otel-collector-k8s-discovery/index.md",
+   "page_url": "https://opentelemetry.io/blog/2025/otel-collector-k8s-discovery/",
+   "slug": "otel-collector-k8s-discovery"
+  },
+  {
+   "title": "Alibaba, Datadog, and Quesma Join Forces on Go Compile-Time Instrumentation",
+   "url": "https://opentelemetry.io/blog/2025/go-compile-time-instrumentation/index.md",
+   "page_url": "https://opentelemetry.io/blog/2025/go-compile-time-instrumentation/",
+   "slug": "go-compile-time-instrumentation"
+  },
+  {
+   "title": "OpenTelemetry Go 2025 Goals",
+   "url": "https://opentelemetry.io/blog/2025/go-goals/index.md",
+   "page_url": "https://opentelemetry.io/blog/2025/go-goals/",
+   "slug": "go-goals"
+  }
+ ],
+ "2026": [
+  {
+   "title": "Dual-exporting .NET metrics with OTLP and Prometheus",
+   "url": "https://opentelemetry.io/blog/2026/dual-dotnet-metrics-export-with-otlp-and-prometheus/index.md",
+   "page_url": "https://opentelemetry.io/blog/2026/dual-dotnet-metrics-export-with-otlp-and-prometheus/",
+   "slug": "dual-dotnet-metrics-export-with-otlp-and-prometheus"
+  },
+  {
+   "title": "Kubernetes attributes processor reaches v1.0.0 milestone",
+   "url": "https://opentelemetry.io/blog/2026/k8s-attributes-processor-v1/index.md",
+   "page_url": "https://opentelemetry.io/blog/2026/k8s-attributes-processor-v1/",
+   "slug": "k8s-attributes-processor-v1"
+  },
+  {
+   "title": "Help us stabilize environment variable context propagation",
+   "url": "https://opentelemetry.io/blog/2026/environment-variable-context-propagation/index.md",
+   "page_url": "https://opentelemetry.io/blog/2026/environment-variable-context-propagation/",
+   "slug": "environment-variable-context-propagation"
+  },
+  {
+   "title": "OpenTelemetry Go Logs API and SDK reach release candidate status",
+   "url": "https://opentelemetry.io/blog/2026/go-logs-api-sdk-rc/index.md",
+   "page_url": "https://opentelemetry.io/blog/2026/go-logs-api-sdk-rc/",
+   "slug": "go-logs-api-sdk-rc"
+  },
+  {
+   "title": "What can you do with OpenTelemetry entity events?",
+   "url": "https://opentelemetry.io/blog/2026/consuming-opentelemetry-entity-events/index.md",
+   "page_url": "https://opentelemetry.io/blog/2026/consuming-opentelemetry-entity-events/",
+   "slug": "consuming-opentelemetry-entity-events"
+  },
+  {
+   "title": "Metric cardinality limits in OpenTelemetry: a practical guide",
+   "url": "https://opentelemetry.io/blog/2026/cardinality-limits-in-opentelemetry/index.md",
+   "page_url": "https://opentelemetry.io/blog/2026/cardinality-limits-in-opentelemetry/",
+   "slug": "cardinality-limits-in-opentelemetry"
+  },
+  {
+   "title": "We broke the OTel demo",
+   "url": "https://opentelemetry.io/blog/2026/we-broke-the-demo/index.md",
+   "page_url": "https://opentelemetry.io/blog/2026/we-broke-the-demo/",
+   "slug": "we-broke-the-demo"
+  },
+  {
+   "title": "OpenTelemetry @ KubeCon + CloudNativeCon Japan 2026",
+   "url": "https://opentelemetry.io/blog/2026/kubecon-japan/index.md",
+   "page_url": "https://opentelemetry.io/blog/2026/kubecon-japan/",
+   "slug": "kubecon-japan"
+  },
+  {
+   "title": "One-command OpenTelemetry setup on Linux hosts",
+   "url": "https://opentelemetry.io/blog/2026/packaging-first-repo/index.md",
+   "page_url": "https://opentelemetry.io/blog/2026/packaging-first-repo/",
+   "slug": "packaging-first-repo"
+  },
+  {
+   "title": "Lambda-powered functions land in OTTL",
+   "url": "https://opentelemetry.io/blog/2026/lambda-powered-function-land-in-ottl/index.md",
+   "page_url": "https://opentelemetry.io/blog/2026/lambda-powered-function-land-in-ottl/",
+   "slug": "lambda-powered-function-land-in-ottl"
+  },
+  {
+   "title": "CocoaPods Deprecation Notice for OpenTelemetry Swift",
+   "url": "https://opentelemetry.io/blog/2026/otel-swift-cocoapods-deprecation/index.md",
+   "page_url": "https://opentelemetry.io/blog/2026/otel-swift-cocoapods-deprecation/",
+   "slug": "otel-swift-cocoapods-deprecation"
+  },
+  {
+   "title": "Announcing v1 of OpenTelemetry Go Compile-Time Instrumentation",
+   "url": "https://opentelemetry.io/blog/2026/go-compile-time-instrumentation-v1/index.md",
+   "page_url": "https://opentelemetry.io/blog/2026/go-compile-time-instrumentation-v1/",
+   "slug": "go-compile-time-instrumentation-v1"
+  },
+  {
+   "title": "OpenTelemetry Has Graduated… Now what?",
+   "url": "https://opentelemetry.io/blog/2026/otel-grad-now-what/index.md",
+   "page_url": "https://opentelemetry.io/blog/2026/otel-grad-now-what/",
+   "slug": "otel-grad-now-what"
+  },
+  {
+   "title": "The Voyage of a Small Environment Variable",
+   "url": "https://opentelemetry.io/blog/2026/spring-boot-declarative-config/index.md",
+   "page_url": "https://opentelemetry.io/blog/2026/spring-boot-declarative-config/",
+   "slug": "spring-boot-declarative-config"
+  },
+  {
+   "title": "Call for Contributors: OpenTelemetry for Dart and Flutter",
+   "url": "https://opentelemetry.io/blog/2026/dart-flutter-opentelemetry/index.md",
+   "page_url": "https://opentelemetry.io/blog/2026/dart-flutter-opentelemetry/",
+   "slug": "dart-flutter-opentelemetry"
+  },
+  {
+   "title": "Don't Wrap OpenTelemetry — You're Probably Hurting More Than Helping",
+   "url": "https://opentelemetry.io/blog/2026/dont-wrap-opentelemetry/index.md",
+   "page_url": "https://opentelemetry.io/blog/2026/dont-wrap-opentelemetry/",
+   "slug": "dont-wrap-opentelemetry"
+  },
+  {
+   "title": "Deprecating OpenCensus compatibility requirements",
+   "url": "https://opentelemetry.io/blog/2026/deprecating-opencensus-compatibility/index.md",
+   "page_url": "https://opentelemetry.io/blog/2026/deprecating-opencensus-compatibility/",
+   "slug": "deprecating-opencensus-compatibility"
+  },
+  {
+   "title": "OTel-Arrow Phase 2: From Efficient Transport to Efficient Telemetry Pipelines",
+   "url": "https://opentelemetry.io/blog/2026/otel-arrow-phase-2/index.md",
+   "page_url": "https://opentelemetry.io/blog/2026/otel-arrow-phase-2/",
+   "slug": "otel-arrow-phase-2"
+  },
+  {
+   "title": "OpenTelemetry is a CNCF Graduated Project",
+   "url": "https://opentelemetry.io/blog/2026/otel-graduates/index.md",
+   "page_url": "https://opentelemetry.io/blog/2026/otel-graduates/",
+   "slug": "otel-graduates"
+  },
+  {
+   "title": "Applying OpenTelemetry Security Practices in Legacy Environments",
+   "url": "https://opentelemetry.io/blog/2026/security-legacy-environments/index.md",
+   "page_url": "https://opentelemetry.io/blog/2026/security-legacy-environments/",
+   "slug": "security-legacy-environments"
+  },
+  {
+   "title": "Inside the LLM Call: GenAI Observability with OpenTelemetry",
+   "url": "https://opentelemetry.io/blog/2026/genai-observability/index.md",
+   "page_url": "https://opentelemetry.io/blog/2026/genai-observability/",
+   "slug": "genai-observability"
+  },
+  {
+   "title": "Introducing OTel Blueprints and Reference Implementations",
+   "url": "https://opentelemetry.io/blog/2026/blueprints-intro/index.md",
+   "page_url": "https://opentelemetry.io/blog/2026/blueprints-intro/",
+   "slug": "blueprints-intro"
+  },
+  {
+   "title": "Introducing the Ecosystem Explorer Project",
+   "url": "https://opentelemetry.io/blog/2026/introducing-the-ecosystem-explorer/index.md",
+   "page_url": "https://opentelemetry.io/blog/2026/introducing-the-ecosystem-explorer/",
+   "slug": "introducing-the-ecosystem-explorer"
+  },
+  {
+   "title": "OpenTelemetry Japanese Community Survey",
+   "url": "https://opentelemetry.io/blog/2026/japanese-survey/index.md",
+   "page_url": "https://opentelemetry.io/blog/2026/japanese-survey/",
+   "slug": "japanese-survey"
+  },
+  {
+   "title": "Deprecating OpenTracing compatibility requirements",
+   "url": "https://opentelemetry.io/blog/2026/deprecating-opentracing-compatibility/index.md",
+   "page_url": "https://opentelemetry.io/blog/2026/deprecating-opentracing-compatibility/",
+   "slug": "deprecating-opentracing-compatibility"
+  },
+  {
+   "title": "How Skyscanner scales OpenTelemetry: managing collectors across 24 production clusters",
+   "url": "https://opentelemetry.io/blog/2026/devex-skyscanner/index.md",
+   "page_url": "https://opentelemetry.io/blog/2026/devex-skyscanner/",
+   "slug": "devex-skyscanner"
+  },
+  {
+   "title": "OpenTelemetry Accepted Elastic's PHP Distro Donation",
+   "url": "https://opentelemetry.io/blog/2026/otel-php-distro-donation-update/index.md",
+   "page_url": "https://opentelemetry.io/blog/2026/otel-php-distro-donation-update/",
+   "slug": "otel-php-distro-donation-update"
+  },
+  {
+   "title": "OBI Gives Incident Response the Request Context It Needs",
+   "url": "https://opentelemetry.io/blog/2026/obi-http-header-enrichment/index.md",
+   "page_url": "https://opentelemetry.io/blog/2026/obi-http-header-enrichment/",
+   "slug": "obi-http-header-enrichment"
+  },
+  {
+   "title": "Inside Adobe's OpenTelemetry pipeline: simplicity at scale",
+   "url": "https://opentelemetry.io/blog/2026/devex-adobe/index.md",
+   "page_url": "https://opentelemetry.io/blog/2026/devex-adobe/",
+   "slug": "devex-adobe"
+  },
+  {
+   "title": "OpenTelemetry Profiles Enters Public Alpha",
+   "url": "https://opentelemetry.io/blog/2026/profiles-alpha/index.md",
+   "page_url": "https://opentelemetry.io/blog/2026/profiles-alpha/",
+   "slug": "profiles-alpha"
+  },
+  {
+   "title": "New OpenTelemetry Kotlin SDK",
+   "url": "https://opentelemetry.io/blog/2026/kotlin-multiplatform-opentelemetry/index.md",
+   "page_url": "https://opentelemetry.io/blog/2026/kotlin-multiplatform-opentelemetry/",
+   "slug": "kotlin-multiplatform-opentelemetry"
+  },
+  {
+   "title": "Beyond the good first issue - How to make your contributions sustainable",
+   "url": "https://opentelemetry.io/blog/2026/alternative-approaches-to-contributing/index.md",
+   "page_url": "https://opentelemetry.io/blog/2026/alternative-approaches-to-contributing/",
+   "slug": "alternative-approaches-to-contributing"
+  },
+  {
+   "title": "How Mastodon Runs OpenTelemetry Collectors in Production",
+   "url": "https://opentelemetry.io/blog/2026/devex-mastodon/index.md",
+   "page_url": "https://opentelemetry.io/blog/2026/devex-mastodon/",
+   "slug": "devex-mastodon"
+  },
+  {
+   "title": "Deprecating Span Events API",
+   "url": "https://opentelemetry.io/blog/2026/deprecating-span-events/index.md",
+   "page_url": "https://opentelemetry.io/blog/2026/deprecating-span-events/",
+   "slug": "deprecating-span-events"
+  },
+  {
+   "title": "Kubernetes attributes promoted to release candidate in OTel Semantic Conventions",
+   "url": "https://opentelemetry.io/blog/2026/k8s-semconv-rc/index.md",
+   "page_url": "https://opentelemetry.io/blog/2026/k8s-semconv-rc/",
+   "slug": "k8s-semconv-rc"
+  },
+  {
+   "title": "Declarative configuration is stable!",
+   "url": "https://opentelemetry.io/blog/2026/stable-declarative-config/index.md",
+   "page_url": "https://opentelemetry.io/blog/2026/stable-declarative-config/",
+   "slug": "stable-declarative-config"
+  },
+  {
+   "title": "OTTL context inference comes to the Filter Processor",
+   "url": "https://opentelemetry.io/blog/2026/ottl-context-inference-come-to-filterprocessor/index.md",
+   "page_url": "https://opentelemetry.io/blog/2026/ottl-context-inference-come-to-filterprocessor/",
+   "slug": "ottl-context-inference-come-to-filterprocessor"
+  },
+  {
+   "title": "What's Up, OTel? It's us, your community managers!",
+   "url": "https://opentelemetry.io/blog/2026/hello-from-community-managers/index.md",
+   "page_url": "https://opentelemetry.io/blog/2026/hello-from-community-managers/",
+   "slug": "hello-from-community-managers"
+  },
+  {
+   "title": "Welcoming New Community Managers to OpenTelemetry",
+   "url": "https://opentelemetry.io/blog/2026/new-community-managers/index.md",
+   "page_url": "https://opentelemetry.io/blog/2026/new-community-managers/",
+   "slug": "new-community-managers"
+  },
+  {
+   "title": "KubeCon + CloudNativeCon Europe 2026",
+   "url": "https://opentelemetry.io/blog/2026/kubecon-eu/index.md",
+   "page_url": "https://opentelemetry.io/blog/2026/kubecon-eu/",
+   "slug": "kubecon-eu"
+  },
+  {
+   "title": "OpenTelemetry Collector Follow-up Survey",
+   "url": "https://opentelemetry.io/blog/2026/otel-collector-follow-up-survey-analysis/index.md",
+   "page_url": "https://opentelemetry.io/blog/2026/otel-collector-follow-up-survey-analysis/",
+   "slug": "otel-collector-follow-up-survey-analysis"
+  },
+  {
+   "title": "OpenTelemetry eBPF Instrumentation 2026 Goals",
+   "url": "https://opentelemetry.io/blog/2026/obi-goals/index.md",
+   "page_url": "https://opentelemetry.io/blog/2026/obi-goals/",
+   "slug": "obi-goals"
+  },
+  {
+   "title": "Improving Async Workflow Observability in Dapr",
+   "url": "https://opentelemetry.io/blog/2026/dapr-workflow-observability/index.md",
+   "page_url": "https://opentelemetry.io/blog/2026/dapr-workflow-observability/",
+   "slug": "dapr-workflow-observability"
+  },
+  {
+   "title": "Reducing Log Volume with the OpenTelemetry Log Deduplication Processor",
+   "url": "https://opentelemetry.io/blog/2026/log-deduplication-processor/index.md",
+   "page_url": "https://opentelemetry.io/blog/2026/log-deduplication-processor/",
+   "slug": "log-deduplication-processor"
+  },
+  {
+   "title": "OpenTelemetry JS Statement on Node.js DOS Mitigation",
+   "url": "https://opentelemetry.io/blog/2026/oteljs-nodejs-dos-mitigation/index.md",
+   "page_url": "https://opentelemetry.io/blog/2026/oteljs-nodejs-dos-mitigation/",
+   "slug": "oteljs-nodejs-dos-mitigation"
+  },
+  {
+   "title": "Demystifying OpenTelemetry: Why You Shouldn’t Fear Observability in Traditional Environments",
+   "url": "https://opentelemetry.io/blog/2026/demystifying-opentelemetry/index.md",
+   "page_url": "https://opentelemetry.io/blog/2026/demystifying-opentelemetry/",
+   "slug": "demystifying-opentelemetry"
+  },
+  {
+   "title": "OpenTelemetry.io 2025 review",
+   "url": "https://opentelemetry.io/blog/2026/2025-year-in-review/index.md",
+   "page_url": "https://opentelemetry.io/blog/2026/2025-year-in-review/",
+   "slug": "2025-year-in-review"
+  },
+  {
+   "title": "What 10,000 Slack Messages Reveal About OpenTelemetry Adoption Challenges",
+   "url": "https://opentelemetry.io/blog/2026/slack-community-insights/index.md",
+   "page_url": "https://opentelemetry.io/blog/2026/slack-community-insights/",
+   "slug": "slack-community-insights"
+  },
+  {
+   "title": "Prometheus and OpenTelemetry interoperability in 2026: Survey results",
+   "url": "https://opentelemetry.io/blog/2026/otel-prometheus-interoperability/index.md",
+   "page_url": "https://opentelemetry.io/blog/2026/otel-prometheus-interoperability/",
+   "slug": "otel-prometheus-interoperability"
+  },
+  {
+   "title": "The OpenTelemetry Java agent 3.0 is almost here — preview it today",
+   "url": "https://opentelemetry.io/blog/2026/java-agent-3.0-preview/index.md",
+   "page_url": "https://opentelemetry.io/blog/2026/java-agent-3.0-preview/",
+   "slug": "java-agent-3.0-preview"
+  },
+  {
+   "title": "OTel-Native by Design - Building Products That Export to Any Observability Stack",
+   "url": "https://opentelemetry.io/blog/2026/otel-native-by-design/index.md",
+   "page_url": "https://opentelemetry.io/blog/2026/otel-native-by-design/",
+   "slug": "otel-native-by-design"
+  },
+  {
+   "title": "Strengthening OpenTelemetry security while preserving API stability",
+   "url": "https://opentelemetry.io/blog/2026/security-versioning-policy/index.md",
+   "page_url": "https://opentelemetry.io/blog/2026/security-versioning-policy/",
+   "slug": "security-versioning-policy"
+  },
+  {
+   "title": "Building an Agent Harness for OTel Instrumentation with GenAI Semantic Conventions and Weaver",
+   "url": "https://opentelemetry.io/blog/2026/agent-harness-genai-instrumentation/index.md",
+   "page_url": "https://opentelemetry.io/blog/2026/agent-harness-genai-instrumentation/",
+   "slug": "agent-harness-genai-instrumentation"
+  },
+  {
+   "title": "Updates to our blog policy",
+   "url": "https://opentelemetry.io/blog/2026/blog-policy-update/index.md",
+   "page_url": "https://opentelemetry.io/blog/2026/blog-policy-update/",
+   "slug": "blog-policy-update"
+  },
+  {
+   "title": "OpenTelemetry Community Awards 2026",
+   "url": "https://opentelemetry.io/blog/2026/community-awards/index.md",
+   "page_url": "https://opentelemetry.io/blog/2026/community-awards/",
+   "slug": "community-awards"
+  },
+  {
+   "title": "Keycloak's observability journey: a guide for project maintainers",
+   "url": "https://opentelemetry.io/blog/2026/devex-keycloak/index.md",
+   "page_url": "https://opentelemetry.io/blog/2026/devex-keycloak/",
+   "slug": "devex-keycloak"
+  },
+  {
+   "title": "Help us understand how you use OpenTelemetry's ecosystem lists",
+   "url": "https://opentelemetry.io/blog/2026/ecosystem-lists-user-feedback/index.md",
+   "page_url": "https://opentelemetry.io/blog/2026/ecosystem-lists-user-feedback/",
+   "slug": "ecosystem-lists-user-feedback"
+  },
+  {
+   "title": "Exploring the OpenTelemetry Instrumentation Ecosystem",
+   "url": "https://opentelemetry.io/blog/2026/exploring-instrumentation-ecosystem/index.md",
+   "page_url": "https://opentelemetry.io/blog/2026/exploring-instrumentation-ecosystem/",
+   "slug": "exploring-instrumentation-ecosystem"
+  },
+  {
+   "title": "Faster, smaller checkpoints: the File Log receiver now uses protobuf",
+   "url": "https://opentelemetry.io/blog/2026/filelog-protobuf-checkpoints/index.md",
+   "page_url": "https://opentelemetry.io/blog/2026/filelog-protobuf-checkpoints/",
+   "slug": "filelog-protobuf-checkpoints"
+  },
+  {
+   "title": "Announcing the 2026 OpenTelemetry Governance Committee Election Candidates",
+   "url": "https://opentelemetry.io/blog/2026/gc-candidates/index.md",
+   "page_url": "https://opentelemetry.io/blog/2026/gc-candidates/",
+   "slug": "gc-candidates"
+  },
+  {
+   "title": "Announcing the 2026 OpenTelemetry Governance Committee Election",
+   "url": "https://opentelemetry.io/blog/2026/gc-elections/index.md",
+   "page_url": "https://opentelemetry.io/blog/2026/gc-elections/",
+   "slug": "gc-elections"
+  },
+  {
+   "title": "Announcing the 2026 Governance Committee Election Results",
+   "url": "https://opentelemetry.io/blog/2026/gc-elections-results/index.md",
+   "page_url": "https://opentelemetry.io/blog/2026/gc-elections-results/",
+   "slug": "gc-elections-results"
+  },
+  {
+   "title": "Versioned metrics: Shipping the first Release Candidate metrics in hostmetrics",
+   "url": "https://opentelemetry.io/blog/2026/hostmetrics-process-scraper-rc/index.md",
+   "page_url": "https://opentelemetry.io/blog/2026/hostmetrics-process-scraper-rc/",
+   "slug": "hostmetrics-process-scraper-rc"
+  },
+  {
+   "title": "The Humans of OpenTelemetry - KubeCon Japan 2026",
+   "url": "https://opentelemetry.io/blog/2026/humans-of-otel-japan/index.md",
+   "page_url": "https://opentelemetry.io/blog/2026/humans-of-otel-japan/",
+   "slug": "humans-of-otel-japan"
+  },
+  {
+   "title": "Join us for OpenTelemetry Talks and Activities at KubeCon NA 2026",
+   "url": "https://opentelemetry.io/blog/2026/kubecon-na/index.md",
+   "page_url": "https://opentelemetry.io/blog/2026/kubecon-na/",
+   "slug": "kubecon-na"
+  },
+  {
+   "title": "OpenTelemetry eBPF Instrumentation reaches v1.0.0",
+   "url": "https://opentelemetry.io/blog/2026/obi-v1-release/index.md",
+   "page_url": "https://opentelemetry.io/blog/2026/obi-v1-release/",
+   "slug": "obi-v1-release"
+  },
+  {
+   "title": "Announcing the 2026 OpenTelemetry Community Award Winners",
+   "url": "https://opentelemetry.io/blog/2026/otel-community-awards/index.md",
+   "page_url": "https://opentelemetry.io/blog/2026/otel-community-awards/",
+   "slug": "otel-community-awards"
+  },
+  {
+   "title": "Announcing the OpenTelemetry JavaScript SDK 3.0",
+   "url": "https://opentelemetry.io/blog/2026/otel-js-sdk-3-0/index.md",
+   "page_url": "https://opentelemetry.io/blog/2026/otel-js-sdk-3-0/",
+   "slug": "otel-js-sdk-3-0"
+  },
+  {
+   "title": "OTel Unplugged EU at FOSDEM 2027",
+   "url": "https://opentelemetry.io/blog/2026/otel-unplugged-fosdem-2027/index.md",
+   "page_url": "https://opentelemetry.io/blog/2026/otel-unplugged-fosdem-2027/",
+   "slug": "otel-unplugged-fosdem-2027"
+  },
+  {
+   "title": "OpenTelemetry Transformation Language reaches v1",
+   "url": "https://opentelemetry.io/blog/2026/ottl-v1/index.md",
+   "page_url": "https://opentelemetry.io/blog/2026/ottl-v1/",
+   "slug": "ottl-v1"
+  },
+  {
+   "title": "When Missing Telemetry Is the Signal",
+   "url": "https://opentelemetry.io/blog/2026/when-missing-telemetry-is-the-signal/index.md",
+   "page_url": "https://opentelemetry.io/blog/2026/when-missing-telemetry-is-the-signal/",
+   "slug": "when-missing-telemetry-is-the-signal"
+  },
+  {
+   "title": "The Case for OpenTelemetry Maintainership",
+   "url": "https://opentelemetry.io/blog/2026/case-for-opentelemetry-maintainership/index.md",
+   "page_url": "https://opentelemetry.io/blog/2026/case-for-opentelemetry-maintainership/",
+   "slug": "case-for-opentelemetry-maintainership"
+  },
+  {
+   "title": "Migrating the Collector to a new batching model",
+   "url": "https://opentelemetry.io/blog/2026/collector-batching-migration/index.md",
+   "page_url": "https://opentelemetry.io/blog/2026/collector-batching-migration/",
+   "slug": "collector-batching-migration"
+  },
+  {
+   "title": "Building a Collector with fewer dependencies",
+   "url": "https://opentelemetry.io/blog/2026/collector-with-less-dependencies/index.md",
+   "page_url": "https://opentelemetry.io/blog/2026/collector-with-less-dependencies/",
+   "slug": "collector-with-less-dependencies"
+  },
+  {
+   "title": "Correlating traces and logs with OBI",
+   "url": "https://opentelemetry.io/blog/2026/obi-trace-log-correlation/index.md",
+   "page_url": "https://opentelemetry.io/blog/2026/obi-trace-log-correlation/",
+   "slug": "obi-trace-log-correlation"
+  }
+ ]
+}

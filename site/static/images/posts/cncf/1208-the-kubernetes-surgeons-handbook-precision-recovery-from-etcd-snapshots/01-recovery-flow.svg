@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 244" width="1000" height="244" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="1000" height="244" fill="#ffffff"/>
+<text x="500.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">从 etcd 快照到单对象恢复</text>
+<text x="500.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">生产 etcd 只被读取快照文件，恢复出的实例是孤立离线副本</text>
+<rect x="30.5" y="100.0" width="168.0" height="74.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="114.5" y="126.0" font-size="13.5" fill="#2563eb" text-anchor="middle" font-weight="700">快照 restore</text>
+<text x="114.5" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">恢复到独立 data-dir</text>
+<path d="M204.5,137.0 L281.5,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="243.0" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">离线</text>
+<rect x="287.5" y="100.0" width="168.0" height="74.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="371.5" y="126.0" font-size="13.5" fill="#0d9488" text-anchor="middle" font-weight="700">旁路 etcd</text>
+<text x="371.5" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">本地起实例，只读</text>
+<path d="M461.5,137.0 L538.5,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="500.0" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">protobuf</text>
+<rect x="544.5" y="100.0" width="168.0" height="74.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="628.5" y="126.0" font-size="13.5" fill="#7c3aed" text-anchor="middle" font-weight="700">etcdctl get</text>
+<text x="628.5" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">按 /registry 取 key</text>
+<path d="M718.5,137.0 L795.5,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="757.0" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">YAML</text>
+<rect x="801.5" y="100.0" width="168.0" height="74.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="885.5" y="126.0" font-size="13.5" fill="#059669" text-anchor="middle" font-weight="700">kubectl apply</text>
+<text x="885.5" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">auger 解码后写回</text>
+</svg>

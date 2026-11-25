@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 450" width="760" height="450" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="760" height="450" fill="#ffffff"/>
+<text x="380.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">Cilium 的分层结构</text>
+<text x="380.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">声明式策略从上往下编译，判定结果从下往上回流成可观测数据</text>
+<rect x="70.0" y="100.0" width="620.0" height="64.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="90.0" y="126.0" font-size="13.5" fill="#7c3aed" text-anchor="start" font-weight="700">接入面：Kubernetes CRD / Istio / Envoy</text>
+<text x="90.0" y="148.0" font-size="12" fill="#64748b" text-anchor="start">用 NetworkPolicy、CiliumNetworkPolicy 等 CRD 声明「谁能访问谁」，不需要写 IP 规则。</text>
+<path d="M380.0,166.0 L380.0,180.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="70.0" y="182.0" width="620.0" height="64.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="90.0" y="208.0" font-size="13.5" fill="#2563eb" text-anchor="start" font-weight="700">控制面：Cilium agent</text>
+<text x="90.0" y="230.0" font-size="12" fill="#64748b" text-anchor="start">监听 API Server，把策略编译成 eBPF 程序下发给内核，同时维护 label → identity 的映射表。</text>
+<path d="M380.0,248.0 L380.0,262.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="70.0" y="264.0" width="620.0" height="64.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="90.0" y="290.0" font-size="13.5" fill="#059669" text-anchor="start" font-weight="700">数据面：内核里的 eBPF 程序</text>
+<text x="90.0" y="312.0" font-size="12" fill="#64748b" text-anchor="start">挂在 veth、tc、XDP 等挂载点，对每个包做身份识别、策略判定与转发，必要时加解密。</text>
+<path d="M380.0,330.0 L380.0,344.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="70.0" y="346.0" width="620.0" height="64.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="90.0" y="372.0" font-size="13.5" fill="#0d9488" text-anchor="start" font-weight="700">观测面：Hubble</text>
+<text x="90.0" y="394.0" font-size="12" fill="#64748b" text-anchor="start">复用数据面的流信息，输出 flow log、服务依赖图和指标，供 CLI 与 UI 查询。</text>
+</svg>

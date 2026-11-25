@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 244" width="1000" height="244" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="1000" height="244" fill="#ffffff"/>
+<text x="500.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">Redis 实时面板的数据路径</text>
+<text x="500.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">Grafana 7 的 data frame 模型让插件产出可以继续被加工</text>
+<rect x="21.0" y="100.0" width="142.0" height="74.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="92.0" y="126.0" font-size="13.5" fill="#2563eb" text-anchor="middle" font-weight="700">Redis</text>
+<text x="92.0" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">内存数据库里的键值</text>
+<path d="M169.0,137.0 L219.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="194.0" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">查询</text>
+<rect x="225.0" y="100.0" width="142.0" height="74.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="296.0" y="126.0" font-size="13.5" fill="#0d9488" text-anchor="middle" font-weight="700">Data Source 插件</text>
+<text x="296.0" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">读成 data frames</text>
+<path d="M373.0,137.0 L423.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="398.0" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">纯数据</text>
+<rect x="429.0" y="100.0" width="142.0" height="74.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="500.0" y="126.0" font-size="13.5" fill="#7c3aed" text-anchor="middle" font-weight="700">Transformation</text>
+<text x="500.0" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">字段重排 / 聚合</text>
+<path d="M577.0,137.0 L627.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="602.0" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">增量推送</text>
+<rect x="633.0" y="100.0" width="142.0" height="74.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="704.0" y="126.0" font-size="13.5" fill="#059669" text-anchor="middle" font-weight="700">Streaming</text>
+<text x="704.0" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">推送而非轮询</text>
+<path d="M781.0,137.0 L831.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="806.0" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">渲染</text>
+<rect x="837.0" y="100.0" width="142.0" height="74.0" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.2"/>
+<text x="908.0" y="126.0" font-size="13.5" fill="#ea580c" text-anchor="middle" font-weight="700">Panel</text>
+<text x="908.0" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">地图 / 天气 / 库存</text>
+</svg>

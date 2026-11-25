@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 870 342" width="870" height="342" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="870" height="342" fill="#ffffff"/>
+<text x="435.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">查询缓存前后的请求路径</text>
+<text x="435.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">命中缓存时数据不再回源，等待时间与 API 成本同时下降</text>
+<rect x="40.0" y="110.0" width="360.0" height="182.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="60.0" y="138.0" font-size="14" fill="#2563eb" text-anchor="start" font-weight="700">未启用查询缓存</text>
+<text x="60.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· 每次打开看板都实时打数据源 API</text>
+<text x="60.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· 100 人看同一块看板 = 100 次查询</text>
+<text x="60.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· 单块看板加载约 5 秒</text>
+<text x="60.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· 总等待时间按人数线性累加</text>
+<text x="60.0" y="260.0" font-size="12" fill="#64748b" text-anchor="start">· 高频刷新容易触发 API 限流</text>
+<rect x="470.0" y="110.0" width="360.0" height="182.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="490.0" y="138.0" font-size="14" fill="#2563eb" text-anchor="start" font-weight="700">启用查询缓存（TTL 5 分钟）</text>
+<text x="490.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· 首个请求回源，其余命中缓存</text>
+<text x="490.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· 同一时间窗内 API 调用约 1 次</text>
+<text x="490.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· 后续加载降到 1 秒</text>
+<text x="490.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· 总等待时间下降 79.2%</text>
+<text x="490.0" y="260.0" font-size="12" fill="#64748b" text-anchor="start">· API 调用数下降 99%</text>
+<text x="435.0" y="205.0" font-size="13" fill="#94a3b8" text-anchor="middle" font-weight="700">vs</text>
+</svg>

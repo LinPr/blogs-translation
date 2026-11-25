@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 870 366" width="870" height="366" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="870" height="366" fill="#ffffff"/>
+<text x="435.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">同样一句请求，两种上下文体积</text>
+<text x="435.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">差距不在 prompt，而在每次请求都被迫携带的工具描述</text>
+<rect x="40.0" y="110.0" width="360.0" height="206.0" rx="8" fill="#fef2f2" stroke="#dc2626" stroke-width="1.2"/>
+<text x="60.0" y="138.0" font-size="14" fill="#dc2626" text-anchor="start" font-weight="700">全量注入工具元数据</text>
+<text x="60.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· 每次请求附带 114 个工具的 schema</text>
+<text x="60.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· 「列出 10 个 issue」→ 102,000 tokens</text>
+<text x="60.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· 「总结会议记录」→ 240,600 tokens</text>
+<text x="60.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· 「搜索 RDS 面板」→ 93,600 tokens</text>
+<text x="60.0" y="260.0" font-size="12" fill="#64748b" text-anchor="start">· 只说一句「hello」→ 46,000+ tokens</text>
+<text x="60.0" y="284.0" font-size="12" fill="#64748b" text-anchor="start">· 与任务无关的元数据照样计费</text>
+<rect x="470.0" y="110.0" width="360.0" height="206.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="490.0" y="138.0" font-size="14" fill="#059669" text-anchor="start" font-weight="700">MCP Optimizer 代理</text>
+<text x="490.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· 模型只看到 find_tool / call_tool</text>
+<text x="490.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· 先按意图检索，再取回少量工具</text>
+<text x="490.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· 只把命中的工具描述发给模型</text>
+<text x="490.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· token 用量下降 50% 以上</text>
+<text x="490.0" y="260.0" font-size="12" fill="#64748b" text-anchor="start">· 响应速度与准确率不受影响</text>
+<text x="490.0" y="284.0" font-size="12" fill="#64748b" text-anchor="start">· 可按角色 / 场景动态裁剪</text>
+<text x="435.0" y="217.0" font-size="13" fill="#94a3b8" text-anchor="middle" font-weight="700">vs</text>
+</svg>

@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 912 244" width="912" height="244" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="912" height="244" fill="#ffffff"/>
+<text x="456.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">live-iso 装机的数据流</text>
+<text x="456.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">全程走 Redfish 虚拟介质，不需要 PXE / DHCP</text>
+<rect x="40.0" y="100.0" width="145.0" height="74.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="112.5" y="126.0" font-size="13.5" fill="#2563eb" text-anchor="middle" font-weight="700">BareMetalHost</text>
+<text x="112.5" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">spec.image 更新</text>
+<path d="M191.0,137.0 L263.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="227.0" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">BMO 同步</text>
+<rect x="269.0" y="100.0" width="145.0" height="74.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="341.5" y="126.0" font-size="13.5" fill="#0d9488" text-anchor="middle" font-weight="700">Ironic</text>
+<text x="341.5" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">组装引导介质</text>
+<path d="M420.0,137.0 L492.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="456.0" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">Redfish</text>
+<rect x="498.0" y="100.0" width="145.0" height="74.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="570.5" y="126.0" font-size="13.5" fill="#7c3aed" text-anchor="middle" font-weight="700">KubeVirtBMC</text>
+<text x="570.5" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">挂载 ISO</text>
+<path d="M649.0,137.0 L721.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="685.0" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">Reboot</text>
+<rect x="727.0" y="100.0" width="145.0" height="74.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="799.5" y="126.0" font-size="13.5" fill="#059669" text-anchor="middle" font-weight="700">KubeVirt VM</text>
+<text x="799.5" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">开机进入安装</text>
+</svg>

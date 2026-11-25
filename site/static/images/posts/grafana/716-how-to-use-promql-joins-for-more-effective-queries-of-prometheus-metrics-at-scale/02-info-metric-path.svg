@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 272" width="1000" height="272" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="1000" height="272" fill="#ffffff"/>
+<text x="500.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">sli_info 的数据通路</text>
+<text x="500.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">把「映射关系」变成一条可抓取的指标，比生成上万条规则便宜得多</text>
+<rect x="-4.0" y="100.0" width="165.0" height="74.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="78.5" y="126.0" font-size="13.5" fill="#2563eb" text-anchor="middle" font-weight="700">生成脚本</text>
+<text x="78.5" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">产出 sli_info</text>
+<text x="78.5" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">映射 label → reference</text>
+<path d="M167.0,137.0 L271.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="219.0" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">写盘</text>
+<rect x="277.0" y="100.0" width="165.0" height="74.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="359.5" y="126.0" font-size="13.5" fill="#0d9488" text-anchor="middle" font-weight="700">textfile</text>
+<text x="359.5" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">本地文件</text>
+<text x="359.5" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">exposition 格式</text>
+<path d="M448.0,137.0 L552.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="500.0" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">读取</text>
+<rect x="558.0" y="100.0" width="165.0" height="74.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="640.5" y="126.0" font-size="13.5" fill="#7c3aed" text-anchor="middle" font-weight="700">Grafana Agent</text>
+<text x="640.5" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">textfile collector</text>
+<text x="640.5" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">不改采集配置</text>
+<path d="M729.0,137.0 L833.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="781.0" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">remote_write</text>
+<rect x="839.0" y="100.0" width="165.0" height="74.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="921.5" y="126.0" font-size="13.5" fill="#059669" text-anchor="middle" font-weight="700">Cortex</text>
+<text x="921.5" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">规则求值 + join</text>
+<text x="921.5" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">group_left 注入</text>
+</svg>

@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 870 342" width="870" height="342" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="870" height="342" fill="#ffffff"/>
+<text x="435.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">服务网格解决的正是 Pod 网络这一层</text>
+<text x="435.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">东西向流量在网格内被加密与观测，南北向仍由边界防火墙负责</text>
+<rect x="40.0" y="110.0" width="360.0" height="182.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="60.0" y="138.0" font-size="14" fill="#2563eb" text-anchor="start" font-weight="700">没有服务网格的 Pod 网络</text>
+<text x="60.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· pod 与 pod 之间是明文数据包</text>
+<text x="60.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· east-west 流量默认不加密</text>
+<text x="60.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· 只能在边界防火墙做拦截</text>
+<text x="60.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· 网络内任一 pod 都能直连任一 pod</text>
+<text x="60.0" y="260.0" font-size="12" fill="#64748b" text-anchor="start">· 重试、超时、路由逻辑写进业务代码</text>
+<rect x="470.0" y="110.0" width="360.0" height="182.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="490.0" y="138.0" font-size="14" fill="#2563eb" text-anchor="start" font-weight="700">注入 sidecar 之后</text>
+<text x="490.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· 每个 pod 多一个 linkerd-proxy 容器</text>
+<text x="490.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· 出站流量被 sidecar 拦截并加密</text>
+<text x="490.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· 入站流量由对端 sidecar 解密</text>
+<text x="490.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· 自动 mTLS，业务代码零改动</text>
+<text x="490.0" y="260.0" font-size="12" fill="#64748b" text-anchor="start">· 负载均衡、重试、指标由 sidecar 承担</text>
+<text x="435.0" y="205.0" font-size="13" fill="#94a3b8" text-anchor="middle" font-weight="700">vs</text>
+</svg>

@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 952 272" width="952" height="272" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="952" height="272" fill="#ffffff"/>
+<text x="476.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">OpenTelemetry 遥测链路</text>
+<text x="476.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">应用只产生 telemetry，Collector 统一收、处理、分发，后端各管一种信号</text>
+<rect x="40.0" y="100.0" width="230.0" height="74.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="155.0" y="126.0" font-size="13.5" fill="#2563eb" text-anchor="middle" font-weight="700">插桩应用</text>
+<text x="155.0" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">SDK / zero-code agent</text>
+<text x="155.0" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">自动 + 手动插桩</text>
+<path d="M276.0,137.0 L355.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="315.5" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">OTLP</text>
+<rect x="361.0" y="100.0" width="230.0" height="74.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="476.0" y="126.0" font-size="13.5" fill="#0d9488" text-anchor="middle" font-weight="700">OTel Collector</text>
+<text x="476.0" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">收 · 处理 · 导出</text>
+<text x="476.0" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">不强制，但便于集中处理</text>
+<path d="M597.0,137.0 L676.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="636.5" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">按信号导出</text>
+<rect x="682.0" y="100.0" width="230.0" height="74.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="797.0" y="126.0" font-size="13.5" fill="#7c3aed" text-anchor="middle" font-weight="700">三个 Victoria 后端</text>
+<text x="797.0" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">metrics · logs · traces</text>
+<text x="797.0" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">与插桩解耦</text>
+</svg>

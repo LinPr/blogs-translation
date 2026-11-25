@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 870 318" width="870" height="318" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="870" height="318" fill="#ffffff"/>
+<text x="435.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">rkt 的可插拔隔离：stage1 决定「怎么跑」</text>
+<text x="435.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">同一份镜像可以在不同隔离等级下执行，按 Pod 或按节点选择</text>
+<rect x="40.0" y="110.0" width="360.0" height="158.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="60.0" y="138.0" font-size="14" fill="#2563eb" text-anchor="start" font-weight="700">默认 stage1：共享内核</text>
+<text x="60.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· Linux namespaces + cgroups 构造隔离环境</text>
+<text x="60.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· 与同机其他容器共享一个内核</text>
+<text x="60.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· 启动快、开销小，隔离是「逻辑」上的</text>
+<text x="60.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· 适合绝大多数无状态/微服务负载</text>
+<rect x="470.0" y="110.0" width="360.0" height="158.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="490.0" y="138.0" font-size="14" fill="#2563eb" text-anchor="start" font-weight="700">KVM stage1：一容器一内核</text>
+<text x="490.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· 每个容器跑在自己的虚拟机里</text>
+<text x="490.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· 各自拥有独立的 Linux 内核</text>
+<text x="490.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· 由 KVM hypervisor 管理，隔离是「硬件」级</text>
+<text x="490.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· 适合高安全、多租户场景，代价更重</text>
+<text x="435.0" y="193.0" font-size="13" fill="#94a3b8" text-anchor="middle" font-weight="700">vs</text>
+</svg>

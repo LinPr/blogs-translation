@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 400" width="760" height="400" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="760" height="400" fill="#ffffff"/>
+<text x="380.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">Gardener 的三层集群版图</text>
+<text x="380.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">控制面寄生在 seed 里，shoot 只剩 worker —— 这是成本与权限边界的来源</text>
+<rect x="40.0" y="100.0" width="680.0" height="80.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="60.0" y="126.0" font-size="13.5" fill="#2563eb" text-anchor="start" font-weight="700">garden 集群（平台方）</text>
+<text x="60.0" y="148.0" font-size="12" fill="#64748b" text-anchor="start">Gardener aggregated API server + 一组 controller；通过 CRD 暴露 Shoot 资源，是整个系统的唯一写</text>
+<text x="60.0" y="165.0" font-size="12" fill="#64748b" text-anchor="start">入入口。</text>
+<path d="M380.0,182.0 L380.0,196.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="40.0" y="198.0" width="680.0" height="80.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="60.0" y="224.0" font-size="13.5" fill="#0d9488" text-anchor="start" font-weight="700">seed 集群（平台方，每云每区域一个）</text>
+<text x="60.0" y="246.0" font-size="12" fill="#64748b" text-anchor="start">每个 shoot 一个 Namespace：kube-apiserver / scheduler / controller-manager / etcd 作为 Pod </text>
+<text x="60.0" y="263.0" font-size="12" fill="#64748b" text-anchor="start">运行；另跑 Terraformer Job 与 machine-controller-manager。</text>
+<path d="M380.0,280.0 L380.0,294.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="40.0" y="296.0" width="680.0" height="64.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="60.0" y="322.0" font-size="13.5" fill="#059669" text-anchor="start" font-weight="700">shoot 集群（客户云账号）</text>
+<text x="60.0" y="344.0" font-size="12" fill="#64748b" text-anchor="start">只包含 worker 节点；通过基于 OpenVPN 的通道与控制面通信，用户拥有节点的完全管理权限。</text>
+</svg>

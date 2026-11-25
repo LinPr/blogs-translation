@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 278" width="1000" height="278" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="1000" height="278" fill="#ffffff"/>
+<text x="500.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">Yahoo 的供应链校验链路</text>
+<text x="500.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">构建期产出的元数据随镜像一起发布，部署期再被策略引擎消费</text>
+<rect x="16.0" y="100.0" width="155.0" height="80.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="93.5" y="126.0" font-size="13.5" fill="#2563eb" text-anchor="middle" font-weight="700">构建流水线</text>
+<text x="93.5" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">产出镜像与 SBOM</text>
+<text x="93.5" y="202.0" font-size="11.5" fill="#64748b" text-anchor="middle">700+ 集群、5K+ 镜像/天</text>
+<path d="M177.0,140.0 L281.0,140.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="229.0" y="132.0" font-size="11.5" fill="#64748b" text-anchor="middle">Grype / Syft</text>
+<rect x="287.0" y="100.0" width="155.0" height="80.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="364.5" y="126.0" font-size="13.5" fill="#0d9488" text-anchor="middle" font-weight="700">签名与元数据</text>
+<text x="364.5" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">Cosign 签名并生成证明</text>
+<text x="364.5" y="202.0" font-size="11.5" fill="#64748b" text-anchor="middle">把「谁构建的」写成证据</text>
+<path d="M448.0,140.0 L552.0,140.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="500.0" y="132.0" font-size="11.5" fill="#64748b" text-anchor="middle">attestation</text>
+<rect x="558.0" y="100.0" width="155.0" height="80.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="635.5" y="126.0" font-size="13.5" fill="#7c3aed" text-anchor="middle" font-weight="700">OCI registry</text>
+<text x="635.5" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">签名与元数据随制品存放</text>
+<text x="635.5" y="202.0" font-size="11.5" fill="#64748b" text-anchor="middle">制品与证据同源同放</text>
+<path d="M719.0,140.0 L823.0,140.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="771.0" y="132.0" font-size="11.5" fill="#64748b" text-anchor="middle">admission</text>
+<rect x="829.0" y="100.0" width="155.0" height="80.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="906.5" y="126.0" font-size="13.5" fill="#059669" text-anchor="middle" font-weight="700">准入策略引擎</text>
+<text x="906.5" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">Kyverno / OPA 校验</text>
+<text x="906.5" y="202.0" font-size="11.5" fill="#64748b" text-anchor="middle">校验失败即拒绝建 Pod</text>
+</svg>

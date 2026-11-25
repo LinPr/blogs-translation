@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 320" width="1000" height="320" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="1000" height="320" fill="#ffffff"/>
+<text x="500.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">TraceQL 的执行路径</text>
+<text x="500.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">花括号条件决定读哪些 Parquet 列，逐 span 求值后可选管道聚合，最后返回整条命中的 trace</text>
+<rect x="19.0" y="126.0" width="240.0" height="57.5" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="33.0" y="149.5" font-size="12.5" fill="#2563eb" text-anchor="start" font-weight="700">{ .http.status_code &gt;= 500 }</text>
+<text x="33.0" y="169.5" font-size="11.0" fill="#64748b" text-anchor="start">查询文本</text>
+<path d="M261.0,154.7 L275.0,154.7" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="277.0" y="126.0" width="175.0" height="73.4" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="291.0" y="149.5" font-size="12.5" fill="#0d9488" text-anchor="start" font-weight="700">按属性裁剪列</text>
+<text x="291.0" y="169.5" font-size="11.0" fill="#64748b" text-anchor="start">只加载被引用的 Parquet </text>
+<text x="291.0" y="185.4" font-size="11.0" fill="#64748b" text-anchor="start">列</text>
+<path d="M454.0,162.7 L468.0,162.7" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="470.0" y="126.0" width="170.0" height="57.5" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="484.0" y="149.5" font-size="12.5" fill="#7c3aed" text-anchor="start" font-weight="700">逐 span 匹配</text>
+<text x="484.0" y="169.5" font-size="11.0" fill="#64748b" text-anchor="start">命中即保留整条 trace</text>
+<path d="M642.0,154.7 L656.0,154.7" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="658.0" y="126.0" width="155.0" height="57.5" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.2"/>
+<text x="672.0" y="149.5" font-size="12.5" fill="#ea580c" text-anchor="start" font-weight="700">| count() &gt; 10</text>
+<text x="672.0" y="169.5" font-size="11.0" fill="#64748b" text-anchor="start">聚合后可继续串联</text>
+<path d="M815.0,154.7 L829.0,154.7" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="831.0" y="126.0" width="150.0" height="57.5" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="845.0" y="149.5" font-size="12.5" fill="#059669" text-anchor="start" font-weight="700">命中的 trace</text>
+<text x="845.0" y="169.5" font-size="11.0" fill="#64748b" text-anchor="start">表格 + span 预览</text>
+<text x="500.0" y="268.0" font-size="12" fill="#64748b" text-anchor="middle">收窄作用域（resource. / span.）＝ 少读列 ＝ 更快；不写前缀则两类作用域都检查</text>
+</svg>

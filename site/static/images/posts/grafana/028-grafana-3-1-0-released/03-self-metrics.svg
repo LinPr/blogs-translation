@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 340" width="900" height="340" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="900" height="340" fill="#ffffff"/>
+<text x="450.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">用 Grafana 看 Grafana</text>
+<text x="450.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">3.1 起服务端可把自身运行指标写进 Graphite，再由 dashboard 读回</text>
+<rect x="40.0" y="104.0" width="210.0" height="79.2" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="54.0" y="129.0" font-size="14" fill="#2563eb" text-anchor="start" font-weight="700">Grafana 服务端</text>
+<text x="54.0" y="149.0" font-size="12.5" fill="#64748b" text-anchor="start">按配置的 interval 采集自身</text>
+<text x="54.0" y="167.1" font-size="12.5" fill="#64748b" text-anchor="start">指标</text>
+<path d="M250.0,148.0 L320.0,148.0" stroke="#2563eb" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="320.0" y="104.0" width="180.0" height="79.2" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="334.0" y="129.0" font-size="14" fill="#7c3aed" text-anchor="start" font-weight="700">Graphite</text>
+<text x="334.0" y="149.0" font-size="12.5" fill="#64748b" text-anchor="start">metrics.server 指定的</text>
+<text x="334.0" y="167.1" font-size="12.5" fill="#64748b" text-anchor="start">写入端</text>
+<path d="M500.0,148.0 L570.0,148.0" stroke="#7c3aed" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="570.0" y="104.0" width="290.0" height="79.2" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="584.0" y="129.0" font-size="14" fill="#059669" text-anchor="start" font-weight="700">Internal Grafana Stats dashboard</text>
+<text x="584.0" y="149.0" font-size="12.5" fill="#64748b" text-anchor="start">数据代理耗时分位、请求速率、搜索与登录次</text>
+<text x="584.0" y="167.1" font-size="12.5" fill="#64748b" text-anchor="start">数</text>
+<path d="M715.0,183.2 L715.0,235.2 L145.0,235.2 L145.0,187.2" stroke="#0d9488" stroke-width="1.6" fill="none" marker-end="url(#a)" stroke-dasharray="5 4"/>
+<text x="430.0" y="225.2" font-size="12" fill="#0d9488" text-anchor="middle">同一批指标：写出去，再作为数据源读回来</text>
+</svg>

@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 870 390" width="870" height="390" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="870" height="390" fill="#ffffff"/>
+<text x="435.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">两类 broker 的 tracing 能力边界</text>
+<text x="435.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">同样叫「支持 OpenTelemetry」，可观测的粒度差一个数量级</text>
+<rect x="40.0" y="110.0" width="360.0" height="230.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="60.0" y="138.0" font-size="14" fill="#2563eb" text-anchor="start" font-weight="700">队列型 broker（原生插桩）</text>
+<text x="60.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· 队列 / 分区 / 顺序可见</text>
+<text x="60.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· 投递保证与 ack 可追踪</text>
+<text x="60.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· TTL 与死信队列（DMQ）</text>
+<text x="60.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· ACL 拒绝消费可追溯</text>
+<text x="60.0" y="260.0" font-size="12" fill="#64748b" text-anchor="start">· 逐条事件可见，支持血缘</text>
+<text x="60.0" y="284.0" font-size="12" fill="#64748b" text-anchor="start">· broker 上的转换可见</text>
+<text x="60.0" y="308.0" font-size="12" fill="#64748b" text-anchor="start">· 运营场景：推荐</text>
+<rect x="470.0" y="110.0" width="360.0" height="230.0" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.2"/>
+<text x="490.0" y="138.0" font-size="14" fill="#ea580c" text-anchor="start" font-weight="700">日志型 broker（API 插桩）</text>
+<text x="490.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· 只有 API 层 span</text>
+<text x="490.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· 批处理只留一条 trace</text>
+<text x="490.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· 事件进入 broker 后不可见</text>
+<text x="490.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· broker 内转换不可追踪</text>
+<text x="490.0" y="260.0" font-size="12" fill="#64748b" text-anchor="start">· 无法做完整端到端监控</text>
+<text x="490.0" y="284.0" font-size="12" fill="#64748b" text-anchor="start">· 线性扩展与吞吐优势</text>
+<text x="490.0" y="308.0" font-size="12" fill="#64748b" text-anchor="start">· 分析与流处理场景</text>
+<text x="435.0" y="229.0" font-size="13" fill="#94a3b8" text-anchor="middle" font-weight="700">vs</text>
+</svg>

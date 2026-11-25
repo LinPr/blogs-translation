@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 600" width="900" height="600" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="900" height="600" fill="#ffffff"/>
+<text x="450.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">Grafana 2.5 的用户邀请流程</text>
+<text x="450.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">org admin 发起 → 被邀请人自助注册 → 自动加入组织</text>
+<rect x="250.0" y="100.0" width="420.0" height="61.1" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="264.0" y="125.0" font-size="14" fill="#2563eb" text-anchor="start" font-weight="700">1. Org admin 发起邀请</text>
+<text x="264.0" y="145.0" font-size="12.5" fill="#64748b" text-anchor="start">两种方式：系统代发邮件，或手动把邀请链接交给对方</text>
+<text x="234.0" y="122.0" font-size="12" fill="#64748b" text-anchor="end">仅 org admin</text>
+<text x="234.0" y="139.0" font-size="12" fill="#64748b" text-anchor="end">可发起邀请</text>
+<path d="M460.0,161.1 L460.0,189.1" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="250.0" y="189.1" width="420.0" height="61.1" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="264.0" y="214.1" font-size="14" fill="#2563eb" text-anchor="start" font-weight="700">2. 被邀请人打开邀请链接</text>
+<text x="264.0" y="234.1" font-size="12.5" fill="#64748b" text-anchor="start">链接指向 Grafana 的注册页面，并带上组织标识</text>
+<path d="M460.0,250.2 L460.0,278.2" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="250.0" y="278.2" width="420.0" height="61.1" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="264.0" y="303.2" font-size="14" fill="#2563eb" text-anchor="start" font-weight="700">3. 用邀请链接注册账号</text>
+<text x="264.0" y="323.2" font-size="12.5" fill="#64748b" text-anchor="start">自助完成，不需要管理员再审批一次</text>
+<path d="M460.0,339.4 L460.0,367.4" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="250.0" y="367.4" width="420.0" height="61.1" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.2" stroke-dasharray="5 4"/>
+<text x="264.0" y="392.4" font-size="14" fill="#ea580c" text-anchor="start" font-weight="700">4. 邮箱验证（可选）</text>
+<text x="264.0" y="412.4" font-size="12.5" fill="#64748b" text-anchor="start">仅当实例开启了 email verification 才出现，否则直接跳过</text>
+<text x="234.0" y="389.4" font-size="12" fill="#64748b" text-anchor="end">取决于实例配置</text>
+<path d="M460.0,428.5 L460.0,456.5" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="250.0" y="456.5" width="420.0" height="61.1" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="264.0" y="481.5" font-size="14" fill="#059669" text-anchor="start" font-weight="700">5. 自动加入被邀请的组织</text>
+<text x="264.0" y="501.5" font-size="12.5" fill="#64748b" text-anchor="start">注册完成后用户直接落在发出邀请的那个 org 里</text>
+</svg>

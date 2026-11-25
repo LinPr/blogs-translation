@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 870 318" width="870" height="318" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="870" height="318" fill="#ffffff"/>
+<text x="435.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">该不该写 Operator</text>
+<text x="435.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">判断标准不是「能不能写」，而是「写完之后谁维护」</text>
+<rect x="40.0" y="110.0" width="360.0" height="158.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="60.0" y="138.0" font-size="14" fill="#2563eb" text-anchor="start" font-weight="700">Operator 值得写的场景</text>
+<text x="60.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· 有状态应用生命周期（备份、恢复、扩缩）</text>
+<text x="60.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· 需要领域知识才能正确操作的系统</text>
+<text x="60.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· 依赖关系与配置需要随状态联动</text>
+<text x="60.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· 多 Operator 成熟度可控、团队有专人维护</text>
+<rect x="470.0" y="110.0" width="360.0" height="158.0" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.2"/>
+<text x="490.0" y="138.0" font-size="14" fill="#ea580c" text-anchor="start" font-weight="700">Operator 属于过度设计的场景</text>
+<text x="490.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· 无状态应用，deploy / service 已足够</text>
+<text x="490.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· 团队资源有限，无力长期维护控制器</text>
+<text x="490.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· 引入的复杂度超过它省下的手工操作</text>
+<text x="490.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· Helm / ArgoCD 已能覆盖声明式交付</text>
+<text x="435.0" y="193.0" font-size="13" fill="#94a3b8" text-anchor="middle" font-weight="700">vs</text>
+</svg>

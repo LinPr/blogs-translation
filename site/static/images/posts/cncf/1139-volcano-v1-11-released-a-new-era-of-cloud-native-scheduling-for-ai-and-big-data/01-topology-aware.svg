@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 870 318" width="870" height="318" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="870" height="318" fill="#ffffff"/>
+<text x="435.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">网络拓扑感知调度为什么影响训练吞吐</text>
+<text x="435.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">同一个训练作业，调度结果不同 → 通信路径不同 → GPU 有效利用率不同</text>
+<rect x="40.0" y="110.0" width="360.0" height="158.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="60.0" y="138.0" font-size="14" fill="#2563eb" text-anchor="start" font-weight="700">拓扑感知调度：收拢在同一 leaf 下</text>
+<text x="60.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· 作业的 Pod 集中到同一交换机域</text>
+<text x="60.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· AllReduce 走机架内 RDMA / NVLink</text>
+<text x="60.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· 带宽高、时延低，迭代不被拖慢</text>
+<text x="60.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· GPU 利用率随通信效率上升</text>
+<rect x="470.0" y="110.0" width="360.0" height="158.0" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.2"/>
+<text x="490.0" y="138.0" font-size="14" fill="#ea580c" text-anchor="start" font-weight="700">原生散列调度：Pod 被撒开</text>
+<text x="490.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· Pod 分散到跨 spine、甚至跨可用区</text>
+<text x="490.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· 梯度交换退化到跨交换机链路</text>
+<text x="490.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· 最慢链路决定全局速度</text>
+<text x="490.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· GPU 占着但空等，利用率掉下来</text>
+<text x="435.0" y="193.0" font-size="13" fill="#94a3b8" text-anchor="middle" font-weight="700">vs</text>
+</svg>

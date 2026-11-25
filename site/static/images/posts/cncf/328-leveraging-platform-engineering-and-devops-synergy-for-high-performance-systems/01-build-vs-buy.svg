@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 870 342" width="870" height="342" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="870" height="342" fill="#ffffff"/>
+<text x="435.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">两条获得 IDP 的路径</text>
+<text x="435.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">Platform Engineering 的核心载体是 IDP，而 IDP 可以自建也可以买</text>
+<rect x="40.0" y="110.0" width="360.0" height="182.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="60.0" y="138.0" font-size="14" fill="#2563eb" text-anchor="start" font-weight="700">自建 Internal Developer Platform</text>
+<text x="60.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· 按自身需求定制，灵活度最高</text>
+<text x="60.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· 必须以产品思维做，用户 = 开发</text>
+<text x="60.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· 抽调核心 SRE / Ops 组平台团队</text>
+<text x="60.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· 目标：配置、部署、回滚都靠自动化</text>
+<text x="60.0" y="260.0" font-size="12" fill="#64748b" text-anchor="start">· 预算吃紧或人手不足时是过度投入</text>
+<rect x="470.0" y="110.0" width="360.0" height="182.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="490.0" y="138.0" font-size="14" fill="#2563eb" text-anchor="start" font-weight="700">订阅现成平台 / VSDP / CI-CD 方案</text>
+<text x="490.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· UI、集成栈、自定义工作流开箱即用</text>
+<text x="490.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· RBAC、仪表盘、治理能力内置</text>
+<text x="490.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· 由专注此领域的团队从零打造</text>
+<text x="490.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· 功能通常覆盖甚至超出自建所需</text>
+<text x="490.0" y="260.0" font-size="12" fill="#64748b" text-anchor="start">· 省掉重复造轮子的人力与时间</text>
+<text x="435.0" y="205.0" font-size="13" fill="#94a3b8" text-anchor="middle" font-weight="700">vs</text>
+</svg>

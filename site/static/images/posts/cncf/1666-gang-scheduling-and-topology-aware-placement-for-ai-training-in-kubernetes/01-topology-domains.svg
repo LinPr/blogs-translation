@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 368" width="840" height="368" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="840" height="368" fill="#ffffff"/>
+<text x="420.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">三级拓扑域：跨得越远，每步集合通信的代价越高</text>
+<text x="420.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">预训练 worker 多、每步都要等最慢的那个；微调 worker 少、梯度小，同样的跨域惩罚占比小得多</text>
+<rect x="40.0" y="100.0" width="760.0" height="64.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="60.0" y="126.0" font-size="13.5" fill="#059669" text-anchor="start" font-weight="700">同一节点 · NVLink / NVSwitch</text>
+<text x="60.0" y="148.0" font-size="12" fill="#64748b" text-anchor="start">GPU 之间走 NVIDIA 高带宽互联；若卡间无 NVLink，则退化为 PCIe。延迟最低。</text>
+<path d="M420.0,166.0 L420.0,180.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="40.0" y="182.0" width="760.0" height="64.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="60.0" y="208.0" font-size="13.5" fill="#0d9488" text-anchor="start" font-weight="700">同一机架的不同节点 · 高速网络</text>
+<text x="60.0" y="230.0" font-size="12" fill="#64748b" text-anchor="start">跨节点流量需穿过 PCIe 到网卡再回来，产生中间延迟。</text>
+<path d="M420.0,248.0 L420.0,262.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="40.0" y="264.0" width="760.0" height="64.0" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.2"/>
+<text x="60.0" y="290.0" font-size="13.5" fill="#ea580c" text-anchor="start" font-weight="700">不同机架 · InfiniBand</text>
+<text x="60.0" y="312.0" font-size="12" fill="#64748b" text-anchor="start">整条路径上带宽最低的一跳，并在跨节点 PCIe 路径之上再叠加延迟。</text>
+</svg>

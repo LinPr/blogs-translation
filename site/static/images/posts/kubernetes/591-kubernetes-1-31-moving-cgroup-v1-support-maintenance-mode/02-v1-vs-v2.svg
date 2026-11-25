@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 870 366" width="870" height="366" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="870" height="366" fill="#ffffff"/>
+<text x="435.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">cgroup v1 与 v2 的关键差异</text>
+<text x="435.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">v1 的每控制器一棵树是多数一致性问题的根源；v2 用一棵树换来统一记账与更细的回收控制</text>
+<rect x="40.0" y="110.0" width="360.0" height="206.0" rx="8" fill="#f1f5f9" stroke="#475569" stroke-width="1.2"/>
+<text x="60.0" y="138.0" font-size="14" fill="#475569" text-anchor="start" font-weight="700">cgroup v1</text>
+<text x="60.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· 每类资源一棵独立层级（cpu、memory 各挂各的）</text>
+<text x="60.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· 进程要分别写进多个树，状态容易不一致</text>
+<text x="60.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· 统计口径分散，内存与 IO 难以关联</text>
+<text x="60.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· 无 cgroup-aware OOM killer</text>
+<text x="60.0" y="260.0" font-size="12" fill="#64748b" text-anchor="start">· rootless 场景支持有限</text>
+<text x="60.0" y="284.0" font-size="12" fill="#64748b" text-anchor="start">· 1.31 起进入维护模式：只修安全与重大 bug</text>
+<rect x="470.0" y="110.0" width="360.0" height="206.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="490.0" y="138.0" font-size="14" fill="#059669" text-anchor="start" font-weight="700">cgroup v2</text>
+<text x="490.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· 单一统一层级，一棵树管所有控制器</text>
+<text x="490.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· 进程只写一次，控制器按树统一生效</text>
+<text x="490.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· memory.stat / io.stat 统一口径</text>
+<text x="490.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· cgroup-aware OOM killer，按子树选受害者</text>
+<text x="490.0" y="260.0" font-size="12" fill="#64748b" text-anchor="start">· 支持 rootless（kubelet in user namespace）</text>
+<text x="490.0" y="284.0" font-size="12" fill="#64748b" text-anchor="start">· 新特性只在这里加，systemd 也在迁</text>
+<text x="435.0" y="217.0" font-size="13" fill="#94a3b8" text-anchor="middle" font-weight="700">vs</text>
+</svg>

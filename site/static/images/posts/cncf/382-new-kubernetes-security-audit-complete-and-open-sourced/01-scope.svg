@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 870 414" width="870" height="414" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="870" height="414" fill="#ffffff"/>
+<text x="435.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">Kubernetes 1.24 安全审计的范围边界</text>
+<text x="435.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">NCC Group 执行，2022 年 5–6 月</text>
+<rect x="40.0" y="110.0" width="360.0" height="254.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="60.0" y="138.0" font-size="14" fill="#059669" text-anchor="start" font-weight="700">在审计范围内</text>
+<text x="60.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· kube-apiserver</text>
+<text x="60.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· kube-scheduler</text>
+<text x="60.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· kube-controller-manager</text>
+<text x="60.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· cloud-controller-manager</text>
+<text x="60.0" y="260.0" font-size="12" fill="#64748b" text-anchor="start">· kubelet / kube-proxy</text>
+<text x="60.0" y="284.0" font-size="12" fill="#64748b" text-anchor="start">· Kubernetes 对 etcd 的使用</text>
+<text x="60.0" y="308.0" font-size="12" fill="#64748b" text-anchor="start">· Secrets-store-csi-driver</text>
+<text x="60.0" y="332.0" font-size="12" fill="#64748b" text-anchor="start">· 1.13 审计以来的全部变更</text>
+<rect x="470.0" y="110.0" width="360.0" height="254.0" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.2"/>
+<text x="490.0" y="138.0" font-size="14" fill="#ea580c" text-anchor="start" font-weight="700">明确排除在外</text>
+<text x="490.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· Docker / CRI-O 运行时自身漏洞</text>
+<text x="490.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· 依赖运行时 bug 的容器逃逸</text>
+<text x="490.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· 除非逃逸源于 Kubernetes 配置容器的方式</text>
+<text x="435.0" y="241.0" font-size="13" fill="#94a3b8" text-anchor="middle" font-weight="700">vs</text>
+</svg>

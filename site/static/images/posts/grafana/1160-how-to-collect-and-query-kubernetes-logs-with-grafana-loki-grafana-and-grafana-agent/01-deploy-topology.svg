@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 500" width="960" height="500" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="960" height="500" fill="#ffffff"/>
+<text x="480.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">可伸缩模式 Loki 的写入与查询路径</text>
+<text x="480.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">gateway 是唯一入口：写走 write，查询走 read，两端都落到 MinIO</text>
+<rect x="392.0" y="96.0" width="148.0" height="300.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="466.0" y="124.0" font-size="13.5" fill="#0d9488" text-anchor="middle" font-weight="700">loki-gateway</text>
+<text x="466.0" y="150.0" font-size="11" fill="#64748b" text-anchor="middle">nginx 按 URL 前缀</text>
+<text x="466.0" y="166.0" font-size="11" fill="#64748b" text-anchor="middle">分流到 read 或 write</text>
+<rect x="732.0" y="96.0" width="180.0" height="300.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="822.0" y="124.0" font-size="13.5" fill="#7c3aed" text-anchor="middle" font-weight="700">MinIO（S3 兼容）</text>
+<text x="822.0" y="150.0" font-size="11" fill="#64748b" text-anchor="middle">write 把 chunk 写进来，</text>
+<text x="822.0" y="166.0" font-size="11" fill="#64748b" text-anchor="middle">index 也在这里；</text>
+<text x="822.0" y="182.0" font-size="11" fill="#64748b" text-anchor="middle">Loki 自身无状态，</text>
+<text x="822.0" y="198.0" font-size="11" fill="#64748b" text-anchor="middle">扩缩容不丢数据</text>
+<rect x="36.0" y="118.0" width="132.0" height="86.0" rx="8" fill="#f1f5f9" stroke="#475569" stroke-width="1.2"/>
+<text x="54.0" y="144.0" font-size="13.5" fill="#475569" text-anchor="True">Pod 日志</text>
+<text x="54.0" y="166.0" font-size="11" fill="#64748b" text-anchor="start">stdout / stderr</text>
+<text x="54.0" y="182.0" font-size="11" fill="#64748b" text-anchor="start">由 kubelet 落盘</text>
+<rect x="202.0" y="118.0" width="152.0" height="86.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="220.0" y="144.0" font-size="13.5" fill="#2563eb" text-anchor="True">Grafana Agent</text>
+<text x="220.0" y="166.0" font-size="11" fill="#64748b" text-anchor="start">DaemonSet，每节点一个</text>
+<text x="220.0" y="182.0" font-size="11" fill="#64748b" text-anchor="start">采集并推送</text>
+<path d="M168.0,161.0 L196.0,161.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<path d="M354.0,161.0 L386.0,161.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="580.0" y="128.0" width="136.0" height="86.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="648.0" y="154.0" font-size="13.5" fill="#2563eb" text-anchor="middle" font-weight="700">write ×3</text>
+<text x="648.0" y="176.0" font-size="11" fill="#64748b" text-anchor="middle">按 hash ring 分片</text>
+<path d="M540.0,163.0 L574.0,163.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<path d="M716.0,163.0 L726.0,163.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="48.0" y="316.0" width="182.0" height="82.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="66.0" y="342.0" font-size="13.5" fill="#059669" text-anchor="True">Grafana Explore / 面板</text>
+<text x="66.0" y="364.0" font-size="11" fill="#64748b" text-anchor="start">数据源填 gateway 的 FQDN</text>
+<rect x="580.0" y="306.0" width="136.0" height="86.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="648.0" y="332.0" font-size="13.5" fill="#059669" text-anchor="middle" font-weight="700">read ×3</text>
+<text x="648.0" y="354.0" font-size="11" fill="#64748b" text-anchor="middle">并行扫描 chunk</text>
+<path d="M230.0,358.0 L386.0,358.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<path d="M540.0,350.0 L574.0,350.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<path d="M716.0,350.0 L726.0,350.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="36.0" y="432.0" font-size="12" fill="#1e293b" text-anchor="start">写入路径（上）：Agent → gateway → write → MinIO</text>
+<text x="36.0" y="456.0" font-size="12" fill="#1e293b" text-anchor="start">查询路径（下）：Grafana → gateway → read → MinIO</text>
+<text x="36.0" y="482.0" font-size="11.5" fill="#64748b" text-anchor="start">两条路径共用同一个 gateway 与同一个对象存储，这也是读写能各自独立伸缩的原因。</text>
+</svg>

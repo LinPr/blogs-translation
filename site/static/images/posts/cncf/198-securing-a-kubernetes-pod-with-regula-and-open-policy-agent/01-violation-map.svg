@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 446" width="940" height="446" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="940" height="446" fill="#ffffff"/>
+<text x="470.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">6 条违规 → 5 处改动</text>
+<text x="470.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">Regula 按 CIS Kubernetes v1.6.1 逐条报出；一处改动可能同时覆盖多条规则</text>
+<rect x="36.0" y="108.0" width="396.0" height="42.0" rx="8" fill="#fef2f2" stroke="#dc2626" stroke-width="1.2"/>
+<text x="50.0" y="134.0" font-size="12.5" fill="#dc2626" text-anchor="start">5.1.6  automountServiceAccountToken 未关闭</text>
+<text x="418.0" y="134.0" font-size="11.5" fill="#64748b" text-anchor="end" font-weight="700">→ 改动 1</text>
+<rect x="36.0" y="158.0" width="396.0" height="42.0" rx="8" fill="#fef2f2" stroke="#dc2626" stroke-width="1.2"/>
+<text x="50.0" y="184.0" font-size="12.5" fill="#dc2626" text-anchor="start">5.2.6  容器以 root 用户运行</text>
+<text x="418.0" y="184.0" font-size="11.5" fill="#64748b" text-anchor="end" font-weight="700">→ 改动 2</text>
+<rect x="36.0" y="208.0" width="396.0" height="42.0" rx="8" fill="#fef2f2" stroke="#dc2626" stroke-width="1.2"/>
+<text x="50.0" y="234.0" font-size="12.5" fill="#dc2626" text-anchor="start">5.2.7  NET_RAW capability 未移除</text>
+<text x="418.0" y="234.0" font-size="11.5" fill="#64748b" text-anchor="end" font-weight="700">→ 改动 3</text>
+<rect x="36.0" y="258.0" width="396.0" height="42.0" rx="8" fill="#fef2f2" stroke="#dc2626" stroke-width="1.2"/>
+<text x="50.0" y="284.0" font-size="12.5" fill="#dc2626" text-anchor="start">5.2.9  使用默认 capabilities</text>
+<text x="418.0" y="284.0" font-size="11.5" fill="#64748b" text-anchor="end" font-weight="700">→ 改动 3</text>
+<rect x="36.0" y="308.0" width="396.0" height="42.0" rx="8" fill="#fef2f2" stroke="#dc2626" stroke-width="1.2"/>
+<text x="50.0" y="334.0" font-size="12.5" fill="#dc2626" text-anchor="start">5.7.2  seccomp profile 未设置</text>
+<text x="418.0" y="334.0" font-size="11.5" fill="#64748b" text-anchor="end" font-weight="700">→ 改动 4</text>
+<rect x="36.0" y="358.0" width="396.0" height="42.0" rx="8" fill="#fef2f2" stroke="#dc2626" stroke-width="1.2"/>
+<text x="50.0" y="384.0" font-size="12.5" fill="#dc2626" text-anchor="start">5.7.3  未应用 securityContext</text>
+<text x="418.0" y="384.0" font-size="11.5" fill="#64748b" text-anchor="end" font-weight="700">→ 改动 2 + 3</text>
+<rect x="474.0" y="108.0" width="430.0" height="42.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="488.0" y="127.0" font-size="12.5" fill="#059669" text-anchor="start" font-weight="700">1  automountServiceAccountToken: false</text>
+<text x="488.0" y="143.0" font-size="11" fill="#64748b" text-anchor="start">pod spec 级，阻断 token 提权路径</text>
+<rect x="474.0" y="161.0" width="430.0" height="42.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="488.0" y="180.0" font-size="12.5" fill="#059669" text-anchor="start" font-weight="700">2  securityContext.runAsUser: 1001</text>
+<text x="488.0" y="196.0" font-size="11" fill="#64748b" text-anchor="start">pod 级；非 0 即非 root</text>
+<rect x="474.0" y="214.0" width="430.0" height="42.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="488.0" y="233.0" font-size="12.5" fill="#059669" text-anchor="start" font-weight="700">3  capabilities.drop: ["ALL"]</text>
+<text x="488.0" y="249.0" font-size="11" fill="#64748b" text-anchor="start">container 级；一次覆盖 5.2.7 与 5.2.9</text>
+<rect x="474.0" y="267.0" width="430.0" height="42.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="488.0" y="286.0" font-size="12.5" fill="#059669" text-anchor="start" font-weight="700">4  seccomp 注解 runtime/default</text>
+<text x="488.0" y="302.0" font-size="11" fill="#64748b" text-anchor="start">CIS 原文写的 docker/default 已废弃</text>
+<rect x="474.0" y="320.0" width="430.0" height="42.0" rx="8" fill="#f1f5f9" stroke="#475569" stroke-width="1.2" stroke-dasharray="5 4"/>
+<text x="488.0" y="339.0" font-size="12.5" fill="#475569" text-anchor="start" font-weight="700">5.7.3 被改动 2 + 3 顺带满足</text>
+<text x="488.0" y="355.0" font-size="11" fill="#64748b" text-anchor="start">无需第 5 处独立配置</text>
+<text x="234.0" y="94.0" font-size="12" fill="#64748b" text-anchor="middle" font-weight="700">Regula 报出的 6 条违规（等级均为 Medium）</text>
+<text x="689.0" y="94.0" font-size="12" fill="#64748b" text-anchor="middle" font-weight="700">manifest 实际只需 5 处改动</text>
+</svg>

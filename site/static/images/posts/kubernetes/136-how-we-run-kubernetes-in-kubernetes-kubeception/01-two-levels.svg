@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="800" height="450" fill="#ffffff"/>
+<text x="400.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">Giantnetes 的两层嵌套</text>
+<text x="400.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">外层集群把每个用户的 Kubernetes 当成一组 Pod 里跑出来的 VM 来调度</text>
+<rect x="40.0" y="100.0" width="720.0" height="64.0" rx="8" fill="#f1f5f9" stroke="#475569" stroke-width="1.2"/>
+<text x="60.0" y="126.0" font-size="13.5" fill="#475569" text-anchor="start" font-weight="700">物理机 / CoreOS Container Linux</text>
+<text x="60.0" y="148.0" font-size="12" fill="#64748b" text-anchor="start">由 Mayu 引导；kubelet 按 manifests 目录自托管 Giantnetes 组件，这是第一层 Kubeception</text>
+<path d="M400.0,166.0 L400.0,180.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="40.0" y="182.0" width="720.0" height="64.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="60.0" y="208.0" font-size="13.5" fill="#2563eb" text-anchor="start" font-weight="700">Giantnetes：外层 Kubernetes</text>
+<text x="60.0" y="230.0" font-size="12" fill="#64748b" text-anchor="start">调度用户集群与管理工具；Calico 提供网络、隔离与 NetworkPolicy</text>
+<path d="M400.0,248.0 L400.0,262.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="40.0" y="264.0" width="720.0" height="64.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="60.0" y="290.0" font-size="13.5" fill="#7c3aed" text-anchor="start" font-weight="700">Pod：KVM + qemu 启动的虚拟机</text>
+<text x="60.0" y="312.0" font-size="12" fill="#64748b" text-anchor="start">建集群前先用 Job 配置网桥、签发证书与 token，再拉起 VM 作为内层节点</text>
+<path d="M400.0,330.0 L400.0,344.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="40.0" y="346.0" width="720.0" height="64.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="60.0" y="372.0" font-size="13.5" fill="#059669" text-anchor="start" font-weight="700">内层 Kubernetes 集群（如 customera）</text>
+<text x="60.0" y="394.0" font-size="12" fill="#64748b" text-anchor="start">VM 间由 flannel client 建网桥，VM 内跑 Calico BGP；对外经多级 HAProxy 与硬件 LB</text>
+</svg>

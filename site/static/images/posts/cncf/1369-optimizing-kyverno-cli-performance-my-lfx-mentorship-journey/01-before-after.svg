@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 400" width="900" height="400" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="900" height="400" fill="#ffffff"/>
+<text x="450.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">Kyverno CLI apply：优化前 vs 优化后</text>
+<text x="450.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">瓶颈来自三处被重复 N 次的固定开销，而非某一步本身慢</text>
+<rect x="40.0" y="104.0" width="372.0" height="266.0" rx="8" fill="#ffffff" stroke="#dc2626" stroke-width="1.2"/>
+<rect x="40.0" y="104.0" width="372.0" height="40.0" rx="8" fill="#fef2f2" stroke="#dc2626" stroke-width="1.2"/>
+<text x="58.0" y="130.0" font-size="14" fill="#dc2626" text-anchor="start" font-weight="700">优化前：10–15 分钟</text>
+<text x="58.0" y="170.0" font-size="12.5" fill="#1f2937" text-anchor="start" font-weight="700">① 逐 GVK 串行拉取</text>
+<text x="58.0" y="189.0" font-size="11.5" fill="#64748b" text-anchor="start">gvkMap 里每个 GVK 用 dynamic client 依次取，3000 个</text>
+<text x="58.0" y="204.0" font-size="11.5" fill="#64748b" text-anchor="start">资源就是 3000 次往返</text>
+<text x="58.0" y="236.0" font-size="12.5" fill="#1f2937" text-anchor="start" font-weight="700">② 重复拉 namespace</text>
+<text x="58.0" y="255.0" font-size="11.5" fill="#64748b" text-anchor="start">每个资源执行策略都重新取一次 namespace，每次 +200ms</text>
+<text x="58.0" y="287.0" font-size="12.5" fill="#1f2937" text-anchor="start" font-weight="700">③ 每个资源重建 RestMapper</text>
+<text x="58.0" y="306.0" font-size="11.5" fill="#64748b" text-anchor="start">每次都触发 GetAPIGroupResource，每次 +200ms</text>
+<text x="58.0" y="352.0" font-size="12" fill="#dc2626" text-anchor="start" font-weight="700">≈ 3000 次 × 固定开销累加</text>
+<rect x="488.0" y="104.0" width="372.0" height="266.0" rx="8" fill="#ffffff" stroke="#059669" stroke-width="1.2"/>
+<rect x="488.0" y="104.0" width="372.0" height="40.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="506.0" y="130.0" font-size="14" fill="#059669" text-anchor="start" font-weight="700">优化后：1–2 秒</text>
+<text x="506.0" y="170.0" font-size="12.5" fill="#1f2937" text-anchor="start" font-weight="700">① worker pool 并发拉取</text>
+<text x="506.0" y="189.0" font-size="11.5" fill="#64748b" text-anchor="start">worker 从 gvkMap 取 GVK 并行加载，并发数与批量大小均</text>
+<text x="506.0" y="204.0" font-size="11.5" fill="#64748b" text-anchor="start">可配置</text>
+<text x="506.0" y="236.0" font-size="12.5" fill="#1f2937" text-anchor="start" font-weight="700">② namespace 缓存</text>
+<text x="506.0" y="255.0" font-size="11.5" fill="#64748b" text-anchor="start">namespace 只取一次，后续命中本地缓存</text>
+<text x="506.0" y="287.0" font-size="12.5" fill="#1f2937" text-anchor="start" font-weight="700">③ 延迟 RestMapper 发现</text>
+<text x="506.0" y="306.0" font-size="11.5" fill="#64748b" text-anchor="start">懒加载，只在首次真正需要时发现一次</text>
+<text x="506.0" y="352.0" font-size="12" fill="#059669" text-anchor="start" font-weight="700">提速 99%，加载效率 +80%</text>
+<path d="M422.0,237.0 L478.0,237.0" stroke="#ea580c" stroke-width="2" fill="none" marker-end="url(#a)"/>
+<text x="450.0" y="227.0" font-size="11.5" fill="#ea580c" text-anchor="middle" font-weight="700">改造</text>
+</svg>

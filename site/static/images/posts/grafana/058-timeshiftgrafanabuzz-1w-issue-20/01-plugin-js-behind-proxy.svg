@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 520" width="940" height="520" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="940" height="520" fill="#ffffff"/>
+<text x="470.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">4.6.1 修的这条：认证代理后面的插件 JS 加载</text>
+<text x="470.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">插件的前端 JS 是一次独立的静态资源请求，它同样要穿过认证代理；只要这一步拿到 HTML 而不是 JS，面板就是白的</text>
+<rect x="36.0" y="168.0" width="176.0" height="101.6" rx="8" fill="#f1f5f9" stroke="#475569" stroke-width="1.2"/>
+<text x="49.0" y="192.5" font-size="14.0" fill="#475569" text-anchor="start" font-weight="700">浏览器</text>
+<text x="49.0" y="213.5" font-size="12.5" fill="#64748b" text-anchor="start">打开含第三方插件的</text>
+<text x="49.0" y="235.4" font-size="12.5" fill="#64748b" text-anchor="start">dashboard，请求该面板</text>
+<text x="49.0" y="257.2" font-size="12.5" fill="#64748b" text-anchor="start">对应的 module.js</text>
+<rect x="246.0" y="168.0" width="190.0" height="101.6" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="259.0" y="192.5" font-size="14.0" fill="#7c3aed" text-anchor="start" font-weight="700">认证代理</text>
+<text x="259.0" y="213.5" font-size="12.5" fill="#64748b" text-anchor="start">nginx / oauth2-proxy</text>
+<text x="259.0" y="235.4" font-size="12.5" fill="#64748b" text-anchor="start">校验会话，决定放行</text>
+<text x="259.0" y="257.2" font-size="12.5" fill="#64748b" text-anchor="start">还是重定向到登录页</text>
+<rect x="470.0" y="168.0" width="190.0" height="101.6" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="483.0" y="192.5" font-size="14.0" fill="#2563eb" text-anchor="start" font-weight="700">Grafana</text>
+<text x="483.0" y="213.5" font-size="12.5" fill="#64748b" text-anchor="start">从 public/app/plugins</text>
+<text x="483.0" y="235.4" font-size="12.5" fill="#64748b" text-anchor="start">下的插件目录读文件</text>
+<text x="483.0" y="257.2" font-size="12.5" fill="#64748b" text-anchor="start">返回 JS 内容</text>
+<path d="M212.0,218.8 L240.0,218.8" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<path d="M436.0,218.8 L464.0,218.8" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="700.0" y="128.0" width="204.0" height="78.2" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="713.0" y="152.0" font-size="13.5" fill="#059669" text-anchor="start" font-weight="700">拿到 JS（正常）</text>
+<text x="713.0" y="173.0" font-size="12" fill="#64748b" text-anchor="start">插件注册成功</text>
+<text x="713.0" y="194.0" font-size="12" fill="#64748b" text-anchor="start">面板正常渲染</text>
+<rect x="700.0" y="300.0" width="204.0" height="99.2" rx="8" fill="#fef2f2" stroke="#dc2626" stroke-width="1.2"/>
+<text x="713.0" y="324.0" font-size="13.5" fill="#dc2626" text-anchor="start" font-weight="700">拿到登录页 HTML（故障）</text>
+<text x="713.0" y="345.0" font-size="12" fill="#64748b" text-anchor="start">浏览器把 HTML 当 JS 解析</text>
+<text x="713.0" y="366.0" font-size="12" fill="#64748b" text-anchor="start">报语法错误，插件未注册</text>
+<text x="713.0" y="387.0" font-size="12" fill="#64748b" text-anchor="start">面板区域空白</text>
+<path d="M660.0,218.8 L694.0,218.8" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<path d="M694.0,218.8 L694.0,167.1 L696.0,167.1" stroke="#059669" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<path d="M694.0,218.8 L694.0,349.6 L696.0,349.6" stroke="#dc2626" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="36.0" y="448.0" font-size="12" fill="#64748b" text-anchor="start">同一类失效也出现在「代理把 302 当 200 透传」时：状态码看着正常，内容却不是 JS。</text>
+<text x="36.0" y="474.0" font-size="12" fill="#64748b" text-anchor="start">4.6.1 的修复条目只写了「Fixed problem with loading plugin js files behind auth proxy」，</text>
+<text x="36.0" y="500.0" font-size="12" fill="#64748b" text-anchor="start">上图是按该条目还原的请求路径，不涉及具体配置项。</text>
+</svg>

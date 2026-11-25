@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 300" width="1000" height="300" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="1000" height="300" fill="#ffffff"/>
+<text x="500.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">AgriTech 的数据采集链路</text>
+<text x="500.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">边缘现场一台 Raspberry Pi 扛下采集与出图</text>
+<rect x="31.0" y="104.0" width="200.0" height="96.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="131.0" y="132.0" font-size="13.5" fill="#0d9488" text-anchor="middle" font-weight="700">传感器现场</text>
+<text x="131.0" y="158.0" font-size="11.5" fill="#64748b" text-anchor="middle">Tempest 气象站</text>
+<text x="131.0" y="177.0" font-size="11.5" fill="#64748b" text-anchor="middle">土壤 pH / UV 等</text>
+<path d="M237.0,152.0 L271.0,152.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="277.0" y="104.0" width="200.0" height="96.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="377.0" y="132.0" font-size="13.5" fill="#2563eb" text-anchor="middle" font-weight="700">Tempest API</text>
+<text x="377.0" y="158.0" font-size="11.5" fill="#64748b" text-anchor="middle">直接写入</text>
+<text x="377.0" y="177.0" font-size="11.5" fill="#64748b" text-anchor="middle">InfluxDB</text>
+<path d="M483.0,152.0 L517.0,152.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="523.0" y="104.0" width="200.0" height="96.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="623.0" y="132.0" font-size="13.5" fill="#7c3aed" text-anchor="middle" font-weight="700">InfluxDB</text>
+<text x="623.0" y="158.0" font-size="11.5" fill="#64748b" text-anchor="middle">时序落盘</text>
+<text x="623.0" y="177.0" font-size="11.5" fill="#64748b" text-anchor="middle">本地存储</text>
+<path d="M729.0,152.0 L763.0,152.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="769.0" y="104.0" width="200.0" height="96.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="869.0" y="132.0" font-size="13.5" fill="#059669" text-anchor="middle" font-weight="700">Grafana 容器</text>
+<text x="869.0" y="158.0" font-size="11.5" fill="#64748b" text-anchor="middle">同一台 Pi 上</text>
+<text x="869.0" y="177.0" font-size="11.5" fill="#64748b" text-anchor="middle">出图 + 告警</text>
+<text x="500.0" y="240.0" font-size="12" fill="#64748b" text-anchor="middle">节奏目标：每 60 秒约 70 个环境数据点</text>
+<text x="500.0" y="266.0" font-size="11.5" fill="#64748b" text-anchor="middle">同一台 Raspberry Pi 上，采集与服务并存</text>
+</svg>

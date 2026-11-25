@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 330" width="900" height="330" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="900" height="330" fill="#ffffff"/>
+<text x="450.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">绑定是策略与参数的连接点</text>
+<text x="450.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">一个 binding = 一条策略 + 一份参数 + 一组目标命名空间</text>
+<rect x="50.0" y="110.0" width="250.0" height="110.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="175.0" y="140.0" font-size="13.5" fill="#2563eb" text-anchor="middle" font-weight="700">Validating</text>
+<text x="175.0" y="160.0" font-size="13.5" fill="#2563eb" text-anchor="middle" font-weight="700">AdmissionPolicyBinding</text>
+<text x="175.0" y="184.0" font-size="11" fill="#64748b" text-anchor="middle">matchResources.namespaceSelector </text>
+<text x="175.0" y="199.0" font-size="11" fill="#64748b" text-anchor="middle">决定作用于哪些命名空间</text>
+<rect x="470.0" y="92.0" width="380.0" height="84.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="488.0" y="120.0" font-size="13" fill="#7c3aed" text-anchor="start" font-weight="700">ValidatingAdmissionPolicy</text>
+<text x="488.0" y="142.0" font-size="11" fill="#64748b" text-anchor="start">policyName 指向它；validations 里写 CEL 表达式与拒绝信息</text>
+<path d="M304.0,165.0 L360.0,165.0 L360.0,134.0 L464.0,134.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="368.0" y="149.5" font-size="11" fill="#64748b" text-anchor="start">policyName</text>
+<rect x="470.0" y="202.0" width="380.0" height="84.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="488.0" y="230.0" font-size="13" fill="#0d9488" text-anchor="start" font-weight="700">ControlConfiguration</text>
+<text x="488.0" y="252.0" font-size="11" fill="#64748b" text-anchor="start">paramRef 指向它；要校验的 label、registry、capabilities</text>
+<text x="488.0" y="267.0" font-size="11" fill="#64748b" text-anchor="start"> 都在这里</text>
+<path d="M304.0,165.0 L360.0,165.0 L360.0,244.0 L464.0,244.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="368.0" y="204.5" font-size="11" fill="#64748b" text-anchor="start">paramRef</text>
+</svg>

@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 386" width="760" height="386" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="760" height="386" fill="#ffffff"/>
+<text x="380.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">六台 Raspberry Pi 的 K3s 集群拓扑</text>
+<text x="380.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">控制面把状态写进外部 MariaDB，agent 通过 6443 加入集群</text>
+<rect x="40.0" y="173.0" width="200.0" height="90.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="140.0" y="201.0" font-size="13.5" fill="#2563eb" text-anchor="middle" font-weight="700">K3s server</text>
+<text x="140.0" y="223.0" font-size="11.5" fill="#64748b" text-anchor="middle">rbp-0, control-plane, 192</text>
+<text x="140.0" y="238.0" font-size="11.5" fill="#64748b" text-anchor="middle">.168.10.10</text>
+<rect x="360.0" y="100.0" width="300.0" height="68.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="378.0" y="126.0" font-size="13" fill="#0d9488" text-anchor="start" font-weight="700">rbp-1 … rbp-5</text>
+<text x="378.0" y="145.0" font-size="11.5" fill="#64748b" text-anchor="start">K3s agent，通过 K3S_URL / K3S_TOKEN 注</text>
+<text x="378.0" y="160.0" font-size="11.5" fill="#64748b" text-anchor="start">册</text>
+<path d="M244.0,218.0 L290.4,218.0 L290.4,134.0 L354.0,134.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="296.4" y="176.0" font-size="11" fill="#64748b" text-anchor="start">6443</text>
+<rect x="360.0" y="184.0" width="300.0" height="68.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="378.0" y="210.0" font-size="13" fill="#7c3aed" text-anchor="start" font-weight="700">MariaDB datastore</text>
+<text x="378.0" y="229.0" font-size="11.5" fill="#64748b" text-anchor="start">USB 3.1 移动盘，监听 3306，替代 etcd</text>
+<path d="M244.0,218.0 L290.4,218.0 L290.4,218.0 L354.0,218.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="296.4" y="218.0" font-size="11" fill="#64748b" text-anchor="start">mysql://</text>
+<rect x="360.0" y="268.0" width="300.0" height="68.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="378.0" y="294.0" font-size="13" fill="#059669" text-anchor="start" font-weight="700">MacBook</text>
+<text x="378.0" y="313.0" font-size="11.5" fill="#64748b" text-anchor="start">本机 kubectl，k3s.yaml → ~/.kube/config</text>
+<path d="M244.0,218.0 L290.4,218.0 L290.4,302.0 L354.0,302.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="296.4" y="260.0" font-size="11" fill="#64748b" text-anchor="start">kubectl</text>
+</svg>

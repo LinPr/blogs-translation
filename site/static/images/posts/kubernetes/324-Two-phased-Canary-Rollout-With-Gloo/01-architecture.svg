@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 500" width="960" height="500" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="960" height="500" fill="#ffffff"/>
+<text x="480.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">Gloo 两阶段金丝雀发布的组件连接</text>
+<text x="480.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">Gloo 在 Upstream 层按 version 标签切 subset，同一个 Service 同时承载 v1 与 v2</text>
+<rect x="40.0" y="190.0" width="120.0" height="74.0" rx="8" fill="#f1f5f9" stroke="#475569" stroke-width="1.2"/>
+<text x="100.0" y="220.0" font-size="13.5" fill="#475569" text-anchor="middle" font-weight="700">客户端</text>
+<text x="100.0" y="240.0" font-size="11.5" fill="#64748b" text-anchor="middle">curl + header</text>
+<rect x="210.0" y="160.0" width="150.0" height="134.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="285.0" y="190.0" font-size="13.5" fill="#2563eb" text-anchor="middle" font-weight="700">gateway-proxy</text>
+<text x="285.0" y="214.0" font-size="11.5" fill="#64748b" text-anchor="middle">Envoy</text>
+<rect x="224.0" y="228.0" width="122.0" height="24.0" rx="12" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="285.0" y="245.0" font-size="11.5" fill="#0d9488" text-anchor="middle">监听 :80</text>
+<text x="285.0" y="274.0" font-size="11.5" fill="#64748b" text-anchor="middle">gloo-system</text>
+<rect x="400.0" y="96.0" width="200.0" height="128.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="500.0" y="124.0" font-size="13.5" fill="#7c3aed" text-anchor="middle" font-weight="700">VirtualService echo</text>
+<text x="416.0" y="150.0" font-size="11.5" fill="#64748b" text-anchor="start">① header stage=canary</text>
+<text x="416.0" y="172.0" font-size="11.5" fill="#64748b" text-anchor="start">   → subset v2</text>
+<text x="416.0" y="194.0" font-size="11.5" fill="#64748b" text-anchor="start">② 其余 → multi 加权</text>
+<text x="416.0" y="214.0" font-size="11.5" fill="#64748b" text-anchor="start">   v1:v2 = 100:0 → 0:100</text>
+<rect x="400.0" y="278.0" width="200.0" height="96.0" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.2"/>
+<text x="500.0" y="306.0" font-size="13.5" fill="#ea580c" text-anchor="middle" font-weight="700">Upstream echo</text>
+<text x="416.0" y="330.0" font-size="11.5" fill="#64748b" text-anchor="start">selector: app=echo</text>
+<text x="416.0" y="352.0" font-size="11.5" fill="#64748b" text-anchor="start">subsetSpec: version</text>
+<rect x="650.0" y="190.0" width="130.0" height="74.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="715.0" y="218.0" font-size="13" fill="#0d9488" text-anchor="middle" font-weight="700">Service echo</text>
+<text x="715.0" y="240.0" font-size="11.5" fill="#64748b" text-anchor="middle">ClusterIP :80</text>
+<rect x="820.0" y="120.0" width="118.0" height="74.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="879.0" y="148.0" font-size="13" fill="#059669" text-anchor="middle" font-weight="700">echo-v1</text>
+<text x="879.0" y="170.0" font-size="11.5" fill="#64748b" text-anchor="middle">version=v1</text>
+<rect x="820.0" y="246.0" width="118.0" height="74.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="879.0" y="274.0" font-size="13" fill="#059669" text-anchor="middle" font-weight="700">echo-v2</text>
+<text x="879.0" y="296.0" font-size="11.5" fill="#64748b" text-anchor="middle">version=v2</text>
+<path d="M162.0,227.0 L204.0,227.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<path d="M362.0,200.0 L394.0,165.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<path d="M500.0,226.0 L500.0,272.0" stroke="#7c3aed" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<path d="M602.0,155.0 L642.0,190.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<path d="M782.0,213.0 L814.0,175.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<path d="M782.0,240.0 L814.0,275.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="80.0" y="60.0" font-size="11" fill="#64748b" text-anchor="start"></text>
+<text x="480.0" y="420.0" font-size="11.5" fill="#64748b" text-anchor="middle">Phase 1 用 header 精确导流做冒烟/正确性测试；Phase 2 用权重逐步放量并观察指标</text>
+<text x="480.0" y="444.0" font-size="11.5" fill="#64748b" text-anchor="middle">两阶段共用同一个 Service 与同一个 Upstream，切流动作只发生在 VirtualService 配置上</text>
+</svg>

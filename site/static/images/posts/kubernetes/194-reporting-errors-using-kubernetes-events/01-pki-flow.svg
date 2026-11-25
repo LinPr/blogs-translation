@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 430" width="940" height="430" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="940" height="430" fill="#ffffff"/>
+<text x="470.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">Box 的 PKI 流程与错误上报路径</text>
+<text x="470.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">证书生成成功走上面一条线；CRD 参数不合法时，错误沿下面一条线回到应用 owner 眼前</text>
+<rect x="28.0" y="116.0" width="178.0" height="78.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="117.0" y="142.0" font-size="13" fill="#2563eb" text-anchor="middle" font-weight="700">① 应用配置</text>
+<text x="117.0" y="164.0" font-size="10" fill="#64748b" text-anchor="middle">CRD: name / commonName</text>
+<rect x="300.0" y="116.0" width="196.0" height="78.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="398.0" y="142.0" font-size="13" fill="#7c3aed" text-anchor="middle" font-weight="700">② 控制面 PKI 服务</text>
+<text x="398.0" y="164.0" font-size="10" fill="#64748b" text-anchor="middle">watch CRD → 生成证书</text>
+<rect x="590.0" y="116.0" width="150.0" height="78.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="665.0" y="142.0" font-size="13" fill="#059669" text-anchor="middle" font-weight="700">③ Secret</text>
+<text x="665.0" y="164.0" font-size="10" fill="#64748b" text-anchor="middle">写回 API server</text>
+<rect x="782.0" y="128.0" width="128.0" height="56.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="846.0" y="152.0" font-size="12.5" fill="#0d9488" text-anchor="middle" font-weight="700">④ 容器</text>
+<text x="846.0" y="172.0" font-size="10" fill="#64748b" text-anchor="middle">volumeMount</text>
+<path d="M210.0,155.0 L296.0,155.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="253.0" y="143.0" font-size="10" fill="#64748b" text-anchor="middle">watch</text>
+<path d="M500.0,155.0 L586.0,155.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="543.0" y="143.0" font-size="10" fill="#64748b" text-anchor="middle">创建</text>
+<path d="M744.0,155.0 L778.0,155.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<path d="M398.0,198.0 L398.0,268.0" stroke="#ea580c" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="406.0" y="236.0" font-size="10" fill="#ea580c" text-anchor="start">参数校验失败</text>
+<rect x="300.0" y="274.0" width="196.0" height="78.0" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.2"/>
+<text x="398.0" y="300.0" font-size="13" fill="#ea580c" text-anchor="middle" font-weight="700">Event（Warning）</text>
+<text x="398.0" y="322.0" font-size="10" fill="#64748b" text-anchor="middle">挂到应用自己的 Pod 上</text>
+<rect x="590.0" y="274.0" width="168.0" height="78.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="674.0" y="300.0" font-size="12" fill="#2563eb" text-anchor="middle" font-weight="700">kubectl describe pod</text>
+<text x="674.0" y="322.0" font-size="9.5" fill="#64748b" text-anchor="middle">用户已有权限，无需新工具</text>
+<path d="M500.0,313.0 L586.0,313.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="543.0" y="301.0" font-size="9.5" fill="#64748b" text-anchor="middle">event stream</text>
+<path d="M762.0,313.0 L782.0,313.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="786.0" y="288.0" width="124.0" height="50.0" rx="8" fill="#f1f5f9" stroke="#475569" stroke-width="1.2"/>
+<text x="848.0" y="310.0" font-size="11.5" fill="#475569" text-anchor="middle" font-weight="700">应用 owner</text>
+<text x="848.0" y="328.0" font-size="9.5" fill="#64748b" text-anchor="middle">自助定位根因</text>
+<text x="470.0" y="100.0" font-size="10" fill="#1e293b" text-anchor="start"></text>
+<line x1="28.0" y1="396.0" x2="912.0" y2="396.0" stroke="#94a3b8" stroke-width="1" stroke-dasharray="5 4"/>
+<text x="470.0" y="412.0" font-size="10.5" fill="#64748b" text-anchor="middle">控制面与服务分离：错误产生在 ②，根因通常在 ①，可见性靠 Event 跨过权限边界</text>
+</svg>

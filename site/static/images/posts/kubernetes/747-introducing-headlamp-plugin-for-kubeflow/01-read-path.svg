@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 430" width="960" height="430" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="960" height="430" fill="#ffffff"/>
+<text x="480.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">两条读路径的差别</text>
+<text x="480.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">传统 ML 仪表盘经过 Pipelines API 与后端数据库；Headlamp 插件直接读 API server 里的 CRD</text>
+<rect x="40.0" y="108.0" width="400.0" height="232.0" rx="8" fill="#f1f5f9" stroke="#475569" stroke-width="1.2"/>
+<text x="58.0" y="134.0" font-size="13" fill="#475569" text-anchor="start" font-weight="700">传统 ML 仪表盘</text>
+<text x="58.0" y="154.0" font-size="11.5" fill="#64748b" text-anchor="start">UI 只认自己的 API，看不到 Pod 层</text>
+<rect x="64.0" y="176.0" width="168.0" height="56.0" rx="8" fill="#f1f5f9" stroke="#475569" stroke-width="1.2"/>
+<text x="148.0" y="200.0" font-size="12" fill="#475569" text-anchor="middle" font-weight="700">ML Dashboard</text>
+<text x="148.0" y="219.0" font-size="11" fill="#64748b" text-anchor="middle">表单式交互</text>
+<rect x="254.0" y="176.0" width="168.0" height="56.0" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.2"/>
+<text x="338.0" y="200.0" font-size="12" fill="#ea580c" text-anchor="middle" font-weight="700">Pipelines API</text>
+<text x="338.0" y="219.0" font-size="11" fill="#64748b" text-anchor="middle">独立服务</text>
+<rect x="159.0" y="274.0" width="168.0" height="56.0" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.2"/>
+<text x="243.0" y="298.0" font-size="12" fill="#ea580c" text-anchor="middle" font-weight="700">MySQL</text>
+<text x="243.0" y="317.0" font-size="11" fill="#64748b" text-anchor="middle">元数据另一份副本</text>
+<path d="M236.0,204.0 L250.0,204.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<path d="M338.0,234.0 L338.0,270.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="520.0" y="108.0" width="400.0" height="232.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="538.0" y="134.0" font-size="13" fill="#2563eb" text-anchor="start" font-weight="700">Headlamp + Kubeflow 插件</text>
+<text x="538.0" y="154.0" font-size="11.5" fill="#64748b" text-anchor="start">一个 UI，同时看到 CRD 与底下 Pod</text>
+<rect x="544.0" y="176.0" width="168.0" height="56.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="628.0" y="200.0" font-size="12" fill="#2563eb" text-anchor="middle" font-weight="700">Headlamp UI</text>
+<text x="628.0" y="219.0" font-size="11" fill="#64748b" text-anchor="middle">插件注册视图</text>
+<rect x="734.0" y="176.0" width="168.0" height="56.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="818.0" y="200.0" font-size="12" fill="#059669" text-anchor="middle" font-weight="700">kube-apiserver</text>
+<text x="818.0" y="219.0" font-size="11" fill="#64748b" text-anchor="middle">Kubeflow CRD</text>
+<rect x="639.0" y="274.0" width="168.0" height="56.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="723.0" y="298.0" font-size="12" fill="#0d9488" text-anchor="middle" font-weight="700">Pod / PVC / Event</text>
+<text x="723.0" y="317.0" font-size="11" fill="#64748b" text-anchor="middle">同一份集群状态</text>
+<path d="M716.0,204.0 L730.0,204.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<path d="M818.0,234.0 L818.0,270.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="480.0" y="384.0" font-size="11.5" fill="#64748b" text-anchor="middle">左边：要看 Pod 为什么卡住，得退回 kubectl　　右边：CRD 与 Pod 在同一个界面里</text>
+</svg>

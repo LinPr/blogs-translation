@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 936 342" width="936" height="342" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="936" height="342" fill="#ffffff"/>
+<text x="468.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">两种节点关机路径</text>
+<text x="468.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">分水岭只有一条：kubelet 是否在关机前收到并处理了事件</text>
+<rect x="40.0" y="110.0" width="400.0" height="182.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="60.0" y="138.0" font-size="14" fill="#059669" text-anchor="start" font-weight="700">优雅关机（graceful）</text>
+<text x="60.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· kubelet 通过 systemd inhibitor locks 感知</text>
+<text x="60.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· 按 shutdownGracePeriod 依次终止 Pod</text>
+<text x="60.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· 先普通 Pod，再 shutdownGracePeriodCriticalPods</text>
+<text x="60.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· Pod 正常退出，卷随 Pod 一起释放</text>
+<text x="60.0" y="260.0" font-size="12" fill="#64748b" text-anchor="start">· 还需要 systemd + 正确的节点配置</text>
+<rect x="496.0" y="110.0" width="400.0" height="182.0" rx="8" fill="#fef2f2" stroke="#dc2626" stroke-width="1.2"/>
+<text x="516.0" y="138.0" font-size="14" fill="#dc2626" text-anchor="start" font-weight="700">非优雅关机（non-graceful）</text>
+<text x="516.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· kubelet 未感知到关机（Windows / 非 systemd / 配置错误）</text>
+<text x="516.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· Pod 卡在 Terminating，StatefulSet 无法建同名新 Pod</text>
+<text x="516.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· VolumeAttachment 仍绑在原节点，PV 无法挂到别处</text>
+<text x="516.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· 节点若永不上线，Pod 就永久卡住</text>
+<text x="516.0" y="260.0" font-size="12" fill="#64748b" text-anchor="start">· 修复方式：给节点加 out-of-service taint</text>
+<text x="468.0" y="205.0" font-size="13" fill="#94a3b8" text-anchor="middle" font-weight="700">vs</text>
+</svg>

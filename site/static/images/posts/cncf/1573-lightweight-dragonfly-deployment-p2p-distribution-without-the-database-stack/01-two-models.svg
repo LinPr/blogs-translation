@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 468" width="940" height="468" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="940" height="468" fill="#ffffff"/>
+<text x="470.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">两种部署形态的控制面差异</text>
+<text x="470.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">左边是舰队模式的完整控制面，右边是轻量模式用两个 K8s 原生对象顶替它</text>
+<rect x="40.0" y="112.0" width="400.0" height="300.0" rx="8" fill="#f1f5f9" stroke="#475569" stroke-width="1.2"/>
+<text x="60.0" y="142.0" font-size="14" fill="#475569" text-anchor="start" font-weight="700">标准部署（含 Manager）</text>
+<rect x="60.0" y="160.0" width="160.0" height="61.1" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="74.0" y="185.0" font-size="14" fill="#0d9488" text-anchor="start" font-weight="700">Client</text>
+<text x="74.0" y="205.0" font-size="12.5" fill="#64748b" text-anchor="start">dfdaemon</text>
+<rect x="240.0" y="160.0" width="180.0" height="61.1" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="254.0" y="185.0" font-size="14" fill="#2563eb" text-anchor="start" font-weight="700">Scheduler</text>
+<text x="254.0" y="205.0" font-size="12.5" fill="#64748b" text-anchor="start">调度 + 分片</text>
+<rect x="60.0" y="250.0" width="160.0" height="61.1" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="74.0" y="275.0" font-size="14" fill="#7c3aed" text-anchor="start" font-weight="700">Manager</text>
+<text x="74.0" y="295.0" font-size="12.5" fill="#64748b" text-anchor="start">控制面 / Web 控制台</text>
+<rect x="240.0" y="250.0" width="84.0" height="61.1" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.2"/>
+<text x="254.0" y="275.0" font-size="14" fill="#ea580c" text-anchor="start" font-weight="700">MySQL</text>
+<text x="254.0" y="295.0" font-size="12.5" fill="#64748b" text-anchor="start">持久状态</text>
+<rect x="336.0" y="250.0" width="84.0" height="79.2" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.2"/>
+<text x="350.0" y="275.0" font-size="14" fill="#ea580c" text-anchor="start" font-weight="700">Redis</text>
+<text x="350.0" y="295.0" font-size="12.5" fill="#64748b" text-anchor="start">缓存 / </text>
+<text x="350.0" y="313.1" font-size="12.5" fill="#64748b" text-anchor="start">异步</text>
+<path d="M220.0,200.0 L238.0,200.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<path d="M140.0,242.0 L140.0,248.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<path d="M220.0,284.0 L238.0,284.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<path d="M325.0,284.0 L334.0,284.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="60.0" y="344.0" font-size="11.5" fill="#64748b" text-anchor="start">Client 向 Manager 询问 Scheduler 地址；</text>
+<text x="60.0" y="364.0" font-size="11.5" fill="#64748b" text-anchor="start">动态配置由 Manager 下发；状态落在</text>
+<text x="60.0" y="384.0" font-size="11.5" fill="#64748b" text-anchor="start">MySQL + Redis，升级要管备份与迁移。</text>
+<rect x="500.0" y="112.0" width="400.0" height="300.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="520.0" y="142.0" font-size="14" fill="#059669" text-anchor="start" font-weight="700">轻量部署（单 Helm 命令）</text>
+<rect x="520.0" y="160.0" width="160.0" height="61.1" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="534.0" y="185.0" font-size="14" fill="#0d9488" text-anchor="start" font-weight="700">Client</text>
+<text x="534.0" y="205.0" font-size="12.5" fill="#64748b" text-anchor="start">dfdaemon</text>
+<rect x="700.0" y="160.0" width="180.0" height="61.1" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="714.0" y="185.0" font-size="14" fill="#2563eb" text-anchor="start" font-weight="700">Scheduler</text>
+<text x="714.0" y="205.0" font-size="12.5" fill="#64748b" text-anchor="start">唯一的协调组件</text>
+<rect x="520.0" y="250.0" width="160.0" height="61.1" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="534.0" y="275.0" font-size="14" fill="#7c3aed" text-anchor="start" font-weight="700">ConfigMap</text>
+<text x="534.0" y="295.0" font-size="12.5" fill="#64748b" text-anchor="start">以文件形式挂载</text>
+<rect x="700.0" y="250.0" width="180.0" height="61.1" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="714.0" y="275.0" font-size="14" fill="#7c3aed" text-anchor="start" font-weight="700">Headless Service</text>
+<text x="714.0" y="295.0" font-size="12.5" fill="#64748b" text-anchor="start">Scheduler 地址发现</text>
+<path d="M680.0,200.0 L698.0,200.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<path d="M600.0,242.0 L600.0,248.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<path d="M790.0,242.0 L790.0,248.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="520.0" y="344.0" font-size="11.5" fill="#64748b" text-anchor="start">没有 manager.addr 时，组件读本地 YAML；</text>
+<text x="520.0" y="364.0" font-size="11.5" fill="#64748b" text-anchor="start">Client 用 DNS 解析 headless Service 拿到</text>
+<text x="520.0" y="384.0" font-size="11.5" fill="#64748b" text-anchor="start">全部 Scheduler 地址。无数据库要备份。</text>
+<text x="470.0" y="446.0" font-size="11.5" fill="#64748b" text-anchor="middle">两种形态共用同一套 Scheduler / Client 镜像与同一张 Helm chart，靠开关切换</text>
+</svg>

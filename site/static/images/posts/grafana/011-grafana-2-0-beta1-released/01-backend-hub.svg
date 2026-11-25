@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 470" width="1040" height="470" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="1040" height="470" fill="#ffffff"/>
+<text x="520.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">Grafana 2.0：从纯前端变成「前端 + 后端」</text>
+<text x="520.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">同一份前端代码；加不加 backend，决定 dashboard 存哪、谁去访问数据源、快照发到哪</text>
+<rect x="30.0" y="110.0" width="250.0" height="101.4" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="44.0" y="135.0" font-size="14" fill="#2563eb" text-anchor="start" font-weight="700">浏览器里的 Grafana 前端</text>
+<text x="44.0" y="155.0" font-size="12.5" fill="#64748b" text-anchor="start">面板渲染、模板变量、templating</text>
+<text x="44.0" y="173.1" font-size="12.5" fill="#64748b" text-anchor="start">1.x 时它自己读 dashboard 存储</text>
+<text x="44.0" y="191.2" font-size="12.5" fill="#64748b" text-anchor="start">1.x 时它自己请求数据源</text>
+<rect x="400.0" y="110.0" width="260.0" height="101.4" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="414.0" y="135.0" font-size="14" fill="#059669" text-anchor="start" font-weight="700">Grafana backend（Go）</text>
+<text x="414.0" y="155.0" font-size="12.5" fill="#64748b" text-anchor="start">仪表盘 / 用户 / Organization</text>
+<text x="414.0" y="173.1" font-size="12.5" fill="#64748b" text-anchor="start">数据源 HTTP 代理</text>
+<text x="414.0" y="191.2" font-size="12.5" fill="#64748b" text-anchor="start">快照发布、PNG 渲染（phantomjs）</text>
+<rect x="414.0" y="223.4" width="135.0" height="26.0" rx="13" fill="#f1f5f9" stroke="#475569" stroke-width="1"/>
+<text x="481.5" y="240.9" font-size="12.5" fill="#475569" text-anchor="middle">grafana.ini 配置</text>
+<rect x="558.0" y="223.4" width="80.0" height="26.0" rx="13" fill="#f1f5f9" stroke="#475569" stroke-width="1"/>
+<text x="598.0" y="240.9" font-size="12.5" fill="#475569" text-anchor="middle">HTTP API</text>
+<rect x="760.0" y="96.0" width="250.0" height="83.2" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.2"/>
+<text x="774.0" y="121.0" font-size="14" fill="#ea580c" text-anchor="start" font-weight="700">数据源</text>
+<text x="774.0" y="141.0" font-size="12.5" fill="#64748b" text-anchor="start">Graphite / OpenTSDB / InfluxDB</text>
+<text x="774.0" y="159.1" font-size="12.5" fill="#64748b" text-anchor="start">查询由 backend 转发</text>
+<rect x="760.0" y="205.0" width="250.0" height="83.2" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="774.0" y="230.0" font-size="14" fill="#7c3aed" text-anchor="start" font-weight="700">sqlite3（默认）</text>
+<text x="774.0" y="250.0" font-size="12.5" fill="#64748b" text-anchor="start">dashboard、用户、Organization</text>
+<text x="774.0" y="268.1" font-size="12.5" fill="#64748b" text-anchor="start">也可换成 MySQL / PostgreSQL</text>
+<rect x="760.0" y="318.0" width="250.0" height="83.2" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="774.0" y="343.0" font-size="14" fill="#0d9488" text-anchor="start" font-weight="700">snapshot.raintank.io</text>
+<text x="774.0" y="363.0" font-size="12.5" fill="#64748b" text-anchor="start">Raintank 提供的免费外部快照服务</text>
+<text x="774.0" y="381.1" font-size="12.5" fill="#64748b" text-anchor="start">也可以只发到本地实例</text>
+<path d="M286.0,160.0 L394.0,160.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="290.0" y="126.0" width="80.0" height="26.0" rx="13" fill="#f1f5f9" stroke="#475569" stroke-width="1"/>
+<text x="330.0" y="143.5" font-size="12.5" fill="#475569" text-anchor="middle">HTTP API</text>
+<text x="290.0" y="192.0" font-size="12.5" fill="#64748b" text-anchor="start">查询 / 保存 / 登录</text>
+<path d="M666.0,130.0 L752.0,137.6" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<path d="M666.0,160.7 L752.0,246.6" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<path d="M666.0,195.4 L752.0,359.6" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="30.0" y="428.0" font-size="12.5" fill="#64748b" text-anchor="start">虚线是 1.x 的老路径：standalone 模式下浏览器仍可直连数据源，跨域得自己用 nginx 绕；</text>
+<text x="30.0" y="450.0" font-size="12.5" fill="#64748b" text-anchor="start">2.0 让这条路径变成可选，而不是唯一。</text>
+<line x1="30.0" y1="408.0" x2="158.0" y2="408.0" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="168.0" y="412.0" font-size="12" fill="#64748b" text-anchor="start">可选路径（standalone）</text>
+</svg>

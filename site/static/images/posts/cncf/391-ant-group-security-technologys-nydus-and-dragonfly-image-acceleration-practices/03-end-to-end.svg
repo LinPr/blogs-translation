@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 952 272" width="952" height="272" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="952" height="272" fill="#ffffff"/>
+<text x="476.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">端到端优化：每个阶段的时间变化</text>
+<text x="476.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">以 3GB 镜像为例，改造前 vs 改造后</text>
+<rect x="40.0" y="100.0" width="158.0" height="74.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="119.0" y="126.0" font-size="13.5" fill="#2563eb" text-anchor="middle" font-weight="700">Build Image</text>
+<text x="119.0" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">BuildKit 构建</text>
+<text x="119.0" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">180s → 130s</text>
+<path d="M204.0,137.0 L272.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="238.0" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">去重</text>
+<rect x="278.0" y="100.0" width="158.0" height="74.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="357.0" y="126.0" font-size="13.5" fill="#0d9488" text-anchor="middle" font-weight="700">Push Image</text>
+<text x="357.0" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">只推增量 chunk</text>
+<text x="357.0" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">60s → 1s</text>
+<path d="M442.0,137.0 L510.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="476.0" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">预装镜像</text>
+<rect x="516.0" y="100.0" width="158.0" height="74.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="595.0" y="126.0" font-size="13.5" fill="#7c3aed" text-anchor="middle" font-weight="700">Schedule Node</text>
+<text x="595.0" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">ContainerOS 加速</text>
+<text x="595.0" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">506s → 56s</text>
+<path d="M680.0,137.0 L748.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="714.0" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">按需</text>
+<rect x="754.0" y="100.0" width="158.0" height="74.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="833.0" y="126.0" font-size="13.5" fill="#059669" text-anchor="middle" font-weight="700">Pull Image</text>
+<text x="833.0" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">P2P + 按需加载</text>
+<text x="833.0" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">4m15s → 560ms</text>
+</svg>

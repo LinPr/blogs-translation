@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 564" width="760" height="564" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="760" height="564" fill="#ffffff"/>
+<text x="380.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">混合根信任的证书链</text>
+<text x="380.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">TEE 原生报告与 TPM quote 并存，信任锚由硬件与第三方 CA 共同持有</text>
+<rect x="100.0" y="100.0" width="560.0" height="64.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="120.0" y="126.0" font-size="13.5" fill="#2563eb" text-anchor="start" font-weight="700">物理 TPM：AIK（Attestation Identity Key）</text>
+<text x="120.0" y="148.0" font-size="12" fill="#64748b" text-anchor="start">私钥永不出芯片，只有公钥被导出；根信任锚点从 CPU 厂商转移到企业自己可控的 TPM 上</text>
+<path d="M380.0,166.0 L380.0,180.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="100.0" y="182.0" width="560.0" height="80.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="120.0" y="208.0" font-size="13.5" fill="#0d9488" text-anchor="start" font-weight="700">Privacy CA：签发 AIK 证书</text>
+<text x="120.0" y="230.0" font-size="12" fill="#64748b" text-anchor="start">第三方 CA（可以是企业内部 CA 或行业信任锚）为 AIK 公钥背书，把「硬件可信」翻译成「证</text>
+<text x="120.0" y="247.0" font-size="12" fill="#64748b" text-anchor="start">书链可信」</text>
+<path d="M380.0,264.0 L380.0,278.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="100.0" y="280.0" width="560.0" height="80.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="120.0" y="306.0" font-size="13.5" fill="#7c3aed" text-anchor="start" font-weight="700">vTPM（运行于 SVSM 安全分区）：vAIK</text>
+<text x="120.0" y="328.0" font-size="12" fill="#64748b" text-anchor="start">每个 CVM 启动时通过 KVM 的自定义 hypercall 向物理 TPM 申请 vAIK 证书；AMD SNP </text>
+<text x="120.0" y="345.0" font-size="12" fill="#64748b" text-anchor="start">用 VMPL0、Intel TDX 用 TD 分区做隔离</text>
+<path d="M380.0,362.0 L380.0,376.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="100.0" y="378.0" width="560.0" height="64.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="120.0" y="404.0" font-size="13.5" fill="#059669" text-anchor="start" font-weight="700">vTPM 报告：由 vAIK 签名</text>
+<text x="120.0" y="426.0" font-size="12" fill="#64748b" text-anchor="start">CVM 内应用经 /dev/tpm-guest 取报告，报告携带启动过程的完整性度量值</text>
+<path d="M380.0,444.0 L380.0,458.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="100.0" y="460.0" width="560.0" height="64.0" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.2"/>
+<text x="120.0" y="486.0" font-size="13.5" fill="#ea580c" text-anchor="start" font-weight="700">验证方：逐级校验 + 比对基线</text>
+<text x="120.0" y="508.0" font-size="12" fill="#64748b" text-anchor="start">CA 证书 → AIK 证书 → vAIK 证书 → 报告；度量值比对基线镜像，确认环境未被篡改</text>
+</svg>

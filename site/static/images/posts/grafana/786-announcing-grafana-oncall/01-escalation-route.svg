@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 260" width="1000" height="260" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="1000" height="260" fill="#ffffff"/>
+<text x="500.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">Grafana OnCall 的告警分派路径</text>
+<text x="500.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">路由决定找谁，escalation chain 决定按什么顺序找</text>
+<rect x="17.0" y="100.0" width="180.0" height="90.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="107.0" y="126.0" font-size="13.5" fill="#2563eb" text-anchor="middle" font-weight="700">告警进入</text>
+<text x="107.0" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">Datadog / New Relic / </text>
+<text x="107.0" y="161.0" font-size="11.5" fill="#64748b" text-anchor="middle">SNS</text>
+<path d="M203.0,145.0 L273.0,145.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="238.0" y="137.0" font-size="11.5" fill="#64748b" text-anchor="middle">payload</text>
+<rect x="279.0" y="100.0" width="180.0" height="90.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="369.0" y="126.0" font-size="13.5" fill="#0d9488" text-anchor="middle" font-weight="700">路由匹配</text>
+<text x="369.0" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">IF / ELSE IF / ELSE</text>
+<path d="M465.0,145.0 L535.0,145.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="500.0" y="137.0" font-size="11.5" fill="#64748b" text-anchor="middle">链名</text>
+<rect x="541.0" y="100.0" width="180.0" height="90.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="631.0" y="126.0" font-size="13.5" fill="#7c3aed" text-anchor="middle" font-weight="700">escalation chain</text>
+<text x="631.0" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">按链名分派人</text>
+<path d="M727.0,145.0 L797.0,145.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="762.0" y="137.0" font-size="11.5" fill="#64748b" text-anchor="middle">分组</text>
+<rect x="803.0" y="100.0" width="180.0" height="90.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="893.0" y="126.0" font-size="13.5" fill="#059669" text-anchor="middle" font-weight="700">Slack 通知</text>
+<text x="893.0" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">自动分组降噪</text>
+</svg>

@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 520" width="920" height="520" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="920" height="520" fill="#ffffff"/>
+<text x="460.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">ResourceGraphDefinition 的两个方向</text>
+<text x="460.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">对内展开成资源 DAG，对外收敛成一个 CRD API</text>
+<rect x="330.0" y="112.0" width="260.0" height="79.2" rx="8" fill="#f1f5f9" stroke="#475569" stroke-width="1.2"/>
+<text x="344.0" y="137.0" font-size="14" fill="#475569" text-anchor="start" font-weight="700">用户（平台消费者）</text>
+<text x="344.0" y="157.0" font-size="12.5" fill="#64748b" text-anchor="start">只写一个实例 YAML，填 RGD 暴露的参</text>
+<text x="344.0" y="175.1" font-size="12.5" fill="#64748b" text-anchor="start">数</text>
+<rect x="250.0" y="208.0" width="420.0" height="108.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="460.0" y="234.0" font-size="14" fill="#7c3aed" text-anchor="middle" font-weight="700">ResourceGraphDefinition</text>
+<text x="460.0" y="256.0" font-size="11.5" fill="#64748b" text-anchor="middle">声明：可配置项、要创建的资源、依赖关系、状态输出</text>
+<text x="460.0" y="278.0" font-size="11.5" fill="#7c3aed" text-anchor="middle" font-weight="700">kro 据其生成新 CRD + 资源 DAG</text>
+<text x="460.0" y="298.0" font-size="10.5" fill="#64748b" text-anchor="middle">（单集群内组合，不跨集群、不含审批流）</text>
+<path d="M460.0,178.0 L460.0,202.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="470.0" y="194.0" font-size="11" fill="#64748b" text-anchor="start">创建实例</text>
+<rect x="75.0" y="394.0" width="176.0" height="62.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="163.0" y="421.0" font-size="13" fill="#2563eb" text-anchor="middle" font-weight="700">Deployment</text>
+<text x="163.0" y="442.0" font-size="11" fill="#64748b" text-anchor="middle">由 RGD 模板渲染</text>
+<path d="M460.0,322.0 L460.0,338.0 L163.0,338.0 L163.0,388.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="273.0" y="394.0" width="176.0" height="62.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="361.0" y="421.0" font-size="13" fill="#0d9488" text-anchor="middle" font-weight="700">Service</text>
+<text x="361.0" y="442.0" font-size="11" fill="#64748b" text-anchor="middle">由 RGD 模板渲染</text>
+<path d="M460.0,322.0 L460.0,338.0 L361.0,338.0 L361.0,388.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="471.0" y="394.0" width="176.0" height="62.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="559.0" y="421.0" font-size="13" fill="#059669" text-anchor="middle" font-weight="700">ConfigMap</text>
+<text x="559.0" y="442.0" font-size="11" fill="#64748b" text-anchor="middle">由 RGD 模板渲染</text>
+<path d="M460.0,322.0 L460.0,338.0 L559.0,338.0 L559.0,388.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="669.0" y="394.0" width="176.0" height="62.0" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.2"/>
+<text x="757.0" y="421.0" font-size="13" fill="#ea580c" text-anchor="middle" font-weight="700">云资源 CR</text>
+<text x="757.0" y="442.0" font-size="11" fill="#64748b" text-anchor="middle">由 RGD 模板渲染</text>
+<path d="M460.0,322.0 L460.0,338.0 L757.0,338.0 L757.0,388.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="460.0" y="486.0" font-size="11.5" fill="#64748b" text-anchor="middle">按 DAG 拓扑顺序创建；状态回写到实例的 status</text>
+</svg>

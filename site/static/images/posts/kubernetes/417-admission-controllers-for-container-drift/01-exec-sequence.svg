@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 660" width="920" height="660" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="920" height="660" fill="#ffffff"/>
+<text x="460.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">kube-exec-controller 的准入与时序</text>
+<text x="460.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">同步阶段只做「放行 + 回执」，打标签、计时、驱逐全部异步</text>
+<rect x="10.0" y="108.0" width="156.0" height="38.0" rx="8" fill="#f1f5f9" stroke="#475569" stroke-width="1.2"/>
+<text x="88.0" y="132.0" font-size="12" fill="#475569" text-anchor="middle" font-weight="700">kubectl</text>
+<rect x="210.0" y="108.0" width="156.0" height="38.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="288.0" y="132.0" font-size="12" fill="#2563eb" text-anchor="middle" font-weight="700">API server</text>
+<rect x="430.0" y="108.0" width="156.0" height="38.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="508.0" y="132.0" font-size="12" fill="#7c3aed" text-anchor="middle" font-weight="700">ValidatingWebhook</text>
+<rect x="650.0" y="108.0" width="156.0" height="38.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="728.0" y="132.0" font-size="12" fill="#0d9488" text-anchor="middle" font-weight="700">kube-exec-controller</text>
+<line x1="88.0" y1="154.0" x2="88.0" y2="614.0" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="5 4"/>
+<line x1="288.0" y1="154.0" x2="288.0" y2="614.0" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="5 4"/>
+<line x1="508.0" y1="154.0" x2="508.0" y2="614.0" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="5 4"/>
+<line x1="728.0" y1="154.0" x2="728.0" y2="614.0" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="5 4"/>
+<path d="M88.0,196.0 L288.0,196.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="188.0" y="189.0" font-size="11" fill="#64748b" text-anchor="middle">1. exec / attach（CONNECT）</text>
+<path d="M288.0,238.0 L508.0,238.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="398.0" y="231.0" font-size="11" fill="#64748b" text-anchor="middle">2. AdmissionReview</text>
+<path d="M508.0,280.0 L728.0,280.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="618.0" y="273.0" font-size="11" fill="#64748b" text-anchor="middle">3. 转发 /admit-pod-interaction</text>
+<path d="M728.0,322.0 L508.0,322.0" stroke="#059669" stroke-width="1.6" fill="none" marker-end="url(#a)" stroke-dasharray="5 4"/>
+<text x="618.0" y="315.0" font-size="11" fill="#64748b" text-anchor="middle">allow（始终放行）</text>
+<path d="M508.0,364.0 L288.0,364.0" stroke="#059669" stroke-width="1.6" fill="none" marker-end="url(#a)" stroke-dasharray="5 4"/>
+<text x="398.0" y="357.0" font-size="11" fill="#64748b" text-anchor="middle">allowed = true</text>
+<path d="M288.0,406.0 L88.0,406.0" stroke="#059669" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="188.0" y="399.0" font-size="11" fill="#64748b" text-anchor="middle">4. 连接建立，用户进入容器</text>
+<path d="M728.0,428.0 L728.0,452.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="468.0" y="452.0" width="404.0" height="44.0" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.2"/>
+<text x="480.0" y="470.0" font-size="11.5" fill="#ea580c" text-anchor="start" font-weight="700">5. 异步 patch 标签 + 写 Event</text>
+<text x="480.0" y="487.0" font-size="10.5" fill="#64748b" text-anchor="start">3 个 box.com/ 前缀标签：初始时间戳、interactor、TTL 时长</text>
+<path d="M728.0,500.0 L728.0,524.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="468.0" y="524.0" width="404.0" height="44.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="480.0" y="542.0" font-size="11.5" fill="#7c3aed" text-anchor="start" font-weight="700">6. 为每个 Pod 起一个 TTL 定时器</text>
+<text x="480.0" y="559.0" font-size="10.5" fill="#64748b" text-anchor="start">TTL 按集群环境设定：dev 长、生产短</text>
+<path d="M728.0,596.0 L288.0,596.0" stroke="#ea580c" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="508.0" y="589.0" font-size="11" fill="#64748b" text-anchor="middle">7. 到期后发起 Eviction（不是 delete）</text>
+<text x="408.0" y="628.0" font-size="11" fill="#1e293b" text-anchor="middle">走 eviction 子资源才会被 PDB 拦住：可用副本不足 x 个时等待，而不是硬删</text>
+</svg>

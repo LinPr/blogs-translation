@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 520" width="920" height="520" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="920" height="520" fill="#ffffff"/>
+<text x="460.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">两条准入路径：外部 webhook vs 内嵌 CEL</text>
+<text x="460.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">同一个写请求，策略判断发生在哪里</text>
+<text x="48.0" y="104.0" font-size="13.5" fill="#dc2626" text-anchor="start" font-weight="700">A. webhook 式准入（策略在 API server 之外）</text>
+<rect x="56.0" y="128.0" width="190.0" height="66.0" rx="8" fill="#f1f5f9" stroke="#475569" stroke-width="1.2"/>
+<text x="151.0" y="158.0" font-size="13" fill="#475569" text-anchor="middle" font-weight="700">kubectl / controller</text>
+<text x="151.0" y="178.0" font-size="11.5" fill="#64748b" text-anchor="middle">发起 create / update</text>
+<rect x="380.0" y="118.0" width="200.0" height="86.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="480.0" y="144.0" font-size="13" fill="#2563eb" text-anchor="middle" font-weight="700">kube-apiserver</text>
+<text x="480.0" y="164.0" font-size="11.5" fill="#64748b" text-anchor="middle">admission chain</text>
+<text x="480.0" y="182.0" font-size="11.5" fill="#64748b" text-anchor="middle">解析对象 → 逐级调用</text>
+<rect x="700.0" y="118.0" width="180.0" height="86.0" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.2"/>
+<text x="790.0" y="144.0" font-size="13" fill="#ea580c" text-anchor="middle" font-weight="700">webhook 服务</text>
+<text x="790.0" y="164.0" font-size="11.5" fill="#64748b" text-anchor="middle">独立 Deployment</text>
+<text x="790.0" y="182.0" font-size="11.5" fill="#64748b" text-anchor="middle">自运维 + 自管 TLS</text>
+<path d="M252.0,161.0 L374.0,161.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<path d="M586.0,148.0 L694.0,148.0" stroke="#ea580c" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<path d="M694.0,178.0 L586.0,178.0" stroke="#ea580c" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="640.0" y="138.0" font-size="11" fill="#64748b" text-anchor="middle">HTTPS 调用</text>
+<text x="640.0" y="198.0" font-size="11" fill="#64748b" text-anchor="middle">超时即拒写</text>
+<text x="48.0" y="246.0" font-size="13.5" fill="#059669" text-anchor="start" font-weight="700">B. 内嵌 CEL（策略在 API server 进程内）</text>
+<rect x="56.0" y="286.0" width="190.0" height="66.0" rx="8" fill="#f1f5f9" stroke="#475569" stroke-width="1.2"/>
+<text x="151.0" y="316.0" font-size="13" fill="#475569" text-anchor="middle" font-weight="700">kubectl / controller</text>
+<text x="151.0" y="336.0" font-size="11.5" fill="#64748b" text-anchor="middle">发起 create / update</text>
+<rect x="340.0" y="276.0" width="430.0" height="112.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="356.0" y="302.0" font-size="13" fill="#2563eb" text-anchor="start" font-weight="700">kube-apiserver</text>
+<text x="356.0" y="322.0" font-size="11.5" fill="#64748b" text-anchor="start">admission chain</text>
+<rect x="356.0" y="332.0" width="398.0" height="44.0" rx="7" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="555.0" y="359.0" font-size="12.5" fill="#059669" text-anchor="middle" font-weight="700">CEL 表达式求值（进程内，零网络往返）</text>
+<path d="M252.0,319.0 L334.0,319.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="340.0" y="408.0" font-size="11.5" fill="#64748b" text-anchor="start">策略来源：</text>
+<text x="414.0" y="408.0" font-size="11.5" fill="#2563eb" text-anchor="start">ValidatingAdmissionPolicy（拒绝 / 告警）</text>
+<text x="414.0" y="426.0" font-size="11.5" fill="#2563eb" text-anchor="start">MutatingAdmissionPolicy（v1.32，改动对象）</text>
+<line x1="48.0" y1="452.0" x2="872.0" y2="452.0" stroke="#cbd5e1" stroke-width="1"/>
+<text x="48.0" y="474.0" font-size="11.5" fill="#64748b" text-anchor="start">CEL 无循环、无递归 → 求值时间线性、可被 cost estimator 估算，才敢放进同步写路径。</text>
+<text x="48.0" y="496.0" font-size="11.5" fill="#64748b" text-anchor="start">webhook 是独立进程 → 每次写请求多一次网络往返，多一套需要保证可用性的服务。</text>
+</svg>

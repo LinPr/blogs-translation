@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 420" width="960" height="420" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="960" height="420" fill="#ffffff"/>
+<text x="480.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">NodePort 端口范围被切成两段</text>
+<text x="480.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">以默认范围 30000-32767 为例，静态段 86 个端口，动态段 2682 个</text>
+<rect x="70.0" y="190.0" width="250.0" height="76.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="195.0" y="220.0" font-size="13.5" fill="#2563eb" text-anchor="middle" font-weight="700">静态段（Static）</text>
+<text x="195.0" y="242.0" font-size="12" fill="#64748b" text-anchor="middle">30000 – 30085</text>
+<text x="195.0" y="258.0" font-size="12" fill="#64748b" text-anchor="middle">86 个端口</text>
+<rect x="320.0" y="190.0" width="570.0" height="76.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="605.0" y="220.0" font-size="13.5" fill="#0d9488" text-anchor="middle" font-weight="700">动态段（Dynamic）</text>
+<text x="605.0" y="242.0" font-size="12" fill="#64748b" text-anchor="middle">30086 – 32767</text>
+<text x="605.0" y="258.0" font-size="12" fill="#64748b" text-anchor="middle">2682 个端口</text>
+<text x="70.0" y="172.0" font-size="11.5" fill="#64748b" text-anchor="start">30000</text>
+<text x="890.0" y="172.0" font-size="11.5" fill="#64748b" text-anchor="end">32767</text>
+<text x="320.0" y="172.0" font-size="11.5" fill="#64748b" text-anchor="middle">30085</text>
+<line x1="320.0" y1="176.0" x2="320.0" y2="266.0" stroke="#94a3b8" stroke-width="1" stroke-dasharray="5 4"/>
+<path d="M195.0,130.0 L195.0,182.0" stroke="#2563eb" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="195.0" y="120.0" font-size="12" fill="#2563eb" text-anchor="middle">手动指定的 nodePort 落在这里</text>
+<path d="M850.0,336.0 L850.0,276.0" stroke="#0d9488" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="850.0" y="354.0" font-size="12" fill="#0d9488" text-anchor="middle">自动分配从高端开始</text>
+<path d="M344.0,276.0 L344.0,336.0" stroke="#ea580c" stroke-width="1.6" fill="none" marker-end="url(#a)" stroke-dasharray="5 4"/>
+<text x="350.0" y="354.0" font-size="12" fill="#ea580c" text-anchor="middle">高端用尽后才下沉到这里</text>
+<text x="480.0" y="398.0" font-size="11.5" fill="#64748b" text-anchor="middle">两段并非按端口数等比绘制；偏移量 = min(max(16, 范围大小 / 32), 128)</text>
+</svg>

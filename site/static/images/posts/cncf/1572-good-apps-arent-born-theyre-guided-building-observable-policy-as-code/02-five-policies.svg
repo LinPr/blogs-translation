@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 286" width="940" height="286" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="940" height="286" fill="#ffffff"/>
+<text x="470.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">五类策略覆盖资源全生命周期</text>
+<text x="470.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">从命名空间创建到对象删除，每个阶段都有对应的准入动作</text>
+<rect x="31.0" y="118.0" width="152.0" height="96.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="107.0" y="146.0" font-size="12.5" fill="#2563eb" text-anchor="middle" font-weight="700">Generate 生成</text>
+<text x="107.0" y="170.0" font-size="11" fill="#64748b" text-anchor="middle">命名空间创建时</text>
+<text x="107.0" y="186.0" font-size="11" fill="#64748b" text-anchor="middle">自动注入 ConfigMap</text>
+<path d="M187.0,166.0 L209.0,166.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="213.0" y="118.0" width="152.0" height="96.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="289.0" y="146.0" font-size="12.5" fill="#7c3aed" text-anchor="middle" font-weight="700">Validate 校验</text>
+<text x="289.0" y="170.0" font-size="11" fill="#64748b" text-anchor="middle">缺少 app / team</text>
+<text x="289.0" y="186.0" font-size="11" fill="#64748b" text-anchor="middle">等标签直接拒绝</text>
+<path d="M369.0,166.0 L391.0,166.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="395.0" y="118.0" width="152.0" height="96.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="471.0" y="146.0" font-size="12.5" fill="#0d9488" text-anchor="middle" font-weight="700">Mutate 变更</text>
+<text x="471.0" y="170.0" font-size="11" fill="#64748b" text-anchor="middle">创建时注入</text>
+<text x="471.0" y="186.0" font-size="11" fill="#64748b" text-anchor="middle">合规标签</text>
+<path d="M551.0,166.0 L573.0,166.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="577.0" y="118.0" width="152.0" height="96.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="653.0" y="146.0" font-size="12.5" fill="#059669" text-anchor="middle" font-weight="700">Image Validate</text>
+<text x="653.0" y="170.0" font-size="11" fill="#64748b" text-anchor="middle">只放行受信</text>
+<text x="653.0" y="186.0" font-size="11" fill="#64748b" text-anchor="middle">registry 镜像</text>
+<path d="M733.0,166.0 L755.0,166.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="759.0" y="118.0" width="152.0" height="96.0" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.2"/>
+<text x="835.0" y="146.0" font-size="12.5" fill="#ea580c" text-anchor="middle" font-weight="700">Delete 删除</text>
+<text x="835.0" y="170.0" font-size="11" fill="#64748b" text-anchor="middle">拦截高危</text>
+<text x="835.0" y="186.0" font-size="11" fill="#64748b" text-anchor="middle">DELETE 动词</text>
+<text x="470.0" y="258.0" font-size="11.5" fill="#64748b" text-anchor="middle">越往右，策略越贴近运行期与不可逆操作</text>
+</svg>

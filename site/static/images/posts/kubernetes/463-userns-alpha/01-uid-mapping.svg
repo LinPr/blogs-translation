@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 870 294" width="870" height="294" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="870" height="294" fill="#ffffff"/>
+<text x="435.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">用户命名空间要解决的那个「身份重叠」</text>
+<text x="435.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">hostUsers: false 后，Pod 里的 root 与节点的 root 不再是同一个身份</text>
+<rect x="40.0" y="110.0" width="360.0" height="134.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="60.0" y="138.0" font-size="14" fill="#2563eb" text-anchor="start" font-weight="700">Pod 内视角（自己的 user namespace）</text>
+<text x="60.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· 进程看到的 uid 0 = root</text>
+<text x="60.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· 持有 CAP_NET_ADMIN 等 capability</text>
+<text x="60.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· ID 空间被截断成一小段映射</text>
+<rect x="470.0" y="110.0" width="360.0" height="134.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="490.0" y="138.0" font-size="14" fill="#2563eb" text-anchor="start" font-weight="700">节点视角（初始 namespace）</text>
+<text x="490.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· 同一进程是 UID 65536 之类的非特权 ID</text>
+<text x="490.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· 它在 Pod 内获得的 capability 不生效</text>
+<text x="490.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· 即使逃逸，也拿不到节点真正的 root</text>
+<text x="435.0" y="181.0" font-size="13" fill="#94a3b8" text-anchor="middle" font-weight="700">vs</text>
+</svg>

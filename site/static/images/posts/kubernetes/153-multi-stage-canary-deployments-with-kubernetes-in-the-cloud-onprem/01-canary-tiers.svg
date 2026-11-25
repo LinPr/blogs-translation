@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 460" width="960" height="460" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="960" height="460" fill="#ffffff"/>
+<text x="480.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">请求侧：一条请求如何落到某条 canary track</text>
+<text x="480.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">X-Traffic-Group 由 API Gateway 打上，HAProxy 据此选 backend，再按权重在该 track 与 production 之间分配</text>
+<rect x="30.0" y="244.0" width="120.0" height="80.0" rx="8" fill="#f1f5f9" stroke="#475569" stroke-width="1.2"/>
+<text x="90.0" y="270.0" font-size="13" fill="#475569" text-anchor="middle" font-weight="700">客户端</text>
+<text x="90.0" y="290.0" font-size="11" fill="#64748b" text-anchor="middle">请求自带租户</text>
+<rect x="186.0" y="244.0" width="146.0" height="80.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="259.0" y="270.0" font-size="13" fill="#7c3aed" text-anchor="middle" font-weight="700">API Gateway</text>
+<text x="259.0" y="290.0" font-size="11" fill="#64748b" text-anchor="middle">写入请求头</text>
+<rect x="368.0" y="244.0" width="156.0" height="80.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="446.0" y="270.0" font-size="13" fill="#2563eb" text-anchor="middle" font-weight="700">HAProxy 集群</text>
+<text x="446.0" y="290.0" font-size="11" fill="#64748b" text-anchor="middle">4 副本读 ConfigMap</text>
+<path d="M152.0,284.0 L182.0,284.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<path d="M334.0,284.0 L364.0,284.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<path d="M526.0,284.0 L594.0,284.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<path d="M528.0,284.0 L566.0,284.0 L566.0,149.0 L594.0,149.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<path d="M528.0,284.0 L566.0,284.0 L566.0,239.0 L594.0,239.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<path d="M528.0,284.0 L566.0,284.0 L566.0,329.0 L594.0,329.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<path d="M528.0,284.0 L566.0,284.0 L566.0,419.0 L594.0,419.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="600.0" y="112.0" width="320.0" height="74.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="616.0" y="140.0" font-size="12.5" fill="#0d9488" text-anchor="start" font-weight="700">internal 轨道</text>
+<text x="616.0" y="164.0" font-size="10.8" fill="#64748b" text-anchor="start">X-Traffic-Group: INTERNAL｜仅内部测试与集成测试套件</text>
+<rect x="600.0" y="202.0" width="320.0" height="74.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="616.0" y="230.0" font-size="12.5" fill="#059669" text-anchor="start" font-weight="700">free 轨道（4 副本）</text>
+<text x="616.0" y="254.0" font-size="10.8" fill="#64748b" text-anchor="start">X-Traffic-Group: FREE｜按 5% 权重切给 canary 构建</text>
+<rect x="600.0" y="292.0" width="320.0" height="74.0" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.2"/>
+<text x="616.0" y="320.0" font-size="12.5" fill="#ea580c" text-anchor="start" font-weight="700">paid 轨道（4 副本）</text>
+<text x="616.0" y="344.0" font-size="10.8" fill="#64748b" text-anchor="start">默认 backend（无匹配头）｜按 5% 权重切给 canary</text>
+<rect x="600.0" y="382.0" width="320.0" height="74.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="616.0" y="410.0" font-size="12.5" fill="#2563eb" text-anchor="start" font-weight="700">production 轨道（10 副本）</text>
+<text x="616.0" y="434.0" font-size="10.8" fill="#64748b" text-anchor="start">X-Traffic-Group: ENTERPRISE 及剩余流量｜权重 95%</text>
+<text x="480.0" y="496.0" font-size="11.5" fill="#64748b" text-anchor="middle">构建晋升方向：internal → free → paid → production（自上而下，每级通过才进下一级）</text>
+</svg>

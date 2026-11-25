@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 914 272" width="914" height="272" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="914" height="272" fill="#ffffff"/>
+<text x="457.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">影子集群：让新旧两套存储同台竞技</text>
+<text x="457.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">生产流量 1:1 镜像到并行集群，逐条比对查询结果与耗时</text>
+<rect x="40.0" y="100.0" width="196.0" height="74.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="138.0" y="126.0" font-size="13.5" fill="#2563eb" text-anchor="middle" font-weight="700">生产集群</text>
+<text x="138.0" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">chunks 存储，线上真实负载</text>
+<path d="M242.0,137.0 L353.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="297.5" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">写镜像 / 读复制</text>
+<rect x="359.0" y="100.0" width="196.0" height="74.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="457.0" y="126.0" font-size="13.5" fill="#0d9488" text-anchor="middle" font-weight="700">Envoy + query-tee</text>
+<text x="457.0" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">写走 Envoy mirror，读走 query-tee</text>
+<path d="M561.0,137.0 L672.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="616.5" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">比结果与耗时</text>
+<rect x="678.0" y="100.0" width="196.0" height="74.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="776.0" y="126.0" font-size="13.5" fill="#7c3aed" text-anchor="middle" font-weight="700">影子集群</text>
+<text x="776.0" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">blocks 存储，承压数周</text>
+</svg>

@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 416" width="760" height="416" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="760" height="416" fill="#ffffff"/>
+<text x="380.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">API 指标金字塔</text>
+<text x="380.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">越往下越贴近技术，越往上越贴近业务；三类指标回答三个不同的问题</text>
+<rect x="100.0" y="100.0" width="560.0" height="80.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="120.0" y="126.0" font-size="13.5" fill="#7c3aed" text-anchor="start" font-weight="700">Product metrics（产品指标）</text>
+<text x="120.0" y="148.0" font-size="12" fill="#64748b" text-anchor="start">第 10–12 项：直接/间接收入、每个 API 承载的应用数、合作伙伴数量。衡量 API 为业务创</text>
+<text x="120.0" y="165.0" font-size="12" fill="#64748b" text-anchor="start">造的商业价值。</text>
+<path d="M380.0,182.0 L380.0,196.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="100.0" y="198.0" width="560.0" height="80.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="120.0" y="224.0" font-size="13.5" fill="#0d9488" text-anchor="start" font-weight="700">Adoption metrics（采用指标）</text>
+<text x="120.0" y="246.0" font-size="12" fill="#64748b" text-anchor="start">第 7–9 项：独立 API 消费者数、API 用量增长、Time to first call。衡量开发者是否真</text>
+<text x="120.0" y="263.0" font-size="12" fill="#64748b" text-anchor="start">的在用起来。</text>
+<path d="M380.0,280.0 L380.0,294.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="100.0" y="296.0" width="560.0" height="80.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="120.0" y="322.0" font-size="13.5" fill="#2563eb" text-anchor="start" font-weight="700">Operational metrics（运维指标）</text>
+<text x="120.0" y="344.0" font-size="12" fill="#64748b" text-anchor="start">第 1–6 项：Uptime、CPU/内存用量、通过率与错误率、RPM、平均与最大延迟、每分钟错误数</text>
+<text x="120.0" y="361.0" font-size="12" fill="#64748b" text-anchor="start">。衡量单个 API 及其支撑设施的运行质量。</text>
+</svg>

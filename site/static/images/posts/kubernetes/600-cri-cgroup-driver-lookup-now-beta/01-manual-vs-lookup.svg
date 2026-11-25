@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 930 318" width="930" height="318" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="930" height="318" fill="#ffffff"/>
+<text x="465.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">cgroup 驱动配置方式的转变</text>
+<text x="465.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">从「两边手工配成一致」变成「kubelet 问 CRI 要答案」</text>
+<rect x="40.0" y="110.0" width="390.0" height="158.0" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.2"/>
+<text x="60.0" y="138.0" font-size="14" fill="#ea580c" text-anchor="start" font-weight="700">v1.28 之前：手工对齐</text>
+<text x="60.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· kubelet 与 CRI 必须配成同一个驱动</text>
+<text x="60.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· 不一致时 kubelet 直接退出</text>
+<text x="60.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· 可选 cgroupfs 或 systemd</text>
+<text x="60.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· 换运行时 / 升级集群时容易踩坑</text>
+<rect x="500.0" y="110.0" width="390.0" height="158.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="520.0" y="138.0" font-size="14" fill="#2563eb" text-anchor="start" font-weight="700">v1.31 beta：向 CRI 询问</text>
+<text x="520.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· kubelet 通过 CRI 查询 CgroupDriver</text>
+<text x="520.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· containerd v2.0.0+ / CRI-O v1.28.0+</text>
+<text x="520.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· 特性门控 KubeletCgroupDriverFromCRI</text>
+<text x="520.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· 未来 kubelet 的 cgroupDriver 字段将被移除</text>
+<text x="465.0" y="193.0" font-size="13" fill="#94a3b8" text-anchor="middle" font-weight="700">vs</text>
+</svg>

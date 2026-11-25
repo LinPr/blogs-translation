@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 452" width="940" height="452" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="940" height="452" fill="#ffffff"/>
+<text x="470.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">CompositePodGroup 的模板与运行时对象</text>
+<text x="470.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">Workload 只存模板，运行时树由控制器铸造</text>
+<rect x="170.0" y="84.0" width="600.0" height="95.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="184.0" y="111.0" font-size="13" fill="#2563eb" text-anchor="start" font-weight="700">Workload / example-workload</text>
+<text x="184.0" y="132.0" font-size="11.5" fill="#64748b" text-anchor="start">compositePodGroupTemplates: workload-root  →  gang.minGroupCount: 2</text>
+<text x="184.0" y="149.0" font-size="11.5" fill="#64748b" text-anchor="start">podGroupTemplates: workers  →  gang.minCount: 4</text>
+<text x="184.0" y="166.0" font-size="11.5" fill="#64748b" text-anchor="start">podGroupTemplates: driver   →  gang.minCount: 1</text>
+<rect x="260.0" y="224.0" width="420.0" height="78.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="274.0" y="251.0" font-size="13" fill="#7c3aed" text-anchor="start" font-weight="700">CompositePodGroup / example-root-group</text>
+<text x="274.0" y="272.0" font-size="11.5" fill="#64748b" text-anchor="start">scheduling.k8s.io/v1alpha3</text>
+<text x="274.0" y="289.0" font-size="11.5" fill="#64748b" text-anchor="start">gang.minGroupCount: 2</text>
+<path d="M470.0,181.0 L470.0,222.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="479.0" y="205.5" font-size="11.5" fill="#64748b" text-anchor="start">控制器铸造</text>
+<rect x="56.0" y="344.0" width="392.0" height="78.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="70.0" y="371.0" font-size="13" fill="#059669" text-anchor="start" font-weight="700">PodGroup / example-workload-workers</text>
+<text x="70.0" y="392.0" font-size="11.5" fill="#64748b" text-anchor="start">v1beta1  parentCompositePodGroupName: example-root-group</text>
+<text x="70.0" y="409.0" font-size="11.5" fill="#64748b" text-anchor="start">workloadRef.templateName: workers   gang.minCount: 4</text>
+<rect x="492.0" y="344.0" width="392.0" height="78.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="506.0" y="371.0" font-size="13" fill="#059669" text-anchor="start" font-weight="700">PodGroup / example-workload-driver</text>
+<text x="506.0" y="392.0" font-size="11.5" fill="#64748b" text-anchor="start">v1beta1  parentCompositePodGroupName: example-root-group</text>
+<text x="506.0" y="409.0" font-size="11.5" fill="#64748b" text-anchor="start">workloadRef.templateName: driver    gang.minCount: 1</text>
+<path d="M470.0,304.0 L470.0,330.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<line x1="252.0" y1="330.0" x2="688.0" y2="330.0" stroke="#94a3b8" stroke-width="1.6"/>
+<path d="M252.0,330.0 L252.0,341.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<path d="M688.0,330.0 L688.0,341.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="462.0" y="324.0" font-size="11" fill="#64748b" text-anchor="end">parentCompositePodGroupName</text>
+</svg>

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 910 294" width="910" height="294" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="910" height="294" fill="#ffffff"/>
+<text x="455.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">本次 GPG 密钥轮换的影响范围</text>
+<text x="455.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">判断自己是否需要处理，只需看安装方式与签名校验方式</text>
+<rect x="40.0" y="110.0" width="380.0" height="134.0" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.2"/>
+<text x="60.0" y="138.0" font-size="14" fill="#ea580c" text-anchor="start" font-weight="700">需要动手</text>
+<text x="60.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· 用 packages/apt/rpm.grafana.com 装包</text>
+<text x="60.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· 用本地 GPG 副本校验 .deb/.rpm</text>
+<text x="60.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· 删旧钥 4E40DDF6… 再装新钥 0E22EB88…</text>
+<rect x="490.0" y="110.0" width="380.0" height="134.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="510.0" y="138.0" font-size="14" fill="#059669" text-anchor="start" font-weight="700">无需操作</text>
+<text x="510.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· 用 OS 自带包仓库安装</text>
+<text x="510.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· 用 Docker 镜像运行</text>
+<text x="510.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· Grafana Cloud / Hosted 用户</text>
+<text x="455.0" y="181.0" font-size="13" fill="#94a3b8" text-anchor="middle" font-weight="700">vs</text>
+</svg>

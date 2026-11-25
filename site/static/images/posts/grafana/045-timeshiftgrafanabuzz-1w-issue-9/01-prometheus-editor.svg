@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 424" width="900" height="424" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="900" height="424" fill="#ffffff"/>
+<text x="450.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">Prometheus 查询编辑器：三个编辑期能力，一条查询路径</text>
+<text x="450.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">PromCon 2017 首秀的是编辑体验；PromQL 本身仍由 Prometheus 在服务端求值</text>
+<rect x="40.0" y="84.0" width="820.0" height="136.0" rx="10" fill="#ffffff" stroke="#475569" stroke-width="1.2" stroke-dasharray="5 4"/>
+<text x="56.0" y="108.0" font-size="12.5" fill="#64748b" text-anchor="start" font-weight="700">浏览器内 · 敲字时就能拿到反馈</text>
+<rect x="60.0" y="122.0" width="240.0" height="80.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="74.0" y="147.0" font-size="14" fill="#2563eb" text-anchor="start" font-weight="700">① 语法高亮</text>
+<text x="74.0" y="167.0" font-size="12.5" fill="#64748b" text-anchor="start">指标名、标签、运算符分色显示，拼</text>
+<text x="74.0" y="185.1" font-size="12.5" fill="#64748b" text-anchor="start">错一眼看得出</text>
+<rect x="330.0" y="122.0" width="240.0" height="80.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="344.0" y="147.0" font-size="14" fill="#7c3aed" text-anchor="start" font-weight="700">② 自动补全</text>
+<text x="344.0" y="167.0" font-size="12.5" fill="#64748b" text-anchor="start">按已输入前缀列出指标名与函数，不</text>
+<text x="344.0" y="185.1" font-size="12.5" fill="#64748b" text-anchor="start">必记全名</text>
+<rect x="600.0" y="122.0" width="240.0" height="80.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="614.0" y="147.0" font-size="14" fill="#0d9488" text-anchor="start" font-weight="700">③ 函数文档</text>
+<text x="614.0" y="167.0" font-size="12.5" fill="#64748b" text-anchor="start">选中函数即出签名与说明，不用另开</text>
+<text x="614.0" y="185.1" font-size="12.5" fill="#64748b" text-anchor="start">文档站</text>
+<rect x="60.0" y="268.0" width="240.0" height="80.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="74.0" y="293.0" font-size="14" fill="#2563eb" text-anchor="start" font-weight="700">④ 点 Run 下发</text>
+<text x="74.0" y="313.0" font-size="12.5" fill="#64748b" text-anchor="start">整段 PromQL 编成一次 HTTP 请求</text>
+<rect x="360.0" y="268.0" width="230.0" height="80.0" rx="8" fill="#f1f5f9" stroke="#475569" stroke-width="1.2"/>
+<text x="374.0" y="293.0" font-size="14" fill="#475569" text-anchor="start" font-weight="700">⑤ Prometheus 求值</text>
+<text x="374.0" y="313.0" font-size="12.5" fill="#64748b" text-anchor="start">服务端按时间范围算，返回序列</text>
+<rect x="660.0" y="268.0" width="200.0" height="80.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="674.0" y="293.0" font-size="14" fill="#059669" text-anchor="start" font-weight="700">⑥ 面板画线</text>
+<text x="674.0" y="313.0" font-size="12.5" fill="#64748b" text-anchor="start">Grafana 只负责渲染</text>
+<path d="M300.0,308.0 L356.0,308.0" stroke="#2563eb" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="328.0" y="300.0" font-size="11.5" fill="#2563eb" text-anchor="middle">HTTP</text>
+<path d="M590.0,308.0 L656.0,308.0" stroke="#64748b" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="623.0" y="300.0" font-size="11.5" fill="#64748b" text-anchor="middle">序列</text>
+<text x="60.0" y="392.0" font-size="12.5" fill="#64748b" text-anchor="start">Grafana 不存指标：面板上每个点，都是 Prometheus 按时间范围现算出来的。</text>
+</svg>

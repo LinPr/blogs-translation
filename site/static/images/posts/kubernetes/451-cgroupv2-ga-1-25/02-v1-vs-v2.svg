@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 870 342" width="870" height="342" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="870" height="342" fill="#ffffff"/>
+<text x="435.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">为什么需要 cgroup v2</text>
+<text x="435.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">v1 的多套层级带来记账口径与委托安全问题，v2 收敛成一棵树</text>
+<rect x="40.0" y="110.0" width="360.0" height="182.0" rx="8" fill="#f1f5f9" stroke="#475569" stroke-width="1.2"/>
+<text x="60.0" y="138.0" font-size="14" fill="#475569" text-anchor="start" font-weight="700">cgroup v1</text>
+<text x="60.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· 每个控制器一棵独立层级：cpu、memory、blkio 各成一树</text>
+<text x="60.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· 同一进程要在多棵树里分别登记，父子关系靠文件路径</text>
+<text x="60.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· 子树委托只能靠放行写权限，缺乏一致性保证</text>
+<text x="60.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· 没有统一的压力信号（PSI）</text>
+<text x="60.0" y="260.0" font-size="12" fill="#64748b" text-anchor="start">· 内存记账口径不一，网络/内核内存分散</text>
+<rect x="470.0" y="110.0" width="360.0" height="182.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="490.0" y="138.0" font-size="14" fill="#2563eb" text-anchor="start" font-weight="700">cgroup v2</text>
+<text x="490.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· 单一统一层级，控制器在同一棵树上按需启用</text>
+<text x="490.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· 进程只登记一次，父子关系即资源边界</text>
+<text x="490.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· subtree_control 让容器可安全获得自己的子树</text>
+<text x="490.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· 原生 Pressure Stall Information（PSI）</text>
+<text x="490.0" y="260.0" font-size="12" fill="#64748b" text-anchor="start">· 统一记账网络内存、内核内存与 page cache 回写</text>
+<text x="435.0" y="205.0" font-size="13" fill="#94a3b8" text-anchor="middle" font-weight="700">vs</text>
+</svg>

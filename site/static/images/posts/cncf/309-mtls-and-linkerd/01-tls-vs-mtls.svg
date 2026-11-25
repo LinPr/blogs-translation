@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 870 366" width="870" height="366" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="870" height="366" fill="#ffffff"/>
+<text x="435.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">TLS 与 mTLS 的握手差异</text>
+<text x="435.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">mTLS 只多了一步「服务端也校验客户端」，但这一步撑起了零信任</text>
+<rect x="40.0" y="110.0" width="360.0" height="206.0" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.2"/>
+<text x="60.0" y="138.0" font-size="14" fill="#ea580c" text-anchor="start" font-weight="700">TLS：单向认证</text>
+<text x="60.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· ① 客户端连接服务端，双方做密钥交换</text>
+<text x="60.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· ② 服务端把证书链发给客户端</text>
+<text x="60.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· ③ 客户端校验服务端证书是否有效</text>
+<text x="60.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· ④ 双方开始交换加密数据</text>
+<text x="60.0" y="260.0" font-size="12" fill="#64748b" text-anchor="start">· 结果：只有客户端验证了服务端</text>
+<text x="60.0" y="284.0" font-size="12" fill="#64748b" text-anchor="start">· 服务端不知道客户端是谁（authz 极弱）</text>
+<rect x="470.0" y="110.0" width="360.0" height="206.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="490.0" y="138.0" font-size="14" fill="#2563eb" text-anchor="start" font-weight="700">mTLS：双向认证</text>
+<text x="490.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· ① 工作负载 A 连接 B，做密钥交换</text>
+<text x="490.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· ② B 把证书链发给 A，A 校验</text>
+<text x="490.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· ③ A 把证书链发给 B，B 校验</text>
+<text x="490.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· ④ 双方开始交换加密数据</text>
+<text x="490.0" y="260.0" font-size="12" fill="#64748b" text-anchor="start">· 结果：两端身份都被密码学证明</text>
+<text x="490.0" y="284.0" font-size="12" fill="#64748b" text-anchor="start">· 以此为基础，mesh 才能做真正的授权</text>
+<text x="435.0" y="217.0" font-size="13" fill="#94a3b8" text-anchor="middle" font-weight="700">vs</text>
+</svg>

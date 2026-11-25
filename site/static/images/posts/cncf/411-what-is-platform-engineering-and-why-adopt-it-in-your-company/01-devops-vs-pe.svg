@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 870 342" width="870" height="342" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="870" height="342" fill="#ffffff"/>
+<text x="435.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">两种做法各自的侧重</text>
+<text x="435.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">原文的态度不是二选一：规模、文化与既有技能决定选哪条路</text>
+<rect x="40.0" y="110.0" width="360.0" height="182.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="60.0" y="138.0" font-size="14" fill="#0d9488" text-anchor="start" font-weight="700">DevOps</text>
+<text x="60.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· 重点是团队之间的协作与交付周期</text>
+<text x="60.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· 缩短从代码到上线的时间</text>
+<text x="60.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· 依赖既有协作文化，改造工作方式</text>
+<text x="60.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· 小团队、较小项目通常够用</text>
+<text x="60.0" y="260.0" font-size="12" fill="#64748b" text-anchor="start">· 团队熟悉传统工具链时迁移成本更低</text>
+<rect x="470.0" y="110.0" width="360.0" height="182.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="490.0" y="138.0" font-size="14" fill="#2563eb" text-anchor="start" font-weight="700">Platform Engineering</text>
+<text x="490.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· 重点是造一套可复用的自助基础设施</text>
+<text x="490.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· 把平台当产品，开发者是用户</text>
+<text x="490.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· 用 IDP 屏蔽底层复杂度</text>
+<text x="490.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· 更大、更复杂的项目收益更明显</text>
+<text x="490.0" y="260.0" font-size="12" fill="#64748b" text-anchor="start">· 团队已有容器/编排/云经验时更顺</text>
+<text x="435.0" y="205.0" font-size="13" fill="#94a3b8" text-anchor="middle" font-weight="700">vs</text>
+</svg>

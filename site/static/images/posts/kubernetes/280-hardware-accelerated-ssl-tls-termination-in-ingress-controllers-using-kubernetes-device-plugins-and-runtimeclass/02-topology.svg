@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 532" width="760" height="532" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="760" height="532" fill="#ffffff"/>
+<text x="380.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">图 2：部署总览</text>
+<text x="380.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">自上而下：调度与分配 → 隔离边界 → 硬件加速</text>
+<rect x="60.0" y="100.0" width="640.0" height="64.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="80.0" y="126.0" font-size="13.5" fill="#2563eb" text-anchor="start" font-weight="700">kubelet + QAT device plugin</text>
+<text x="80.0" y="148.0" font-size="12" fill="#64748b" text-anchor="start">device plugin 向 kubelet 注册 qat.intel.com 资源；Allocate 时把具体的 VF 交给容器</text>
+<path d="M380.0,166.0 L380.0,180.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="60.0" y="182.0" width="640.0" height="64.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="80.0" y="208.0" font-size="13.5" fill="#7c3aed" text-anchor="start" font-weight="700">Pod：RuntimeClass = kata-containers</text>
+<text x="80.0" y="230.0" font-size="12" fill="#64748b" text-anchor="start">PodSpec 同时请求 qat.intel.com: n 与 Kata 运行时，调度因此被约束到有卡的节点</text>
+<path d="M380.0,248.0 L380.0,262.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="60.0" y="264.0" width="640.0" height="64.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="80.0" y="290.0" font-size="13.5" fill="#0d9488" text-anchor="start" font-weight="700">Kata Containers VM（隔离边界）</text>
+<text x="80.0" y="312.0" font-size="12" fill="#64748b" text-anchor="start">硬件虚拟化提供隔离层；guest 内核需带 QAT / vfio 驱动，设备才能进得去</text>
+<path d="M380.0,330.0 L380.0,344.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="60.0" y="346.0" width="640.0" height="64.0" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.2"/>
+<text x="80.0" y="372.0" font-size="13.5" fill="#ea580c" text-anchor="start" font-weight="700">vfio-pci 直通</text>
+<text x="80.0" y="394.0" font-size="12" fill="#64748b" text-anchor="start">IOMMU group 保证 DMA 隔离，设备以 /dev/vfio/* 字符设备经 PCI passthrough 进入 VM</text>
+<path d="M380.0,412.0 L380.0,426.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="60.0" y="428.0" width="640.0" height="64.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="80.0" y="454.0" font-size="13.5" fill="#059669" text-anchor="start" font-weight="700">Intel QAT PCIe 卡（SR-IOV VF）</text>
+<text x="80.0" y="476.0" font-size="12" fill="#64748b" text-anchor="start">加解密、密钥与随机数运算在卡上固件完成，CPU 只负责搬运</text>
+</svg>

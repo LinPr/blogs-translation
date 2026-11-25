@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 916 260" width="916" height="260" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="916" height="260" fill="#ffffff"/>
+<text x="458.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">kuberc 在一次 kubectl 调用中的位置</text>
+<text x="458.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">偏好文件在客户端进程内生效，不改变 API server 行为</text>
+<rect x="40.0" y="100.0" width="210.0" height="90.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="145.0" y="126.0" font-size="13.5" fill="#2563eb" text-anchor="middle" font-weight="700">kubectl 命令行</text>
+<text x="145.0" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">用户敲下的参数</text>
+<path d="M256.0,145.0 L347.0,145.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="301.5" y="137.0" font-size="11.5" fill="#64748b" text-anchor="middle">匹配内置命令</text>
+<rect x="353.0" y="100.0" width="210.0" height="90.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="458.0" y="126.0" font-size="13.5" fill="#0d9488" text-anchor="middle" font-weight="700">别名 + 默认值</text>
+<text x="458.0" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">改写这次的 argv</text>
+<path d="M569.0,145.0 L660.0,145.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="614.5" y="137.0" font-size="11.5" fill="#64748b" text-anchor="middle">显式参数优先</text>
+<rect x="666.0" y="100.0" width="210.0" height="90.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="771.0" y="126.0" font-size="13.5" fill="#7c3aed" text-anchor="middle" font-weight="700">kubectl 执行</text>
+<text x="771.0" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">用最终参数发请求</text>
+</svg>

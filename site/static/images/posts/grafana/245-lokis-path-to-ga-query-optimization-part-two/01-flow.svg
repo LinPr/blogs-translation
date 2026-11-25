@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 272" width="1000" height="272" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="1000" height="272" fill="#ffffff"/>
+<text x="500.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">Loki 查询的 chunk 拉取链路</text>
+<text x="500.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">两级过滤：先用 chunk 引用的时间边界剪枝，再按批拉取，封顶同时在内存里的 chunk 数</text>
+<rect x="26.5" y="100.0" width="170.0" height="74.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="111.5" y="126.0" font-size="13.5" fill="#2563eb" text-anchor="middle" font-weight="700">Index</text>
+<text x="111.5" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">只存 series ID</text>
+<text x="111.5" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">label set 的哈希</text>
+<path d="M202.5,137.0 L279.5,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="241.0" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">返回引用</text>
+<rect x="285.5" y="100.0" width="170.0" height="74.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="370.5" y="126.0" font-size="13.5" fill="#0d9488" text-anchor="middle" font-weight="700">Chunk refs</text>
+<text x="370.5" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">含 min/max_time</text>
+<text x="370.5" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">未拉取，未解压</text>
+<path d="M461.5,137.0 L538.5,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="500.0" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">延迟加载</text>
+<rect x="544.5" y="100.0" width="170.0" height="74.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="629.5" y="126.0" font-size="13.5" fill="#7c3aed" text-anchor="middle" font-weight="700">Lazy iter</text>
+<text x="629.5" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">每 series 取一个</text>
+<text x="629.5" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">用来试匹配 selector</text>
+<path d="M720.5,137.0 L797.5,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="759.0" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">50 个一批</text>
+<rect x="803.5" y="100.0" width="170.0" height="74.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="888.5" y="126.0" font-size="13.5" fill="#059669" text-anchor="middle" font-weight="700">Batch iter</text>
+<text x="888.5" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">按时间排序</text>
+<text x="888.5" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">每批只驻留 50 个</text>
+</svg>

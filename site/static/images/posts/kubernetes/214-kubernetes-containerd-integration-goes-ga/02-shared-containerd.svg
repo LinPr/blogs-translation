@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 384" width="760" height="384" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="760" height="384" fill="#ffffff"/>
+<text x="380.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">Kubelet 与 Docker Engine 共用 containerd</text>
+<text x="380.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">同一节点上只有一个 containerd 进程，靠 namespace 划清边界</text>
+<rect x="40.0" y="100.0" width="680.0" height="80.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="60.0" y="126.0" font-size="13.5" fill="#2563eb" text-anchor="start" font-weight="700">两类消费者，各自一个 containerd namespace</text>
+<text x="60.0" y="148.0" font-size="12" fill="#64748b" text-anchor="start">Kubelet 走 CRI（namespace k8s.io）；Docker Engine 走 Docker API（namespace moby）。彼此看不到</text>
+<text x="60.0" y="165.0" font-size="12" fill="#64748b" text-anchor="start">对方的容器与镜像。</text>
+<path d="M380.0,182.0 L380.0,196.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="40.0" y="198.0" width="680.0" height="64.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="60.0" y="224.0" font-size="13.5" fill="#0d9488" text-anchor="start" font-weight="700">containerd 1.1（同一份进程）</text>
+<text x="60.0" y="246.0" font-size="12" fill="#64748b" text-anchor="start">内置并默认启用 CRI plugin；镜像与容器的元数据按 namespace 隔离，两套调用互不干扰。</text>
+<path d="M380.0,264.0 L380.0,278.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="40.0" y="280.0" width="680.0" height="64.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="60.0" y="306.0" font-size="13.5" fill="#059669" text-anchor="start" font-weight="700">runc</text>
+<text x="60.0" y="328.0" font-size="12" fill="#64748b" text-anchor="start">真正创建容器进程的 OCI runtime。</text>
+</svg>

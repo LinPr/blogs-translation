@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 470" width="960" height="470" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="960" height="470" fill="#ffffff"/>
+<text x="480.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">DNAT 与 MASQUERADE 为什么不能一步做完</text>
+<text x="480.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">两者被 iptables 的钩子位置隔开，中间只能靠数据包 mark 记住「这个包要 masquerade」</text>
+<rect x="29.0" y="140.0" width="200.0" height="79.2" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="43.0" y="165.0" font-size="14" fill="#2563eb" text-anchor="start" font-weight="700">PREROUTING / OUTPUT</text>
+<text x="43.0" y="185.0" font-size="12.5" fill="#64748b" text-anchor="start">nat 表：命中某条 Service</text>
+<text x="43.0" y="203.1" font-size="12.5" fill="#64748b" text-anchor="start"> 规则</text>
+<rect x="263.0" y="140.0" width="200.0" height="79.2" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="277.0" y="165.0" font-size="14" fill="#7c3aed" text-anchor="start" font-weight="700">DNAT + 打标记</text>
+<text x="277.0" y="185.0" font-size="12.5" fill="#64748b" text-anchor="start">改目的地址，并置一个 mark </text>
+<text x="277.0" y="203.1" font-size="12.5" fill="#64748b" text-anchor="start">比特</text>
+<rect x="497.0" y="140.0" width="200.0" height="79.2" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="511.0" y="165.0" font-size="14" fill="#0d9488" text-anchor="start" font-weight="700">路由决策</text>
+<text x="511.0" y="185.0" font-size="12.5" fill="#64748b" text-anchor="start">按新目的地址选出口，源地址</text>
+<text x="511.0" y="203.1" font-size="12.5" fill="#64748b" text-anchor="start">未定</text>
+<rect x="731.0" y="140.0" width="200.0" height="61.1" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="745.0" y="165.0" font-size="14" fill="#059669" text-anchor="start" font-weight="700">POSTROUTING</text>
+<text x="745.0" y="185.0" font-size="12.5" fill="#64748b" text-anchor="start">见到 mark 就 MASQUERADE</text>
+<path d="M234.0,180.0 L258.0,180.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<path d="M468.0,180.0 L492.0,180.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<path d="M702.0,180.0 L726.0,180.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="60.0" y="265.2" width="840.0" height="92.0" rx="8" fill="#f1f5f9" stroke="#475569" stroke-width="1.2"/>
+<text x="84.0" y="293.2" font-size="13" fill="#1e293b" text-anchor="start" font-weight="700">两条硬约束：</text>
+<text x="84.0" y="317.2" font-size="12" fill="#64748b" text-anchor="start">· DNAT 会改变数据包的最终去向，只能在路由决策之前调用（PREROUTING / OUTPUT）。</text>
+<text x="84.0" y="339.2" font-size="12" fill="#64748b" text-anchor="start">· masquerade 用哪个源 IP 取决于最终路由结果，只能在路由决策之后调用（POSTROUTING）。</text>
+<rect x="29.0" y="414.0" width="175.0" height="26.0" rx="13" fill="#fff7ed" stroke="#ea580c" stroke-width="1"/>
+<text x="116.5" y="431.5" font-size="12.5" fill="#ea580c" text-anchor="middle">mark 只是提醒，不是 API</text>
+<text x="219.0" y="432.0" font-size="12" fill="#64748b" text-anchor="start">第三方组件若要复用这套做法，应自建标记链，而不是依赖 KUBE-MARK-MASQ。</text>
+</svg>

@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 870 318" width="870" height="318" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="870" height="318" fill="#ffffff"/>
+<text x="435.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">从宠物到牲口：身份放在了哪一层</text>
+<text x="435.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">关键不是「地址变了怎么办」，而是「调用方到底该认识什么」</text>
+<rect x="40.0" y="110.0" width="360.0" height="158.0" rx="8" fill="#f1f5f9" stroke="#475569" stroke-width="1.2"/>
+<text x="60.0" y="138.0" font-size="14" fill="#475569" text-anchor="start" font-weight="700">以 IP / 主机名当身份</text>
+<text x="60.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· 每台机器一个名字、一个固定地址</text>
+<text x="60.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· 地址写进应用配置，改一次要开维护窗口</text>
+<text x="60.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· 扩容要人工登记新地址</text>
+<text x="60.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· 人可以记住几十台，记不住几千台</text>
+<rect x="470.0" y="110.0" width="360.0" height="158.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="490.0" y="138.0" font-size="14" fill="#2563eb" text-anchor="start" font-weight="700">以身份做抽象</text>
+<text x="490.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· 身份由 label / 元数据派生，地址只是实现细节</text>
+<text x="490.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· 调用方只认「backend」这个名字</text>
+<text x="490.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· 副本增删由平台自动同步</text>
+<text x="490.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· 身份可随工作负载迁移而保持不变</text>
+<text x="435.0" y="193.0" font-size="13" fill="#94a3b8" text-anchor="middle" font-weight="700">vs</text>
+</svg>

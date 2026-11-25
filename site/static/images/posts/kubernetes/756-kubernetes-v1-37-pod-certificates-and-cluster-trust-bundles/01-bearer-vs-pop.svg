@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 870 318" width="870" height="318" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="870" height="318" fill="#ffffff"/>
+<text x="435.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">为什么需要 Pod Certificates</text>
+<text x="435.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">同样的自动化体验，但从「持有令牌」换成「持有密钥」</text>
+<rect x="40.0" y="110.0" width="360.0" height="158.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="60.0" y="138.0" font-size="14" fill="#2563eb" text-anchor="start" font-weight="700">Service Account JWT（bearer）</text>
+<text x="60.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· 把令牌交给对端才能认证</text>
+<text x="60.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· 拿到令牌的人即为该身份</text>
+<text x="60.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· 缓解：时限、受众、对象绑定</text>
+<text x="60.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· 无法防御对端被攻陷</text>
+<rect x="470.0" y="110.0" width="360.0" height="158.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="490.0" y="138.0" font-size="14" fill="#2563eb" text-anchor="start" font-weight="700">Pod Certificate（持有证明）</text>
+<text x="490.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· 只发送签名证明，不发私钥</text>
+<text x="490.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· 私钥由 kubelet 生成、不出节点</text>
+<text x="490.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· 证书由 signer 填 status 后签发</text>
+<text x="490.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· 由 kube-apiserver 做节点隔离</text>
+<text x="435.0" y="193.0" font-size="13" fill="#94a3b8" text-anchor="middle" font-weight="700">vs</text>
+</svg>

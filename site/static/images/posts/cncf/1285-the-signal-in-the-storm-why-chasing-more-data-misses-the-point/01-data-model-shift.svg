@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 850 318" width="850" height="318" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="850" height="318" fill="#ffffff"/>
+<text x="425.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">两种可观测性数据模型</text>
+<text x="425.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">左：采集量优先，理解靠事后；右：语义优先，理解随数据一同产出</text>
+<rect x="40.0" y="110.0" width="350.0" height="158.0" rx="8" fill="#f1f5f9" stroke="#475569" stroke-width="1.2"/>
+<text x="60.0" y="138.0" font-size="14" fill="#475569" text-anchor="start" font-weight="700">传统：先集中，再事后查询</text>
+<text x="60.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· 应用发出全部原始 span / log / metric</text>
+<text x="60.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· 全量运到中心化数据湖</text>
+<text x="60.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· 出事后再跨数据查询、拼上下文</text>
+<text x="60.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· 理解靠人事后逆向推断</text>
+<rect x="460.0" y="110.0" width="350.0" height="158.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="480.0" y="138.0" font-size="14" fill="#059669" text-anchor="start" font-weight="700">语义实体：在边缘就提炼</text>
+<text x="480.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· 边缘侧关联实体（entity）与关系图</text>
+<text x="480.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· 在集群内判定异常，只送结构化结果</text>
+<text x="480.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· 原始用户级数据不出集群</text>
+<text x="480.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· 理解随信号一起产生</text>
+<text x="425.0" y="193.0" font-size="13" fill="#94a3b8" text-anchor="middle" font-weight="700">vs</text>
+</svg>

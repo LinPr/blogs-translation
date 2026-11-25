@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 470" width="940" height="470" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="940" height="470" fill="#ffffff"/>
+<text x="470.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">Jaeger AI 辅助排障的四层结构</text>
+<text x="470.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">助手只按调查步骤取回证据（progressive disclosure），自身的调用链也回写成 trace</text>
+<rect x="50.0" y="100.0" width="720.0" height="62.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="68.0" y="126.0" font-size="13" fill="#2563eb" text-anchor="start" font-weight="700">交互层</text>
+<text x="68.0" y="146.0" font-size="11.5" fill="#64748b" text-anchor="start">Ask Jaeger 自然语言对话 · AG-UI 渲染流式响应与工具调用</text>
+<path d="M410.0,164.0 L410.0,180.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="50.0" y="182.0" width="720.0" height="62.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="68.0" y="208.0" font-size="13" fill="#7c3aed" text-anchor="start" font-weight="700">Agent 层</text>
+<text x="68.0" y="228.0" font-size="11.5" fill="#64748b" text-anchor="start">任意兼容 ACP 的 agent ＋ 内置诊断技能：根因分析 / N+1 查询检测</text>
+<path d="M410.0,246.0 L410.0,262.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="50.0" y="264.0" width="720.0" height="62.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="68.0" y="290.0" font-size="13" fill="#0d9488" text-anchor="start" font-weight="700">工具层</text>
+<text x="68.0" y="310.0" font-size="11.5" fill="#64748b" text-anchor="start">MCP 端点：9 个聚焦工具——发现服务与 trace、查错、拓扑、关键路径、span 检查</text>
+<path d="M410.0,328.0 L410.0,344.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="50.0" y="346.0" width="720.0" height="62.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="68.0" y="372.0" font-size="13" fill="#059669" text-anchor="start" font-weight="700">数据层</text>
+<text x="68.0" y="392.0" font-size="11.5" fill="#64748b" text-anchor="start">OpenTelemetry trace（应用 span ＋ GenAI 语义约定 span）</text>
+<path d="M770.0,131.0 L830.0,131.0 L830.0,350.0 L772.0,350.0" stroke="#ea580c" stroke-width="1.6" fill="none" marker-end="url(#a)" stroke-dasharray="5 4"/>
+<text x="838.0" y="210.0" font-size="11" fill="#ea580c" text-anchor="start" font-weight="700">助手自身</text>
+<text x="838.0" y="226.0" font-size="11" fill="#ea580c" text-anchor="start">的调用链</text>
+<text x="838.0" y="242.0" font-size="11" fill="#ea580c" text-anchor="start">也写成</text>
+<text x="838.0" y="258.0" font-size="11" fill="#ea580c" text-anchor="start">trace</text>
+<text x="838.0" y="278.0" font-size="11" fill="#64748b" text-anchor="start">可自观测</text>
+<text x="470.0" y="452.0" font-size="12" fill="#64748b" text-anchor="middle">证据分步取回：每步都有工具调用记录，工程师可复核结论凭什么成立</text>
+</svg>

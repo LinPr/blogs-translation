@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 244" width="1000" height="244" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="1000" height="244" fill="#ffffff"/>
+<text x="500.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">一行 client.train() 到集群里的一次分布式训练</text>
+<text x="500.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">同一个 Python 函数，背后是 CRD 生成、节点编排与环境变量注入</text>
+<rect x="16.0" y="100.0" width="155.0" height="74.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="93.5" y="126.0" font-size="13.5" fill="#2563eb" text-anchor="middle" font-weight="700">Python 训练函数</text>
+<text x="93.5" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">def train_model()</text>
+<path d="M177.0,137.0 L281.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="229.0" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">import 后调用</text>
+<rect x="287.0" y="100.0" width="155.0" height="74.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="364.5" y="126.0" font-size="13.5" fill="#0d9488" text-anchor="middle" font-weight="700">kubeflow SDK</text>
+<text x="364.5" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">TrainerClient 序列化</text>
+<path d="M448.0,137.0 L552.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="500.0" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">提交</text>
+<rect x="558.0" y="100.0" width="155.0" height="74.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="635.5" y="126.0" font-size="13.5" fill="#7c3aed" text-anchor="middle" font-weight="700">TrainJob CRD</text>
+<text x="635.5" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">自动生成并提交</text>
+<path d="M719.0,137.0 L823.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="771.0" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">调度</text>
+<rect x="829.0" y="100.0" width="155.0" height="74.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="906.5" y="126.0" font-size="13.5" fill="#059669" text-anchor="middle" font-weight="700">Kubeflow Trainer</text>
+<text x="906.5" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">编排节点、拉起 Pod</text>
+</svg>

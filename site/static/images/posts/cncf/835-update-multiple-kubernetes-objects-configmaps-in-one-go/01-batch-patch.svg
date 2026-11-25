@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 983 260" width="983" height="260" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="983" height="260" fill="#ffffff"/>
+<text x="491.5" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">批量 patch ConfigMap 的脚本流程</text>
+<text x="491.5" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">一份名单 + 一条 JSON patch，循环打到 API Server</text>
+<rect x="44.0" y="118.0" width="190.0" height="96.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="139.0" y="144.0" font-size="13" fill="#2563eb" text-anchor="middle" font-weight="700">configmaps</text>
+<text x="139.0" y="168.0" font-size="11.5" fill="#64748b" text-anchor="middle">待更新对象名单</text>
+<text x="139.0" y="185.0" font-size="11.5" fill="#64748b" text-anchor="middle">一行一个</text>
+<path d="M240.0,166.0 L273.0,166.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="279.0" y="118.0" width="190.0" height="96.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="374.0" y="144.0" font-size="13" fill="#0d9488" text-anchor="middle" font-weight="700">bash while</text>
+<text x="374.0" y="168.0" font-size="11.5" fill="#64748b" text-anchor="middle">IFS= read -r cm</text>
+<text x="374.0" y="185.0" font-size="11.5" fill="#64748b" text-anchor="middle">逐行读取</text>
+<path d="M475.0,166.0 L508.0,166.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="514.0" y="118.0" width="190.0" height="96.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="609.0" y="144.0" font-size="13" fill="#7c3aed" text-anchor="middle" font-weight="700">kubectl patch</text>
+<text x="609.0" y="168.0" font-size="11.5" fill="#64748b" text-anchor="middle">-p '{"data":{…}}'</text>
+<text x="609.0" y="185.0" font-size="11.5" fill="#64748b" text-anchor="middle">每对象一次调用</text>
+<path d="M710.0,166.0 L743.0,166.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="749.0" y="118.0" width="190.0" height="96.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="844.0" y="144.0" font-size="13" fill="#059669" text-anchor="middle" font-weight="700">两份日志</text>
+<text x="844.0" y="168.0" font-size="11.5" fill="#64748b" text-anchor="middle">patch.log</text>
+<text x="844.0" y="185.0" font-size="11.5" fill="#64748b" text-anchor="middle">update_cm.log</text>
+</svg>

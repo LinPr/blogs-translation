@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="{{ .Site.Language.Locale }}">
+
+<head>
+    {{ partial "head.html" . }}
+</head>
+
+<body>
+    {{ partial "header.html" . }}
+
+    <div class="shell container">
+        {{ partial "sidebar.html" . }}
+        <main class="main-col">
+            {{ block "main" . }}{{ end }}
+        </main>
+    </div>
+
+    {{ partial "footer.html" . }}
+    <script src="{{ "js/search.js" | relURL }}" defer></script>
+    <script src="{{ "js/sidebar.js" | relURL }}" defer></script>
+</body>
+
+</html>

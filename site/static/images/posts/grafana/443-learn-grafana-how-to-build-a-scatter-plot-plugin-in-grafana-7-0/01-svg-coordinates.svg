@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 510" width="880" height="510" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="880" height="510" fill="#ffffff"/>
+<text x="440.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">SVG 坐标系、margin 与内层 g 的关系</text>
+<text x="440.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">margin 给坐标轴让出空间，translate 之后元素都活在内层坐标系里</text>
+<rect x="120.0" y="116.0" width="540.0" height="300.0" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="120.0" y="108.0" font-size="12" fill="#2563eb" text-anchor="start" font-weight="700">&lt;svg width={width} height={height}&gt;</text>
+<text x="660.0" y="108.0" font-size="11.5" fill="#64748b" text-anchor="end">原点在左上角</text>
+<rect x="198.0" y="194.0" width="384.0" height="144.0" rx="4" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2" stroke-dasharray="5 4"/>
+<text x="159.0" y="270.0" font-size="11" fill="#ea580c" text-anchor="middle">left</text>
+<text x="621.0" y="270.0" font-size="11" fill="#ea580c" text-anchor="middle">right</text>
+<text x="390.0" y="150.0" font-size="11" fill="#ea580c" text-anchor="middle">top</text>
+<text x="390.0" y="400.0" font-size="11" fill="#ea580c" text-anchor="middle">bottom</text>
+<text x="206.0" y="186.0" font-size="11" fill="#0d9488" text-anchor="start">&lt;g transform={`translate(margin.left, margin.top)`}&gt;</text>
+<circle cx="327.3" cy="225.5" r="4" fill="#059669" opacity="0.85"/>
+<circle cx="443.7" cy="216.4" r="4" fill="#059669" opacity="0.85"/>
+<circle cx="402.8" cy="250.4" r="4" fill="#059669" opacity="0.85"/>
+<circle cx="232.6" cy="266.9" r="4" fill="#059669" opacity="0.85"/>
+<circle cx="225.3" cy="258.3" r="4" fill="#059669" opacity="0.85"/>
+<circle cx="236.9" cy="218.5" r="4" fill="#059669" opacity="0.85"/>
+<circle cx="363.1" cy="303.9" r="4" fill="#059669" opacity="0.85"/>
+<circle cx="256.1" cy="233.9" r="4" fill="#059669" opacity="0.85"/>
+<circle cx="435.4" cy="317.9" r="4" fill="#059669" opacity="0.85"/>
+<circle cx="417.4" cy="254.0" r="4" fill="#059669" opacity="0.85"/>
+<circle cx="559.5" cy="213.4" r="4" fill="#059669" opacity="0.85"/>
+<circle cx="517.6" cy="241.6" r="4" fill="#059669" opacity="0.85"/>
+<circle cx="263.4" cy="221.7" r="4" fill="#059669" opacity="0.85"/>
+<circle cx="321.8" cy="302.7" r="4" fill="#059669" opacity="0.85"/>
+<circle cx="276.3" cy="275.5" r="4" fill="#059669" opacity="0.85"/>
+<circle cx="439.5" cy="251.2" r="4" fill="#059669" opacity="0.85"/>
+<circle cx="407.0" cy="215.3" r="4" fill="#059669" opacity="0.85"/>
+<circle cx="233.2" cy="231.9" r="4" fill="#059669" opacity="0.85"/>
+<circle cx="454.2" cy="257.6" r="4" fill="#059669" opacity="0.85"/>
+<circle cx="323.8" cy="275.9" r="4" fill="#059669" opacity="0.85"/>
+<circle cx="373.3" cy="242.8" r="4" fill="#059669" opacity="0.85"/>
+<circle cx="494.8" cy="289.1" r="4" fill="#059669" opacity="0.85"/>
+<circle cx="298.9" cy="274.6" r="4" fill="#059669" opacity="0.85"/>
+<circle cx="399.0" cy="309.5" r="4" fill="#059669" opacity="0.85"/>
+<line x1="198.0" y1="338.0" x2="582.0" y2="338.0" stroke="#1e293b" stroke-width="1.8"/>
+<line x1="198.0" y1="194.0" x2="198.0" y2="338.0" stroke="#1e293b" stroke-width="1.8"/>
+<text x="192.0" y="208.0" font-size="12" fill="#1e293b" text-anchor="end" font-weight="700">y</text>
+<text x="588.0" y="342.0" font-size="12" fill="#1e293b" text-anchor="start" font-weight="700">x</text>
+<text x="120.0" y="456.0" font-size="12" fill="#1e293b" text-anchor="start">xScale：域 [0,100] → 像素 [0, chartWidth]</text>
+<text x="120.0" y="480.0" font-size="12" fill="#1e293b" text-anchor="start">yScale：域 [0,100] → 像素 [chartHeight, 0]，即翻转 y 轴，值越大越靠上</text>
+</svg>

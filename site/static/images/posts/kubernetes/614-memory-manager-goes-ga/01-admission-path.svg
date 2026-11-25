@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 392" width="980" height="392" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="980" height="392" fill="#ffffff"/>
+<text x="490.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">memory manager 在 kubelet 准入流程中的位置</text>
+<text x="490.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">Guaranteed QoS 的 Pod 申请独占内存时，memory manager 给出 topology hint，参与 NUMA 对齐</text>
+<rect x="23.0" y="116.0" width="208.0" height="112.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="127.0" y="146.0" font-size="13.5" fill="#2563eb" text-anchor="middle" font-weight="700">Pod 准入请求</text>
+<text x="127.0" y="172.0" font-size="11.5" fill="#64748b" text-anchor="middle">Guaranteed QoS 的 Pod</text>
+<text x="127.0" y="190.0" font-size="11.5" fill="#64748b" text-anchor="middle">请求独占内存</text>
+<path d="M237.0,172.0 L259.0,172.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="265.0" y="116.0" width="208.0" height="112.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="369.0" y="146.0" font-size="13.5" fill="#7c3aed" text-anchor="middle" font-weight="700">memory manager</text>
+<text x="369.0" y="172.0" font-size="11.5" fill="#64748b" text-anchor="middle">按 NUMA 拓扑给出</text>
+<text x="369.0" y="190.0" font-size="11.5" fill="#64748b" text-anchor="middle">topology hint</text>
+<path d="M479.0,172.0 L501.0,172.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="507.0" y="116.0" width="208.0" height="112.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="611.0" y="146.0" font-size="13.5" fill="#0d9488" text-anchor="middle" font-weight="700">Topology Manager</text>
+<text x="611.0" y="172.0" font-size="11.5" fill="#64748b" text-anchor="middle">汇总各 hint provider</text>
+<text x="611.0" y="190.0" font-size="11.5" fill="#64748b" text-anchor="middle">的建议并裁决对齐</text>
+<path d="M721.0,172.0 L743.0,172.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="749.0" y="116.0" width="208.0" height="112.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="853.0" y="146.0" font-size="13.5" fill="#059669" text-anchor="middle" font-weight="700">kubelet 落盘</text>
+<text x="853.0" y="172.0" font-size="11.5" fill="#64748b" text-anchor="middle">按裁决结果 pin 内存页</text>
+<text x="853.0" y="190.0" font-size="11.5" fill="#64748b" text-anchor="middle">容器拿到对齐内存</text>
+<rect x="23.0" y="286.0" width="208.0" height="78.0" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.2" stroke-dasharray="5 4"/>
+<text x="127.0" y="312.0" font-size="12.5" fill="#ea580c" text-anchor="middle" font-weight="700">CPU manager</text>
+<text x="127.0" y="334.0" font-size="11.5" fill="#64748b" text-anchor="middle">同样以 hint provider 身份参与</text>
+<path d="M235.0,325.0 L611.0,325.0 L611.0,234.0" stroke="#ea580c" stroke-width="1.6" fill="none" marker-end="url(#a)" stroke-dasharray="5 4"/>
+</svg>

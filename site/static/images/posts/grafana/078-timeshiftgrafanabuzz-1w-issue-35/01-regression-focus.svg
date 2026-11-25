@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 890 318" width="890" height="318" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="890" height="318" fill="#ffffff"/>
+<text x="445.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">为什么这一版只修 bug、不加特性</text>
+<text x="445.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">布局引擎与 UI 整体重写后，时间范围/变量这类隐式状态最容易出现回归</text>
+<rect x="40.0" y="110.0" width="370.0" height="158.0" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.2"/>
+<text x="60.0" y="138.0" font-size="14" fill="#ea580c" text-anchor="start" font-weight="700">编辑态的隐式状态</text>
+<text x="60.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· URL 里带着 from / to 时间窗</text>
+<text x="60.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· URL 里带着 var-xxx 变量取值</text>
+<text x="60.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· 保存动作会重算这些参数</text>
+<text x="60.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· 状态回退 → 分享出去的链接失效</text>
+<rect x="480.0" y="110.0" width="370.0" height="158.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="500.0" y="138.0" font-size="14" fill="#059669" text-anchor="start" font-weight="700">5.0 beta 1 的修复</text>
+<text x="500.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· dashboard 覆盖权限 #1081410</text>
+<text x="500.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· 面板编辑/查看模式下 Esc 键 #10945</text>
+<text x="500.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· 保存后时间范围与变量被重置 #109462</text>
+<text x="500.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· 目标：stable 之前只修回归</text>
+<text x="445.0" y="193.0" font-size="13" fill="#94a3b8" text-anchor="middle" font-weight="700">vs</text>
+</svg>

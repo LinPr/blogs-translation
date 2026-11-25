@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 470" width="980" height="470" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="980" height="470" fill="#ffffff"/>
+<text x="490.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">Flagger 接管之后的对象拓扑</text>
+<text x="490.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">三个 Service、两个 Deployment 同时存在，靠 selector 与权重区分新旧</text>
+<text x="40.0" y="100.0" font-size="12.5" fill="#64748b" text-anchor="start" font-weight="700">Service（入口）</text>
+<text x="560.0" y="100.0" font-size="12.5" fill="#64748b" text-anchor="start" font-weight="700">Deployment（负载）</text>
+<rect x="40.0" y="130.0" width="330.0" height="74.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="56.0" y="156.0" font-size="13.5" fill="#0d9488" text-anchor="start" font-weight="700">face</text>
+<text x="56.0" y="176.0" font-size="11" fill="#64748b" text-anchor="start">selector: service=face-primary</text>
+<text x="56.0" y="192.0" font-size="11" fill="#64748b" text-anchor="start">100% / 0% 由 TrafficSplit 控制</text>
+<rect x="40.0" y="220.0" width="330.0" height="74.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="56.0" y="246.0" font-size="13.5" fill="#0d9488" text-anchor="start" font-weight="700">face-primary</text>
+<text x="56.0" y="266.0" font-size="11" fill="#64748b" text-anchor="start">selector: service=face-primary</text>
+<text x="56.0" y="282.0" font-size="11" fill="#64748b" text-anchor="start">生产流量，权重 100%</text>
+<rect x="40.0" y="310.0" width="330.0" height="74.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="56.0" y="336.0" font-size="13.5" fill="#0d9488" text-anchor="start" font-weight="700">face-canary</text>
+<text x="56.0" y="356.0" font-size="11" fill="#64748b" text-anchor="start">selector: service=face</text>
+<text x="56.0" y="372.0" font-size="11" fill="#64748b" text-anchor="start">金丝雀，权重从 0% 起爬坡</text>
+<rect x="560.0" y="220.0" width="360.0" height="74.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="576.0" y="246.0" font-size="13.5" fill="#2563eb" text-anchor="start" font-weight="700">face-primary</text>
+<text x="576.0" y="266.0" font-size="11" fill="#64748b" text-anchor="start">labels: service=face-primary</text>
+<text x="576.0" y="282.0" font-size="11" fill="#64748b" text-anchor="start">被提升后的生产版本</text>
+<rect x="560.0" y="310.0" width="360.0" height="74.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="576.0" y="336.0" font-size="13.5" fill="#2563eb" text-anchor="start" font-weight="700">face</text>
+<text x="576.0" y="356.0" font-size="11" fill="#64748b" text-anchor="start">labels: service=face</text>
+<text x="576.0" y="372.0" font-size="11" fill="#64748b" text-anchor="start">正在被改写的金丝雀版本</text>
+<path d="M374.0,167.0 L404.0,167.0 L404.0,257.0 L552.0,257.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="410.0" y="205.0" font-size="11" fill="#059669" text-anchor="start" font-weight="700">按权重</text>
+<path d="M374.0,257.0 L552.0,257.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<path d="M374.0,347.0 L552.0,347.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="392.0" y="375.0" font-size="11" fill="#ea580c" text-anchor="start">爬坡期间逐步加权</text>
+<text x="40.0" y="432.0" font-size="11.5" fill="#64748b" text-anchor="start">注：face 与 face-primary 两个 Service 都选中 face-primary Deployment。金丝雀期间流量被引到 face-canary，</text>
+<text x="40.0" y="452.0" font-size="11.5" fill="#64748b" text-anchor="start">发布完成后 face-primary Deployment 换成新版本、权重归位，两个 Deployment 始终存在。</text>
+</svg>

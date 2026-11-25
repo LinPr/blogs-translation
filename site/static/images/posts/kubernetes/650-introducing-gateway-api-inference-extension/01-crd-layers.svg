@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 460" width="940" height="460" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="940" height="460" fill="#ffffff"/>
+<text x="470.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">InferenceModel 与 InferencePool 的分层</text>
+<text x="470.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">上层是调用方看到的模型名，下层是平台管理的 Pod 池；一个池可被多个模型按权重引用</text>
+<rect x="50.0" y="100.0" width="250.0" height="60.0" rx="8" fill="#f1f5f9" stroke="#475569" stroke-width="1.2"/>
+<text x="175.0" y="126.0" font-size="13.5" fill="#475569" text-anchor="middle" font-weight="700">客户端</text>
+<text x="175.0" y="148.0" font-size="10.5" fill="#64748b" text-anchor="middle">POST /completions  model=gpt-4-chat</text>
+<rect x="50.0" y="210.0" width="190.0" height="78.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="145.0" y="234.0" font-size="12" fill="#7c3aed" text-anchor="middle" font-weight="700">InferenceModel</text>
+<text x="145.0" y="256.0" font-size="12.5" fill="#7c3aed" text-anchor="middle" font-weight="700">gpt-4-chat</text>
+<text x="145.0" y="276.0" font-size="11" fill="#64748b" text-anchor="middle">权重 80%</text>
+<rect x="262.0" y="210.0" width="190.0" height="78.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="357.0" y="234.0" font-size="12" fill="#0d9488" text-anchor="middle" font-weight="700">InferenceModel</text>
+<text x="357.0" y="256.0" font-size="12.5" fill="#0d9488" text-anchor="middle" font-weight="700">gpt-4-batch</text>
+<text x="357.0" y="276.0" font-size="11" fill="#64748b" text-anchor="middle">权重 20%</text>
+<rect x="430.0" y="100.0" width="200.0" height="60.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="530.0" y="126.0" font-size="12.5" fill="#2563eb" text-anchor="middle" font-weight="700">Gateway + HTTPRoute</text>
+<text x="530.0" y="148.0" font-size="10.5" fill="#64748b" text-anchor="middle">selector 指向 InferencePool</text>
+<rect x="700.0" y="200.0" width="200.0" height="96.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="800.0" y="226.0" font-size="13" fill="#059669" text-anchor="middle" font-weight="700">InferencePool</text>
+<text x="800.0" y="248.0" font-size="11" fill="#64748b" text-anchor="middle">平台管理员维护</text>
+<text x="800.0" y="266.0" font-size="11" fill="#64748b" text-anchor="middle">统一的部署/扩缩/均衡</text>
+<text x="800.0" y="284.0" font-size="10.5" fill="#64748b" text-anchor="middle">类似 Service，但懂推理协议</text>
+<rect x="700.0" y="350.0" width="60.0" height="56.0" rx="8" fill="#f1f5f9" stroke="#475569" stroke-width="1.2"/>
+<text x="730.0" y="372.0" font-size="11" fill="#475569" text-anchor="middle" font-weight="700">pod-1</text>
+<text x="730.0" y="390.0" font-size="10" fill="#64748b" text-anchor="middle">GPU</text>
+<rect x="768.0" y="350.0" width="60.0" height="56.0" rx="8" fill="#f1f5f9" stroke="#475569" stroke-width="1.2"/>
+<text x="798.0" y="372.0" font-size="11" fill="#475569" text-anchor="middle" font-weight="700">pod-2</text>
+<text x="798.0" y="390.0" font-size="10" fill="#64748b" text-anchor="middle">GPU</text>
+<rect x="836.0" y="350.0" width="60.0" height="56.0" rx="8" fill="#f1f5f9" stroke="#475569" stroke-width="1.2"/>
+<text x="866.0" y="372.0" font-size="11" fill="#475569" text-anchor="middle" font-weight="700">pod-3</text>
+<text x="866.0" y="390.0" font-size="10" fill="#64748b" text-anchor="middle">GPU</text>
+<path d="M302.0,130.0 L428.0,130.0" stroke="#475569" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="365.0" y="118.0" font-size="10.5" fill="#64748b" text-anchor="middle">请求</text>
+<path d="M630.0,130.0 L698.0,130.0 L698.0,198.0" stroke="#2563eb" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="660.0" y="118.0" font-size="10.5" fill="#64748b" text-anchor="middle">后端</text>
+<line x1="145.0" y1="292.0" x2="145.0" y2="322.0" stroke="#7c3aed" stroke-width="1.4" stroke-dasharray="5 4"/>
+<line x1="357.0" y1="292.0" x2="357.0" y2="322.0" stroke="#0d9488" stroke-width="1.4" stroke-dasharray="5 4"/>
+<line x1="145.0" y1="322.0" x2="357.0" y2="322.0" stroke="#64748b" stroke-width="1.4" stroke-dasharray="5 4"/>
+<path d="M357.0,322.0 L712.0,322.0 L712.0,300.0" stroke="#64748b" stroke-width="1.6" fill="none" marker-end="url(#a)" stroke-dasharray="5 4"/>
+<text x="520.0" y="314.0" font-size="10.5" fill="#64748b" text-anchor="middle">两个模型都映射到同一个池，按权重分流</text>
+<text x="520.0" y="338.0" font-size="10.5" fill="#64748b" text-anchor="middle">权重由 InferenceModel 里的目标定义</text>
+<path d="M800.0,298.0 L730.0,348.0" stroke="#059669" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<path d="M800.0,298.0 L798.0,348.0" stroke="#059669" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<path d="M800.0,298.0 L866.0,348.0" stroke="#059669" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="50.0" y="428.0" font-size="11.5" fill="#64748b" text-anchor="start">注：InferenceModel 不直接指向 Pod，它只描述「名字 → 池内模型」的映射与分流权重，Pod 的增减不会改变模型定义。</text>
+</svg>

@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 440" width="940" height="440" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="940" height="440" fill="#ffffff"/>
+<text x="470.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">直接写 CAPI 与用 k0rdent 模板的差别</text>
+<text x="470.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">同样产出 CAPI 对象，差别在「一次写多少 YAML」和「谁来保证组件版本互相兼容」</text>
+<rect x="40.0" y="100.0" width="400.0" height="300.0" rx="8" fill="#f1f5f9" stroke="#475569" stroke-width="1.2"/>
+<text x="62.0" y="130.0" font-size="14.5" fill="#475569" text-anchor="start" font-weight="700">Cluster API 原生</text>
+<text x="62.0" y="158.0" font-size="11" fill="#64748b" text-anchor="start" font-weight="700">手写 YAML 量</text>
+<text x="62.0" y="176.0" font-size="12" fill="#1e293b" text-anchor="start">200–400 行才能跑起一个集群</text>
+<text x="62.0" y="198.0" font-size="11" fill="#64748b" text-anchor="start" font-weight="700">需要自己装的组件</text>
+<text x="62.0" y="216.0" font-size="12" fill="#1e293b" text-anchor="start">CAPI + 基础设施 provider（CAPX）+ k0smotron</text>
+<text x="62.0" y="238.0" font-size="11" fill="#64748b" text-anchor="start" font-weight="700">版本兼容性</text>
+<text x="62.0" y="256.0" font-size="12" fill="#1e293b" text-anchor="start">各组件版本自行组合，兼容性测试很少</text>
+<text x="62.0" y="278.0" font-size="11" fill="#64748b" text-anchor="start" font-weight="700">Add-on 管理</text>
+<text x="62.0" y="296.0" font-size="12" fill="#1e293b" text-anchor="start">CAAPH 仅为参考实现，未达生产可用</text>
+<text x="62.0" y="318.0" font-size="11" fill="#64748b" text-anchor="start" font-weight="700">升级范围</text>
+<text x="62.0" y="336.0" font-size="12" fill="#1e293b" text-anchor="start">单个集群，逐个操作</text>
+<text x="62.0" y="378.0" font-size="11.5" fill="#475569" text-anchor="start">学习曲线陡：先读 400 行 YAML 才能开始</text>
+<rect x="488.0" y="100.0" width="400.0" height="300.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="510.0" y="130.0" font-size="14.5" fill="#2563eb" text-anchor="start" font-weight="700">k0rdent 模板</text>
+<text x="510.0" y="158.0" font-size="11" fill="#64748b" text-anchor="start" font-weight="700">手写 YAML 量</text>
+<text x="510.0" y="176.0" font-size="12" fill="#1e293b" text-anchor="start">5–10 行完成定制，其余走现成模板</text>
+<text x="510.0" y="198.0" font-size="11" fill="#64748b" text-anchor="start" font-weight="700">需要自己装的组件</text>
+<text x="510.0" y="216.0" font-size="12" fill="#1e293b" text-anchor="start">由 k0rdent 固定并预集成，开箱即用</text>
+<text x="510.0" y="238.0" font-size="11" fill="#64748b" text-anchor="start" font-weight="700">版本兼容性</text>
+<text x="510.0" y="256.0" font-size="12" fill="#1e293b" text-anchor="start">Mirantis 已验证并锁定组合，无版本地狱</text>
+<text x="510.0" y="278.0" font-size="11" fill="#64748b" text-anchor="start" font-weight="700">Add-on 管理</text>
+<text x="510.0" y="296.0" font-size="12" fill="#1e293b" text-anchor="start">Sveltos 做策略驱动的 add-on 编排</text>
+<text x="510.0" y="318.0" font-size="11" fill="#64748b" text-anchor="start" font-weight="700">升级范围</text>
+<text x="510.0" y="336.0" font-size="12" fill="#1e293b" text-anchor="start">支持按组批量升级多个集群</text>
+<text x="510.0" y="378.0" font-size="11.5" fill="#2563eb" text-anchor="start">仍可展开审阅底层模板与生成的 CAPI 对象</text>
+<text x="470.0" y="254.0" font-size="13" fill="#94a3b8" text-anchor="middle" font-weight="700">vs</text>
+</svg>

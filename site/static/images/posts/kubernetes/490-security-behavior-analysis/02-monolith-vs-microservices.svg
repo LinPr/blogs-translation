@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 890 342" width="890" height="342" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="890" height="342" fill="#ffffff"/>
+<text x="445.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">为什么微服务更适合安全行为监控</text>
+<text x="445.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">同样的监控手段，在两种架构上的信噪比完全不同</text>
+<rect x="40.0" y="110.0" width="370.0" height="182.0" rx="8" fill="#f1f5f9" stroke="#475569" stroke-width="1.2"/>
+<text x="60.0" y="138.0" font-size="14" fill="#475569" text-anchor="start" font-weight="700">单体服务</text>
+<text x="60.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· 不同客户端请求相互交织</text>
+<text x="60.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· 难以区分请求类型及其特征</text>
+<text x="60.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· 内部调用对观察者不可见</text>
+<text x="60.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· 聚合行为是多个内部行为的复合</text>
+<text x="60.0" y="260.0" font-size="12" fill="#64748b" text-anchor="start">· 异常信号被稀释，难识别</text>
+<rect x="480.0" y="110.0" width="370.0" height="182.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="500.0" y="138.0" font-size="14" fill="#059669" text-anchor="start" font-weight="700">微服务</text>
+<text x="500.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· 每个服务职责单一、边界清晰</text>
+<text x="500.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· 请求类型规整，基线容易建立</text>
+<text x="500.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· 内部调用与内部服务可见</text>
+<text x="500.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· 每个服务行为独立可观测</text>
+<text x="500.0" y="260.0" font-size="12" fill="#64748b" text-anchor="start">· 异常更容易被识别与定位</text>
+<text x="445.0" y="205.0" font-size="13" fill="#94a3b8" text-anchor="middle" font-weight="700">vs</text>
+</svg>

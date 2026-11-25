@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 272" width="1000" height="272" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="1000" height="272" fill="#ffffff"/>
+<text x="500.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">Cross-cloud CI 的四个环节</text>
+<text x="500.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">每个 CNCF 项目的每次提交，在 stable 与 head 两条线上跨所有支持的云验证互操作性</text>
+<rect x="13.0" y="100.0" width="170.0" height="74.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="98.0" y="126.0" font-size="13.5" fill="#2563eb" text-anchor="middle" font-weight="700">构建产物</text>
+<text x="98.0" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">复用项目原有 CI 产物，或重新生成</text>
+<path d="M189.0,137.0 L275.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="232.0" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">build 阶段</text>
+<rect x="281.0" y="100.0" width="170.0" height="74.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="366.0" y="126.0" font-size="13.5" fill="#0d9488" text-anchor="middle" font-weight="700">跨云测试</text>
+<text x="366.0" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">build / cross-cloud / cross-project 三组件</text>
+<path d="M457.0,137.0 L543.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="500.0" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">测试结果</text>
+<rect x="549.0" y="100.0" width="170.0" height="74.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="634.0" y="126.0" font-size="13.5" fill="#7c3aed" text-anchor="middle" font-weight="700">状态仓库</text>
+<text x="634.0" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">收集并聚合结果</text>
+<path d="M725.0,137.0 L811.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="768.0" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">每日发布</text>
+<rect x="817.0" y="100.0" width="170.0" height="74.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="902.0" y="126.0" font-size="13.5" fill="#059669" text-anchor="middle" font-weight="700">Dashboard</text>
+<text x="902.0" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">按 release 与 head 展示</text>
+</svg>

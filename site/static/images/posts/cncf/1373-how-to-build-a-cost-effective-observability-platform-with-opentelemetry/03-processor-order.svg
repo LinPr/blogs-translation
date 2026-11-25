@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 330" width="900" height="330" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="900" height="330" fill="#ffffff"/>
+<text x="450.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">Collector 的 processor 顺序</text>
+<text x="450.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">顺序写错会放大内存占用或让过滤规则拿不到标签</text>
+<rect x="10.0" y="120.0" width="178.0" height="118.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="99.0" y="148.0" font-size="12.5" fill="#2563eb" text-anchor="middle" font-weight="700">1. memory_limiter</text>
+<text x="99.0" y="188.0" font-size="10.8" fill="#64748b" text-anchor="middle">先于一切：</text>
+<text x="99.0" y="204.0" font-size="10.8" fill="#64748b" text-anchor="middle">超限就拒绝，</text>
+<text x="99.0" y="220.0" font-size="10.8" fill="#64748b" text-anchor="middle">防止 OOM</text>
+<path d="M194.0,178.0 L238.0,178.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="244.0" y="120.0" width="178.0" height="118.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="333.0" y="148.0" font-size="12.5" fill="#0d9488" text-anchor="middle" font-weight="700">2. k8sattributes</text>
+<text x="333.0" y="166.0" font-size="12.5" fill="#0d9488" text-anchor="middle">resource</text>
+<text x="333.0" y="188.0" font-size="10.8" fill="#64748b" text-anchor="middle">补全 Pod / 节点</text>
+<text x="333.0" y="204.0" font-size="10.8" fill="#64748b" text-anchor="middle">标签，后续过滤</text>
+<text x="333.0" y="220.0" font-size="10.8" fill="#64748b" text-anchor="middle">才有依据</text>
+<path d="M428.0,178.0 L472.0,178.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="478.0" y="120.0" width="178.0" height="118.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="567.0" y="148.0" font-size="12.5" fill="#7c3aed" text-anchor="middle" font-weight="700">3. filter</text>
+<text x="567.0" y="166.0" font-size="12.5" fill="#7c3aed" text-anchor="middle">transform</text>
+<text x="567.0" y="188.0" font-size="10.8" fill="#64748b" text-anchor="middle">按标签丢弃或</text>
+<text x="567.0" y="204.0" font-size="10.8" fill="#64748b" text-anchor="middle">改写数据，越早</text>
+<text x="567.0" y="220.0" font-size="10.8" fill="#64748b" text-anchor="middle">丢越省资源</text>
+<path d="M662.0,178.0 L706.0,178.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="712.0" y="120.0" width="178.0" height="118.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="801.0" y="148.0" font-size="12.5" fill="#059669" text-anchor="middle" font-weight="700">4. batch</text>
+<text x="801.0" y="188.0" font-size="10.8" fill="#64748b" text-anchor="middle">最后合并成批：</text>
+<text x="801.0" y="204.0" font-size="10.8" fill="#64748b" text-anchor="middle">一次请求送更多</text>
+<text x="801.0" y="220.0" font-size="10.8" fill="#64748b" text-anchor="middle">数据，提升吞吐</text>
+<text x="450.0" y="276.0" font-size="11.3" fill="#64748b" text-anchor="middle">反过来把 batch 放最前，会在超限时一次性占用大块内存；把过滤放到 k8sattributes 之前，则拿不到 Pod 标签，规则形同虚设。</text>
+</svg>

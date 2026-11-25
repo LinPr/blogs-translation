@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 600" width="980" height="600" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="980" height="600" fill="#ffffff"/>
+<text x="490.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">四种开发模式：代码在哪 × 集群在哪</text>
+<text x="490.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">同为「本地代码 + 远端集群」，也分两条送达路径：代理连通，或构建后部署</text>
+<text x="500.0" y="120.0" font-size="12" fill="#64748b" text-anchor="middle" font-weight="700">Kubernetes 集群位置 →</text>
+<text x="52.0" y="310.0" font-size="12" fill="#64748b" text-anchor="middle" font-weight="700" transform="rotate(-90 52.0 310.0)">开发环境位置</text>
+<text x="230.0" y="150.0" font-size="12.5" fill="#64748b" text-anchor="middle" font-weight="700">本地</text>
+<text x="715.0" y="150.0" font-size="12.5" fill="#64748b" text-anchor="middle" font-weight="700">远端</text>
+<text x="120.0" y="215.0" font-size="12.5" fill="#64748b" text-anchor="end" font-weight="700">本地</text>
+<text x="120.0" y="405.0" font-size="12.5" fill="#64748b" text-anchor="end" font-weight="700">远端</text>
+<rect x="130.0" y="162.0" width="400.0" height="180.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="150.0" y="192.0" font-size="14.5" fill="#059669" text-anchor="start" font-weight="700">offline 离线</text>
+<text x="150.0" y="220.0" font-size="11.5" fill="#64748b" text-anchor="start">开发环境与集群都在本地</text>
+<text x="150.0" y="242.0" font-size="11.5" fill="#64748b" text-anchor="start">可断网工作、不产生云费用</text>
+<text x="150.0" y="264.0" font-size="11.5" fill="#64748b" text-anchor="start">工具：Minikube / Docker for Mac &amp; Windows / Minishift</text>
+<text x="150.0" y="286.0" font-size="11.5" fill="#64748b" text-anchor="start">代价：复现不出云上依赖（专有 DB、对象存储、LB）</text>
+<text x="150.0" y="316.0" font-size="11.5" fill="#059669" text-anchor="start">本文实战：Minikube + 本地构建</text>
+<rect x="545.0" y="162.0" width="400.0" height="180.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="565.0" y="192.0" font-size="14.5" fill="#2563eb" text-anchor="start" font-weight="700">proxied 代理 / live 实时</text>
+<text x="565.0" y="216.0" font-size="11.5" fill="#64748b" text-anchor="start">代码在本地，集群在远端</text>
+<rect x="565.0" y="230.0" width="176.0" height="96.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="575.0" y="252.0" font-size="12.5" fill="#0d9488" text-anchor="start" font-weight="700">proxied 代理</text>
+<text x="575.0" y="274.0" font-size="11" fill="#64748b" text-anchor="start">Telepresence 双向代理</text>
+<text x="575.0" y="292.0" font-size="11" fill="#64748b" text-anchor="start">本地容器借集群网络</text>
+<text x="575.0" y="310.0" font-size="11" fill="#64748b" text-anchor="start">进程不进集群</text>
+<rect x="753.0" y="230.0" width="172.0" height="96.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="763.0" y="252.0" font-size="12.5" fill="#7c3aed" text-anchor="start" font-weight="700">live 实时</text>
+<text x="763.0" y="274.0" font-size="11" fill="#64748b" text-anchor="start">Skaffold / Draft</text>
+<text x="763.0" y="292.0" font-size="11" fill="#64748b" text-anchor="start">构建镜像再部署</text>
+<text x="763.0" y="310.0" font-size="11" fill="#64748b" text-anchor="start">代码真的跑在集群里</text>
+<rect x="130.0" y="372.0" width="400.0" height="180.0" rx="8" fill="#ffffff" stroke="#475569" stroke-width="1.2" stroke-dasharray="5 4"/>
+<text x="150.0" y="402.0" font-size="13" fill="#475569" text-anchor="start" font-weight="700">不成立</text>
+<text x="150.0" y="430.0" font-size="11.5" fill="#64748b" text-anchor="start">开发环境在远端、集群在本地没有实际意义：</text>
+<text x="150.0" y="452.0" font-size="11.5" fill="#64748b" text-anchor="start">远端开发环境本就是为了「不装本地环境」而存在。</text>
+<rect x="545.0" y="372.0" width="400.0" height="180.0" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.2"/>
+<text x="565.0" y="402.0" font-size="14.5" fill="#ea580c" text-anchor="start" font-weight="700">online 纯在线</text>
+<text x="565.0" y="430.0" font-size="11.5" fill="#64748b" text-anchor="start">开发环境与集群都在远端，本地只要一个浏览器</text>
+<text x="565.0" y="452.0" font-size="11.5" fill="#64748b" text-anchor="start">工具：Eclipse Che / Cloud 9</text>
+<text x="565.0" y="474.0" font-size="11.5" fill="#64748b" text-anchor="start">代价：延迟、IDE 能力受限、代码与数据要出网</text>
+<text x="490.0" y="580.0" font-size="11.5" fill="#64748b" text-anchor="middle">选哪一种取决于阶段：单人原型偏离线，集成稳定微服务时偏远端</text>
+</svg>

@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 480" width="980" height="480" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="980" height="480" fill="#ffffff"/>
+<text x="490.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">Grafana 2.5：一张 Graph 上混用多个数据源</text>
+<text x="490.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">选中内置的 -- Mixed -- 后，数据源从 panel 级下移到 query 级</text>
+<rect x="245.0" y="122.0" width="240.0" height="61.1" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="259.0" y="147.0" font-size="14" fill="#7c3aed" text-anchor="start" font-weight="700">Query A</text>
+<text x="259.0" y="167.0" font-size="12.5" fill="#64748b" text-anchor="start">datasource = Graphite</text>
+<rect x="525.0" y="122.0" width="190.0" height="61.1" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="539.0" y="147.0" font-size="14" fill="#0d9488" text-anchor="start" font-weight="700">Graphite 插件</text>
+<text x="539.0" y="167.0" font-size="12.5" fill="#64748b" text-anchor="start">表达式 → series</text>
+<rect x="752.0" y="131.1" width="200.0" height="43.0" rx="8" fill="#f1f5f9" stroke="#475569" stroke-width="1.2"/>
+<text x="766.0" y="156.1" font-size="14" fill="#475569" text-anchor="start" font-weight="700">Graphite server</text>
+<rect x="245.0" y="211.1" width="240.0" height="61.1" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="259.0" y="236.1" font-size="14" fill="#7c3aed" text-anchor="start" font-weight="700">Query B</text>
+<text x="259.0" y="256.1" font-size="12.5" fill="#64748b" text-anchor="start">datasource = Elasticsearch</text>
+<rect x="525.0" y="211.1" width="190.0" height="61.1" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="539.0" y="236.1" font-size="14" fill="#0d9488" text-anchor="start" font-weight="700">Elasticsearch 插件</text>
+<text x="539.0" y="256.1" font-size="12.5" fill="#64748b" text-anchor="start">聚合 → series</text>
+<rect x="752.0" y="220.2" width="200.0" height="43.0" rx="8" fill="#f1f5f9" stroke="#475569" stroke-width="1.2"/>
+<text x="766.0" y="245.2" font-size="14" fill="#475569" text-anchor="start" font-weight="700">Elasticsearch</text>
+<rect x="245.0" y="300.2" width="240.0" height="61.1" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="259.0" y="325.2" font-size="14" fill="#7c3aed" text-anchor="start" font-weight="700">Query C</text>
+<text x="259.0" y="345.2" font-size="12.5" fill="#64748b" text-anchor="start">datasource = Prometheus</text>
+<rect x="525.0" y="300.2" width="190.0" height="61.1" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="539.0" y="325.2" font-size="14" fill="#0d9488" text-anchor="start" font-weight="700">Prometheus 插件</text>
+<text x="539.0" y="345.2" font-size="12.5" fill="#64748b" text-anchor="start">PromQL → series</text>
+<rect x="752.0" y="309.3" width="200.0" height="43.0" rx="8" fill="#f1f5f9" stroke="#475569" stroke-width="1.2"/>
+<text x="766.0" y="334.3" font-size="14" fill="#475569" text-anchor="start" font-weight="700">Prometheus</text>
+<rect x="25.0" y="122.0" width="172.0" height="239.4" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="39.0" y="147.0" font-size="14" fill="#2563eb" text-anchor="start" font-weight="700">Graph panel</text>
+<text x="39.0" y="167.0" font-size="12.5" fill="#64748b" text-anchor="start">panel 级数据源不再生</text>
+<text x="39.0" y="185.1" font-size="12.5" fill="#64748b" text-anchor="start">效，每条 query 自带</text>
+<text x="39.0" y="203.2" font-size="12.5" fill="#64748b" text-anchor="start">datasource。</text>
+<path d="M197.0,152.6 L241.0,152.6" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<path d="M485.0,152.6 L521.0,152.6" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<path d="M715.0,152.6 L748.0,152.6" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<path d="M197.0,241.7 L241.0,241.7" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<path d="M485.0,241.7 L521.0,241.7" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<path d="M715.0,241.7 L748.0,241.7" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<path d="M197.0,330.8 L241.0,330.8" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<path d="M485.0,330.8 L521.0,330.8" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<path d="M715.0,330.8 L748.0,330.8" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<path d="M852.0,363.4 L852.0,419.4 L111.0,419.4 L111.0,365.4" stroke="#2563eb" stroke-width="1.6" fill="none" marker-end="url(#a)" stroke-dasharray="5 4"/>
+<text x="520.0" y="407.4" font-size="12.5" fill="#64748b" text-anchor="middle">三条 query 的 series 合并进同一个 Graph panel：共用时间轴，legend 各自独立</text>
+</svg>

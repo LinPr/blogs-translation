@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 846 272" width="846" height="272" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="846" height="272" fill="#ffffff"/>
+<text x="423.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">Zeppelin 作业在 Kubernetes 上的执行路径</text>
+<text x="423.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">Zeppelin 充当 Spark Driver，master 负责把任务分发给 worker</text>
+<rect x="40.0" y="100.0" width="170.0" height="74.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="125.0" y="126.0" font-size="13.5" fill="#2563eb" text-anchor="middle" font-weight="700">Zeppelin Pod</text>
+<text x="125.0" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">PySpark 代码 + 数据读取</text>
+<path d="M216.0,137.0 L332.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="274.0" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">driver 提交作业</text>
+<rect x="338.0" y="100.0" width="170.0" height="74.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="423.0" y="126.0" font-size="13.5" fill="#0d9488" text-anchor="middle" font-weight="700">spark-master</text>
+<text x="423.0" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">调度与资源分配</text>
+<path d="M514.0,137.0 L630.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="572.0" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">分发 task</text>
+<rect x="636.0" y="100.0" width="170.0" height="74.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="721.0" y="126.0" font-size="13.5" fill="#7c3aed" text-anchor="middle" font-weight="700">spark-worker ×3</text>
+<text x="721.0" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">执行计算、生成推荐模型</text>
+</svg>

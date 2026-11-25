@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 870 318" width="870" height="318" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="870" height="318" fill="#ffffff"/>
+<text x="435.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">按信任边界切分的两类工作节点</text>
+<text x="435.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">Wercker 在 CoreOS + cloud-init 引导的集群上区分基础设施负载与不可信用户负载</text>
+<rect x="40.0" y="110.0" width="360.0" height="158.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="60.0" y="138.0" font-size="14" fill="#2563eb" text-anchor="start" font-weight="700">Patrician 节点</text>
+<text x="60.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· 跑平台自身的微服务与日志聚合</text>
+<text x="60.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· 有可被负载均衡器路由的网卡</text>
+<text x="60.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· 可与后端服务、日志服务通信</text>
+<text x="60.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· 承载 API handler 与作业结果处理</text>
+<rect x="470.0" y="110.0" width="360.0" height="158.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="490.0" y="138.0" font-size="14" fill="#2563eb" text-anchor="start" font-weight="700">Peasant 节点</text>
+<text x="490.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· 只跑用户提交的公开作业</text>
+<text x="490.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· worker pod 从作业队列取任务</text>
+<text x="490.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· 动态拉起 runner pod 执行构建</text>
+<text x="490.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· 对基础设施的访问被严格限制</text>
+<text x="435.0" y="193.0" font-size="13" fill="#94a3b8" text-anchor="middle" font-weight="700">vs</text>
+</svg>

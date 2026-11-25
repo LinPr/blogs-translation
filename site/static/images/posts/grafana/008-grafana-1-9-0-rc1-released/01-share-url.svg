@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 372" width="940" height="372" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="940" height="372" fill="#ffffff"/>
+<text x="470.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">1.9.0 的面板 share：把时间范围和模板变量编进 URL</text>
+<text x="470.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">URL 是唯一能带走的载体 —— 打开链接的人看到的正是你当时那张图</text>
+<rect x="32.0" y="100.0" width="268.0" height="100.8" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="47.0" y="127.5" font-size="13.5" fill="#2563eb" text-anchor="start" font-weight="700">你的面板</text>
+<text x="47.0" y="149.5" font-size="12.5" fill="#64748b" text-anchor="start">点面板标题区域任意位置</text>
+<text x="47.0" y="168.2" font-size="12.5" fill="#64748b" text-anchor="start">（不必正好点在标题文字上）</text>
+<text x="47.0" y="187.0" font-size="12.5" fill="#64748b" text-anchor="start">→ 打开面板菜单，点 share</text>
+<rect x="336.0" y="100.0" width="268.0" height="100.8" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="351.0" y="127.5" font-size="13.5" fill="#7c3aed" text-anchor="start" font-weight="700">share 对话框给出的 URL</text>
+<text x="351.0" y="149.5" font-size="12.5" fill="#64748b" text-anchor="start">当前时间范围（from / to）</text>
+<text x="351.0" y="168.2" font-size="12.5" fill="#64748b" text-anchor="start">与所有模板变量的当前取值</text>
+<text x="351.0" y="187.0" font-size="12.5" fill="#64748b" text-anchor="start">都被嵌进这条 URL 里</text>
+<rect x="640.0" y="100.0" width="268.0" height="100.8" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="655.0" y="127.5" font-size="13.5" fill="#059669" text-anchor="start" font-weight="700">打开链接的人</text>
+<text x="655.0" y="149.5" font-size="12.5" fill="#64748b" text-anchor="start">不必重新选时间、选变量</text>
+<text x="655.0" y="168.2" font-size="12.5" fill="#64748b" text-anchor="start">点开就落到你当时那张图：</text>
+<text x="655.0" y="187.0" font-size="12.5" fill="#64748b" text-anchor="start">同一个面板、同一段时间</text>
+<path d="M300.0,150.4 L336.0,150.4" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<path d="M604.0,150.4 L640.0,150.4" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="32.0" y="230.8" font-size="13" fill="#1e293b" text-anchor="start" font-weight="700">所以 share 必须钉住三样东西：</text>
+<rect x="32.0" y="242.8" width="170.0" height="26.0" rx="13" fill="#eff6ff" stroke="#2563eb" stroke-width="1"/>
+<text x="117.0" y="260.2" font-size="12.5" fill="#2563eb" text-anchor="middle">当前时间范围 from / to</text>
+<rect x="214.0" y="242.8" width="132.5" height="26.0" rx="13" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1"/>
+<text x="280.2" y="260.2" font-size="12.5" fill="#7c3aed" text-anchor="middle">模板变量的当前取值</text>
+<rect x="358.5" y="242.8" width="160.0" height="26.0" rx="13" fill="#f0fdfa" stroke="#0d9488" stroke-width="1"/>
+<text x="438.5" y="260.2" font-size="12.5" fill="#0d9488" text-anchor="middle">指向单个 panel 的定位</text>
+<text x="32.0" y="304.8" font-size="12.5" fill="#64748b" text-anchor="start">面板状态本来就活在浏览器里：时间范围和变量取值都不跟着服务器上的 dashboard 走，</text>
+<text x="32.0" y="324.8" font-size="12.5" fill="#64748b" text-anchor="start">写进 URL 是让对方「复现同一张图」最省事的做法，不需要任何后端配合。</text>
+</svg>

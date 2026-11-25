@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 870 342" width="870" height="342" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="870" height="342" fill="#ffffff"/>
+<text x="435.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">两种扩展 Prometheus 的路线</text>
+<text x="435.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">起点相反，一年内互相靠拢</text>
+<rect x="40.0" y="110.0" width="360.0" height="182.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="60.0" y="138.0" font-size="14" fill="#2563eb" text-anchor="start" font-weight="700">Cortex 的起点</text>
+<text x="60.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· 为扩展性 / 高性能设计</text>
+<text x="60.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· 全有或全无部署</text>
+<text x="60.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· push：remote-write</text>
+<text x="60.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· chunk 存对象存储 + 独立索引库</text>
+<text x="60.0" y="260.0" font-size="12" fill="#64748b" text-anchor="start">· 入口：单进程模式后大幅简化</text>
+<rect x="470.0" y="110.0" width="360.0" height="182.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="490.0" y="138.0" font-size="14" fill="#2563eb" text-anchor="start" font-weight="700">Thanos 的起点</text>
+<text x="490.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· 为运维简单 / 成本可控设计</text>
+<text x="490.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· sidecar 增量上线</text>
+<text x="490.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· pull：查询时拉取</text>
+<text x="490.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· 全部数据在对象存储（store 组件）</text>
+<text x="490.0" y="260.0" font-size="12" fill="#64748b" text-anchor="start">· 入口：新增 receiver 支持 push</text>
+<text x="435.0" y="205.0" font-size="13" fill="#94a3b8" text-anchor="middle" font-weight="700">vs</text>
+</svg>

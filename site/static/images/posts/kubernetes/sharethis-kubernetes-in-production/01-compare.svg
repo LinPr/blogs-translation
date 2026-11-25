@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 870 342" width="870" height="342" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="870" height="342" fill="#ffffff"/>
+<text x="435.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">同一套基础设施，两种心智模型</text>
+<text x="435.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">ShareThis 用 Kubernetes 把「运维对象」从服务器换成 Pod 与 Service</text>
+<rect x="40.0" y="110.0" width="360.0" height="182.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="60.0" y="138.0" font-size="14" fill="#2563eb" text-anchor="start" font-weight="700">迁移前：以服务器为中心</text>
+<text x="60.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· 自管 MySQL/Cassandra/Aerospike/Memcache</text>
+<text x="60.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· 按传统服务器方式建 VM 并装应用</text>
+<text x="60.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· Nagios / Ganglia 监控</text>
+<text x="60.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· 脚本化部署，规避厂商锁定</text>
+<text x="60.0" y="260.0" font-size="12" fill="#64748b" text-anchor="start">· 变更 = 对数据中心的大改</text>
+<rect x="470.0" y="110.0" width="360.0" height="182.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="490.0" y="138.0" font-size="14" fill="#2563eb" text-anchor="start" font-weight="700">迁移后：以容器为中心</text>
+<text x="490.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· Dockerfile → replication controller</text>
+<text x="490.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· Pod 按 health check 被监控</text>
+<text x="490.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· Service endpoint 由工具管理</text>
+<text x="490.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· 滚动发布与回滚内置</text>
+<text x="490.0" y="260.0" font-size="12" fill="#64748b" text-anchor="start">· 变更 = 对云的小步快跑</text>
+<text x="435.0" y="205.0" font-size="13" fill="#94a3b8" text-anchor="middle" font-weight="700">vs</text>
+</svg>

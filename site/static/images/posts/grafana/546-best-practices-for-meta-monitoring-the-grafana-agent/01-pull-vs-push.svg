@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 870 318" width="870" height="318" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="870" height="318" fill="#ffffff"/>
+<text x="435.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">为什么 push 模型下 up 指标不够用</text>
+<text x="435.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">同一条 up：pull 下表示「对端状态」，push 下表示「我还活着」</text>
+<rect x="40.0" y="110.0" width="360.0" height="158.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="60.0" y="138.0" font-size="14" fill="#2563eb" text-anchor="start" font-weight="700">Prometheus：pull 模型</text>
+<text x="60.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· 服务端按 scrape 间隔主动抓 target</text>
+<text x="60.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· 每个 target 自动生成一条 up 指标</text>
+<text x="60.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· 可达 up=1，不可达 up=0</text>
+<text x="60.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· 表达式永远拿得到 0/1，可算 uptime 占比</text>
+<rect x="470.0" y="110.0" width="360.0" height="158.0" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.2"/>
+<text x="490.0" y="138.0" font-size="14" fill="#ea580c" text-anchor="start" font-weight="700">Grafana Agent：push 模型</text>
+<text x="490.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· Agent 自己把样本推到 Grafana Cloud</text>
+<text x="490.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· up=1 只说明 Agent 自己还活着</text>
+<text x="490.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· Agent 或宿主机挂掉，up 序列整体消失</text>
+<text x="490.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· 表达式无返回值，告警不触发、占比无分母</text>
+<text x="435.0" y="193.0" font-size="13" fill="#94a3b8" text-anchor="middle" font-weight="700">vs</text>
+</svg>

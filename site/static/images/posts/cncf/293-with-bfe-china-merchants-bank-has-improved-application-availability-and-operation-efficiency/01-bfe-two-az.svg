@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 560" width="900" height="560" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="900" height="560" fill="#ffffff"/>
+<text x="450.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">两个可用区各一套 BFE，跨 AZ 互相兜底</text>
+<text x="450.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">同一套 BFE 既做 AZ 内的集群维度负载均衡，也在 AZ 故障时接管对方的流量</text>
+<rect x="40.0" y="90.0" width="380.0" height="420.0" rx="14" fill="#f1f5f9" stroke="#475569" stroke-width="1.4" stroke-dasharray="5 4"/>
+<text x="58.0" y="118.0" font-size="13" fill="#64748b" text-anchor="start" font-weight="700">AZ 1</text>
+<rect x="480.0" y="90.0" width="380.0" height="420.0" rx="14" fill="#f1f5f9" stroke="#475569" stroke-width="1.4" stroke-dasharray="5 4"/>
+<text x="498.0" y="118.0" font-size="13" fill="#64748b" text-anchor="start" font-weight="700">AZ 2</text>
+<text x="230.0" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">Internet / Intranet clients</text>
+<rect x="130.0" y="160.0" width="200.0" height="62.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="144.0" y="185.0" font-size="14" fill="#2563eb" text-anchor="start" font-weight="700">L4 Load Balancer</text>
+<text x="144.0" y="205.0" font-size="12.5" fill="#64748b" text-anchor="start">四层入口，不做业务路由</text>
+<rect x="130.0" y="252.0" width="200.0" height="64.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="144.0" y="277.0" font-size="14" fill="#7c3aed" text-anchor="start" font-weight="700">BFE</text>
+<text x="144.0" y="297.0" font-size="12.5" fill="#64748b" text-anchor="start">多租户、RESTful API</text>
+<rect x="130.0" y="352.0" width="200.0" height="52.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="144.0" y="377.0" font-size="14" fill="#0d9488" text-anchor="start" font-weight="700">SLB</text>
+<rect x="130.0" y="428.0" width="200.0" height="61.1" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="144.0" y="453.0" font-size="14" fill="#059669" text-anchor="start" font-weight="700">Kubernetes 集群</text>
+<text x="144.0" y="473.0" font-size="12.5" fill="#64748b" text-anchor="start">承载 10 万+ 应用</text>
+<path d="M230.0,222.0 L230.0,252.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<path d="M230.0,316.0 L230.0,352.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<path d="M230.0,404.0 L230.0,428.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="670.0" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">Internet / Intranet clients</text>
+<rect x="570.0" y="160.0" width="200.0" height="62.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="584.0" y="185.0" font-size="14" fill="#2563eb" text-anchor="start" font-weight="700">L4 Load Balancer</text>
+<text x="584.0" y="205.0" font-size="12.5" fill="#64748b" text-anchor="start">四层入口，不做业务路由</text>
+<rect x="570.0" y="252.0" width="200.0" height="64.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="584.0" y="277.0" font-size="14" fill="#7c3aed" text-anchor="start" font-weight="700">BFE</text>
+<text x="584.0" y="297.0" font-size="12.5" fill="#64748b" text-anchor="start">多租户、RESTful API</text>
+<rect x="570.0" y="352.0" width="200.0" height="52.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="584.0" y="377.0" font-size="14" fill="#0d9488" text-anchor="start" font-weight="700">SLB</text>
+<rect x="570.0" y="428.0" width="200.0" height="61.1" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="584.0" y="453.0" font-size="14" fill="#059669" text-anchor="start" font-weight="700">Kubernetes 集群</text>
+<text x="584.0" y="473.0" font-size="12.5" fill="#64748b" text-anchor="start">承载 10 万+ 应用</text>
+<path d="M670.0,222.0 L670.0,252.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<path d="M670.0,316.0 L670.0,352.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<path d="M670.0,404.0 L670.0,428.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<path d="M332.0,276.0 L568.0,276.0" stroke="#ea580c" stroke-width="1.6" fill="none" marker-end="url(#a)" stroke-dasharray="5 4"/>
+<path d="M568.0,292.0 L332.0,292.0" stroke="#ea580c" stroke-width="1.6" fill="none" marker-end="url(#a)" stroke-dasharray="5 4"/>
+<text x="450.0" y="264.0" font-size="11.5" fill="#ea580c" text-anchor="middle">跨 AZ 均衡 / 故障接管</text>
+<line x1="40.0" y1="542.0" x2="100.0" y2="542.0" stroke="#ea580c" stroke-width="2" stroke-dasharray="5 4"/>
+<text x="110.0" y="546.0" font-size="11.5" fill="#64748b" text-anchor="start">故障切换 &lt; 20 秒（同类 DNS 方案需 8–10 分钟）</text>
+</svg>

@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 366" width="920" height="366" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="920" height="366" fill="#ffffff"/>
+<text x="460.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">两代包仓库的差异</text>
+<text x="460.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">同一个 pkgs.k8s.io 域名下按 minor 拆分</text>
+<rect x="40.0" y="110.0" width="390.0" height="206.0" rx="8" fill="#fef2f2" stroke="#dc2626" stroke-width="1.2"/>
+<text x="60.0" y="138.0" font-size="14" fill="#dc2626" text-anchor="start" font-weight="700">legacy：Google-hosted 单一仓库</text>
+<text x="60.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· apt.kubernetes.io / yum.kubernetes.io</text>
+<text x="60.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· 所有 minor 版本混在一个仓库</text>
+<text x="60.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· 只发布正式版本，无 alpha/beta/rc</text>
+<text x="60.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· 发布需 Google Build Admin 手动操作</text>
+<text x="60.0" y="260.0" font-size="12" fill="#64748b" text-anchor="start">· cri-tools / kubernetes-cni 只有一份版本</text>
+<text x="60.0" y="284.0" font-size="12" fill="#64748b" text-anchor="start">· 2024-03-04 起彻底下线</text>
+<rect x="490.0" y="110.0" width="390.0" height="206.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="510.0" y="138.0" font-size="14" fill="#059669" text-anchor="start" font-weight="700">pkgs.k8s.io：每个 minor 一个仓库</text>
+<text x="510.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· core:/stable:/v1.28 只放 v1.28.x</text>
+<text x="510.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· 升级 minor 需新增仓库定义</text>
+<text x="510.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· 可发布 alpha / beta / rc 预发布包</text>
+<text x="510.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· SIG Release 自助发布，无需等待</text>
+<text x="510.0" y="260.0" font-size="12" fill="#64748b" text-anchor="start">· 依赖版本与该 minor 精确对齐</text>
+<text x="510.0" y="284.0" font-size="12" fill="#64748b" text-anchor="start">· 版本号 revision 变为 -x.y（如 1.28.0-1.1）</text>
+<text x="460.0" y="217.0" font-size="13" fill="#94a3b8" text-anchor="middle" font-weight="700">vs</text>
+</svg>

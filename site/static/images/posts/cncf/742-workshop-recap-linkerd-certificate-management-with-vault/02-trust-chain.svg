@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 470" width="900" height="470" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="900" height="470" fill="#ffffff"/>
+<rect x="0.0" y="0.0" width="900.0" height="470.0" rx="0" fill="#ffffff" stroke="#475569" stroke-width="0"/>
+<text x="450.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">Linkerd 所需的两个证书与信任链</text>
+<text x="450.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">一个是链的根，一个是可轮换的中间 CA</text>
+<rect x="56.0" y="116.0" width="300.0" height="116.0" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.2"/>
+<text x="74.0" y="144.0" font-size="14" fill="#ea580c" text-anchor="start" font-weight="700">trust anchor（根 CA）</text>
+<text x="74.0" y="166.0" font-size="11" fill="#64748b" text-anchor="start">CN=root.linkerd.cluster.local</text>
+<text x="74.0" y="184.0" font-size="11" fill="#64748b" text-anchor="start">ECDSA P-256，TTL 2160h（90 天）</text>
+<text x="74.0" y="202.0" font-size="11" fill="#64748b" text-anchor="start">私钥只在 Vault 内生成与保存</text>
+<text x="74.0" y="220.0" font-size="11.5" fill="#ea580c" text-anchor="start">集群里只有公钥（ConfigMap）</text>
+<rect x="506.0" y="116.0" width="340.0" height="116.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="524.0" y="144.0" font-size="14" fill="#2563eb" text-anchor="start" font-weight="700">identity issuer（中间 CA）</text>
+<text x="524.0" y="166.0" font-size="11" fill="#64748b" text-anchor="start">CN=identity.linkerd.cluster.local</text>
+<text x="524.0" y="184.0" font-size="11" fill="#64748b" text-anchor="start">ECDSA，duration 48h / renewBefore 25h</text>
+<text x="524.0" y="202.0" font-size="11" fill="#64748b" text-anchor="start">isCA: true，usage 含 cert sign、crl sign</text>
+<text x="524.0" y="220.0" font-size="11.5" fill="#2563eb" text-anchor="start">私钥存在 linkerd 命名空间的 Secret</text>
+<path d="M364.0,174.0 L498.0,174.0" stroke="#2563eb" stroke-width="1.8" fill="none" marker-end="url(#a)"/>
+<text x="431.0" y="162.0" font-size="11.5" fill="#2563eb" text-anchor="middle" font-weight="700">签名</text>
+<text x="56.0" y="276.0" font-size="12" fill="#64748b" text-anchor="start" font-weight="700">对端证书的校验方向</text>
+<text x="56.0" y="302.0" font-size="11.5" fill="#64748b" text-anchor="start">对端 proxy 证书</text>
+<text x="70.0" y="322.0" font-size="11.5" fill="#64748b" text-anchor="start">↑ 由 identity issuer 签</text>
+<text x="56.0" y="342.0" font-size="11.5" fill="#64748b" text-anchor="start">identity issuer 证书</text>
+<text x="70.0" y="362.0" font-size="11.5" fill="#64748b" text-anchor="start">↑ 由 trust anchor 签</text>
+<text x="56.0" y="382.0" font-size="11.5" fill="#64748b" text-anchor="start">trust anchor（ConfigMap）</text>
+<rect x="506.0" y="282.0" width="340.0" height="92.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="524.0" y="308.0" font-size="13" fill="#059669" text-anchor="start" font-weight="700">各 workload 的 proxy 证书</text>
+<text x="524.0" y="328.0" font-size="11" fill="#64748b" text-anchor="start">由 identity issuer 签发，短期轮换</text>
+<text x="524.0" y="346.0" font-size="11" fill="#64748b" text-anchor="start">proxy 之间用 trust anchor 校验对端</text>
+<text x="524.0" y="364.0" font-size="11" fill="#64748b" text-anchor="start">整条链成立才完成 mTLS 握手</text>
+<path d="M676.0,240.0 L676.0,274.0" stroke="#2563eb" stroke-width="1.8" fill="none" marker-end="url(#a)"/>
+<text x="688.0" y="261.0" font-size="11.5" fill="#2563eb" text-anchor="True">签发</text>
+<text x="56.0" y="436.0" font-size="11.5" fill="#64748b" text-anchor="start">橙色框的 trust anchor 必须由外部 CA 签发；若让 linkerd install 自己生成，私钥就直接落在集群里了。</text>
+</svg>

@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 932 280" width="932" height="280" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="932" height="280" fill="#ffffff"/>
+<text x="466.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">快照把「启动」变成「恢复」</text>
+<text x="466.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">预热完成的那一刻才打快照，之后每次运行都从这里继续</text>
+<rect x="40.0" y="100.0" width="168.0" height="82.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="124.0" y="126.0" font-size="13.5" fill="#2563eb" text-anchor="middle" font-weight="700">引导</text>
+<text x="124.0" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">首次从 rootfs 起</text>
+<text x="124.0" y="204.0" font-size="11.5" fill="#64748b" text-anchor="middle">冷路径，秒级</text>
+<path d="M214.0,141.0 L262.0,141.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="238.0" y="133.0" font-size="9.5" fill="#64748b" text-anchor="middle">hluk run</text>
+<rect x="268.0" y="100.0" width="168.0" height="82.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="352.0" y="126.0" font-size="13.5" fill="#0d9488" text-anchor="middle" font-weight="700">预热</text>
+<text x="352.0" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">加载模块、JIT</text>
+<text x="352.0" y="204.0" font-size="11.5" fill="#64748b" text-anchor="middle">导入模块 / JIT</text>
+<path d="M442.0,141.0 L490.0,141.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="466.0" y="133.0" font-size="9.5" fill="#64748b" text-anchor="middle">warm_exec</text>
+<rect x="496.0" y="100.0" width="168.0" height="82.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="580.0" y="126.0" font-size="13.5" fill="#7c3aed" text-anchor="middle" font-weight="700">快照</text>
+<text x="580.0" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">待命时保存</text>
+<text x="580.0" y="204.0" font-size="11.5" fill="#64748b" text-anchor="middle">存进镜像</text>
+<path d="M670.0,141.0 L718.0,141.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="724.0" y="100.0" width="168.0" height="82.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="808.0" y="126.0" font-size="13.5" fill="#059669" text-anchor="middle" font-weight="700">恢复</text>
+<text x="808.0" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">回到就绪态</text>
+<text x="808.0" y="204.0" font-size="11.5" fill="#64748b" text-anchor="middle">热路径，约 3 ms</text>
+</svg>

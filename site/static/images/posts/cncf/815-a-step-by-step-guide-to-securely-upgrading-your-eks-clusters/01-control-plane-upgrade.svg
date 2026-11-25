@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 614" width="760" height="614" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="760" height="614" fill="#ffffff"/>
+<text x="380.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">AWS 托管侧：EKS 控制面升级的六个阶段</text>
+<text x="380.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">旧控制面在处理新控制面的同时仍在服务，端点切换是唯一的不可逆点</text>
+<rect x="100.0" y="100.0" width="560.0" height="64.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="120.0" y="126.0" font-size="13.5" fill="#2563eb" text-anchor="start" font-weight="700">1. Pre-upgrade checks</text>
+<text x="120.0" y="148.0" font-size="12" fill="#64748b" text-anchor="start">检查当前集群状态、评估新版本与工作负载的兼容性；发现问题即中止</text>
+<path d="M380.0,166.0 L380.0,180.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="100.0" y="182.0" width="560.0" height="64.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="120.0" y="208.0" font-size="13.5" fill="#0d9488" text-anchor="start" font-weight="700">2. Backup and snapshot</text>
+<text x="120.0" y="230.0" font-size="12" fill="#64748b" text-anchor="start">备份现有控制面并给 etcd 打快照，保证失败时可回滚</text>
+<path d="M380.0,248.0 L380.0,262.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="100.0" y="264.0" width="560.0" height="64.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="120.0" y="290.0" font-size="13.5" fill="#7c3aed" text-anchor="start" font-weight="700">3. New control plane</text>
+<text x="120.0" y="312.0" font-size="12" fill="#64748b" text-anchor="start">用新版本另起一套控制面，与旧控制面并行运行</text>
+<path d="M380.0,330.0 L380.0,344.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="100.0" y="346.0" width="560.0" height="64.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="120.0" y="372.0" font-size="13.5" fill="#2563eb" text-anchor="start" font-weight="700">4. Compatibility testing</text>
+<text x="120.0" y="394.0" font-size="12" fill="#64748b" text-anchor="start">对工作负载跑自动化测试，验证应用行为（不检查已废弃/移除的 API）</text>
+<path d="M380.0,412.0 L380.0,426.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="100.0" y="428.0" width="560.0" height="64.0" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.2"/>
+<text x="120.0" y="454.0" font-size="13.5" fill="#ea580c" text-anchor="start" font-weight="700">5. Switch endpoints</text>
+<text x="120.0" y="476.0" font-size="12" fill="#64748b" text-anchor="start">把控制面 endpoint（API server）切到新控制面</text>
+<path d="M380.0,494.0 L380.0,508.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="100.0" y="510.0" width="560.0" height="64.0" rx="8" fill="#f1f5f9" stroke="#475569" stroke-width="1.2"/>
+<text x="120.0" y="536.0" font-size="13.5" fill="#475569" text-anchor="start" font-weight="700">6. Terminate old</text>
+<text x="120.0" y="558.0" font-size="12" fill="#64748b" text-anchor="start">升级完成后关停旧控制面，清理其关联资源</text>
+</svg>

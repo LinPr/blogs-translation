@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 500" width="960" height="500" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="960" height="500" fill="#ffffff"/>
+<text x="480.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">parentRef 指向谁，决定路由规则管哪里的流量</text>
+<text x="480.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">同一份 HTTPRoute，挂载点不同，生效范围就不同</text>
+<rect x="34.0" y="108.0" width="430.0" height="300.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="54.0" y="138.0" font-size="13.5" fill="#2563eb" text-anchor="start" font-weight="700">parentRef 指向 Gateway</text>
+<text x="54.0" y="158.0" font-size="11.5" fill="#64748b" text-anchor="start">规则挂在入口，只有南北向流量命中</text>
+<rect x="54.0" y="182.0" width="90.0" height="34.0" rx="8" fill="#f1f5f9" stroke="#475569" stroke-width="1.2"/>
+<text x="99.0" y="204.0" font-size="11.5" fill="#475569" text-anchor="middle" font-weight="700">集群外</text>
+<path d="M148.0,199.0 L182.0,199.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="186.0" y="182.0" width="120.0" height="34.0" rx="8" fill="#ffffff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="246.0" y="204.0" font-size="12" fill="#2563eb" text-anchor="middle" font-weight="700">Gateway</text>
+<path d="M310.0,199.0 L344.0,199.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="348.0" y="182.0" width="96.0" height="34.0" rx="8" fill="#f1f5f9" stroke="#475569" stroke-width="1.2"/>
+<text x="396.0" y="204.0" font-size="11.5" fill="#475569" text-anchor="middle" font-weight="700">Service A</text>
+<line x1="54.0" y1="268.0" x2="444.0" y2="268.0" stroke="#94a3b8" stroke-width="1" stroke-dasharray="5 4"/>
+<text x="54.0" y="260.0" font-size="11" fill="#64748b" text-anchor="start">网格内部（东西向）</text>
+<rect x="78.0" y="280.0" width="92.0" height="40.0" rx="8" fill="#f1f5f9" stroke="#475569" stroke-width="1.2"/>
+<text x="124.0" y="305.0" font-size="11.5" fill="#475569" text-anchor="middle">svc-A</text>
+<rect x="196.0" y="280.0" width="92.0" height="40.0" rx="8" fill="#f1f5f9" stroke="#475569" stroke-width="1.2"/>
+<text x="242.0" y="305.0" font-size="11.5" fill="#475569" text-anchor="middle">svc-B</text>
+<rect x="314.0" y="280.0" width="92.0" height="40.0" rx="8" fill="#f1f5f9" stroke="#475569" stroke-width="1.2"/>
+<text x="360.0" y="305.0" font-size="11.5" fill="#475569" text-anchor="middle">svc-C</text>
+<path d="M172.0,300.0 L192.0,300.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)" stroke-dasharray="5 4"/>
+<path d="M290.0,300.0 L310.0,300.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)" stroke-dasharray="5 4"/>
+<text x="54.0" y="348.0" font-size="11.5" fill="#ea580c" text-anchor="start">→ 这些调用不受该 HTTPRoute 影响</text>
+<rect x="526.0" y="108.0" width="430.0" height="300.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="546.0" y="138.0" font-size="13.5" fill="#059669" text-anchor="start" font-weight="700">parentRef 指向 Service</text>
+<text x="546.0" y="158.0" font-size="11.5" fill="#64748b" text-anchor="start">规则下沉到网格，东西向流量也能命中</text>
+<rect x="546.0" y="182.0" width="90.0" height="34.0" rx="8" fill="#f1f5f9" stroke="#475569" stroke-width="1.2"/>
+<text x="591.0" y="204.0" font-size="11.5" fill="#475569" text-anchor="middle" font-weight="700">集群外</text>
+<path d="M640.0,199.0 L674.0,199.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="678.0" y="182.0" width="120.0" height="34.0" rx="8" fill="#f1f5f9" stroke="#475569" stroke-width="1.2" stroke-dasharray="5 4"/>
+<text x="738.0" y="204.0" font-size="12" fill="#475569" text-anchor="middle" font-weight="700">Gateway</text>
+<text x="738.0" y="232.0" font-size="10.5" fill="#64748b" text-anchor="middle">（规则不挂在这里）</text>
+<path d="M802.0,199.0 L836.0,199.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)" stroke-dasharray="5 4"/>
+<rect x="840.0" y="182.0" width="96.0" height="34.0" rx="8" fill="#f1f5f9" stroke="#475569" stroke-width="1.2"/>
+<text x="888.0" y="204.0" font-size="11.5" fill="#475569" text-anchor="middle" font-weight="700">Service A</text>
+<line x1="546.0" y1="268.0" x2="936.0" y2="268.0" stroke="#94a3b8" stroke-width="1" stroke-dasharray="5 4"/>
+<text x="546.0" y="260.0" font-size="11" fill="#64748b" text-anchor="start">网格内部（东西向）</text>
+<rect x="570.0" y="280.0" width="92.0" height="40.0" rx="8" fill="#f1f5f9" stroke="#475569" stroke-width="1.2"/>
+<text x="616.0" y="305.0" font-size="11.5" fill="#475569" text-anchor="middle">svc-A</text>
+<rect x="688.0" y="280.0" width="92.0" height="40.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="734.0" y="305.0" font-size="11.5" fill="#059669" text-anchor="middle" font-weight="700">svc-B</text>
+<rect x="806.0" y="280.0" width="92.0" height="40.0" rx="8" fill="#f1f5f9" stroke="#475569" stroke-width="1.2"/>
+<text x="852.0" y="305.0" font-size="11.5" fill="#475569" text-anchor="middle">svc-C</text>
+<rect x="674.0" y="334.0" width="145.0" height="26.0" rx="13" fill="#ecfdf5" stroke="#059669" stroke-width="1"/>
+<text x="746.5" y="351.5" font-size="12.5" fill="#059669" text-anchor="middle">parentRef 指向这里</text>
+<text x="546.0" y="372.0" font-size="11.5" fill="#059669" text-anchor="start">→ svc-A → svc-B 的调用命中规则</text>
+<text x="495.0" y="258.0" font-size="13" fill="#94a3b8" text-anchor="middle" font-weight="700">vs</text>
+<text x="34.0" y="466.0" font-size="11.5" fill="#64748b" text-anchor="start">两个场景用的是同一份 HTTPRoute，唯一差别是 parentRef 的 kind：Gateway 让规则作用于入口，Service 让规则进入网格。</text>
+</svg>

@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 910 318" width="910" height="318" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="910" height="318" fill="#ffffff"/>
+<text x="455.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">ring 的两种存法</text>
+<text x="455.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">同样的 ring 抽象，换成 gossip 后可以省掉外部 KV</text>
+<rect x="40.0" y="110.0" width="380.0" height="158.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="60.0" y="138.0" font-size="14" fill="#2563eb" text-anchor="start" font-weight="700">Consul / etcd 存 ring</text>
+<text x="60.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· 每次读写都要搬整份 ring</text>
+<text x="60.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· 并发 CAS 冲突要重试，节点越多越频繁</text>
+<text x="60.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· watcher 数 × 更新频率 = KV 出口流量</text>
+<text x="60.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· 多一个外部依赖要运维</text>
+<rect x="490.0" y="110.0" width="380.0" height="158.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="510.0" y="138.0" font-size="14" fill="#0d9488" text-anchor="start" font-weight="700">memberlist gossip 存 ring</text>
+<text x="510.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· 只传增量：心跳更新的那几个 entry</text>
+<text x="510.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· 写更新先在内存，不必立刻联网</text>
+<text x="510.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· 单条消息大小与 ingester 数无关</text>
+<text x="510.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· 视图短暂不一致，靠心跳超时兜底</text>
+<text x="455.0" y="193.0" font-size="13" fill="#94a3b8" text-anchor="middle" font-weight="700">vs</text>
+</svg>

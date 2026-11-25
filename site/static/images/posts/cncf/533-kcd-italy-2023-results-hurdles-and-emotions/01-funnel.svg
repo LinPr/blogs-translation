@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 400" width="880" height="400" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="880" height="400" fill="#ffffff"/>
+<text x="440.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">KCD Italy 2023 的两条转化漏斗</text>
+<text x="440.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">一边是内容供给，一边是到场意愿</text>
+<rect x="70.0" y="100.0" width="320.0" height="54.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="230.0" y="123.0" font-size="12.5" fill="#2563eb" text-anchor="middle" font-weight="700">CfP 投稿</text>
+<text x="230.0" y="143.0" font-size="12" fill="#64748b" text-anchor="middle">60 多份，主要来自欧洲</text>
+<path d="M230.0,156.0 L230.0,170.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="110.0" y="174.0" width="240.0" height="54.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="230.0" y="197.0" font-size="12.5" fill="#0d9488" text-anchor="middle" font-weight="700">入选演讲</text>
+<text x="230.0" y="217.0" font-size="12" fill="#64748b" text-anchor="middle">12 场 / 2 个 track</text>
+<path d="M230.0,230.0 L230.0,244.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="140.0" y="248.0" width="180.0" height="54.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="230.0" y="271.0" font-size="12.5" fill="#7c3aed" text-anchor="middle" font-weight="700">单日议程</text>
+<text x="230.0" y="291.0" font-size="12" fill="#64748b" text-anchor="middle">12 场 + 赞助商闪电演讲</text>
+<rect x="490.0" y="100.0" width="320.0" height="54.0" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.2"/>
+<text x="650.0" y="123.0" font-size="12.5" fill="#ea580c" text-anchor="middle" font-weight="700">票务发出</text>
+<text x="650.0" y="143.0" font-size="12" fill="#64748b" text-anchor="middle">233 张</text>
+<path d="M650.0,156.0 L650.0,170.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="530.0" y="174.0" width="240.0" height="54.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="650.0" y="197.0" font-size="12.5" fill="#059669" text-anchor="middle" font-weight="700">实际到场</text>
+<text x="650.0" y="217.0" font-size="12" fill="#64748b" text-anchor="middle">210 人（流失 23 张）</text>
+<path d="M650.0,230.0 L650.0,244.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="560.0" y="248.0" width="180.0" height="54.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="650.0" y="271.0" font-size="12.5" fill="#0d9488" text-anchor="middle" font-weight="700">到场率</text>
+<text x="650.0" y="291.0" font-size="12" fill="#64748b" text-anchor="middle">约 90%，几乎零 drop-off</text>
+<text x="230.0" y="350.0" font-size="12" fill="#2563eb" text-anchor="middle" font-weight="700">内容侧：约 1/5 录取率</text>
+<text x="650.0" y="350.0" font-size="12" fill="#059669" text-anchor="middle" font-weight="700">观众侧：报名到到场高度重合</text>
+</svg>

@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 416" width="880" height="416" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="880" height="416" fill="#ffffff"/>
+<text x="440.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">2024 年三项 fuzzing 审计：接入的 fuzz 测试数量</text>
+<text x="440.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">第四项审计在本文写作时仍在进行中</text>
+<text x="40.0" y="116.0" font-size="13.5" fill="#1e293b" text-anchor="start" font-weight="700">OpenTelemetry Collector</text>
+<text x="840.0" y="116.0" font-size="13.5" fill="#059669" text-anchor="end" font-weight="700">49 个</text>
+<rect x="40.0" y="128.0" width="720.0" height="12.0" rx="6" fill="#eef2f7" stroke="#475569" stroke-width="1.2"/>
+<rect x="40.0" y="128.0" width="720.0" height="12.0" rx="6" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="40.0" y="162.0" font-size="11" fill="#64748b" text-anchor="start">核心仓库 + collector-contrib 两个仓库合计</text>
+<text x="40.0" y="208.0" font-size="13.5" fill="#1e293b" text-anchor="start" font-weight="700">Keycloak</text>
+<text x="840.0" y="208.0" font-size="13.5" fill="#7c3aed" text-anchor="end" font-weight="700">24 个</text>
+<rect x="40.0" y="220.0" width="720.0" height="12.0" rx="6" fill="#eef2f7" stroke="#475569" stroke-width="1.2"/>
+<rect x="40.0" y="220.0" width="352.7" height="12.0" rx="6" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="40.0" y="254.0" font-size="11" fill="#64748b" text-anchor="start">从解析例程到需要结构化随机化与大量 mock 的目标</text>
+<text x="40.0" y="300.0" font-size="13.5" fill="#1e293b" text-anchor="start" font-weight="700">Lima</text>
+<text x="840.0" y="300.0" font-size="13.5" fill="#2563eb" text-anchor="end" font-weight="700">8 个</text>
+<rect x="40.0" y="312.0" width="720.0" height="12.0" rx="6" fill="#eef2f7" stroke="#475569" stroke-width="1.2"/>
+<rect x="40.0" y="312.0" width="117.6" height="12.0" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="40.0" y="346.0" font-size="11" fill="#64748b" text-anchor="start">启动虚拟机的命令行工具，fuzz 目标是第三方解析库</text>
+<line x1="40.0" y1="358.0" x2="840.0" y2="358.0" stroke="#cbd5e1" stroke-width="1"/>
+<text x="40.0" y="380.0" font-size="11" fill="#64748b" text-anchor="start">数量不等于覆盖率：Lima 只有 8 个 harness，却在第三方解析库中发现了 bug；</text>
+<text x="40.0" y="400.0" font-size="11" fill="#64748b" text-anchor="start">Keycloak 的 24 个 harness 在审计结束后才抓到 CVSS 7.1 的 REDoS。</text>
+</svg>

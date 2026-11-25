@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 630" width="760" height="630" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="760" height="630" fill="#ffffff"/>
+<text x="380.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">从 DIY ELK 迁到 SaaS 的六个阶段</text>
+<text x="380.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">并行运行是安全绳：任何一步出问题都能退回旧栈</text>
+<rect x="100.0" y="100.0" width="560.0" height="80.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="120.0" y="126.0" font-size="13.5" fill="#2563eb" text-anchor="start" font-weight="700">阶段 1 · 评估与选型</text>
+<text x="120.0" y="148.0" font-size="12" fill="#64748b" text-anchor="start">列清需要的伸缩性、功能和预算；优先选原生支持 Logstash / Beats / OpenTelemetry </text>
+<text x="120.0" y="165.0" font-size="12" fill="#64748b" text-anchor="start">摄入方式的平台，现有配置几乎不用改</text>
+<path d="M380.0,182.0 L380.0,196.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="100.0" y="198.0" width="560.0" height="64.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="120.0" y="224.0" font-size="13.5" fill="#0d9488" text-anchor="start" font-weight="700">阶段 2 · 并行接入</text>
+<text x="120.0" y="246.0" font-size="12" fill="#64748b" text-anchor="start">SaaS 平台与现有 ELK 同时运行，用一小部分日志或指标验证兼容性与性能，不切全量</text>
+<path d="M380.0,264.0 L380.0,278.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="100.0" y="280.0" width="560.0" height="64.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="120.0" y="306.0" font-size="13.5" fill="#7c3aed" text-anchor="start" font-weight="700">阶段 3 · 灰度迁移</text>
+<text x="120.0" y="328.0" font-size="12" fill="#64748b" text-anchor="start">按系统逐个搬，先非关键业务；稳定后再搬关键系统</text>
+<path d="M380.0,346.0 L380.0,360.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="100.0" y="362.0" width="560.0" height="64.0" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.2"/>
+<text x="120.0" y="388.0" font-size="13.5" fill="#ea580c" text-anchor="start" font-weight="700">阶段 4 · 重建看板与告警</text>
+<text x="120.0" y="410.0" font-size="12" fill="#64748b" text-anchor="start">导出 ELK 的 dashboard 与 alert，导入新平台，再用模板与高级告警能力重构</text>
+<path d="M380.0,428.0 L380.0,442.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="100.0" y="444.0" width="560.0" height="64.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="120.0" y="470.0" font-size="13.5" fill="#059669" text-anchor="start" font-weight="700">阶段 5 · 优化与培训</text>
+<text x="120.0" y="492.0" font-size="12" fill="#64748b" text-anchor="start">团队完成新平台培训，持续调配置对齐实际需求</text>
+<path d="M380.0,510.0 L380.0,524.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="100.0" y="526.0" width="560.0" height="64.0" rx="8" fill="#f1f5f9" stroke="#475569" stroke-width="1.2"/>
+<text x="120.0" y="552.0" font-size="13.5" fill="#475569" text-anchor="start" font-weight="700">阶段 6 · 下线 ELK</text>
+<text x="120.0" y="574.0" font-size="12" fill="#64748b" text-anchor="start">全部迁完后停掉 ELK；历史数据按需归档到外部存储</text>
+</svg>

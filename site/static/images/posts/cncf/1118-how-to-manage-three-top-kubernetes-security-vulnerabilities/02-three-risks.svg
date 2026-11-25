@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 416" width="760" height="416" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="760" height="416" fill="#ffffff"/>
+<text x="380.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">三类风险与对应的处置动作</text>
+<text x="380.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">分别落在镜像、配置、权限三个环节</text>
+<rect x="100.0" y="100.0" width="560.0" height="80.0" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.2"/>
+<text x="120.0" y="126.0" font-size="13.5" fill="#ea580c" text-anchor="start" font-weight="700">1. 不安全容器镜像</text>
+<text x="120.0" y="148.0" font-size="12" fill="#64748b" text-anchor="start">风险：镜像里带着过期版本或有已知漏洞的库（例如有洞的 OpenSSL）。修复：用 Trivy 这类</text>
+<text x="120.0" y="165.0" font-size="12" fill="#64748b" text-anchor="start">扫描方案，且只保留工作负载真正需要的组件。</text>
+<path d="M380.0,182.0 L380.0,196.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="100.0" y="198.0" width="560.0" height="80.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="120.0" y="224.0" font-size="13.5" fill="#7c3aed" text-anchor="start" font-weight="700">2. Secret 管理不当</text>
+<text x="120.0" y="246.0" font-size="12" fill="#64748b" text-anchor="start">风险：Secret 默认以未加密形式存放在 API server 的后端存储 etcd 中。修复：静态加密</text>
+<text x="120.0" y="263.0" font-size="12" fill="#64748b" text-anchor="start">、收窄可访问范围、不在代码里硬编码、引入密钥管理服务。</text>
+<path d="M380.0,280.0 L380.0,294.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="100.0" y="296.0" width="560.0" height="80.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="120.0" y="322.0" font-size="13.5" fill="#2563eb" text-anchor="start" font-weight="700">3. 访问控制失控</text>
+<text x="120.0" y="344.0" font-size="12" fill="#64748b" text-anchor="start">风险：privilege creep —— 角色与权限随规模累积，缺少流程与文档，没人说得清谁能访问</text>
+<text x="120.0" y="361.0" font-size="12" fill="#64748b" text-anchor="start">什么。修复：RBAC/ABAC/PBAC + 减少用户直连集群 + KubiScan、Prowler 扫描配置。</text>
+</svg>

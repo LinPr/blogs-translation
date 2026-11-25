@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 944 272" width="944" height="272" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="944" height="272" fill="#ffffff"/>
+<text x="472.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">Conjur 与 ESO 的取密钥链路</text>
+<text x="472.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">ESO 以 ServiceAccount JWT 认证 Conjur，读回变量后写成 Secret</text>
+<rect x="40.0" y="100.0" width="168.0" height="74.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="124.0" y="126.0" font-size="13.5" fill="#2563eb" text-anchor="middle" font-weight="700">Conjur</text>
+<text x="124.0" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">密钥存储与鉴权</text>
+<text x="124.0" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">鉴权中心</text>
+<path d="M214.0,137.0 L266.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="240.0" y="129.0" font-size="10.90909090909091" fill="#64748b" text-anchor="middle">JWT 认证</text>
+<rect x="272.0" y="100.0" width="168.0" height="74.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="356.0" y="126.0" font-size="13.5" fill="#0d9488" text-anchor="middle" font-weight="700">ESO</text>
+<text x="356.0" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">按 ExternalSecret 拉取</text>
+<text x="356.0" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">搬运者</text>
+<path d="M446.0,137.0 L498.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="472.0" y="129.0" font-size="9.5" fill="#64748b" text-anchor="middle">reconcile</text>
+<rect x="504.0" y="100.0" width="168.0" height="74.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="588.0" y="126.0" font-size="13.5" fill="#7c3aed" text-anchor="middle" font-weight="700">K8s Secret</text>
+<text x="588.0" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">db-credentials</text>
+<text x="588.0" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">同命名空间</text>
+<path d="M678.0,137.0 L730.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="704.0" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">env</text>
+<rect x="736.0" y="100.0" width="168.0" height="74.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="820.0" y="126.0" font-size="13.5" fill="#059669" text-anchor="middle" font-weight="700">demo-app</text>
+<text x="820.0" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">secretKeyRef 注入</text>
+<text x="820.0" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">零代码改动</text>
+</svg>

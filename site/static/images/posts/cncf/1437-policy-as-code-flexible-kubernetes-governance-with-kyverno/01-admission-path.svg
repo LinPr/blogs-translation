@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 244" width="960" height="244" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="960" height="244" fill="#ffffff"/>
+<text x="480.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">Kyverno 的准入路径</text>
+<text x="480.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">所有变更走同一条强制通道，策略在落盘前生效</text>
+<rect x="40.0" y="100.0" width="160.0" height="74.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="120.0" y="126.0" font-size="13.5" fill="#2563eb" text-anchor="middle" font-weight="700">Client / GitOps</text>
+<text x="120.0" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">kubectl apply</text>
+<path d="M206.0,137.0 L274.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="240.0" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">请求</text>
+<rect x="280.0" y="100.0" width="160.0" height="74.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="360.0" y="126.0" font-size="13.5" fill="#0d9488" text-anchor="middle" font-weight="700">kube-apiserver</text>
+<text x="360.0" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">收到变更请求</text>
+<path d="M446.0,137.0 L514.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="480.0" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">准入回调</text>
+<rect x="520.0" y="100.0" width="160.0" height="74.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="600.0" y="126.0" font-size="13.5" fill="#7c3aed" text-anchor="middle" font-weight="700">Kyverno webhook</text>
+<text x="600.0" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">AdmissionReview</text>
+<path d="M686.0,137.0 L754.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="720.0" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">返回结果</text>
+<rect x="760.0" y="100.0" width="160.0" height="74.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="840.0" y="126.0" font-size="13.5" fill="#059669" text-anchor="middle" font-weight="700">拒绝 / 改写 / 生成</text>
+<text x="840.0" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">返回准入结果</text>
+</svg>

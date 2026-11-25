@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 956 244" width="956" height="244" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="956" height="244" fill="#ffffff"/>
+<text x="478.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">gang scheduling 的调度路径</text>
+<text x="478.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">all-or-nothing：要么整组绑定，要么整组回到队列</text>
+<rect x="40.0" y="100.0" width="210.0" height="74.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="145.0" y="126.0" font-size="13.5" fill="#2563eb" text-anchor="middle" font-weight="700">Pod 到达</text>
+<text x="145.0" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">workloadRef 指定 podGroup</text>
+<path d="M256.0,137.0 L367.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="311.5" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">pending 数达标</text>
+<rect x="373.0" y="100.0" width="210.0" height="74.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="478.0" y="126.0" font-size="13.5" fill="#0d9488" text-anchor="middle" font-weight="700">准入与 Permit</text>
+<text x="478.0" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">Workload 就绪且达 minCount，</text>
+<text x="478.0" y="161.0" font-size="11.5" fill="#64748b" text-anchor="middle">先不绑定</text>
+<path d="M589.0,137.0 L700.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="644.5" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">整组可容纳</text>
+<rect x="706.0" y="100.0" width="210.0" height="74.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="811.0" y="126.0" font-size="13.5" fill="#7c3aed" text-anchor="middle" font-weight="700">整组判定</text>
+<text x="811.0" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">整组可容纳才放行，超时 5 分钟全</text>
+<text x="811.0" y="161.0" font-size="11.5" fill="#64748b" text-anchor="middle">拒</text>
+</svg>

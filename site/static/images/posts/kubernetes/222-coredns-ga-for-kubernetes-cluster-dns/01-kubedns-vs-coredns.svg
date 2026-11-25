@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 870 342" width="870" height="342" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="870" height="342" fill="#ffffff"/>
+<text x="435.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">两种集群 DNS 的实现形态</text>
+<text x="435.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">能力组合的边界由进程边界决定，这正是 dns#131 能被“默认修好”的原因</text>
+<rect x="40.0" y="110.0" width="360.0" height="182.0" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.2"/>
+<text x="60.0" y="138.0" font-size="14" fill="#ea580c" text-anchor="start" font-weight="700">kube-dns：3 个容器</text>
+<text x="60.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· kubedns：watch API、应答记录</text>
+<text x="60.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· dnsmasq：缓存 + stub domain</text>
+<text x="60.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· sidecar：metrics + healthz</text>
+<text x="60.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· stub domain 与 external service 不能共存</text>
+<text x="60.0" y="260.0" font-size="12" fill="#64748b" text-anchor="start">· dnsmasq 漏洞曾触发安全补丁版本</text>
+<rect x="470.0" y="110.0" width="360.0" height="182.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="490.0" y="138.0" font-size="14" fill="#059669" text-anchor="start" font-weight="700">CoreDNS：1 个进程</text>
+<text x="490.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· kubernetes 插件：权威应答</text>
+<text x="490.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· cache / forward：缓存与转发</text>
+<text x="490.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· rewrite / file / autopath 可叠加</text>
+<text x="490.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· 单一 Corefile 配置全部行为</text>
+<text x="490.0" y="260.0" font-size="12" fill="#64748b" text-anchor="start">· Go 编写，可非 root 运行</text>
+<text x="435.0" y="205.0" font-size="13" fill="#94a3b8" text-anchor="middle" font-weight="700">vs</text>
+</svg>

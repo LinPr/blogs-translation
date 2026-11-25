@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 452" width="960" height="452" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="960" height="452" fill="#ffffff"/>
+<text x="480.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">1.7.0 为什么先发 rc1</text>
+<text x="480.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">功能只是浮出水面的部分，真正的改动在下面一层；rc 是把验证窗口拉长的常规手段</text>
+<rect x="34.0" y="96.0" width="208.0" height="96.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="48.0" y="121.0" font-size="14" fill="#2563eb" text-anchor="start" font-weight="700">① 主干累积改动</text>
+<text x="48.0" y="141.0" font-size="12.5" fill="#64748b" text-anchor="start">1.7 里既有新功能，也有大量架</text>
+<text x="48.0" y="159.1" font-size="12.5" fill="#64748b" text-anchor="start">构层面的重构，不是单点增删</text>
+<rect x="262.0" y="96.0" width="208.0" height="96.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="276.0" y="121.0" font-size="14" fill="#7c3aed" text-anchor="start" font-weight="700">② 切出 rc1</text>
+<text x="276.0" y="141.0" font-size="12.5" fill="#64748b" text-anchor="start">打上 rc 标记、公开可下载，等</text>
+<text x="276.0" y="159.1" font-size="12.5" fill="#64748b" text-anchor="start">于向所有部署方发出试用邀请</text>
+<rect x="490.0" y="96.0" width="208.0" height="96.0" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.2"/>
+<text x="504.0" y="121.0" font-size="14" fill="#ea580c" text-anchor="start" font-weight="700">③ 试用与修问题</text>
+<text x="504.0" y="141.0" font-size="12.5" fill="#64748b" text-anchor="start">问题按 changelog 逐条修；</text>
+<text x="504.0" y="159.1" font-size="12.5" fill="#64748b" text-anchor="start">此阶段接口仍可能调整</text>
+<rect x="718.0" y="96.0" width="208.0" height="96.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="732.0" y="121.0" font-size="14" fill="#059669" text-anchor="start" font-weight="700">④ 1.7.0 正式版</text>
+<text x="732.0" y="141.0" font-size="12.5" fill="#64748b" text-anchor="start">验证通过后去掉 rc 标记，更新</text>
+<text x="732.0" y="159.1" font-size="12.5" fill="#64748b" text-anchor="start">完整 changelog</text>
+<path d="M245.0,144.0 L259.0,144.0" stroke="#64748b" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<path d="M473.0,144.0 L487.0,144.0" stroke="#64748b" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<path d="M701.0,144.0 L715.0,144.0" stroke="#64748b" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="40.0" y="254.0" width="420.0" height="132.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="54.0" y="279.0" font-size="14" fill="#059669" text-anchor="start" font-weight="700">rc1 里已经能上手验证的</text>
+<text x="54.0" y="297.0" font-size="12.5" fill="#64748b" text-anchor="start">图例的两种排布：Align as table、Right side</text>
+<text x="54.0" y="316.0" font-size="12.5" fill="#64748b" text-anchor="start">InfluxDB 当 dashboard 存储，或当 annotation 源</text>
+<text x="54.0" y="335.0" font-size="12.5" fill="#64748b" text-anchor="start">Elasticsearch 当 annotation 源</text>
+<text x="54.0" y="354.0" font-size="12.5" fill="#64748b" text-anchor="start">重写后的 Getting started / Troubleshooting</text>
+<rect x="500.0" y="254.0" width="420.0" height="132.0" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.2"/>
+<text x="514.0" y="279.0" font-size="14" fill="#ea580c" text-anchor="start" font-weight="700">要等正式版才齐的</text>
+<text x="514.0" y="297.0" font-size="12.5" fill="#64748b" text-anchor="start">完整修复清单只写在下载页的 changelog 里</text>
+<text x="514.0" y="316.0" font-size="12.5" fill="#64748b" text-anchor="start">架构改进带来的后续功能尚未落地</text>
+<text x="514.0" y="335.0" font-size="12.5" fill="#64748b" text-anchor="start">rc 期间接口仍可能调整</text>
+<text x="514.0" y="354.0" font-size="12.5" fill="#64748b" text-anchor="start">升级前先读 changelog，别拿 rc 当稳定版</text>
+<text x="40.0" y="426.0" font-size="12" fill="#64748b" text-anchor="start">注：①→④ 是发布节奏，② 即本篇公告所指的 v1.7.0-rc1。</text>
+</svg>

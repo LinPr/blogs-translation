@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 888 318" width="888" height="318" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="888" height="318" fill="#ffffff"/>
+<text x="444.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">emptyDir 的 mode 决定谁能删谁的文件</text>
+<text x="444.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">同一个共享卷，只差一个 sticky bit；/tmp 就是这个语义</text>
+<rect x="40.0" y="110.0" width="372.0" height="158.0" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.2"/>
+<text x="60.0" y="138.0" font-size="14" fill="#ea580c" text-anchor="start" font-weight="700">mode: 0777（旧默认）</text>
+<text x="60.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· 所有容器共享读写执行位</text>
+<text x="60.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· guest 建文件，nobody 能删</text>
+<text x="60.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· su -s /bin/sh -c "rm ..." 成功</text>
+<text x="60.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· 多容器 Pod 互相可删文件</text>
+<rect x="476.0" y="110.0" width="372.0" height="158.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="496.0" y="138.0" font-size="14" fill="#059669" text-anchor="start" font-weight="700">mode: 01777（sticky bit）</text>
+<text x="496.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· drwxrwxrwt，末位 t 即 sticky</text>
+<text x="496.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· guest 建文件，nobody 删不掉</text>
+<text x="496.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· Operation not permitted</text>
+<text x="496.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· 删除/改名仅限文件属主与 root</text>
+<text x="444.0" y="193.0" font-size="13" fill="#94a3b8" text-anchor="middle" font-weight="700">vs</text>
+</svg>

@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 244" width="1000" height="244" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="1000" height="244" fill="#ffffff"/>
+<text x="500.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">动态供给：从一条 claim 到一块真实磁盘</text>
+<text x="500.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">用户不碰 provisioner，管理员只声明存储「档位」</text>
+<rect x="-138.5" y="100.0" width="170.0" height="74.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="-53.5" y="126.0" font-size="13.5" fill="#2563eb" text-anchor="middle" font-weight="700">PersistentVolumeClaim</text>
+<text x="-53.5" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">只写容量与 accessModes</text>
+<path d="M37.5,137.0 L224.5,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="131.0" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">可省略 annotation</text>
+<rect x="230.5" y="100.0" width="170.0" height="74.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="315.5" y="126.0" font-size="13.5" fill="#0d9488" text-anchor="middle" font-weight="700">DefaultStorageClass</text>
+<text x="315.5" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">admission 补上默认 cla</text>
+<text x="315.5" y="161.0" font-size="11.5" fill="#64748b" text-anchor="middle">ss</text>
+<path d="M406.5,137.0 L593.5,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="500.0" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">provisioner + parameters</text>
+<rect x="599.5" y="100.0" width="170.0" height="74.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="684.5" y="126.0" font-size="13.5" fill="#7c3aed" text-anchor="middle" font-weight="700">StorageClass</text>
+<text x="684.5" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">选定 provisioner 与参数</text>
+<path d="M775.5,137.0 L962.5,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="869.0" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">Bound</text>
+<rect x="968.5" y="100.0" width="170.0" height="74.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="1053.5" y="126.0" font-size="13.5" fill="#059669" text-anchor="middle" font-weight="700">PV 自动创建并绑定</text>
+<text x="1053.5" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">删除 claim 即销毁卷</text>
+</svg>

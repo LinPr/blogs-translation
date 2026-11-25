@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 272" width="1000" height="272" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="1000" height="272" fill="#ffffff"/>
+<text x="500.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">Grafana 9.3 打开 accessTokenExpirationCheck 后的校验链</text>
+<text x="500.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">新增的是后两步：不再只靠 session 有效期放行，而是每次向 IdP 复核</text>
+<rect x="10.0" y="100.0" width="185.0" height="74.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="102.5" y="126.0" font-size="13.5" fill="#2563eb" text-anchor="middle" font-weight="700">请求进入</text>
+<text x="102.5" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">带 session token 的请求</text>
+<path d="M201.0,137.0 L269.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="235.0" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">通过</text>
+<rect x="275.0" y="100.0" width="185.0" height="74.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="367.5" y="126.0" font-size="13.5" fill="#0d9488" text-anchor="middle" font-weight="700">session token 校验</text>
+<text x="367.5" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">无效则跳 IdP 登录</text>
+<path d="M466.0,137.0 L534.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="500.0" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">已过期</text>
+<rect x="540.0" y="100.0" width="185.0" height="74.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="632.5" y="126.0" font-size="13.5" fill="#7c3aed" text-anchor="middle" font-weight="700">access token 是否过期</text>
+<text x="632.5" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">未过期直接放行</text>
+<path d="M731.0,137.0 L799.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="765.0" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">换新成功</text>
+<rect x="805.0" y="100.0" width="185.0" height="74.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="897.5" y="126.0" font-size="13.5" fill="#059669" text-anchor="middle" font-weight="700">refresh 换新</text>
+<text x="897.5" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">失败则登出</text>
+</svg>

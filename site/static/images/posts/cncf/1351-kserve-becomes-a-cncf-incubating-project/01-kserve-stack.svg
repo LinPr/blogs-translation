@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 500" width="900" height="500" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="900" height="500" fill="#ffffff"/>
+<text x="450.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">KServe 在云原生推理链路中的位置</text>
+<text x="450.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">上面是入口与路由，中间是 KServe 的 CRD 与控制面，下面是被调度的推理运行时</text>
+<rect x="150.0" y="100.0" width="600.0" height="62.0" rx="8" fill="#f1f5f9" stroke="#475569" stroke-width="1.2"/>
+<text x="170.0" y="126.0" font-size="13" fill="#475569" text-anchor="start" font-weight="700">Gateway API · Envoy AI Gateway</text>
+<text x="170.0" y="148.0" font-size="11.5" fill="#64748b" text-anchor="start">外部流量入口：KServe 支持 Kubernetes Gateway API，v0.15 起初步支持 Envoy AI Gateway</text>
+<rect x="150.0" y="192.0" width="600.0" height="62.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="170.0" y="218.0" font-size="13" fill="#2563eb" text-anchor="start" font-weight="700">KServe controller</text>
+<text x="170.0" y="240.0" font-size="11.5" fill="#64748b" text-anchor="start">调和 InferenceService / LLMInferenceService 等 CRD，翻译成 Service、Deployment、Knative 对象</text>
+<rect x="150.0" y="284.0" width="600.0" height="62.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="170.0" y="310.0" font-size="13" fill="#0d9488" text-anchor="start" font-weight="700">Knative / Istio 弹性层</text>
+<text x="170.0" y="332.0" font-size="11.5" fill="#64748b" text-anchor="start">按请求量自动扩缩容（含缩到零）、金丝雀发布、服务网格能力</text>
+<rect x="150.0" y="376.0" width="600.0" height="62.0" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.2"/>
+<text x="170.0" y="402.0" font-size="13" fill="#ea580c" text-anchor="start" font-weight="700">推理运行时（多框架）</text>
+<text x="170.0" y="424.0" font-size="11.5" fill="#64748b" text-anchor="start">vLLM（v0.15 增强）、llm-d 分离式服务、LMCache KV cache、TensorFlow、PyTorch、ONNX、XGBoost</text>
+<rect x="764.0" y="100.0" width="130.0" height="62.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2" stroke-dasharray="5 4"/>
+<text x="829.0" y="122.0" font-size="12.5" fill="#7c3aed" text-anchor="middle" font-weight="700">ModelMesh</text>
+<text x="829.0" y="138.0" font-size="11.5" fill="#64748b" text-anchor="middle">高密度</text>
+<text x="829.0" y="154.0" font-size="11.5" fill="#64748b" text-anchor="middle">模型路由</text>
+<path d="M829.0,162.0 L829.0,380.0 L720.0,380.0" stroke="#7c3aed" stroke-width="1.6" fill="none" marker-end="url(#a)" stroke-dasharray="5 4"/>
+<path d="M450.0,164.0 L450.0,190.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<path d="M450.0,256.0 L450.0,282.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<path d="M450.0,348.0 L450.0,374.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="134.0" y="134.0" font-size="11.5" fill="#64748b" text-anchor="end">入口</text>
+<text x="134.0" y="226.0" font-size="11.5" fill="#64748b" text-anchor="end">控制面</text>
+<text x="134.0" y="318.0" font-size="11.5" fill="#64748b" text-anchor="end">调度</text>
+<text x="134.0" y="410.0" font-size="11.5" fill="#64748b" text-anchor="end">执行</text>
+<text x="450.0" y="476.0" font-size="11.5" fill="#64748b" text-anchor="middle">Open Inference Protocol 贯穿最下层：调用方只认协议，不认具体框架</text>
+</svg>

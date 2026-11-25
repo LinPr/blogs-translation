@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 382" width="760" height="382" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="760" height="382" fill="#ffffff"/>
+<text x="380.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">Helm 2025 年的三个可执行里程碑</text>
+<text x="380.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">用大会日期当锚点，把「我们要更活跃」变成三件有截止时间的事</text>
+<line x1="156.0" y1="100.0" x2="156.0" y2="352.0" stroke="#94a3b8" stroke-width="1.6"/>
+<text x="138.0" y="120.0" font-size="12" fill="#64748b" text-anchor="end" font-weight="700">2024 年 11 月初</text>
+<rect x="151.0" y="113.0" width="10.0" height="10.0" rx="5" fill="#eff6ff" stroke="#2563eb" stroke-width="1.4"/>
+<text x="176.0" y="120.0" font-size="13" fill="#2563eb" text-anchor="start" font-weight="700">Helm v4 开放开发</text>
+<text x="176.0" y="140.0" font-size="11.5" fill="#64748b" text-anchor="start">把 v4 的开发分支打开，这样在 KubeCon 这类会议上就能直接讨论具体设计，而不是空谈路线图</text>
+<text x="138.0" y="204.0" font-size="12" fill="#64748b" text-anchor="end" font-weight="700">KubeCon NA '24</text>
+<rect x="151.0" y="197.0" width="10.0" height="10.0" rx="5" fill="#eff6ff" stroke="#2563eb" stroke-width="1.4"/>
+<text x="176.0" y="204.0" font-size="13" fill="#2563eb" text-anchor="start" font-weight="700">维护者换血</text>
+<text x="176.0" y="224.0" font-size="11.5" fill="#64748b" text-anchor="start">不活跃的 maintainer 转为 Emeritus，社区里活跃的贡献者升为 maintainer，赶在大会前完成交接</text>
+<text x="138.0" y="288.0" font-size="12" fill="#64748b" text-anchor="end" font-weight="700">KubeCon NA '25</text>
+<rect x="151.0" y="281.0" width="10.0" height="10.0" rx="5" fill="#eff6ff" stroke="#2563eb" stroke-width="1.4"/>
+<text x="176.0" y="288.0" font-size="13" fill="#2563eb" text-anchor="start" font-weight="700">发布 Helm v4</text>
+<text x="176.0" y="308.0" font-size="11.5" fill="#64748b" text-anchor="start">留出整整一年开发窗口，并把发布日期锚定在一场大会——既有关注度，也给维护者一个不能拖的截止线</text>
+</svg>

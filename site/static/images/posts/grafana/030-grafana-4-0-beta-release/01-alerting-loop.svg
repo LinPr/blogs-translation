@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 540" width="940" height="540" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="940" height="540" fill="#ffffff"/>
+<text x="470.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">Grafana 4.0 的告警闭环</text>
+<text x="470.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">求值发生在 grafana-server：浏览器不需要开着，也不需要有人按刷新</text>
+<rect x="85.0" y="104.0" width="210.0" height="86.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="99.0" y="128.5" font-size="13.5" fill="#2563eb" text-anchor="start" font-weight="700">graph panel</text>
+<text x="99.0" y="148.5" font-size="12.0" fill="#64748b" text-anchor="start">阈值线直接在图上拖
+规则挂在面</text>
+<text x="99.0" y="165.9" font-size="12.0" fill="#64748b" text-anchor="start">板上</text>
+<rect x="371.0" y="104.0" width="210.0" height="86.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="385.0" y="128.5" font-size="13.5" fill="#7c3aed" text-anchor="start" font-weight="700">grafana-server</text>
+<text x="385.0" y="148.5" font-size="12.0" fill="#64748b" text-anchor="start">按规则设定的频率
+周期求值</text>
+<rect x="657.0" y="104.0" width="210.0" height="86.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="671.0" y="128.5" font-size="13.5" fill="#0d9488" text-anchor="start" font-weight="700">数据源</text>
+<text x="671.0" y="148.5" font-size="12.0" fill="#64748b" text-anchor="start">Graphite / Prometheus
+Inf</text>
+<text x="671.0" y="165.9" font-size="12.0" fill="#64748b" text-anchor="start">luxDB / OpenTSDB</text>
+<path d="M301.0,147.0 L365.0,147.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="333.0" y="135.0" font-size="11.5" fill="#64748b" text-anchor="middle">保存规则</text>
+<path d="M587.0,147.0 L651.0,147.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="619.0" y="135.0" font-size="11.5" fill="#64748b" text-anchor="middle">构造查询</text>
+<path d="M762.0,196.0 L762.0,234.0 L476.0,234.0 L476.0,196.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="619.0" y="226.0" font-size="11.5" fill="#64748b" text-anchor="middle">聚合后的单值</text>
+<rect x="371.0" y="266.0" width="210.0" height="74.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="385.0" y="290.5" font-size="13.5" fill="#2563eb" text-anchor="start" font-weight="700">阈值判定</text>
+<text x="385.0" y="310.5" font-size="12.0" fill="#64748b" text-anchor="start">所有条件为真才触发</text>
+<path d="M476.0,240.0 L476.0,260.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="52.0" y="402.0" width="210.0" height="84.0" rx="8" fill="#f1f5f9" stroke="#475569" stroke-width="1.2"/>
+<text x="66.0" y="426.0" font-size="13" fill="#475569" text-anchor="start" font-weight="700">annotation 存储</text>
+<text x="66.0" y="446.0" font-size="11.5" fill="#64748b" text-anchor="start">状态变化写入 Grafana
+内部 sql</text>
+<text x="66.0" y="462.7" font-size="11.5" fill="#64748b" text-anchor="start">ite / mysql</text>
+<rect x="365.0" y="402.0" width="210.0" height="84.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="379.0" y="426.0" font-size="13" fill="#059669" text-anchor="start" font-weight="700">通知渠道</text>
+<text x="379.0" y="446.0" font-size="11.5" fill="#64748b" text-anchor="start">Slack / PagerDuty
+Email / </text>
+<text x="379.0" y="462.7" font-size="11.5" fill="#64748b" text-anchor="start">Webhook</text>
+<rect x="678.0" y="402.0" width="210.0" height="84.0" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.2"/>
+<text x="692.0" y="426.0" font-size="13" fill="#ea580c" text-anchor="start" font-weight="700">可选：图表截图</text>
+<text x="692.0" y="446.0" font-size="11.5" fill="#64748b" text-anchor="start">配了 s3 / webdav 后
+通知里带</text>
+<text x="692.0" y="462.7" font-size="11.5" fill="#64748b" text-anchor="start">图和指标值</text>
+<path d="M476.0,344.0 L476.0,368.0 L157.0,368.0 L157.0,398.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<path d="M476.0,368.0 L470.0,368.0 L470.0,398.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<path d="M476.0,368.0 L783.0,368.0 L783.0,398.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<line x1="52.0" y1="506.0" x2="888.0" y2="506.0" stroke="#cbd5e1" stroke-width="1"/>
+<text x="470.0" y="530.0" font-size="12.5" fill="#1e293b" text-anchor="middle">注意：执行在后端 → 只有实现了服务端查询路径的数据源插件才支持告警</text>
+</svg>

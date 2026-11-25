@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 410" width="960" height="410" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="960" height="410" fill="#ffffff"/>
+<text x="480.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">两种 podReplacementPolicy 的时间线</text>
+<text x="480.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">同一个 index 上，旧 Pod 从「开始终止」到「进入 Failed」之间会发生什么</text>
+<line x1="200.0" y1="122.0" x2="916.0" y2="122.0" stroke="#475569" stroke-width="1.6"/>
+<path d="M882.0,122.0 L916.0,122.0" stroke="#475569" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="916.0" y="110.0" font-size="11" fill="#64748b" text-anchor="end">时间 →</text>
+<line x1="200.0" y1="116.0" x2="200.0" y2="128.0" stroke="#475569" stroke-width="1.6"/>
+<text x="200.0" y="110.0" font-size="11" fill="#64748b" text-anchor="start" font-weight="700">t0 开始终止</text>
+<line x1="660.0" y1="116.0" x2="660.0" y2="128.0" stroke="#475569" stroke-width="1.6"/>
+<text x="660.0" y="110.0" font-size="11" fill="#64748b" text-anchor="middle" font-weight="700">t1 完全终止</text>
+<text x="24.0" y="172.0" font-size="12.5" fill="#2563eb" text-anchor="start" font-weight="700">TerminatingOrFailed</text>
+<text x="24.0" y="188.0" font-size="10" fill="#64748b" text-anchor="start">（默认值）</text>
+<rect x="200.0" y="152.0" width="460.0" height="46.0" rx="8" fill="#f8fafc" stroke="#475569" stroke-width="1.2"/>
+<text x="216.0" y="180.0" font-size="11.5" fill="#475569" text-anchor="start">旧 Pod 仍在终止（Terminating），资源尚未释放</text>
+<rect x="660.0" y="152.0" width="256.0" height="46.0" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.2"/>
+<text x="674.0" y="173.0" font-size="10.5" fill="#ea580c" text-anchor="start">新 Pod 已在运行</text>
+<text x="674.0" y="188.0" font-size="10.5" fill="#ea580c" text-anchor="start">同一 index 两个 Pod</text>
+<text x="24.0" y="272.0" font-size="12.5" fill="#059669" text-anchor="start" font-weight="700">Failed</text>
+<text x="24.0" y="288.0" font-size="10" fill="#64748b" text-anchor="start">（Pod Failure Policy 下）</text>
+<rect x="200.0" y="252.0" width="460.0" height="46.0" rx="8" fill="#f8fafc" stroke="#475569" stroke-width="1.2"/>
+<text x="216.0" y="280.0" font-size="11.5" fill="#475569" text-anchor="start">旧 Pod 仍在终止 —— 此时不创建替代 Pod</text>
+<rect x="660.0" y="252.0" width="256.0" height="46.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="674.0" y="273.0" font-size="10.5" fill="#059669" text-anchor="start">旧 Pod 进入 Failed 后</text>
+<text x="674.0" y="288.0" font-size="10.5" fill="#059669" text-anchor="start">才创建替代 Pod</text>
+<line x1="660.0" y1="198.0" x2="660.0" y2="250.0" stroke="#64748b" stroke-width="1" stroke-dasharray="5 4"/>
+<text x="480.0" y="330.0" font-size="11.5" fill="#64748b" text-anchor="middle">默认策略在 t0 就补 Pod：并行数会短暂超过 spec.parallelism，同一 index 出现两个 Pod；</text>
+<text x="480.0" y="350.0" font-size="11.5" fill="#64748b" text-anchor="middle">Failed 把补 Pod 推迟到 t1，换来「同一 index 永远只有一个 Pod」，代价是这段等待期少一个 Worker。</text>
+</svg>

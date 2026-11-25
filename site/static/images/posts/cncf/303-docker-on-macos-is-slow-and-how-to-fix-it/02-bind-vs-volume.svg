@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 342" width="840" height="342" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="840" height="342" fill="#ffffff"/>
+<text x="420.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">bind mount 与 named volume 的路径差异</text>
+<text x="420.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">差别不在「快慢档位」，而在文件落在 VM 的哪一侧</text>
+<rect x="40.0" y="110.0" width="350.0" height="182.0" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.2"/>
+<text x="60.0" y="138.0" font-size="14" fill="#ea580c" text-anchor="start" font-weight="700">bind mount</text>
+<text x="60.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· 宿主机目录 → VM → 容器</text>
+<text x="60.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· 每次文件操作都跨 VM 边界</text>
+<text x="60.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· IDE / 宿主机可见，DX 好</text>
+<text x="60.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· 海量小文件时最慢（node_modules）</text>
+<text x="60.0" y="260.0" font-size="12" fill="#64748b" text-anchor="start">· 适合源码目录、配置挂载</text>
+<rect x="450.0" y="110.0" width="350.0" height="182.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="470.0" y="138.0" font-size="14" fill="#2563eb" text-anchor="start" font-weight="700">named volume</text>
+<text x="470.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· Docker 在 VM 内管理的目录</text>
+<text x="470.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· 文件操作不出 VM，接近原生</text>
+<text x="470.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· 宿主机与 IDE 看不到内容</text>
+<text x="470.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· 依赖 docker cp 或 Mutagen 同步</text>
+<text x="470.0" y="260.0" font-size="12" fill="#64748b" text-anchor="start">· 适合 node_modules / vendor</text>
+<text x="420.0" y="205.0" font-size="13" fill="#94a3b8" text-anchor="middle" font-weight="700">vs</text>
+</svg>

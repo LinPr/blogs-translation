@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 272" width="1000" height="272" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="1000" height="272" fill="#ffffff"/>
+<text x="500.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">Kubernetes Events 进入 Loki 的采集链路</text>
+<text x="500.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">Events 默认只保留 1 小时，外置到 Loki 才能长期查询</text>
+<rect x="-24.5" y="100.0" width="170.0" height="74.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="60.5" y="126.0" font-size="13.5" fill="#2563eb" text-anchor="middle" font-weight="700">kube-apiserver</text>
+<text x="60.5" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">Events 随资源变更产生</text>
+<path d="M151.5,137.0 L262.5,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="207.0" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">watch + JSON</text>
+<rect x="268.5" y="100.0" width="170.0" height="74.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="353.5" y="126.0" font-size="13.5" fill="#0d9488" text-anchor="middle" font-weight="700">eventrouter</text>
+<text x="353.5" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">订阅并转成 stdout JSON</text>
+<path d="M444.5,137.0 L555.5,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="500.0" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">tail /var/log</text>
+<rect x="561.5" y="100.0" width="170.0" height="74.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="646.5" y="126.0" font-size="13.5" fill="#7c3aed" text-anchor="middle" font-weight="700">Promtail</text>
+<text x="646.5" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">pipeline 抽 namespace 打 label</text>
+<path d="M737.5,137.0 L848.5,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="793.0" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">push</text>
+<rect x="854.5" y="100.0" width="170.0" height="74.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="939.5" y="126.0" font-size="13.5" fill="#059669" text-anchor="middle" font-weight="700">Loki</text>
+<text x="939.5" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">按 label 建索引存日志块</text>
+</svg>

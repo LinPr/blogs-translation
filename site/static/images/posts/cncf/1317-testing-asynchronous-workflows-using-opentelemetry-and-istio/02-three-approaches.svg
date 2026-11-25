@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 400" width="980" height="400" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="980" height="400" fill="#ffffff"/>
+<text x="490.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">三种测试隔离方式的取舍</text>
+<text x="490.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">隔离粒度越粗，成本越低，但对路由正确性的依赖越强</text>
+<rect x="18.0" y="104.0" width="300.0" height="252.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="36.0" y="134.0" font-size="14.5" fill="#2563eb" text-anchor="start" font-weight="700">1. 基础设施级</text>
+<text x="36.0" y="158.0" font-size="11.5" fill="#64748b" text-anchor="start">每租户一套 broker / DB / 服务</text>
+<text x="36.0" y="202.0" font-size="11.5" fill="#1e293b" text-anchor="start">· 隔离度：最高，零干扰</text>
+<text x="36.0" y="225.0" font-size="11.5" fill="#1e293b" text-anchor="start">· 成本：随并发数线性上涨</text>
+<text x="36.0" y="248.0" font-size="11.5" fill="#1e293b" text-anchor="start">· 运维：环境数量爆炸</text>
+<text x="36.0" y="271.0" font-size="11.5" fill="#1e293b" text-anchor="start">· 漂移：无自动化即腐化</text>
+<rect x="340.0" y="104.0" width="300.0" height="252.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="358.0" y="134.0" font-size="14.5" fill="#0d9488" text-anchor="start" font-weight="700">2. 资源级</text>
+<text x="358.0" y="158.0" font-size="11.5" fill="#64748b" text-anchor="start">共享 broker，租户各占独立 topic</text>
+<text x="358.0" y="202.0" font-size="11.5" fill="#1e293b" text-anchor="start">· 隔离度：较好，物理资源仍共享</text>
+<text x="358.0" y="225.0" font-size="11.5" fill="#1e293b" text-anchor="start">· 成本：远低于全量复制</text>
+<text x="358.0" y="248.0" font-size="11.5" fill="#1e293b" text-anchor="start">· 仍要为每租户复制生产者/消费者</text>
+<text x="358.0" y="271.0" font-size="11.5" fill="#1e293b" text-anchor="start">· 资源编排自动化复杂</text>
+<rect x="662.0" y="104.0" width="300.0" height="252.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="680.0" y="134.0" font-size="14.5" fill="#059669" text-anchor="start" font-weight="700">3. 请求级</text>
+<text x="680.0" y="158.0" font-size="11.5" fill="#64748b" text-anchor="start">共享基线，按租户上下文路由</text>
+<text x="680.0" y="202.0" font-size="11.5" fill="#1e293b" text-anchor="start">· 隔离度：逻辑隔离，依赖路由正确</text>
+<text x="680.0" y="225.0" font-size="11.5" fill="#1e293b" text-anchor="start">· 成本：常降低 85% 以上</text>
+<text x="680.0" y="248.0" font-size="11.5" fill="#1e293b" text-anchor="start">· 环境创建：秒级而非分钟级</text>
+<text x="680.0" y="271.0" font-size="11.5" fill="#1e293b" text-anchor="start">· 漂移：基线即生产，天然收敛</text>
+</svg>

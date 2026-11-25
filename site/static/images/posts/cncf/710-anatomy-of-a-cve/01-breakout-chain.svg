@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 954 244" width="954" height="244" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="954" height="244" fill="#ffffff"/>
+<text x="477.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">CVE-2024-21626 的利用链路</text>
+<text x="477.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">利用点不是权限提升，而是「工作目录落在了错误的命名空间里」</text>
+<rect x="40.0" y="100.0" width="178.0" height="74.0" rx="8" fill="#fef2f2" stroke="#dc2626" stroke-width="1.2"/>
+<text x="129.0" y="126.0" font-size="13.5" fill="#dc2626" text-anchor="middle" font-weight="700">恶意镜像</text>
+<text x="129.0" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">WORKDIR 指向 fd 8</text>
+<path d="M224.0,137.0 L266.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="245.0" y="129.0" font-size="10.0" fill="#64748b" text-anchor="middle">fd 泄漏</text>
+<rect x="272.0" y="100.0" width="178.0" height="74.0" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.2"/>
+<text x="361.0" y="126.0" font-size="13.5" fill="#ea580c" text-anchor="middle" font-weight="700">runc init</text>
+<text x="361.0" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">fd 未设 CLOEXEC</text>
+<path d="M456.0,137.0 L498.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="477.0" y="129.0" font-size="9.5" fill="#64748b" text-anchor="middle">cwd 解析</text>
+<rect x="504.0" y="100.0" width="178.0" height="74.0" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.2"/>
+<text x="593.0" y="126.0" font-size="13.5" fill="#ea580c" text-anchor="middle" font-weight="700">process.cwd</text>
+<text x="593.0" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">落在宿主机 mount ns</text>
+<path d="M688.0,137.0 L730.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="709.0" y="129.0" font-size="9.5" fill="#64748b" text-anchor="middle">越界读取</text>
+<rect x="736.0" y="100.0" width="178.0" height="74.0" rx="8" fill="#fef2f2" stroke="#dc2626" stroke-width="1.2"/>
+<text x="825.0" y="126.0" font-size="13.5" fill="#dc2626" text-anchor="middle" font-weight="700">容器 pid1</text>
+<text x="825.0" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">cwd 越出容器根</text>
+</svg>

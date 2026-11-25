@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 420" width="900" height="420" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="900" height="420" fill="#ffffff"/>
+<text x="450.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">二分类 MLP 的结构</text>
+<text x="450.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">输入是 tf-idf 词袋向量，输出是「这条 release note 属于 kind/bug」的概率</text>
+<rect x="34.0" y="116.0" width="210.0" height="100.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="48.0" y="142.0" font-size="13" fill="#2563eb" text-anchor="start" font-weight="700">输入层</text>
+<text x="48.0" y="164.0" font-size="11" fill="#64748b" text-anchor="start">51,772 维 tf-idf</text>
+<text x="48.0" y="180.0" font-size="11" fill="#64748b" text-anchor="start">(1,2)-gram 词袋</text>
+<rect x="274.0" y="116.0" width="190.0" height="100.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="288.0" y="142.0" font-size="13" fill="#7c3aed" text-anchor="start" font-weight="700">隐藏层 1</text>
+<text x="288.0" y="164.0" font-size="11" fill="#64748b" text-anchor="start">64 个 unit (Dense)</text>
+<rect x="494.0" y="116.0" width="190.0" height="100.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="508.0" y="142.0" font-size="13" fill="#7c3aed" text-anchor="start" font-weight="700">隐藏层 2</text>
+<text x="508.0" y="164.0" font-size="11" fill="#64748b" text-anchor="start">64 个 unit (Dense)</text>
+<rect x="714.0" y="116.0" width="152.0" height="100.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="728.0" y="142.0" font-size="13" fill="#059669" text-anchor="start" font-weight="700">输出层</text>
+<text x="728.0" y="164.0" font-size="11" fill="#64748b" text-anchor="start">1 个 unit</text>
+<text x="728.0" y="180.0" font-size="11" fill="#64748b" text-anchor="start">sigmoid → [0,1]</text>
+<path d="M244.0,166.0 L270.0,166.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<path d="M464.0,166.0 L490.0,166.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<path d="M684.0,166.0 L710.0,166.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="257.0" y="154.0" font-size="10" fill="#64748b" text-anchor="middle">W</text>
+<text x="477.0" y="154.0" font-size="10" fill="#64748b" text-anchor="middle">W</text>
+<text x="697.0" y="154.0" font-size="10" fill="#64748b" text-anchor="middle">W</text>
+<rect x="714.0" y="258.0" width="152.0" height="62.0" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.2"/>
+<text x="728.0" y="282.0" font-size="12" fill="#ea580c" text-anchor="start" font-weight="700">阈值 0.6</text>
+<text x="728.0" y="302.0" font-size="11" fill="#64748b" text-anchor="start">≥ 0.6 → kind/bug</text>
+<path d="M790.0,218.0 L790.0,254.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="34.0" y="248.0" width="640.0" height="128.0" rx="8" fill="#f8fafc" stroke="#475569" stroke-width="1.2" stroke-dasharray="5 4"/>
+<text x="50.0" y="272.0" font-size="12" fill="#475569" text-anchor="start" font-weight="700">训练数据的实际规模（决定了为什么只敢用两层小网络）</text>
+<text x="50.0" y="296.0" font-size="11" fill="#64748b" text-anchor="start">· 带 release note 的 PR 约 7,000 条，其中打了 kind/ 标签的约 5,000 条</text>
+<text x="50.0" y="312.5" font-size="11" fill="#64748b" text-anchor="start">· 按 80/20 切分：5584 条训练、1395 条验证，类别数 = 2</text>
+<text x="50.0" y="329.0" font-size="11" fill="#64748b" text-anchor="start">· 每条 release note 平均只有约 15 个词，词表却膨胀到 51,772 维</text>
+</svg>

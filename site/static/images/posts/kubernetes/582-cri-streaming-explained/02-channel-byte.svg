@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 400" width="880" height="400" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="880" height="400" fill="#ffffff"/>
+<text x="440.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">Exec / Attach 数据帧的首字节通道号</text>
+<text x="440.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">每个输入输出包的第一字节标明它属于哪条逻辑流，之后才是数据</text>
+<rect x="70.0" y="100.0" width="740.0" height="34.0" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="104.0" y="122.0" font-size="13.5" fill="#2563eb" text-anchor="middle" font-weight="700">0</text>
+<text x="140.0" y="122.0" font-size="13" fill="#2563eb" text-anchor="True">standard input</text>
+<text x="320.0" y="122.0" font-size="12.5" fill="#64748b" text-anchor="start">从 stdin 送入的数据</text>
+<rect x="70.0" y="142.0" width="740.0" height="34.0" rx="6" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="104.0" y="164.0" font-size="13.5" fill="#059669" text-anchor="middle" font-weight="700">1</text>
+<text x="140.0" y="164.0" font-size="13" fill="#059669" text-anchor="True">standard output</text>
+<text x="320.0" y="164.0" font-size="12.5" fill="#64748b" text-anchor="start">写到 stdout 的数据</text>
+<rect x="70.0" y="184.0" width="740.0" height="34.0" rx="6" fill="#fff7ed" stroke="#ea580c" stroke-width="1.2"/>
+<text x="104.0" y="206.0" font-size="13.5" fill="#ea580c" text-anchor="middle" font-weight="700">2</text>
+<text x="140.0" y="206.0" font-size="13" fill="#ea580c" text-anchor="True">standard error</text>
+<text x="320.0" y="206.0" font-size="12.5" fill="#64748b" text-anchor="start">写到 stderr 的数据</text>
+<rect x="70.0" y="226.0" width="740.0" height="34.0" rx="6" fill="#fef2f2" stroke="#dc2626" stroke-width="1.2"/>
+<text x="104.0" y="248.0" font-size="13.5" fill="#dc2626" text-anchor="middle" font-weight="700">3</text>
+<text x="140.0" y="248.0" font-size="13" fill="#dc2626" text-anchor="True">stream error</text>
+<text x="320.0" y="248.0" font-size="12.5" fill="#64748b" text-anchor="start">发生流式错误</text>
+<rect x="70.0" y="268.0" width="740.0" height="34.0" rx="6" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="104.0" y="290.0" font-size="13.5" fill="#7c3aed" text-anchor="middle" font-weight="700">4</text>
+<text x="140.0" y="290.0" font-size="13" fill="#7c3aed" text-anchor="True">stream resize</text>
+<text x="320.0" y="290.0" font-size="12.5" fill="#64748b" text-anchor="start">终端尺寸变化事件</text>
+<rect x="70.0" y="310.0" width="740.0" height="34.0" rx="6" fill="#f1f5f9" stroke="#475569" stroke-width="1.2"/>
+<text x="104.0" y="332.0" font-size="13.5" fill="#475569" text-anchor="middle" font-weight="700">255</text>
+<text x="140.0" y="332.0" font-size="13" fill="#475569" text-anchor="True">stream close</text>
+<text x="320.0" y="332.0" font-size="12.5" fill="#64748b" text-anchor="start">关闭流（仅 WebSocket）</text>
+</svg>

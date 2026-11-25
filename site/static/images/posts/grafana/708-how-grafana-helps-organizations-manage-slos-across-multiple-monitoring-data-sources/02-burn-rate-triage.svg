@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 870 318" width="870" height="318" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="870" height="318" fill="#ffffff"/>
+<text x="435.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">SLO 告警的分诊逻辑</text>
+<text x="435.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">同一套 SLI，用燃烧速率决定响应方式</text>
+<rect x="40.0" y="110.0" width="360.0" height="158.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="60.0" y="138.0" font-size="14" fill="#2563eb" text-anchor="start" font-weight="700">error budget 烧得快 → page</text>
+<text x="60.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· 短窗口内就把当月预算烧掉一大块</text>
+<text x="60.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· 立刻 call 人，不等上班时间</text>
+<text x="60.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· 多窗口（长窗口 + 短窗口）同时越线才触发，压制抖动</text>
+<text x="60.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· 适用于用户已明显受损的故障</text>
+<rect x="470.0" y="110.0" width="360.0" height="158.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="490.0" y="138.0" font-size="14" fill="#2563eb" text-anchor="start" font-weight="700">error budget 烧得慢 → 开 ticket</text>
+<text x="490.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· 按月中长期趋势消耗，短期无急性故障</text>
+<text x="490.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· 走工单，工作时间内处理即可</text>
+<text x="490.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· 避免半夜把人叫醒造成告警疲劳</text>
+<text x="490.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· 适用于容量、慢查询这类慢性问题</text>
+<text x="435.0" y="193.0" font-size="13" fill="#94a3b8" text-anchor="middle" font-weight="700">vs</text>
+</svg>

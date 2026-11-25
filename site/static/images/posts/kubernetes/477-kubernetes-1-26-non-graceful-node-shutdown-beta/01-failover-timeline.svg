@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 634" width="760" height="634" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="760" height="634" fill="#ffffff"/>
+<text x="380.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">非优雅节点关机后的故障转移时序</text>
+<text x="380.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">Beta 版本没有变聪明：它把「判定节点报废」这一步显式交给人</text>
+<line x1="156.0" y1="100.0" x2="156.0" y2="604.0" stroke="#94a3b8" stroke-width="1.6"/>
+<text x="138.0" y="120.0" font-size="12" fill="#64748b" text-anchor="end" font-weight="700">T0</text>
+<rect x="151.0" y="113.0" width="10.0" height="10.0" rx="5" fill="#eff6ff" stroke="#2563eb" stroke-width="1.4"/>
+<text x="176.0" y="120.0" font-size="13" fill="#2563eb" text-anchor="start" font-weight="700">节点突然断电 / 崩溃</text>
+<text x="176.0" y="140.0" font-size="11.5" fill="#64748b" text-anchor="start">kubelet 的 node shutdown manager 没收到通知，Inhibitor Locks 未触发，或关闭宽限期配置</text>
+<text x="176.0" y="156.0" font-size="11.5" fill="#64748b" text-anchor="start">有误</text>
+<text x="138.0" y="204.0" font-size="12" fill="#64748b" text-anchor="end" font-weight="700">T1</text>
+<rect x="151.0" y="197.0" width="10.0" height="10.0" rx="5" fill="#eff6ff" stroke="#2563eb" stroke-width="1.4"/>
+<text x="176.0" y="204.0" font-size="13" fill="#2563eb" text-anchor="start" font-weight="700">Pod 永远停在 Terminating</text>
+<text x="176.0" y="224.0" font-size="11.5" fill="#64748b" text-anchor="start">Pod 仍绑定在失联节点上，StatefulSet 无法在健康节点创建替代 Pod；Deployment 的 Pod 同样</text>
+<text x="176.0" y="240.0" font-size="11.5" fill="#64748b" text-anchor="start">卡住并占用副本数</text>
+<text x="138.0" y="288.0" font-size="12" fill="#64748b" text-anchor="end" font-weight="700">T2</text>
+<rect x="151.0" y="281.0" width="10.0" height="10.0" rx="5" fill="#eff6ff" stroke="#2563eb" stroke-width="1.4"/>
+<text x="176.0" y="288.0" font-size="13" fill="#2563eb" text-anchor="start" font-weight="700">管理员打上 out-of-service 污点</text>
+<text x="176.0" y="308.0" font-size="11.5" fill="#64748b" text-anchor="start">node.kubernetes.io/out-of-service=nodeshutdown:NoExecute（或 NoSchedule），前提是</text>
+<text x="176.0" y="324.0" font-size="11.5" fill="#64748b" text-anchor="start">节点确已关机</text>
+<text x="138.0" y="372.0" font-size="12" fill="#64748b" text-anchor="end" font-weight="700">T3</text>
+<rect x="151.0" y="365.0" width="10.0" height="10.0" rx="5" fill="#eff6ff" stroke="#2563eb" stroke-width="1.4"/>
+<text x="176.0" y="372.0" font-size="13" fill="#2563eb" text-anchor="start" font-weight="700">Pod 被强制删除、PV 被摘除</text>
+<text x="176.0" y="392.0" font-size="11.5" fill="#64748b" text-anchor="start">NodeOutOfServiceVolumeDetach 默认启用后，kube-controller-manager 会摘除挂接在该节点</text>
+<text x="176.0" y="408.0" font-size="11.5" fill="#64748b" text-anchor="start">上的卷</text>
+<text x="138.0" y="456.0" font-size="12" fill="#64748b" text-anchor="end" font-weight="700">T4</text>
+<rect x="151.0" y="449.0" width="10.0" height="10.0" rx="5" fill="#eff6ff" stroke="#2563eb" stroke-width="1.4"/>
+<text x="176.0" y="456.0" font-size="13" fill="#2563eb" text-anchor="start" font-weight="700">替代 Pod 在健康节点启动</text>
+<text x="176.0" y="476.0" font-size="11.5" fill="#64748b" text-anchor="start">有状态负载完成故障转移，业务恢复</text>
+<text x="138.0" y="540.0" font-size="12" fill="#64748b" text-anchor="end" font-weight="700">T5</text>
+<rect x="151.0" y="533.0" width="10.0" height="10.0" rx="5" fill="#eff6ff" stroke="#2563eb" stroke-width="1.4"/>
+<text x="176.0" y="540.0" font-size="13" fill="#2563eb" text-anchor="start" font-weight="700">节点恢复后移除污点</text>
+<text x="176.0" y="560.0" font-size="11.5" fill="#64748b" text-anchor="start">确认节点已经回到运行状态，再删掉污点让它重新可调度</text>
+</svg>

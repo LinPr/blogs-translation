@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 540" width="940" height="540" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="940" height="540" fill="#ffffff"/>
+<text x="470.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">CSI 架构：控制面 sidecar 与节点侧 kubelet 的分工</text>
+<text x="470.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">Kubernetes 只调用标准 CSI gRPC 接口，驱动本身完全不需要感知 Kubernetes</text>
+<rect x="24.0" y="84.0" width="892.0" height="176.0" rx="10" fill="#ffffff" stroke="#475569" stroke-width="1.1" stroke-dasharray="5 4"/>
+<text x="40.0" y="108.0" font-size="12.5" fill="#64748b" text-anchor="start" font-weight="700">Controller 侧 · control plane 上的 Deployment：watch 集群对象，调用 CSI Controller 服务</text>
+<rect x="24.0" y="286.0" width="892.0" height="228.0" rx="10" fill="#ffffff" stroke="#475569" stroke-width="1.1" stroke-dasharray="5 4"/>
+<text x="40.0" y="310.0" font-size="12.5" fill="#64748b" text-anchor="start" font-weight="700">Node 侧 · 每个节点上的 DaemonSet：kubelet 通过 unix socket 调用，完成 stage / publish</text>
+<rect x="46.0" y="152.0" width="150.0" height="72.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="121.0" y="180.0" font-size="13" fill="#2563eb" text-anchor="middle" font-weight="700">kube-apiserver</text>
+<text x="121.0" y="200.0" font-size="10" fill="#64748b" text-anchor="middle">PVC / VolumeAttachment</text>
+<rect x="252.0" y="118.0" width="180.0" height="44.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="342.0" y="145.0" font-size="12" fill="#7c3aed" text-anchor="middle" font-weight="700">external-provisioner</text>
+<rect x="252.0" y="210.0" width="180.0" height="44.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="342.0" y="237.0" font-size="12" fill="#7c3aed" text-anchor="middle" font-weight="700">external-attacher</text>
+<rect x="534.0" y="140.0" width="220.0" height="92.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="644.0" y="166.0" font-size="13" fill="#059669" text-anchor="middle" font-weight="700">CSI Controller 服务</text>
+<text x="644.0" y="188.0" font-size="10.5" fill="#64748b" text-anchor="middle">CreateVolume / DeleteVolume</text>
+<text x="644.0" y="206.0" font-size="10.5" fill="#64748b" text-anchor="middle">ControllerPublishVolume</text>
+<path d="M198.0,172.0 L216.0,172.0 L216.0,140.0 L248.0,140.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<path d="M198.0,204.0 L216.0,204.0 L216.0,232.0 L248.0,232.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="207.0" y="124.0" font-size="10" fill="#64748b" text-anchor="middle">watch</text>
+<path d="M434.0,140.0 L484.0,140.0 L484.0,172.0 L530.0,172.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<path d="M434.0,232.0 L484.0,232.0 L484.0,200.0 L530.0,200.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="452.0" y="128.0" font-size="10" fill="#64748b" text-anchor="middle">gRPC</text>
+<rect x="46.0" y="336.0" width="150.0" height="72.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="121.0" y="364.0" font-size="13" fill="#2563eb" text-anchor="middle" font-weight="700">kubelet</text>
+<text x="121.0" y="384.0" font-size="10" fill="#64748b" text-anchor="middle">VolumeManager</text>
+<rect x="252.0" y="332.0" width="214.0" height="80.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="359.0" y="358.0" font-size="13" fill="#059669" text-anchor="middle" font-weight="700">CSI Node 服务</text>
+<text x="359.0" y="380.0" font-size="10.5" fill="#64748b" text-anchor="middle">NodeStageVolume</text>
+<text x="359.0" y="396.0" font-size="10.5" fill="#64748b" text-anchor="middle">NodePublishVolume</text>
+<rect x="534.0" y="340.0" width="150.0" height="64.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="609.0" y="366.0" font-size="12.5" fill="#0d9488" text-anchor="middle" font-weight="700">存储后端</text>
+<text x="609.0" y="386.0" font-size="10" fill="#64748b" text-anchor="middle">块设备 / 文件系统</text>
+<path d="M198.0,372.0 L248.0,372.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="223.0" y="360.0" font-size="10" fill="#64748b" text-anchor="middle">gRPC</text>
+<path d="M468.0,372.0 L530.0,372.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="252.0" y="434.0" width="214.0" height="56.0" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.2"/>
+<text x="359.0" y="456.0" font-size="12" fill="#ea580c" text-anchor="middle" font-weight="700">driver-registrar</text>
+<text x="359.0" y="476.0" font-size="10" fill="#64748b" text-anchor="middle">把驱动 NodeId 写进 Node annotation</text>
+<rect x="534.0" y="434.0" width="150.0" height="56.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="609.0" y="456.0" font-size="12" fill="#2563eb" text-anchor="middle" font-weight="700">Node 对象</text>
+<text x="609.0" y="476.0" font-size="10" fill="#64748b" text-anchor="middle">annotation</text>
+<path d="M198.0,404.0 L198.0,462.0 L248.0,462.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)" stroke-dasharray="5 4"/>
+<path d="M468.0,462.0 L530.0,462.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="500.0" y="452.0" font-size="9.5" fill="#64748b" text-anchor="middle">NodeId</text>
+</svg>

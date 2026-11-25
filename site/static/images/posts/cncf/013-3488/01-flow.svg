@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 272" width="1000" height="272" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="1000" height="272" fill="#ffffff"/>
+<text x="500.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">iAdvize 的服务发现式纳管</text>
+<text x="500.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">部署即监控：编排元数据直接生成抓取目标</text>
+<rect x="2.5" y="100.0" width="170.0" height="74.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="87.5" y="126.0" font-size="13.5" fill="#2563eb" text-anchor="middle" font-weight="700">Nomad</text>
+<text x="87.5" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">调度并部署服务</text>
+<text x="87.5" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">服务上线即写入目录</text>
+<path d="M178.5,137.0 L271.5,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="225.0" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">register</text>
+<rect x="277.5" y="100.0" width="170.0" height="74.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="362.5" y="126.0" font-size="13.5" fill="#0d9488" text-anchor="middle" font-weight="700">Consul</text>
+<text x="362.5" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">健康服务注册</text>
+<text x="362.5" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">健康检查决定是否可抓</text>
+<path d="M453.5,137.0 L546.5,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="500.0" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">服务发现</text>
+<rect x="552.5" y="100.0" width="170.0" height="74.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="637.5" y="126.0" font-size="13.5" fill="#7c3aed" text-anchor="middle" font-weight="700">Prometheus relabel</text>
+<text x="637.5" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">只保留 metrics=true</text>
+<text x="637.5" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">标签过滤，无需维护清单</text>
+<path d="M728.5,137.0 L821.5,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="775.0" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">生成 target</text>
+<rect x="827.5" y="100.0" width="170.0" height="74.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="912.5" y="126.0" font-size="13.5" fill="#059669" text-anchor="middle" font-weight="700">抓取 /metrics</text>
+<text x="912.5" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">配置零手工</text>
+<text x="912.5" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">新服务无需改配置</text>
+</svg>

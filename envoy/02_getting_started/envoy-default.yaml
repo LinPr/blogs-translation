@@ -1,0 +1,347 @@
+
+# ──────────────────────────────────────────────────────────────────
+# node：Envoy 实例的身份标识
+# 在多实例部署中用于区分不同节点，也会出现在追踪数据和日志中
+# ──────────────────────────────────────────────────────────────────
+node:
+  id: envoy-default-node          # 实例 ID，在 Mesh 中唯一标识这个 Envoy
+  cluster: local-cluster          # 所属集群名，同类 Envoy 使用相同名字
+
+# ──────────────────────────────────────────────────────────────────
+# admin：管理接口配置（Docker 的 9901 端口）
+#
+# 作用：
+#   - GET  /stats          查看所有统计指标
+#   - GET  /stats/prometheus 以 Prometheus 格式输出指标（供 Grafana 采集）
+#   - GET  /config_dump    查看当前生效的完整配置（JSON）
+#   - POST /logging        动态修改日志级别，无需重启
+#   - POST /healthcheck/fail  手动触发健康检查失败（用于优雅下线）
+#   - GET  /clusters       查看所有上游集群的连接状态
+#   - GET  /listeners      查看所有监听器状态
+#
+# ⚠️  安全提示：生产环境绑定 127.0.0.1，不要暴露给外网
+# ──────────────────────────────────────────────────────────────────
+admin:
+  address:
+    socket_address:
+      address: 0.0.0.0      # 本地开发用 0.0.0.0；生产环境改为 127.0.0.1
+      port_value: 9901       # 映射到宿主机的 9901 端口
+  access_log:
+    # Admin 接口的访问日志（和业务访问日志分开）
+    - name: envoy.access_loggers.stdout
+      typed_config:
+        "@type": type.googleapis.com/envoy.extensions.access_loggers.stream.v3.StdoutAccessLog
+
+# ──────────────────────────────────────────────────────────────────
+# stats_config：统计指标配置
+# ──────────────────────────────────────────────────────────────────
+stats_config:
+  # 开启内置标签提取规则，指标会自动附带 cluster_name、listener_address 等标签
+  # 在 Prometheus 中可以按标签过滤，例如 envoy_cluster_upstream_rq_total{envoy_cluster_name="backend"}
+  use_all_default_tags: true
+
+
+# ──────────────────────────────────────────────────────────────────
+# static_resources：静态资源定义（Listeners + Clusters）
+# 动态等价物：LDS（Listener）、CDS（Cluster）、EDS（Endpoint）
+# ──────────────────────────────────────────────────────────────────
+static_resources:
+
+  # ════════════════════════════════════════════════════════════════
+  # listeners：定义流量入口（Docker 的 10000 端口）
+  #
+  # 10000 端口是业务代理端口：
+  #   所有客户端请求发往 10000 → Envoy 处理后转发给上游服务
+  #   与 9901（管理接口）完全独立，互不干扰
+  # ════════════════════════════════════════════════════════════════
+  listeners:
+
+  - name: listener_http
+    address:
+      socket_address:
+        address: 0.0.0.0
+        port_value: 10000   # 映射到宿主机的 10000 端口，接收所有 HTTP 请求
+
+    # ── filter_chains：过滤器链（匹配条件 + 处理逻辑）
+    # 此处只有一条链，无 filter_chain_match = 默认匹配所有连接
+    filter_chains:
+    - filters:
+
+      # ── HTTP Connection Manager（HCM）：最核心的 Network Filter
+      # 把 TCP 字节流提升为 HTTP 语义处理（L4 → L7）
+      - name: envoy.filters.network.http_connection_manager
+        typed_config:
+          "@type": type.googleapis.com/envoy.extensions.filters.network.http_connection_manager.v3.HttpConnectionManager
+
+          # stat_prefix：该 HCM 的统计前缀
+          # 相关指标将以 http.ingress_http.* 开头，例如：
+          #   http.ingress_http.downstream_rq_total
+          #   http.ingress_http.downstream_rq_2xx
+          stat_prefix: ingress_http
+
+          # codec_type：HTTP 协议版本
+          # AUTO = 自动检测（HTTP/1.1 或 HTTP/2，通过 ALPN 协商）
+          # 其他选项: HTTP1 / HTTP2 / HTTP3
+          codec_type: AUTO
+
+          # ── 路径规范化（安全最佳实践）
+          # 防止路径遍历攻击，如 /a/../b 被规范化为 /b
+          normalize_path: true
+
+          tracing:
+            spawn_upstream_span: true
+            provider:
+              name: envoy.tracers.opentelemetry
+              typed_config:
+                "@type": type.googleapis.com/envoy.config.trace.v3.OpenTelemetryConfig
+                # http_service:
+                #   http_uri:
+                #     uri: "http://localhost:4318/v1/traces"
+                #     cluster: otel_collector
+                #     timeout: 1s
+                #   request_headers_to_add:
+                #   - header:
+                #       key: "Authorization"
+                #       value: "Bearer fake"
+                grpc_service:
+                  envoy_grpc:
+                    cluster_name: opentelemetry_collector   # 指向下方定义的 cluster
+                  timeout: 5s                               # 上报 span 的超时时间
+                service_name: envoy-proxy
+                sampler:
+                  name: envoy.tracers.opentelemetry.samplers.always_on
+                  typed_config:
+                    "@type": type.googleapis.com/envoy.extensions.tracers.opentelemetry.samplers.v3.AlwaysOnSamplerConfig
+
+            # random_sampling：随机采样率（百分比）
+            # 开发环境设 100.0（全量采样）；生产建议 1.0~5.0
+            # 注意：高采样率会增加 Collector 压力和存储成本
+            random_sampling:
+              value: 100.0
+
+            # overall_sampling：整体采样率上限（与 random_sampling 取较小值）
+            # overall_sampling:
+            #   value: 100.0
+
+            # custom_tags：给每个 span 附加额外属性，便于在 Jaeger 中过滤
+            custom_tags:
+            # 从请求 Header 提取 tag
+            - tag: http.request_id
+              request_header:
+                name: x-request-id        # 把 x-request-id 也记到 span，方便日志-追踪关联
+                default_value: unknown
+
+            # 从环境变量提取（如 Pod 名、节点名）
+            # - tag: k8s.pod.name
+            #   environment:
+            #     name: POD_NAME
+            #     default_value: unknown
+
+            # 固定值 tag（标识 Envoy 的角色）
+            - tag: envoy.role
+              literal:
+                value: gateway            # 根据实际角色修改：gateway / sidecar / ingress
+          access_log:
+          - name: envoy.access_loggers.stdout
+            typed_config:
+              "@type": type.googleapis.com/envoy.extensions.access_loggers.stream.v3.StdoutAccessLog
+              # 自定义 JSON 格式，便于日志系统解析
+              log_format:
+                json_format:
+                  start_time:          "%START_TIME%"
+                  method:              "%REQ(:METHOD)%"
+                  path:                "%REQ(X-ENVOY-ORIGINAL-PATH?:PATH)%"
+                  protocol:            "%PROTOCOL%"
+                  response_code:       "%RESPONSE_CODE%"
+                  response_flags:      "%RESPONSE_FLAGS%"   # 关键：标记失败原因（NR/UH/UT等）
+                  duration_ms:         "%DURATION%"
+                  upstream_cluster:    "%UPSTREAM_CLUSTER%"
+                  upstream_host:       "%UPSTREAM_HOST%"
+                  downstream_remote:   "%DOWNSTREAM_REMOTE_ADDRESS%"
+                  x-request_id:         "%REQ(X-REQUEST-ID)%"  # 日志关联 ID（100%覆盖，无论是否采样）
+                  traceparent:         "%REQ(traceparent)%"   # W3C trace context（被采样时有值，可关联到 Jaeger/Tempo）
+                  user_agent:          "%REQ(USER-AGENT)%"
+                  x_forwarded_for:     "%REQ(X-FORWARDED-FOR)%"
+
+          # ── 路由配置：决定请求发往哪个上游 cluster
+          route_config:
+            name: local_route
+
+            virtual_hosts:
+            - name: backend
+              # domains: ["*"] 匹配所有 Host 头
+              # 生产中改为具体域名: ["api.example.com", "api.example.com:10000"]
+              domains: ["*"]
+
+              routes:
+              # ── 路由规则1：健康检查端点（不记录访问日志，减少噪音）
+              - match:
+                  path: /healthz         # 精确匹配 /healthz 路径
+                direct_response:
+                  status: 200            # 直接返回 200，不走上游（Envoy 本身就是健康的）
+                  body:
+                    inline_string: "OK"
+
+              # ── 路由规则2：所有其他请求转发给后端服务
+              - match:
+                  prefix: /              # 前缀匹配，捕获所有路径
+                route:
+                  cluster: backend_service  # 发往名为 backend_service 的 cluster
+
+                  # 超时配置（重要！默认无超时会导致连接泄漏）
+                  timeout: 30s           # 整个请求（包括重试）的最大时间
+                  idle_timeout: 60s      # 流的空闲超时
+
+                  # 重试策略
+                  retry_policy:
+                    # retry_on: 在哪些情况下重试
+                    # 5xx = 上游返回 500~599
+                    # gateway-error = 502/503/504
+                    # connect-failure = 连接失败
+                    # retriable-4xx = 可重试的 4xx（目前只有 409）
+                    retry_on: "5xx,gateway-error,connect-failure"
+                    num_retries: 2       # 最多重试 2 次（共 3 次尝试）
+                    per_try_timeout: 10s # 每次单独尝试的超时
+
+              # ── 路由规则3（可选）：将 /api/v2/* 路由到另一个集群
+              # 演示加权流量分流（蓝绿发布/灰度）
+              # - match:
+              #     prefix: /api/v2/
+              #   route:
+              #     weighted_clusters:
+              #       clusters:
+              #       - name: backend_v2
+              #         weight: 90       # 90% 流量到 v2
+              #       - name: backend_v1
+              #         weight: 10       # 10% 流量到 v1（灰度验证）
+
+          # ── HTTP Filters：L7 处理链
+          # 顺序重要：请求从上到下执行，响应从下到上执行
+          # router 必须是最后一个
+          http_filters:
+
+          # （可选）故障注入：测试服务弹性，生产环境删除此段
+          # - name: envoy.filters.http.fault
+          #   typed_config:
+          #     "@type": type.googleapis.com/envoy.extensions.filters.http.fault.v3.HTTPFault
+          #     delay:
+          #       fixed_delay: 5s
+          #       percentage:
+          #         numerator: 10        # 10% 的请求延迟 5 秒
+
+          # Router Filter（必须是最后一个）：执行路由决策，将请求发往上游
+          - name: envoy.filters.http.router
+            typed_config:
+              "@type": type.googleapis.com/envoy.extensions.filters.http.router.v3.Router
+              # 向上游请求中传递 x-envoy-upstream-service-time 响应头
+              # 内容是上游处理时间（毫秒），便于客户端感知上游延迟
+              suppress_envoy_headers: false
+
+  # ════════════════════════════════════════════════════════════════
+  # clusters：上游服务定义
+  # 每个 cluster 代表一个逻辑服务，包含：
+  #   - 服务发现方式（static/DNS/EDS）
+  #   - 负载均衡策略
+  #   - 健康检查
+  #   - 熔断配置
+  # ════════════════════════════════════════════════════════════════
+  clusters:
+
+  - name: backend_service       # 与 route_config 中 cluster 字段对应
+
+    # type：服务发现类型
+    # STATIC       = 固定 IP 列表（开发/测试常用）
+    # STRICT_DNS   = 持续解析 DNS，每个 IP 一个 host
+    # LOGICAL_DNS  = 只用 DNS 返回的第一个 IP，适合大型 Web 服务
+    # EDS          = 通过 xDS 控制平面动态下发（生产推荐）
+    type: STATIC
+
+    # connect_timeout：建立到上游连接的超时
+    # 注意：这只是连接超时，不包含请求处理时间（那是 route 的 timeout）
+    connect_timeout: 5s
+
+    # lb_policy：负载均衡算法
+    # ROUND_ROBIN      = 加权轮询（默认，适合大多数场景）
+    # LEAST_REQUEST    = 最少活跃请求（适合请求处理时间差异大的服务）
+    # RING_HASH        = 一致性哈希（适合需要会话亲和的场景）
+    # RANDOM           = 随机
+    lb_policy: ROUND_ROBIN
+
+    # 上游使用 HTTP/2（gRPC 服务必须配置此项）
+    # 注释掉此行则默认使用 HTTP/1.1
+    # typed_extension_protocol_options:
+    #   envoy.extensions.upstreams.http.v3.HttpProtocolOptions:
+    #     "@type": type.googleapis.com/envoy.extensions.upstreams.http.v3.HttpProtocolOptions
+    #     explicit_http_config:
+    #       http2_protocol_options: {}
+
+    # ── 健康检查（可选，但强烈推荐生产环境配置）
+    # 定期主动探测上游健康状态，不健康的 host 自动从负载均衡中移除
+    health_checks:
+    - http_health_check:
+        path: /healthz             # 上游服务的健康检查路径
+      timeout: 5s                  # 单次探测超时
+      interval: 10s                # 探测间隔
+      unhealthy_threshold: 3       # 连续 3 次失败 → 标记为不健康
+      healthy_threshold: 2         # 连续 2 次成功 → 标记为健康（从不健康恢复）
+
+    # ── 熔断配置：防止上游过载导致雪崩
+    circuit_breakers:
+      thresholds:
+      - priority: DEFAULT
+        max_connections: 1024       # 最大 TCP 连接数
+        max_pending_requests: 1024  # 最大等待连接的请求数
+        max_requests: 1024          # 最大并发请求数
+        max_retries: 3              # 最大并发重试数
+
+    # ── 端点列表（STATIC 类型直接写 IP:Port）
+    load_assignment:
+      cluster_name: backend_service
+      endpoints:
+      - lb_endpoints:
+        - endpoint:
+            address:
+              socket_address:
+                # 替换为实际的后端服务地址
+                # 在 Docker Compose 中可以用服务名，如 address: my-backend
+                address: 10.72.164.143
+                port_value: 8333
+
+        # 如有多个实例，继续添加
+        # - endpoint:
+        #     address:
+        #       socket_address:
+        #         address: 127.0.0.1
+        #         port_value: 8081
+
+  # ════════════════════════════════════════════════════════════════
+  # OTel Collector Cluster
+  #
+  # Envoy 通过 OTLP gRPC 协议将 span 发往此 cluster
+  # 必须启用 HTTP/2（gRPC 要求），默认 OTLP gRPC 端口是 4317
+  #
+  # ⚠️ 请将 address 改为你的 OTel Collector 实际地址：
+  #   - Docker Compose 部署：用 Compose 服务名，如 otel-collector
+  #   - K8s 部署：用 Service DNS，如 otel-collector.monitoring.svc.cluster.local
+  #   - 独立部署：用 IP 地址
+  # ════════════════════════════════════════════════════════════════
+  - name: opentelemetry_collector
+    type: STATIC             # IP 地址必须用 STATIC；STRICT_DNS 会把 IP 当域名解析，导致连接失败
+    connect_timeout: 5s
+
+    # ⚠️ gRPC 强制要求 HTTP/2，缺少此段会导致 span 上报失败
+    typed_extension_protocol_options:
+      envoy.extensions.upstreams.http.v3.HttpProtocolOptions:
+        "@type": type.googleapis.com/envoy.extensions.upstreams.http.v3.HttpProtocolOptions
+        explicit_http_config:
+          http2_protocol_options: {}   # 强制 HTTP/2，不走 ALPN 协商
+
+    load_assignment:
+      cluster_name: opentelemetry_collector
+      endpoints:
+      - lb_endpoints:
+        - endpoint:
+            address:
+              socket_address:
+                address: 10.86.11.34   # ← 改为你的 Collector 地址
+                port_value: 5317          # OTLP gRPC 默认端口（HTTP 是 4318）

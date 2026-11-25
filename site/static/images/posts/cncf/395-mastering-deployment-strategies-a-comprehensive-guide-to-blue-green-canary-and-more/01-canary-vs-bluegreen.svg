@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 342" width="920" height="342" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="920" height="342" fill="#ffffff"/>
+<text x="460.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">两种主流策略：风险切分的维度不同</text>
+<text x="460.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">同样是"先验证再放量"，一个切用户、一个切环境</text>
+<rect x="40.0" y="110.0" width="380.0" height="182.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="60.0" y="138.0" font-size="14" fill="#2563eb" text-anchor="start" font-weight="700">金丝雀 Canary</text>
+<text x="60.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· 按用户切分（流量权重）</text>
+<text x="60.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· 新旧版本同时在线</text>
+<text x="60.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· 故障只影响小比例用户</text>
+<text x="60.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· 回滚 = 把权重调回 0</text>
+<text x="60.0" y="260.0" font-size="12" fill="#64748b" text-anchor="start">· 需要新旧版本指标对比</text>
+<rect x="500.0" y="110.0" width="380.0" height="182.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="520.0" y="138.0" font-size="14" fill="#0d9488" text-anchor="start" font-weight="700">蓝绿 Blue/Green</text>
+<text x="520.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· 按整套环境切分</text>
+<text x="520.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· 两套环境一活一闲</text>
+<text x="520.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· 切换前在空闲侧全量验证</text>
+<text x="520.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· 回滚 = 把流量切回旧环境</text>
+<text x="520.0" y="260.0" font-size="12" fill="#64748b" text-anchor="start">· 成本 = 双份环境</text>
+<text x="460.0" y="205.0" font-size="13" fill="#94a3b8" text-anchor="middle" font-weight="700">vs</text>
+</svg>

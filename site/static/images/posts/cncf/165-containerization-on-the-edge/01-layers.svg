@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 500" width="920" height="500" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="920" height="500" fill="#ffffff"/>
+<text x="460.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">WasmEdge on seL4 的 agent / runner 架构</text>
+<text x="460.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">agent 放在「好用」的 Linux 里，runner 放在「实时可信」的 seL4 里</text>
+<rect x="80.0" y="105.0" width="320.0" height="138.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="100.0" y="131.0" font-size="13.5" fill="#059669" text-anchor="start" font-weight="700">guest Linux（Ubuntu 20.04）</text>
+<text x="100.0" y="154.0" font-size="11.5" fill="#64748b" text-anchor="start">文件系统 / 网络 / 用户 / shell / CLI 齐全</text>
+<text x="100.0" y="171.0" font-size="11.5" fill="#64748b" text-anchor="start">非实时，负责「好用」</text>
+<rect x="100.0" y="190.0" width="162.5" height="26.0" rx="13" fill="#ecfdf5" stroke="#059669" stroke-width="1"/>
+<text x="181.2" y="207.5" font-size="12.5" fill="#059669" text-anchor="middle">wasmedge_emit agent</text>
+<rect x="520.0" y="105.0" width="320.0" height="138.0" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.2"/>
+<text x="540.0" y="131.0" font-size="13.5" fill="#ea580c" text-anchor="start" font-weight="700">seL4 RTOS（实时、无头）</text>
+<text x="540.0" y="154.0" font-size="11.5" fill="#64748b" text-anchor="start">与 guest Linux 在同一硬件上并列运行</text>
+<text x="540.0" y="171.0" font-size="11.5" fill="#64748b" text-anchor="start">实时、可形式化验证、没有 shell</text>
+<rect x="540.0" y="190.0" width="132.5" height="26.0" rx="13" fill="#fff7ed" stroke="#ea580c" stroke-width="1"/>
+<text x="606.2" y="207.5" font-size="12.5" fill="#ea580c" text-anchor="middle">WasmEdge runner</text>
+<path d="M408.0,174.0 L512.0,174.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="460.0" y="164.0" font-size="11" fill="#64748b" text-anchor="middle">hot deploy .wasm</text>
+<rect x="80.0" y="300.0" width="760.0" height="62.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="100.0" y="326.0" font-size="13.5" fill="#7c3aed" text-anchor="start" font-weight="700">seL4 microkernel / hypervisor</text>
+<text x="100.0" y="348.0" font-size="11.5" fill="#64748b" text-anchor="start">形式化验证、capability-based 隔离；把同一块硬件的 CPU 时间分给两个 guest</text>
+<path d="M240.0,243.0 L240.0,296.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<path d="M680.0,243.0 L680.0,296.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="80.0" y="408.0" width="760.0" height="56.0" rx="8" fill="#f1f5f9" stroke="#475569" stroke-width="1.2"/>
+<text x="100.0" y="433.0" font-size="13" fill="#475569" text-anchor="start" font-weight="700">硬件：GPIO / 摄像头 / USB / I/O board / GPU</text>
+<text x="100.0" y="454.0" font-size="11.5" fill="#64748b" text-anchor="start">WasmEdge 通过扩展 host function API 访问这些设备</text>
+<path d="M460.0,366.0 L460.0,404.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+</svg>

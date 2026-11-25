@@ -1,0 +1,344 @@
+# Kubernetes 发布：0.17.0
+
+> 原文标题：Kubernetes Release: 0.17.0
+> 原文链接：https://kubernetes.io/blog/2015/05/kubernetes-release-0170/
+> 发布日期：2015-05-00
+
+---
+
+## 核心要点
+
+- kubelet 与 Docker 解耦是这一版最大的一条暗线：`DockerManager` 被 `Runtime` 接口取代，rkt 作为第二种运行时补齐了 `RunPod` / `SyncPod` / `PullImage` / `GetPodStatus` 等一整套例程，最终在 0.17 里成为可选项（#7674、#7743、#7659）。
+- 滚动更新补上 `--rollback`（#7575）与「可靠更新」（#7705），加上 0.16 的动态下一代 RC，Deployment 所需的三块拼图到这里基本齐了。
+- 安全侧第一次出现 `SecurityContext` 类型、kubelet 与 admission 三处联动（#7343、#7792），以及 kubelet 与 apiserver 之间的安全通信（#2387）。
+- AWS EBS 卷插件落地（#5138），PV 结构体新增 NFS（#7564），多云存储抽象开始成型。
+- 破坏性变更密度很高：`EnvVarSource.FieldPath` 改名为 `FieldRef`（#7592），多端口 service 必须给端口命名（#7786），`kubectl log --previous` 取代了手动找旧容器的做法（#7973）。
+
+## 导读
+
+这是 Kubernetes 0.17.0 的发行说明，仍是一份长长的 PR 清单，但和 0.16 相比重心明显从「修 API 语义」移到了「换内部结构」。最典型的是 kubelet：这一版里有三十多条 PR 在把 Docker 相关实现往上抽成 `Runtime` 接口，并把 rkt 一点点接进来——今天容器运行时可以是 containerd、CRI-O 或任何实现了 CRI 的东西，源头就在这个月。
+
+读完之后你能判断两件事：一是这一版对集群的兼容性冲击在哪（多端口 service 的端口命名、`FieldRef` 改名、旧 API 开关），二是哪些能力已经从「讨论」变成「可用的代码路径」。清单里的 PR 编号依然是最有价值的线索，顺着 GitHub 可以还原每一处改动。
+
+---
+
+2015 年 5 月 15 日，星期五
+
+版本说明：
+
+- 清理
+  - 移除旧的 salt 配置 [#8065](https://github.com/kubernetes/kubernetes/pull/8065)（roberthbailey）
+  - Kubelet：小的清理 [#8069](https://github.com/kubernetes/kubernetes/pull/8069)（yujuhong）
+- v1beta3
+  - 把 example/walkthrough 更新到 v1beta3 [#7940](https://github.com/kubernetes/kubernetes/pull/7940)（caesarxuchao）
+  - 把 example/rethinkdb 更新到 v1beta3 [#7946](https://github.com/kubernetes/kubernetes/pull/7946)（caesarxuchao）
+  - 验证所有 v1beta3 的 YAML 文件都可用，并合并这些 YAML 文件 [#7917](https://github.com/kubernetes/kubernetes/pull/7917)（caesarxuchao）
+  - 把 examples/cassandra 更新到 api v1beta3 [#7258](https://github.com/kubernetes/kubernetes/pull/7258)（caesarxuchao）
+  - 把 persistent-volume 示例中的 service.json 更新到 v1beta3 [#7899](https://github.com/kubernetes/kubernetes/pull/7899)（caesarxuchao）
+  - 把 mysql-wordpress 示例更新为使用 v1beta3 API [#7864](https://github.com/kubernetes/kubernetes/pull/7864)（caesarxuchao）
+  - 把 examples/meteor 更新为使用 API v1beta3 [#7848](https://github.com/kubernetes/kubernetes/pull/7848)（caesarxuchao）
+  - 把 node-selector 示例更新到 API v1beta3 [#7872](https://github.com/kubernetes/kubernetes/pull/7872)（caesarxuchao）
+  - 让 logging-demo 使用 API v1beta3，并修改访问 Elasticsearch 与 Kibana service 的方式 [#7824](https://github.com/kubernetes/kubernetes/pull/7824)（caesarxuchao）
+  - 把 skydns 的 rc 转成 v1beta3，并给它加上健康检查 [#7619](https://github.com/kubernetes/kubernetes/pull/7619)（a-robinson）
+  - 把 hazelcast 示例更新到 API 版本 v1beta3 [#7728](https://github.com/kubernetes/kubernetes/pull/7728)（caesarxuchao）
+  - 修复 kubelet 中 file/http 方式下 v1beta3 对象的 YAML 解析 [#7515](https://github.com/kubernetes/kubernetes/pull/7515)（brendandburns）
+  - 更新 kubectl cluster-info，使其显示 v1beta3 的地址 [#7502](https://github.com/kubernetes/kubernetes/pull/7502)（piosz）
+- Kubelet
+  - kubelet：修复不稳定的 kubelet 测试 [#7980](https://github.com/kubernetes/kubernetes/pull/7980)（yifan-gu）
+  - kubelet/container：把 prober.ContainerCommandRunner 移到 container 包 [#8079](https://github.com/kubernetes/kubernetes/pull/8079)（yifan-gu）
+  - Kubelet：在处于 pending 状态的 pod status 中设置 host 字段 [#6127](https://github.com/kubernetes/kubernetes/pull/6127)（yujuhong）
+  - 修复 kubelet 的 node watch [#6442](https://github.com/kubernetes/kubernetes/pull/6442)（yujuhong）
+  - Kubelet：静态 pod 发生变化时重建 mirror pod [#6607](https://github.com/kubernetes/kubernetes/pull/6607)（yujuhong）
+  - Kubelet：在运行时缓存中正确记录时间戳 [#7749](https://github.com/kubernetes/kubernetes/pull/7749)（yujuhong）
+  - Kubelet：等待容器运行时就绪 [#7729](https://github.com/kubernetes/kubernetes/pull/7729)（yujuhong）
+  - Kubelet：用 Runtime 接口替换 DockerManager [#7674](https://github.com/kubernetes/kubernetes/pull/7674)（yujuhong）
+  - Kubelet：在 SyncPods 中过滤掉已终止的 pod [#7301](https://github.com/kubernetes/kubernetes/pull/7301)（yujuhong）
+  - Kubelet：并行清理不需要的 pod 里的容器 [#7048](https://github.com/kubernetes/kubernetes/pull/7048)（yujuhong）
+  - kubelet：为 rkt 增加容器运行时选项 [#7952](https://github.com/kubernetes/kubernetes/pull/7952)（yifan-gu）
+  - kubelet/rkt：移除 build label [#7916](https://github.com/kubernetes/kubernetes/pull/7916)（yifan-gu）
+  - kubelet/metrics：把 instrumented_docker.go 移到 dockertools [#7327](https://github.com/kubernetes/kubernetes/pull/7327)（yifan-gu）
+  - kubelet/rkt：为 rkt 增加 GetPods() [#7599](https://github.com/kubernetes/kubernetes/pull/7599)（yifan-gu）
+  - kubelet/rkt：为 rkt 增加 KillPod() 与 GetPodStatus() [#7605](https://github.com/kubernetes/kubernetes/pull/7605)（yifan-gu）
+  - pkg/kubelet：修复日志 [#4755](https://github.com/kubernetes/kubernetes/pull/4755)（yifan-gu）
+  - kubelet：重构 RunInContainer/ExecInContainer/PortForward [#6491](https://github.com/kubernetes/kubernetes/pull/6491)（yifan-gu）
+  - kubelet/DockerManager：修复 GetPodStatus() 返回空错误的问题 [#6609](https://github.com/kubernetes/kubernetes/pull/6609)（yifan-gu）
+  - kubelet：把 pod infra 容器镜像的设置移到 dockertools [#6634](https://github.com/kubernetes/kubernetes/pull/6634)（yifan-gu）
+  - kubelet/fake_docker_client：测试中用自身 PID 而不是 42 [#6653](https://github.com/kubernetes/kubernetes/pull/6653)（yifan-gu）
+  - kubelet/dockertool：把 Getpods() 移到 DockerManager [#6778](https://github.com/kubernetes/kubernetes/pull/6778)（yifan-gu）
+  - kubelet/dockertools：在 containerManager 中增加 puller 接口 [#6776](https://github.com/kubernetes/kubernetes/pull/6776)（yifan-gu）
+  - kubelet：引入 PodInfraContainerChanged() [#6608](https://github.com/kubernetes/kubernetes/pull/6608)（yifan-gu）
+  - kubelet/container：用 RuntimeCache 替换 DockerCache [#6795](https://github.com/kubernetes/kubernetes/pull/6795)（yifan-gu）
+  - kubelet：清理 computePodContainerChanges [#6844](https://github.com/kubernetes/kubernetes/pull/6844)（yifan-gu）
+  - kubelet：重构 prober [#7009](https://github.com/kubernetes/kubernetes/pull/7009)（yifan-gu）
+  - kubelet/container：更新运行时接口 [#7466](https://github.com/kubernetes/kubernetes/pull/7466)（yifan-gu）
+  - kubelet：重构 runonce.go 中的 isPodRunning() [#7477](https://github.com/kubernetes/kubernetes/pull/7477)（yifan-gu）
+  - kubelet/rkt：增加基础 rkt 运行时例程 [#7465](https://github.com/kubernetes/kubernetes/pull/7465)（yifan-gu）
+  - kubelet/rkt：增加 podInfo [#7555](https://github.com/kubernetes/kubernetes/pull/7555)（yifan-gu）
+  - kubelet/container：在运行时接口中增加 GetContainerLogs [#7488](https://github.com/kubernetes/kubernetes/pull/7488)（yifan-gu）
+  - kubelet/rkt：增加把 kubelet pod 转换为 rkt pod 的例程 [#7543](https://github.com/kubernetes/kubernetes/pull/7543)（yifan-gu）
+  - kubelet/rkt：为 rkt 增加 RunPod() [#7589](https://github.com/kubernetes/kubernetes/pull/7589)（yifan-gu）
+  - kubelet/rkt：增加 RunInContainer()/ExecInContainer()/PortForward() [#7553](https://github.com/kubernetes/kubernetes/pull/7553)（yifan-gu）
+  - kubelet/container：把 ShouldContainerBeRestarted() 移到 runtime [#7613](https://github.com/kubernetes/kubernetes/pull/7613)（yifan-gu）
+  - kubelet/rkt：为 rkt 增加 SyncPod() [#7611](https://github.com/kubernetes/kubernetes/pull/7611)（yifan-gu）
+  - Kubelet：持久化容器的重启次数 [#6794](https://github.com/kubernetes/kubernetes/pull/6794)（yujuhong）
+  - kubelet/container：把 pty*.go 移到容器运行时包 [#7951](https://github.com/kubernetes/kubernetes/pull/7951)（yifan-gu）
+  - kubelet：为 rkt 增加容器运行时选项 [#7900](https://github.com/kubernetes/kubernetes/pull/7900)（yifan-gu）
+  - kubelet/rkt：在镜像字符串上增加 docker 前缀 [#7803](https://github.com/kubernetes/kubernetes/pull/7803)（yifan-gu）
+  - kubelet/rkt：向 rkt 注入依赖 [#7849](https://github.com/kubernetes/kubernetes/pull/7849)（yifan-gu）
+  - kubelet/rkt：移除对 rkt.store 的依赖 [#7859](https://github.com/kubernetes/kubernetes/pull/7859)（yifan-gu）
+  - Kubelet 与 apiserver 安全通信 [#2387](https://github.com/kubernetes/kubernetes/pull/2387)（erictune）
+  - 把 EnvVarSource.FieldPath 改名为 FieldRef 并补充示例 [#7592](https://github.com/kubernetes/kubernetes/pull/7592)（pmorie）
+  - 为 kubelet 二进制增加容器化运行的选项 [#7741](https://github.com/kubernetes/kubernetes/pull/7741)（pmorie）
+  - 让 kubelet 镜像更容易构建 [#7948](https://github.com/kubernetes/kubernetes/pull/7948)（pmorie）
+  - 移除容器化 kubelet 运行时不必要的 bind-mount [#7854](https://github.com/kubernetes/kubernetes/pull/7854)（pmorie）
+  - 支持在本地集群中把 kubelet 容器化 [#7798](https://github.com/kubernetes/kubernetes/pull/7798)（pmorie）
+  - 为 kubelet 创建 docker 镜像 [#7797](https://github.com/kubernetes/kubernetes/pull/7797)（pmorie）
+  - Security context：类型、kubelet、admission [#7343](https://github.com/kubernetes/kubernetes/pull/7343)（pweil-）
+  - Kubelet：把 rkt 作为运行时选项 [#7743](https://github.com/kubernetes/kubernetes/pull/7743)（vmarmol）
+  - 修复 kubelet 的 docker RunInContainer 实现 [#7746](https://github.com/kubernetes/kubernetes/pull/7746)（vishh）
+- AWS
+  - AWS：jenkins e2e job 中不要尝试复制 gce_keys [#8018](https://github.com/kubernetes/kubernetes/pull/8018)（justinsb）
+  - AWS：把一些新属性从 config-default 复制到 config.test [#7992](https://github.com/kubernetes/kubernetes/pull/7992)（justinsb）
+  - AWS：支持关闭 minion 的公网 IP 分配 [#7928](https://github.com/kubernetes/kubernetes/pull/7928)（manolitto）
+  - 更新 AWS CloudFormation 模板与 cloud-config [#7667](https://github.com/kubernetes/kubernetes/pull/7667)（antoineco）
+  - AWS：修复变量命名导致没有写全 token 的问题 [#7736](https://github.com/kubernetes/kubernetes/pull/7736)（justinsb）
+  - AWS：把 apiserver 改为直接监听 443，不再经过 nginx [#7678](https://github.com/kubernetes/kubernetes/pull/7678)（justinsb）
+  - AWS：改进对已有 VPC 与子网的获取 [#6606](https://github.com/kubernetes/kubernetes/pull/6606)（gust1n）
+  - 支持 AWS EBS 卷 [#5138](https://github.com/kubernetes/kubernetes/pull/5138)（justinsb）
+- 在 DNS 搜索域中引入 'svc' 段 [#8089](https://github.com/kubernetes/kubernetes/pull/8089)（thockin）
+- 支持为 etcd 路径定义前缀 [#5707](https://github.com/kubernetes/kubernetes/pull/5707)（kbeecher）
+- 为 kubectl log 增加 --previous，用于查看上一个已终止容器的日志 [#7973](https://github.com/kubernetes/kubernetes/pull/7973)（dchen1107）
+- 增加一个用于禁用遗留 API 的开关 [#8083](https://github.com/kubernetes/kubernetes/pull/8083)（brendandburns）
+- 让 dockerkeyring 能处理多个匹配的凭据 [#7971](https://github.com/kubernetes/kubernetes/pull/7971)（deads2k）
+- 把 Fluentd 到 Cloud Logging 的 pod spec 转为 YAML [#8078](https://github.com/kubernetes/kubernetes/pull/8078)（satnam6502）
+- 改用 etcd 而不是内存来分配 PortalIP [#7704](https://github.com/kubernetes/kubernetes/pull/7704)（smarterclayton）
+- 去掉 auth-path [#8064](https://github.com/kubernetes/kubernetes/pull/8064)（deads2k）
+- 记录镜像拉取失败的原因 [#7981](https://github.com/kubernetes/kubernetes/pull/7981)（yujuhong）
+- 对副本创建做限流 [#7869](https://github.com/kubernetes/kubernetes/pull/7869)（bprashanth）
+- 集群日志的 Kibana 升级到 4 [#7995](https://github.com/kubernetes/kubernetes/pull/7995)（satnam6502）
+- 为 kube-dns service 增加名字 [#8049](https://github.com/kubernetes/kubernetes/pull/8049)（piosz）
+- 把校验逻辑搬进 resource builder，修复校验 [#7919](https://github.com/kubernetes/kubernetes/pull/7919)（brendandburns）
+- 增加多分片缓存以降低锁竞争 [#8050](https://github.com/kubernetes/kubernetes/pull/8050)（fgrzadkowski）
+- 从可展示资源中删除 status [#8039](https://github.com/kubernetes/kubernetes/pull/8039)（nak3）
+- 重构卷接口，改为接收 pod 而不是 ObjectReference [#8044](https://github.com/kubernetes/kubernetes/pull/8044)（pmorie）
+- 修复 provider 为 gke 时的 kube-down [#7565](https://github.com/kubernetes/kubernetes/pull/7565)（jlowdermilk）
+- 多端口 service 必须为端口命名 [#7786](https://github.com/kubernetes/kubernetes/pull/7786)（thockin）
+- 增大 kubernetes master 的磁盘容量 [#8051](https://github.com/kubernetes/kubernetes/pull/8051)（fgrzadkowski）
+- expose：加载输入对象以提升安全性 [#7774](https://github.com/kubernetes/kubernetes/pull/7774)（kargakis）
+- 改进转换方法生成器 [#7896](https://github.com/kubernetes/kubernetes/pull/7896)（wojtek-t）
+- kubectl cluster-info 增加外部 IP 展示 [#7557](https://github.com/kubernetes/kubernetes/pull/7557)（piosz）
+- 补上缺失的 Errorf 格式化占位符 [#8037](https://github.com/kubernetes/kubernetes/pull/8037)（shawnps）
+- apiserver 增加启动时迁移 etcd key 的代码 [#7567](https://github.com/kubernetes/kubernetes/pull/7567)（kbeecher）
+- 使用 docker go-client 的错误类型而不是字符串 [#8021](https://github.com/kubernetes/kubernetes/pull/8021)（ddysher）
+- 在 Vagrantfile 中准确获取物理 CPU 核数 [#8024](https://github.com/kubernetes/kubernetes/pull/8024)（BenTheElder）
+- 不再写入 GKE 专用的 kubeconfig 版本 [#7921](https://github.com/kubernetes/kubernetes/pull/7921)（roberthbailey）
+- 让 API server 通过 service proxy 处理 HEAD 请求 [#7950](https://github.com/kubernetes/kubernetes/pull/7950)（satnam6502）
+- GlusterFS 严重 bug 已修复，移除 README 中的警告 [#7983](https://github.com/kubernetes/kubernetes/pull/7983)（wattsteve）
+- 不要把 `uname -n` 的第一个 token 当作 hostname [#7967](https://github.com/kubernetes/kubernetes/pull/7967)（yujuhong）
+- vagrant 的 test-teardown 中调用 kube-down [#7982](https://github.com/kubernetes/kubernetes/pull/7982)（BenTheElder）
+- defaults_tests：验证转换为 API 对象时的默认值 [#6235](https://github.com/kubernetes/kubernetes/pull/6235)（yujuhong）
+- mirror pod 名字使用完整 hostname [#7910](https://github.com/kubernetes/kubernetes/pull/7910)（yujuhong）
+- 从 Runtime 接口中移除 RunPod [#7657](https://github.com/kubernetes/kubernetes/pull/7657)（yujuhong）
+- 清理 dockertools/manager.go 并补充单元测试 [#7533](https://github.com/kubernetes/kubernetes/pull/7533)（yujuhong）
+- 让 pod 的杀死与清理逻辑适配通用容器运行时 [#7525](https://github.com/kubernetes/kubernetes/pull/7525)（yujuhong）
+- 修复 replication controller 中的 pod 过滤 [#7198](https://github.com/kubernetes/kubernetes/pull/7198)（yujuhong）
+- 在 `kubectl get pods` 中打印容器状态 [#7116](https://github.com/kubernetes/kubernetes/pull/7116)（yujuhong）
+- 缩减副本时优先删除非运行中的 pod [#6992](https://github.com/kubernetes/kubernetes/pull/6992)（yujuhong）
+- 修复 pod manager 的加锁问题 [#6872](https://github.com/kubernetes/kubernetes/pull/6872)（yujuhong）
+- 限制 integration.go 中的并发测试数 [#6655](https://github.com/kubernetes/kubernetes/pull/6655)（yujuhong）
+- 修正各处配置注释里的拼写错误 [#7931](https://github.com/kubernetes/kubernetes/pull/7931)（pmorie）
+- 更新 cAdvisor 依赖 [#7929](https://github.com/kubernetes/kubernetes/pull/7929)（vmarmol）
+- Ubuntu 发行版：废弃 ubuntu 单节点方案，并入 ubuntu 集群节点方案 [#5498](https://github.com/kubernetes/kubernetes/pull/5498)（resouer）
+- 为 Jenkins E2E 脚本增加控制变量 [#7935](https://github.com/kubernetes/kubernetes/pull/7935)（saad-ali）
+- 在 validate-cluster.sh 中检查节点状态 [#7932](https://github.com/kubernetes/kubernetes/pull/7932)（fabioy）
+- 增加旧 endpoint 清理函数 [#7821](https://github.com/kubernetes/kubernetes/pull/7821)（lavalamp）
+- 支持从 rename 中断处恢复 [#7620](https://github.com/kubernetes/kubernetes/pull/7620)（brendandburns）
+- 让 Exec 与 Portforward 客户端改用 pod 子资源 [#7715](https://github.com/kubernetes/kubernetes/pull/7715)（csrwng）
+- 为 PV 结构体增加 NFS [#7564](https://github.com/kubernetes/kubernetes/pull/7564)（markturansky）
+- 修复 Vagrant 文档中的环境变量错误 [#7904](https://github.com/kubernetes/kubernetes/pull/7904)（posita）
+- 增加一个简易 release-note 生成器，从 GitHub API 抓取最近的 PR [#7616](https://github.com/kubernetes/kubernetes/pull/7616)（brendandburns）
+- 调度器忽略处于坏状态的节点 [#7668](https://github.com/kubernetes/kubernetes/pull/7668)（bprashanth）
+- 为 etcd 设置 GOMAXPROCS [#7863](https://github.com/kubernetes/kubernetes/pull/7863)（fgrzadkowski）
+- 自动生成的转换方法互相调用 [#7556](https://github.com/kubernetes/kubernetes/pull/7556)（wojtek-t）
+- 用 coreos 镜像作为工作节点搭建 kubernetes 集群 [#7445](https://github.com/kubernetes/kubernetes/pull/7445)（dchen1107）
+- Godep：为 rkt 增加 godep [#7410](https://github.com/kubernetes/kubernetes/pull/7410)（yifan-gu）
+- 为 rkt 增加 volumeGetter [#7870](https://github.com/kubernetes/kubernetes/pull/7870)（yifan-gu）
+- 更新 cAdvisor 依赖 [#7897](https://github.com/kubernetes/kubernetes/pull/7897)（vmarmol）
+- DNS：暴露 53/TCP [#7822](https://github.com/kubernetes/kubernetes/pull/7822)（thockin）
+- docker 挂掉时把 NodeReady 置为 False [#7763](https://github.com/kubernetes/kubernetes/pull/7763)（wojtek-t）
+- 忽略 event 的延迟指标 [#7857](https://github.com/kubernetes/kubernetes/pull/7857)（fgrzadkowski）
+- SecurityContext admission 清理 [#7792](https://github.com/kubernetes/kubernetes/pull/7792)（pweil-）
+- 同时支持手写与自动生成的转换函数 [#7832](https://github.com/kubernetes/kubernetes/pull/7832)（wojtek-t）
+- 为 etcd 操作增加延迟指标 [#7833](https://github.com/kubernetes/kubernetes/pull/7833)（fgrzadkowski）
+- 更新 errors_test.go [#7885](https://github.com/kubernetes/kubernetes/pull/7885)（hurf）
+- 修改容器运行时 PullImage 的签名，支持带 secret 拉取镜像 [#7861](https://github.com/kubernetes/kubernetes/pull/7861)（pmorie）
+- 修复 Service 文档中的 bug：`selector` 在 JSON 中的位置写错了 [#7873](https://github.com/kubernetes/kubernetes/pull/7873)（bkeroackdsc）
+- 修复未指定 CLUSTER_IP_RANGE 的 provider 所用的 controller-manager 清单 [#7876](https://github.com/kubernetes/kubernetes/pull/7876)（cjcullen）
+- 修复 controller 单元测试 [#7867](https://github.com/kubernetes/kubernetes/pull/7867)（bprashanth）
+- 在 GCE 上启用 GCM 与 GCL 替代 InfluxDB [#7751](https://github.com/kubernetes/kubernetes/pull/7751)（saad-ali）
+- 去掉 cluster-cidr 必须是 class-b 的限制 [#7862](https://github.com/kubernetes/kubernetes/pull/7862)（cjcullen）
+- 修复 OpenShift 示例 [#7591](https://github.com/kubernetes/kubernetes/pull/7591)（derekwaynecarr）
+- API Server：在子资源 create 请求的 context 中传入 path 名 [#7718](https://github.com/kubernetes/kubernetes/pull/7718)（csrwng）
+- 滚动更新：支持 --rollback [#7575](https://github.com/kubernetes/kubernetes/pull/7575)（brendandburns）
+- 升级到 container-vm-v20150505（同时把 GCE 升到 Docker 1.6）[#7820](https://github.com/kubernetes/kubernetes/pull/7820)（zmerlynn）
+- 修复指标 label [#7830](https://github.com/kubernetes/kubernetes/pull/7830)（rhcarvalho）
+- 修复 v1beta2 转换中的 v1beta1 相关拼写错误 [#7838](https://github.com/kubernetes/kubernetes/pull/7838)（pmorie）
+- skydns：使用 etcd-2.x 原生语法，启用 IANA 分配端口 [#7764](https://github.com/kubernetes/kubernetes/pull/7764)（AntonioMeireles）
+- 在 kube-proxy 指向 api-server 的默认地址中加上 6443 端口 [#7794](https://github.com/kubernetes/kubernetes/pull/7794)（markllama）
+- 为认证文档补充客户端头信息 [#7834](https://github.com/kubernetes/kubernetes/pull/7834)（ashcrow）
+- 清理启动日志里 safe_format_and_mount 的刷屏 [#7827](https://github.com/kubernetes/kubernetes/pull/7827)（zmerlynn）
+- allocate_node_cidrs 默认置空 [#7829](https://github.com/kubernetes/kubernetes/pull/7829)（roberthbailey）
+- 修复 [#5246](https://github.com/kubernetes/kubernetes/pull/5246) 中的同步问题 [#7799](https://github.com/kubernetes/kubernetes/pull/7799)（cjcullen）
+- 修复 event 文档链接 [#7823](https://github.com/kubernetes/kubernetes/pull/7823)（saad-ali）
+- 更新 Cobra 并修复 bash 补全 [#7776](https://github.com/kubernetes/kubernetes/pull/7776)（eparis）
+- 修复 kube2sky 的不稳定；让 tools.GetEtcdVersion 支持 etcd > 2.0.7 [#7675](https://github.com/kubernetes/kubernetes/pull/7675)（cjcullen）
+- 让 kube2sky 使用 token-system-dns secret，指向 https endpoint …… [#7154](https://github.com/kubernetes/kubernetes/pull/7154)（cjcullen）
+- replica：序列化 created-by 引用 [#7468](https://github.com/kubernetes/kubernetes/pull/7468)（simon3z）
+- 把 mounter 注入卷插件 [#7702](https://github.com/kubernetes/kubernetes/pull/7702)（pmorie）
+- 更新 CoreOS cloud-config 到最新（对齐 0.15.x 与最新 OS alpha）[#6973](https://github.com/kubernetes/kubernetes/pull/6973)（AntonioMeireles）
+- 更新 kubeconfig 文件文档 [#7787](https://github.com/kubernetes/kubernetes/pull/7787)（jlowdermilk）
+- 删除处于 terminating 的 namespace 时返回 API 错误 [#7780](https://github.com/kubernetes/kubernetes/pull/7780)（derekwaynecarr）
+- 修复 PodExecOptions 的 command 字段 [#7773](https://github.com/kubernetes/kubernetes/pull/7773)（csrwng）
+- 在 Run() 中启动 ImageManager 的例行清理 [#7785](https://github.com/kubernetes/kubernetes/pull/7785)（vmarmol）
+- 修复 DeepCopy，正确支持 runtime.EmbeddedObject [#7769](https://github.com/kubernetes/kubernetes/pull/7769)（deads2k）
+- 修复多 master 场景下的 master service endpoint 机制 [#7273](https://github.com/kubernetes/kubernetes/pull/7273)（lavalamp）
+- 把 genbashcomp 加入 KUBE_TEST_TARGETS [#7757](https://github.com/kubernetes/kubernetes/pull/7757)（nak3）
+- 把云厂商的 TCPLoadBalancerExists 函数改为 GetTCPLoadBalancer…… [#7669](https://github.com/kubernetes/kubernetes/pull/7669)（a-robinson）
+- 为 kubelet 二进制增加容器化运行的选项 [#7772](https://github.com/kubernetes/kubernetes/pull/7772)（pmorie）
+- 修复 swagger spec [#7779](https://github.com/kubernetes/kubernetes/pull/7779)（pmorie）
+- 修复 [#7750](https://github.com/kubernetes/kubernetes/issues/7750)：Hyperkube docker 镜像需要证书才能连上云厂商 [#7755](https://github.com/kubernetes/kubernetes/pull/7755)（viklas）
+- 为 rkt 增加 build label [#7752](https://github.com/kubernetes/kubernetes/pull/7752)（vmarmol）
+- 检查 python 文件的 license 头 [#7672](https://github.com/kubernetes/kubernetes/pull/7672)（eparis）
+- 让 rollingupdate 的更新更可靠 [#7705](https://github.com/kubernetes/kubernetes/pull/7705)（bprashanth）
+- 集群刚创建、还没有 minion 时不要直接退出 [#7650](https://github.com/kubernetes/kubernetes/pull/7650)（roberthbailey）
+- 采纳 [#7675](https://github.com/kubernetes/kubernetes/pull/7675) 中建议的改动 [#7742](https://github.com/kubernetes/kubernetes/pull/7742)（cjcullen）
+- 一份在 fedora 上用 flannel 搭建 kubernetes 多节点集群的指南 [#7357](https://github.com/kubernetes/kubernetes/pull/7357)（aveshagarwal）
+- 在 factory 中装配 generator [#7760](https://github.com/kubernetes/kubernetes/pull/7760)（kargakis）
+- 减少 time.After 的使用 [#7737](https://github.com/kubernetes/kubernetes/pull/7737)（lavalamp）
+- 从 `componentstatuses` 调用中移除节点状态 [#7735](https://github.com/kubernetes/kubernetes/pull/7735)（fabioy）
+- 失败时通过扩充其余集群来应对 [#7614](https://github.com/kubernetes/kubernetes/pull/7614)（tamsky）
+- 修复 runtime_cache.go 中的拼写错误 [#7725](https://github.com/kubernetes/kubernetes/pull/7725)（pmorie）
+- 非 GCE 的 Salt 发行版升级到 1.6.0，GCE 上回退到 ContainerVM 的 Docker 版本 [#7740](https://github.com/kubernetes/kubernetes/pull/7740)（zmerlynn）
+- 已安装 SaltStack 则跳过安装 [#7744](https://github.com/kubernetes/kubernetes/pull/7744)（zmerlynn）
+- 把 pod 名作为 label 暴露在容器上 [#7712](https://github.com/kubernetes/kubernetes/pull/7712)（rjnagal）
+- e2e SSH 测试中记录使用的是哪个 SSH key [#7732](https://github.com/kubernetes/kubernetes/pull/7732)（mbforbes）
+- 增加一份统一的简单入门指南 [#7649](https://github.com/kubernetes/kubernetes/pull/7649)（brendandburns）
+- 明确说明调度尚不支持 'Requests' [#7443](https://github.com/kubernetes/kubernetes/pull/7443)（vishh）
+- 只从主机网卡中选择 IPv4 地址 [#7721](https://github.com/kubernetes/kubernetes/pull/7721)（smarterclayton）
+- 指标测试无法在 Mac 上运行 [#7723](https://github.com/kubernetes/kubernetes/pull/7723)（smarterclayton）
+- 在 API 变更文档中补充 swagger 重新生成的步骤 [#7727](https://github.com/kubernetes/kubernetes/pull/7727)（pmorie）
+- 增加 NsenterMounter 挂载实现 [#7703](https://github.com/kubernetes/kubernetes/pull/7703)（pmorie）
+- 增加 StringSet.HasAny [#7509](https://github.com/kubernetes/kubernetes/pull/7509)（deads2k）
+- 增加集成测试，校验 master 应导出的指标 [#6941](https://github.com/kubernetes/kubernetes/pull/6941)（a-robinson）
+- 采纳 shellcheck.net 发现的小改动 [#7722](https://github.com/kubernetes/kubernetes/pull/7722)（eparis）
+- 为 run-container 增加 --hostport [#7536](https://github.com/kubernetes/kubernetes/pull/7536)（rjnagal）
+- 让 rkt 实现容器 Runtime 接口 [#7659](https://github.com/kubernetes/kubernetes/pull/7659)（vmarmol）
+- 调整各版本 API 的注册顺序 [#7629](https://github.com/kubernetes/kubernetes/pull/7629)（caesarxuchao）
+- expose：以通用方式创建对象 [#7699](https://github.com/kubernetes/kubernetes/pull/7699)（kargakis）
+- 对 status.Replicas 的一次 get/put 重试失败时把 rc 重新入队 [#7643](https://github.com/kubernetes/kubernetes/pull/7643)（bprashanth）
+- master 组件的日志 [#7316](https://github.com/kubernetes/kubernetes/pull/7316)（ArtfulCoder）
+- cloudproviders：增加 ovirt 入门指南 [#7522](https://github.com/kubernetes/kubernetes/pull/7522)（simon3z）
+- 把 rkt-install 改成 oneshot [#7671](https://github.com/kubernetes/kubernetes/pull/7671)（vmarmol）
+- 在 CoreOS 上给 Kubelet 提供 container_runtime 参数 [#7665](https://github.com/kubernetes/kubernetes/pull/7665)（vmarmol）
+- 加速 license 头检查 [#7654](https://github.com/kubernetes/kubernetes/pull/7654)（eparis）
+- Density 测试中记录失败 pod 所在的主机 [#7700](https://github.com/kubernetes/kubernetes/pull/7700)（wojtek-t）
+- 去掉多余的引号 [#7655](https://github.com/kubernetes/kubernetes/pull/7655)（alindeman）
+- 在 bash 补全的自定义函数中加入 kubectl_label [#7694](https://github.com/kubernetes/kubernetes/pull/7694)（nak3）
+- 在 kube-controller 中启用 profiling [#7696](https://github.com/kubernetes/kubernetes/pull/7696)（wojtek-t）
+- vagrant 测试集群默认 NUM_MINIONS=2 [#7690](https://github.com/kubernetes/kubernetes/pull/7690)（BenTheElder）
+- 增加缓存命中率指标 [#7695](https://github.com/kubernetes/kubernetes/pull/7695)（fgrzadkowski）
+- kubectl get 的 service 列由 IP 改为 IP(S) [#7662](https://github.com/kubernetes/kubernetes/pull/7662)（jlowdermilk）
+- 为 bash 补全标注必填参数 [#7076](https://github.com/kubernetes/kubernetes/pull/7076)（eparis）
+- （小改动）在 etcd 错误中加入 pgrep 调试信息 [#7685](https://github.com/kubernetes/kubernetes/pull/7685)（jayunit100）
+- 修复卷未绑定时 describe 的空指针问题 [#7676](https://github.com/kubernetes/kubernetes/pull/7676)（markturansky）
+- 去掉多余的右括号 [#7691](https://github.com/kubernetes/kubernetes/pull/7691)（piosz）
+- PodSpec 增加 TerminationGracePeriod 字段，kubectl stop 增加 grace-period 参数 [#7432](https://github.com/kubernetes/kubernetes/pull/7432)（piosz）
+- 修复 test/e2e/scale.go 的 license 头 [#7689](https://github.com/kubernetes/kubernetes/pull/7689)（wojtek-t）
+- 依据实测延迟调整过期超时 [#7628](https://github.com/kubernetes/kubernetes/pull/7628)（bprashanth）
+- 输出生成的转换函数与名字 [#7644](https://github.com/kubernetes/kubernetes/pull/7644)（liggitt）
+- 把 Scale 测试移到独立的 scale 文件（[#7645](https://github.com/kubernetes/kubernetes/issues/7645)）[#7646](https://github.com/kubernetes/kubernetes/pull/7646)（rrati）
+- 把 GCE 负载均衡器名字截断到 63 字符 [#7609](https://github.com/kubernetes/kubernetes/pull/7609)（brendandburns）
+- 增加 SyncPod()，移除 Kill/Run InContainer() [#7603](https://github.com/kubernetes/kubernetes/pull/7603)（vmarmol）
+- 把 0.16 发布分支合并到 master [#7663](https://github.com/kubernetes/kubernetes/pull/7663)（brendandburns）
+- 更新 examples/rethinkdb 的 license 头 [#7637](https://github.com/kubernetes/kubernetes/pull/7637)（eparis）
+- 改进版滚动更新的第一部分：允许动态生成下一代 replication controller [#7268](https://github.com/kubernetes/kubernetes/pull/7268)（brendandburns）
+- 为 examples/phabricator 增加 license 头 [#7638](https://github.com/kubernetes/kubernetes/pull/7638)（eparis）
+- license 头使用通用版权人名字 [#7597](https://github.com/kubernetes/kubernetes/pull/7597)（eparis）
+- 配额自增遇到冲突时重试 [#7633](https://github.com/kubernetes/kubernetes/pull/7633)（derekwaynecarr）
+- 从 Runtime 接口移除 GetContainers [#7568](https://github.com/kubernetes/kubernetes/pull/7568)（yujuhong）
+- 为 DockerManager 增加镜像相关方法 [#7578](https://github.com/kubernetes/kubernetes/pull/7578)（yujuhong）
+- 继续移除 kubelet 中的 docker 相关引用 [#7586](https://github.com/kubernetes/kubernetes/pull/7586)（yujuhong）
+- 在 DockerManager 中增加 KillContainerInPod [#7601](https://github.com/kubernetes/kubernetes/pull/7601)（yujuhong）
+- Kubelet：增加容器运行时选项 [#7652](https://github.com/kubernetes/kubernetes/pull/7652)（vmarmol）
+- 把 heapster 升到 v0.11.0、grafana 升到 v0.7.0 [#7626](https://github.com/kubernetes/kubernetes/pull/7626)（idosh）
+- 发布构建中包含 github.com/onsi/ginkgo/ginkgo [#7593](https://github.com/kubernetes/kubernetes/pull/7593)（ixdy）
+- 不自动解码 runtime.RawExtension [#7490](https://github.com/kubernetes/kubernetes/pull/7490)（smarterclayton）
+- 更新 changelog [#7500](https://github.com/kubernetes/kubernetes/pull/7500)（brendandburns）
+- 为 DockerManager 增加 SyncPod() 并在 Kubelet 中使用 [#7610](https://github.com/kubernetes/kubernetes/pull/7610)（vmarmol）
+- 构建：每个推送到 GCS 的文件都额外推 .md5 与 .sha1 [#7602](https://github.com/kubernetes/kubernetes/pull/7602)（zmerlynn）
+- 修复滚动更新的 --image [#7540](https://github.com/kubernetes/kubernetes/pull/7540)（bprashanth）
+- 更新 docs/man/md2man-all.sh 的 license 头 [#7636](https://github.com/kubernetes/kubernetes/pull/7636)（eparis）
+- 在 examples/k8petstore 中加入 shell license 头 [#7632](https://github.com/kubernetes/kubernetes/pull/7632)（eparis）
+- 为 Kubelet 增加 --cgroup_parent，用于设置 pod 的父 cgroup [#7277](https://github.com/kubernetes/kubernetes/pull/7277)（guenter）
+- 把当前目录切换到配置目录 [#7209](https://github.com/kubernetes/kubernetes/pull/7209)（you-n-g）
+- 把 Weave 设为 0.9.0 并更新 Azure 的 etcd 配置 [#7158](https://github.com/kubernetes/kubernetes/pull/7158)（idosh）
+- 增强 describe：未匹配到原始资源时继续搜索相近对象 [#7467](https://github.com/kubernetes/kubernetes/pull/7467)（brendandburns）
+- 为 etcd 中的对象增加简易缓存 [#7559](https://github.com/kubernetes/kubernetes/pull/7559)（fgrzadkowski）
+- rkt 垃圾回收 [#7549](https://github.com/kubernetes/kubernetes/pull/7549)（yifan-gu）
+- rkt 拉取镜像 [#7550](https://github.com/kubernetes/kubernetes/pull/7550)（yifan-gu）
+- 用 mount(8) 与 umount(8) 实现 Mount 接口 [#6400](https://github.com/kubernetes/kubernetes/pull/6400)（ddysher）
+- 精简 Cloud Logging 的 Fluentd tag [#7588](https://github.com/kubernetes/kubernetes/pull/7588)（satnam6502）
+- GCE CoreOS 集群：master 名字按变量设置 [#7569](https://github.com/kubernetes/kubernetes/pull/7569)（bakins）
+- JSON 中 KubeProxyVersion 的大小写写错了 [#7535](https://github.com/kubernetes/kubernetes/pull/7535)（smarterclayton）
+- 让节点上报自己的外部 IP，而不是 master 的 [#7530](https://github.com/kubernetes/kubernetes/pull/7530)（mbforbes）
+- 集群日志 tag 精简为 pod 名与容器名 [#7539](https://github.com/kubernetes/kubernetes/pull/7539)（satnam6502）
+- 正确处理值为 `false` 的布尔查询参数转换 [#7541](https://github.com/kubernetes/kubernetes/pull/7541)（csrwng）
+- 为 Runtime 接口增加镜像相关方法 [#7532](https://github.com/kubernetes/kubernetes/pull/7532)（vmarmol）
+- 测试自动生成的转换方法是否被手工改过 [#7560](https://github.com/kubernetes/kubernetes/pull/7560)（wojtek-t）
+- 说明镜像版本 tag 为 :latest 时的行为 [#7484](https://github.com/kubernetes/kubernetes/pull/7484)（colemickens）
+- readinessProbe 误调 livenessProbe.Exec.Command，导致 `invalid memory address or nil pointer dereference` [#7487](https://github.com/kubernetes/kubernetes/pull/7487)（njuicsgz）
+- 增加 RuntimeHooks 以抽象 Kubelet 逻辑 [#7520](https://github.com/kubernetes/kubernetes/pull/7520)（vmarmol）
+- 在 Request 上暴露 URL() 以便构造 URL [#7546](https://github.com/kubernetes/kubernetes/pull/7546)（smarterclayton）
+- 为 etcd 中的对象增加简易缓存 [#7288](https://github.com/kubernetes/kubernetes/pull/7288)（fgrzadkowski）
+- 为自动生成转换方法的链式调用做准备 [#7431](https://github.com/kubernetes/kubernetes/pull/7431)（wojtek-t）
+- 增大 apiserver 创建 etcd 客户端时的 maxIdleConnection 上限 [#7353](https://github.com/kubernetes/kubernetes/pull/7353)（wojtek-t）
+- 改进转换方法生成器 [#7354](https://github.com/kubernetes/kubernetes/pull/7354)（wojtek-t）
+- 自动生成转换方法的代码 [#7107](https://github.com/kubernetes/kubernetes/pull/7107)（wojtek-t）
+- 支持匿名 roll out 的恢复 [#7407](https://github.com/kubernetes/kubernetes/pull/7407)（brendandburns）
+- 把 kube2sky 升到 1.2 并指向 https endpoint（第三次尝试）[#7527](https://github.com/kubernetes/kubernetes/pull/7527)（cjcullen）
+- cluster/gce/coreos：在 node.yaml 中加入 metadata-service [#7526](https://github.com/kubernetes/kubernetes/pull/7526)（yifan-gu）
+- 把 ComputePodChanges 移到 Docker 运行时 [#7480](https://github.com/kubernetes/kubernetes/pull/7480)（vmarmol）
+- 变基 Cobra [#7510](https://github.com/kubernetes/kubernetes/pull/7510)（eparis）
+- kubelet 上报系统 OOM 事件 [#6718](https://github.com/kubernetes/kubernetes/pull/6718)（vishh）
+- 把 Prober 移到独立子包 [#7479](https://github.com/kubernetes/kubernetes/pull/7479)（vmarmol）
+- 修复 parallel-e2e.sh 在 bash v3.2 上无法运行的问题 [#7513](https://github.com/kubernetes/kubernetes/pull/7513)（cjcullen）
+- 把网络插件的 TearDown 移到 DockerManager [#7449](https://github.com/kubernetes/kubernetes/pull/7449)（vmarmol）
+- 修复 [#7498](https://github.com/kubernetes/kubernetes/issues/7498)：CoreOS 入门指南的 cloud config 无效 [#7499](https://github.com/kubernetes/kubernetes/pull/7499)（elsonrodriguez）
+- 修复对象键值对后出现非法字符 `"` 的问题 [#7504](https://github.com/kubernetes/kubernetes/pull/7504)（resouer）
+- 修复 kubelet 停止时删除卷内数据的问题（[#7317](https://github.com/kubernetes/kubernetes/issues/7317)）[#7503](https://github.com/kubernetes/kubernetes/pull/7503)（jsafrane）
+- 修复 hooks/description，使其能查出缺少 description tag 的 API 字段 [#7482](https://github.com/kubernetes/kubernetes/pull/7482)（nikhiljindal）
+- cAdvisor 已废弃，kubelet 服务不再依赖它 [#7457](https://github.com/kubernetes/kubernetes/pull/7457)（aveshagarwal）
+- event 的默认 namespace 设为 "default" [#7408](https://github.com/kubernetes/kubernetes/pull/7408)（vishh）
+- 修复 namespace 转换中的拼写错误 [#7446](https://github.com/kubernetes/kubernetes/pull/7446)（liggitt）
+- 把 Secret registry 改为使用 update/create 策略，并支持按 Type 过滤 [#7419](https://github.com/kubernetes/kubernetes/pull/7419)（liggitt）
+- 查找 pod 的 GlusterFS endpoint 时使用 pod 所在的 namespace [#7102](https://github.com/kubernetes/kubernetes/pull/7102)（jsafrane）
+- 修复部署脚本中 kube-proxy 路径的名字 [#7427](https://github.com/kubernetes/kubernetes/pull/7427)（jsafrane）
+
+下载请访问 <https://github.com/GoogleCloudPlatform/kubernetes/releases/tag/v0.17.0>
+
+> 💡 **译注**：为什么这一版里三十多条 `kubelet/rkt` 的 PR 值得单独看一眼？因为在此之前，kubelet 的代码里到处是 `dockertools`、`DockerManager`、`DockerCache` 这样的名字——容器运行时是被写死在逻辑里的，而不是一个可替换的接口。0.17 把它们逐个抽象成 `Runtime` 接口（`RunPod` / `SyncPod` / `PullImage` / `GetPodStatus` / `GetContainerLogs`），再用 rkt 作为第二个实现来「压测」这个接口抽得对不对：如果只有一个实现，接口很容易长成某个实现的私有形状。这条路线后来演化为 CRI（Container Runtime Interface），于是 containerd、CRI-O 才可能插进来。换句话说，这一版真正的产出不是一个新功能，而是「容器运行时不该是 kubelet 的一部分」这个结构性判断。
+
+- [←上一篇](/blog/2015/05/resource-usage-monitoring-kubernetes/)
+- [下一篇→](/blog/2015/05/weekly-kubernetes-community-hangout_18/)
+
+最后修改于 2026 年 1 月 3 日下午 2:37（PST）：[重新整理 2015 年博客内容（147a2ceb45）](https://github.com/kubernetes/website/commit/147a2ceb45a632c08658a21ed2c88bd077cf099c)
+
+---
+
+## 总结
+
+- **kubelet 去 Docker 化是这一版的真正主线**：`Runtime` 接口 + rkt 第二实现，把「运行时」从硬编码变成可插拔，为后来的 CRI 铺路。
+- **滚动更新补完三件套**：0.16 的动态下一代 RC、这一版的 `--rollback`（#7575）与可靠更新（#7705），Deployment 的雏形到此具备。
+- **兼容性风险集中在 API 细节**：`EnvVarSource.FieldPath` → `FieldRef`（#7592）、多端口 service 必须命名端口（#7786）、遗留 API 可通过开关关闭（#8083）。升级时要连同清单一起改，否则会出现「二进制升了、YAML 没升」。
+- **存储与安全开始分头演进**：AWS EBS 卷（#5138）、PV 支持 NFS（#7564）、`SecurityContext` 三处联动（#7343）与 kubelet↔apiserver 安全通信（#2387），都是多云与多租户问题的前哨。
+- **可观测性首次进入发行说明**：etcd 操作延迟指标（#7833）、缓存命中率（#7695）、master 指标导出集成测试（#6941）、event 延迟指标单独处理（#7857）——集群自身开始被当作可监控对象。

@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 870 342" width="870" height="342" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="870" height="342" fill="#ffffff"/>
+<text x="435.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">滚动更新时的流量：两种行为</text>
+<text x="435.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">关键不是「继续转发」，而是「一边继续转发、一边通知上游别再来」</text>
+<rect x="40.0" y="110.0" width="360.0" height="182.0" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.2"/>
+<text x="60.0" y="138.0" font-size="14" fill="#ea580c" text-anchor="start" font-weight="700">未启用 ProxyTerminatingEndpoints</text>
+<text x="60.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· 终止中的 Pod 一律 not ready</text>
+<text x="60.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· kube-proxy 立即删掉转发规则</text>
+<text x="60.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· 该节点上已无可用端点</text>
+<text x="60.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· 旧连接被重置，新连接打到空节点</text>
+<text x="60.0" y="260.0" font-size="12" fill="#64748b" text-anchor="start">· 取决于健康检查间隔，丢流量</text>
+<rect x="470.0" y="110.0" width="360.0" height="182.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="490.0" y="138.0" font-size="14" fill="#059669" text-anchor="start" font-weight="700">v1.26 默认启用</text>
+<text x="490.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· 按 readiness 继续转发到终止中 Pod</text>
+<text x="490.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· 同时主动让健康检查 NodePort 失败</text>
+<text x="490.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· LB 停止向该节点发新连接</text>
+<text x="490.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· 既有连接优雅排空</text>
+<text x="490.0" y="260.0" font-size="12" fill="#64748b" text-anchor="start">· 滚动更新期间不再丢流量</text>
+<text x="435.0" y="205.0" font-size="13" fill="#94a3b8" text-anchor="middle" font-weight="700">vs</text>
+</svg>

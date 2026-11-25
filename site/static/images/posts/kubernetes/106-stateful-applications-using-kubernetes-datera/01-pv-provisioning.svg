@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 272" width="1000" height="272" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="1000" height="272" fill="#ffffff"/>
+<text x="500.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">一次持久卷挂载的完整链路</text>
+<text x="500.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">声明式对象逐级解析，最终落到节点上的一块 iSCSI 设备</text>
+<rect x="-82.5" y="100.0" width="190.0" height="74.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="12.5" y="126.0" font-size="13.5" fill="#2563eb" text-anchor="middle" font-weight="700">Pod</text>
+<text x="12.5" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">声明 volumeMounts</text>
+<text x="12.5" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">PetSet 中的一角</text>
+<path d="M113.5,137.0 L236.5,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="175.0" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">claimName</text>
+<rect x="242.5" y="100.0" width="190.0" height="74.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="337.5" y="126.0" font-size="13.5" fill="#0d9488" text-anchor="middle" font-weight="700">PVC</text>
+<text x="337.5" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">与 PV 绑定</text>
+<text x="337.5" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">存储规格的抽象</text>
+<path d="M438.5,137.0 L561.5,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="500.0" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">kubelet 调用插件</text>
+<rect x="567.5" y="100.0" width="190.0" height="74.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="662.5" y="126.0" font-size="13.5" fill="#7c3aed" text-anchor="middle" font-weight="700">FlexVolume</text>
+<text x="662.5" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">datera/iscsi</text>
+<text x="662.5" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">node 上的驱动</text>
+<path d="M763.5,137.0 L886.5,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="825.0" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">REST API</text>
+<rect x="892.5" y="100.0" width="190.0" height="74.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="987.5" y="126.0" font-size="13.5" fill="#059669" text-anchor="middle" font-weight="700">Datera Data Fabric</text>
+<text x="987.5" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">iSCSI block</text>
+<text x="987.5" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">按副本数供给</text>
+</svg>

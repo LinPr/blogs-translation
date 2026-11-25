@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 768" width="920" height="768" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="920" height="768" fill="#ffffff"/>
+<text x="460.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">2025 年的 stable 落在哪一层</text>
+<text x="460.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">按「认证 / 授权 / 隔离」分组，比按版本罗列更容易判断能依赖什么</text>
+<rect x="40.0" y="112.0" width="190.0" height="178.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="56.0" y="142.0" font-size="12.8" fill="#2563eb" text-anchor="start" font-weight="700">认证</text>
+<text x="56.0" y="162.0" font-size="12.8" fill="#2563eb" text-anchor="start" font-weight="700">Authentication</text>
+<text x="56.0" y="268.0" font-size="10.8" fill="#64748b" text-anchor="start">2025 已 stable</text>
+<rect x="248.0" y="112.0" width="632.0" height="40.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="264.0" y="137.0" font-size="12" fill="#1e293b" text-anchor="start">Bound ServiceAccount token：唯一 token ID + 节点绑定（v1.33）</text>
+<rect x="248.0" y="158.0" width="632.0" height="40.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="264.0" y="183.0" font-size="12" fill="#1e293b" text-anchor="start">匿名请求限制到 /healthz、/readyz、/livez（v1.34）</text>
+<rect x="248.0" y="214.0" width="632.0" height="32.0" rx="8" fill="#f1f5f9" stroke="#475569" stroke-width="1.2" stroke-dasharray="5 4"/>
+<text x="264.0" y="235.0" font-size="11.2" fill="#64748b" text-anchor="start">KEP-4872  kubelet 服务证书 CN 校验（1.35 alpha）</text>
+<rect x="248.0" y="252.0" width="632.0" height="32.0" rx="8" fill="#f1f5f9" stroke="#475569" stroke-width="1.2" stroke-dasharray="5 4"/>
+<text x="264.0" y="273.0" font-size="11.2" fill="#64748b" text-anchor="start">KEP-4317  PodCertificate 卷签发 X.509（1.35 beta）</text>
+<rect x="40.0" y="316.0" width="190.0" height="94.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="56.0" y="346.0" font-size="12.8" fill="#7c3aed" text-anchor="start" font-weight="700">授权</text>
+<text x="56.0" y="366.0" font-size="12.8" fill="#7c3aed" text-anchor="start" font-weight="700">Authorization</text>
+<text x="56.0" y="388.0" font-size="10.8" fill="#64748b" text-anchor="start">2025 已 stable</text>
+<rect x="248.0" y="316.0" width="632.0" height="40.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="264.0" y="341.0" font-size="12" fill="#1e293b" text-anchor="start">基于字段/标签选择器的细粒度授权（v1.34）</text>
+<rect x="248.0" y="372.0" width="632.0" height="32.0" rx="8" fill="#f1f5f9" stroke="#475569" stroke-width="1.2" stroke-dasharray="5 4"/>
+<text x="264.0" y="393.0" font-size="11.2" fill="#64748b" text-anchor="start">KEP-5284  受限模拟：不能借他人身份越权（1.35 alpha）</text>
+<rect x="40.0" y="436.0" width="190.0" height="262.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="56.0" y="466.0" font-size="12.8" fill="#059669" text-anchor="start" font-weight="700">隔离</text>
+<text x="56.0" y="486.0" font-size="12.8" fill="#059669" text-anchor="start" font-weight="700">Isolation</text>
+<text x="56.0" y="676.0" font-size="10.8" fill="#64748b" text-anchor="start">2025 已 stable</text>
+<rect x="248.0" y="436.0" width="632.0" height="40.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="264.0" y="461.0" font-size="12" fill="#1e293b" text-anchor="start">Sidecar 容器成为 Pod 生命周期原语（v1.33）</text>
+<rect x="248.0" y="482.0" width="632.0" height="40.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="264.0" y="507.0" font-size="12" fill="#1e293b" text-anchor="start">递归只读（RRO）挂载，含 subpath（v1.33）</text>
+<rect x="248.0" y="528.0" width="632.0" height="40.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="264.0" y="553.0" font-size="12" fill="#1e293b" text-anchor="start">有序命名空间删除，先 Pod 后 NetworkPolicy（v1.34）</text>
+<rect x="248.0" y="584.0" width="632.0" height="32.0" rx="8" fill="#f1f5f9" stroke="#475569" stroke-width="1.2" stroke-dasharray="5 4"/>
+<text x="264.0" y="605.0" font-size="11.2" fill="#64748b" text-anchor="start">KEP-127  Pod 级 user namespace 默认开启（1.35 beta）</text>
+<rect x="248.0" y="622.0" width="632.0" height="32.0" rx="8" fill="#f1f5f9" stroke="#475569" stroke-width="1.2" stroke-dasharray="5 4"/>
+<text x="264.0" y="643.0" font-size="11.2" fill="#64748b" text-anchor="start">KEP-5607  hostNetwork Pod 保持 hostUsers: false（1.35 alpha）</text>
+<rect x="248.0" y="660.0" width="632.0" height="32.0" rx="8" fill="#f1f5f9" stroke="#475569" stroke-width="1.2" stroke-dasharray="5 4"/>
+<text x="264.0" y="681.0" font-size="11.2" fill="#64748b" text-anchor="start">KEP-2535  镜像已缓存也重校验凭证（1.35 beta）</text>
+<line x1="40.0" y1="716.0" x2="880.0" y2="716.0" stroke="#475569" stroke-width="1" stroke-dasharray="5 4"/>
+<text x="40.0" y="740.0" font-size="11.3" fill="#64748b" text-anchor="start">实线框 = 2025 年已 stable，升级即可依赖；虚线框 = v1.35 的 alpha / beta，2026 年可能转正，建议先在预发环境验证。</text>
+</svg>

@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 430" width="940" height="430" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="940" height="430" fill="#ffffff"/>
+<text x="470.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">一条请求的四段旅程，与两个项目的边界</text>
+<text x="470.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">DRA 负责前三段（表达、记账、交付），HAMi-core 负责最后一段（运行时强制）</text>
+<rect x="27.0" y="120.0" width="196.0" height="76.5" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="40.0" y="143.5" font-size="13.5" fill="#2563eb" text-anchor="start" font-weight="700">请求表达</text>
+<text x="40.0" y="164.5" font-size="11.5" fill="#64748b" text-anchor="start">ResourceClaim</text>
+<text x="40.0" y="181.5" font-size="11.5" fill="#64748b" text-anchor="start">capacity: memory/cores</text>
+<path d="M228.0,164.0 L252.0,164.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="257.0" y="120.0" width="196.0" height="76.5" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="270.0" y="143.5" font-size="13.5" fill="#2563eb" text-anchor="start" font-weight="700">调度记账</text>
+<text x="270.0" y="164.5" font-size="11.5" fill="#64748b" text-anchor="start">kube-scheduler</text>
+<text x="270.0" y="181.5" font-size="11.5" fill="#64748b" text-anchor="start">不超卖设备容量</text>
+<path d="M458.0,164.0 L482.0,164.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="487.0" y="120.0" width="196.0" height="76.5" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="500.0" y="143.5" font-size="13.5" fill="#0d9488" text-anchor="start" font-weight="700">设备交付</text>
+<text x="500.0" y="164.5" font-size="11.5" fill="#64748b" text-anchor="start">CDI</text>
+<text x="500.0" y="181.5" font-size="11.5" fill="#64748b" text-anchor="start">设备节点 + 环境变量</text>
+<path d="M688.0,164.0 L712.0,164.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="717.0" y="120.0" width="196.0" height="76.5" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.2"/>
+<text x="730.0" y="143.5" font-size="13.5" fill="#ea580c" text-anchor="start" font-weight="700">运行时强制</text>
+<text x="730.0" y="164.5" font-size="11.5" fill="#64748b" text-anchor="start">libvgpu.so</text>
+<text x="730.0" y="181.5" font-size="11.5" fill="#64748b" text-anchor="start">CUDA 调用处拦截</text>
+<line x1="31.0" y1="224.0" x2="687.0" y2="224.0" stroke="#2563eb" stroke-width="1.4"/>
+<line x1="31.0" y1="218.0" x2="31.0" y2="224.0" stroke="#2563eb" stroke-width="1.4"/>
+<line x1="687.0" y1="218.0" x2="687.0" y2="224.0" stroke="#2563eb" stroke-width="1.4"/>
+<text x="359.0" y="246.0" font-size="12" fill="#2563eb" text-anchor="middle" font-weight="700">DRA 的边界：只管「承诺」，不管「违约」</text>
+<line x1="721.0" y1="224.0" x2="909.0" y2="224.0" stroke="#ea580c" stroke-width="1.4"/>
+<line x1="721.0" y1="218.0" x2="721.0" y2="224.0" stroke="#ea580c" stroke-width="1.4"/>
+<line x1="909.0" y1="218.0" x2="909.0" y2="224.0" stroke="#ea580c" stroke-width="1.4"/>
+<text x="815.0" y="246.0" font-size="12" fill="#ea580c" text-anchor="middle" font-weight="700">HAMi-core 的边界</text>
+<text x="470.0" y="300.0" font-size="12" fill="#64748b" text-anchor="middle">一个贪婪的 cudaMalloc() 循环不会读 ResourceClaim —— 配额必须在进程调用 CUDA 时被强制执行</text>
+</svg>

@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 532" width="760" height="532" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="760" height="532" fill="#ffffff"/>
+<text x="380.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">KubeVela 的分层结构</text>
+<text x="380.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">从入口到多云落地，每一层都可以被替换或扩展</text>
+<rect x="70.0" y="100.0" width="620.0" height="64.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="90.0" y="126.0" font-size="13.5" fill="#2563eb" text-anchor="start" font-weight="700">入口：VelaUX / KubeVela CLI</text>
+<text x="90.0" y="148.0" font-size="12" fill="#64748b" text-anchor="start">Web UI 与非 Kubernetes 专家的命令行两条入口，操作同一套 application API</text>
+<path d="M380.0,166.0 L380.0,180.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="70.0" y="182.0" width="620.0" height="64.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="90.0" y="208.0" font-size="13.5" fill="#0d9488" text-anchor="start" font-weight="700">Vela Core（KubeVela Control Plane）</text>
+<text x="90.0" y="230.0" font-size="12" fill="#64748b" text-anchor="start">operator + webhook，负责渲染、编排、交付 OAM 应用；Application / Workflow 是顶层实体</text>
+<path d="M380.0,248.0 L380.0,262.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="70.0" y="264.0" width="620.0" height="64.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="90.0" y="290.0" font-size="13.5" fill="#7c3aed" text-anchor="start" font-weight="700">Vela Workflow 引擎</text>
+<text x="90.0" y="312.0" font-size="12" fill="#64748b" text-anchor="start">把基于 CUE 的步骤翻译并执行，可作为独立引擎运行，也可跑在应用内部</text>
+<path d="M380.0,330.0 L380.0,344.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="70.0" y="346.0" width="620.0" height="64.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="90.0" y="372.0" font-size="13.5" fill="#059669" text-anchor="start" font-weight="700">Cluster Gateway / Terraform Controller</text>
+<text x="90.0" y="394.0" font-size="12" fill="#64748b" text-anchor="start">前者提供统一多集群访问接口，后者把云资源纳入 Kubernetes 自定义资源</text>
+<path d="M380.0,412.0 L380.0,426.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="70.0" y="428.0" width="620.0" height="64.0" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.2"/>
+<text x="90.0" y="454.0" font-size="13.5" fill="#ea580c" text-anchor="start" font-weight="700">catalog：50+ 社区 add-on</text>
+<text x="90.0" y="476.0" font-size="12" fill="#64748b" text-anchor="start">ArgoCD、FluxCD、Backstage、OpenKruise、Dapr、Crossplane、Terraform、OpenYurt 等集成</text>
+</svg>

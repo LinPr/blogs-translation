@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 874 272" width="874" height="272" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="874" height="272" fill="#ffffff"/>
+<text x="437.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">压测链路：误差加在哪一环</text>
+<text x="437.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">工具报告值 = 目标真实响应时间 + 生成侧调度与排队开销</text>
+<rect x="40.0" y="100.0" width="170.0" height="74.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="125.0" y="126.0" font-size="13.5" fill="#2563eb" text-anchor="middle" font-weight="700">压测工具进程</text>
+<text x="125.0" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">VU 线程/脚本 + 事件循环</text>
+<text x="125.0" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">脚本越重、解释器越慢，加得越多</text>
+<path d="M216.0,137.0 L346.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="281.0" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">请求经本机网卡发出</text>
+<rect x="352.0" y="100.0" width="170.0" height="74.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="437.0" y="126.0" font-size="13.5" fill="#0d9488" text-anchor="middle" font-weight="700">生成侧 CPU·内存</text>
+<text x="437.0" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">打满就开始失真</text>
+<text x="437.0" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">工具报的中位数开始往上飘</text>
+<path d="M528.0,137.0 L658.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="593.0" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">RTT 与带宽决定上限</text>
+<rect x="664.0" y="100.0" width="170.0" height="74.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="749.0" y="126.0" font-size="13.5" fill="#7c3aed" text-anchor="middle" font-weight="700">被测系统</text>
+<text x="749.0" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">真实响应时间 &lt;1.79ms</text>
+<text x="749.0" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">这才是你要测的东西</text>
+</svg>

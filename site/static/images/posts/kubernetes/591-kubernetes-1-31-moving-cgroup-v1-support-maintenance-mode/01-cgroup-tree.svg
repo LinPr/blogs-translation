@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 450" width="840" height="450" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="840" height="450" fill="#ffffff"/>
+<text x="420.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">Kubernetes 如何用 cgroup 管住一个 Pod</text>
+<text x="420.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">Linux 节点上，每个容器都落在自己的 cgroup 里，资源限制与用量统计都挂在同一棵树上</text>
+<rect x="40.0" y="100.0" width="760.0" height="64.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="60.0" y="126.0" font-size="13.5" fill="#2563eb" text-anchor="start" font-weight="700">Pod（kubelet 视角）</text>
+<text x="60.0" y="148.0" font-size="12" fill="#64748b" text-anchor="start">一个 Pod 是一个父 cgroup，Pod 级 cgroup 承载 pod-level resources 与 QoS 相关的 cpu.weight / memory.max</text>
+<path d="M420.0,166.0 L420.0,180.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="40.0" y="182.0" width="760.0" height="64.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="60.0" y="208.0" font-size="13.5" fill="#0d9488" text-anchor="start" font-weight="700">容器（containerd / CRI-O 创建）</text>
+<text x="60.0" y="230.0" font-size="12" fill="#64748b" text-anchor="start">每个容器再切出自己的 cgroup：requests/limits 落到 cpu.weight、cpu.max、memory.max、io.max</text>
+<path d="M420.0,248.0 L420.0,262.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="40.0" y="264.0" width="760.0" height="64.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="60.0" y="290.0" font-size="13.5" fill="#7c3aed" text-anchor="start" font-weight="700">cgroup v2 统一层级（unified hierarchy）</text>
+<text x="60.0" y="312.0" font-size="12" fill="#64748b" text-anchor="start">单一挂载点 /sys/fs/cgroup，所有控制器共用一棵树；容器运行时负责建树与迁移进程</text>
+<path d="M420.0,330.0 L420.0,344.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="40.0" y="346.0" width="760.0" height="64.0" rx="8" fill="#f1f5f9" stroke="#475569" stroke-width="1.2"/>
+<text x="60.0" y="372.0" font-size="13.5" fill="#475569" text-anchor="start" font-weight="700">内核控制器</text>
+<text x="60.0" y="394.0" font-size="12" fill="#64748b" text-anchor="start">cpu、memory、io、pids、cpuset 等控制器按树上的值做限流、回收与统计，并喂给 cAdvisor / metrics</text>
+</svg>

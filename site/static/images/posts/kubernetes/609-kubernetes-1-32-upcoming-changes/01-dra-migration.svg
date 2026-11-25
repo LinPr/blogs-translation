@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 870 342" width="870" height="342" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="870" height="342" fill="#ffffff"/>
+<text x="435.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">v1.32 为何移除旧 DRA 实现</text>
+<text x="435.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">同一个特性，两代实现：从「协商式」到「结构化声明式」</text>
+<rect x="40.0" y="110.0" width="360.0" height="182.0" rx="8" fill="#fef2f2" stroke="#dc2626" stroke-width="1.2"/>
+<text x="60.0" y="138.0" font-size="14" fill="#dc2626" text-anchor="start" font-weight="700">旧 DRA 实现（KEP-3063，v1.26 引入）</text>
+<text x="60.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· 资源可用性对调度器与 autoscaler 不透明</text>
+<text x="60.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· 需要反复调用 kube-apiserver 协商分配</text>
+<text x="60.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· Cluster Autoscaler 无法据此决策扩容</text>
+<text x="60.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· 控制器需要自行推断设备是否可分配</text>
+<text x="60.0" y="260.0" font-size="12" fill="#64748b" text-anchor="start">· 结论：与集群自动伸缩不兼容</text>
+<rect x="470.0" y="110.0" width="360.0" height="182.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="490.0" y="138.0" font-size="14" fill="#059669" text-anchor="start" font-weight="700">新 DRA（KEP-4381，v1.32 起为基线）</text>
+<text x="490.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· Structured Parameter 模型显式描述设备与参数</text>
+<text x="490.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· 资源声明与设备选择在同一对象内完成</text>
+<text x="490.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· 调度器可直接读取可用性做决策</text>
+<text x="490.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· autoscaler 依据结构化信息判断扩容</text>
+<text x="490.0" y="260.0" font-size="12" fill="#64748b" text-anchor="start">· 结论：行为可预测，减少 API 往返</text>
+<text x="435.0" y="205.0" font-size="13" fill="#94a3b8" text-anchor="middle" font-weight="700">vs</text>
+</svg>

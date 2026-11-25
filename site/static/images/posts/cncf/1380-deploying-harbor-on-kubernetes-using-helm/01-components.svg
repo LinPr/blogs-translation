@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 638" width="760" height="638" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="760" height="638" fill="#ffffff"/>
+<text x="380.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">Harbor 的微服务组成</text>
+<text x="380.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">Core 提供统一 REST API，其余组件各自负责一类数据或一类异步任务</text>
+<rect x="40.0" y="299.0" width="200.0" height="90.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="140.0" y="327.0" font-size="13.5" fill="#2563eb" text-anchor="middle" font-weight="700">Harbor Core</text>
+<text x="140.0" y="349.0" font-size="11.5" fill="#64748b" text-anchor="middle">鉴权、项目与配额管理、组件协调</text>
+<rect x="360.0" y="100.0" width="300.0" height="68.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="378.0" y="126.0" font-size="13" fill="#0d9488" text-anchor="start" font-weight="700">Harbor Portal</text>
+<text x="378.0" y="145.0" font-size="11.5" fill="#64748b" text-anchor="start">Angular + Clarity 的 Web 界面</text>
+<path d="M244.0,344.0 L290.4,344.0 L290.4,134.0 L354.0,134.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="296.4" y="239.0" font-size="11" fill="#64748b" text-anchor="start">REST</text>
+<rect x="360.0" y="184.0" width="300.0" height="68.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="378.0" y="210.0" font-size="13" fill="#7c3aed" text-anchor="start" font-weight="700">Harbor Registry</text>
+<text x="378.0" y="229.0" font-size="11.5" fill="#64748b" text-anchor="start">基于 Docker Distribution 存取镜像</text>
+<path d="M244.0,344.0 L290.4,344.0 L290.4,218.0 L354.0,218.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="296.4" y="281.0" font-size="11" fill="#64748b" text-anchor="start">blob</text>
+<rect x="360.0" y="268.0" width="300.0" height="68.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="378.0" y="294.0" font-size="13" fill="#059669" text-anchor="start" font-weight="700">Harbor Job Service</text>
+<text x="378.0" y="313.0" font-size="11.5" fill="#64748b" text-anchor="start">复制、GC、扫描等后台任务</text>
+<path d="M244.0,344.0 L290.4,344.0 L290.4,302.0 L354.0,302.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="296.4" y="323.0" font-size="11" fill="#64748b" text-anchor="start">job</text>
+<rect x="360.0" y="352.0" width="300.0" height="68.0" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.2"/>
+<text x="378.0" y="378.0" font-size="13" fill="#ea580c" text-anchor="start" font-weight="700">PostgreSQL</text>
+<text x="378.0" y="397.0" font-size="11.5" fill="#64748b" text-anchor="start">用户、项目、策略、审计日志</text>
+<path d="M244.0,344.0 L290.4,344.0 L290.4,386.0 L354.0,386.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="296.4" y="365.0" font-size="11" fill="#64748b" text-anchor="start">SQL</text>
+<rect x="360.0" y="436.0" width="300.0" height="68.0" rx="8" fill="#f1f5f9" stroke="#475569" stroke-width="1.2"/>
+<text x="378.0" y="462.0" font-size="13" fill="#475569" text-anchor="start" font-weight="700">Redis</text>
+<text x="378.0" y="481.0" font-size="11.5" fill="#64748b" text-anchor="start">缓存与组件间消息</text>
+<path d="M244.0,344.0 L290.4,344.0 L290.4,470.0 L354.0,470.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="296.4" y="407.0" font-size="11" fill="#64748b" text-anchor="start">缓存</text>
+<rect x="360.0" y="520.0" width="300.0" height="68.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="378.0" y="546.0" font-size="13" fill="#2563eb" text-anchor="start" font-weight="700">Trivy（可选）</text>
+<text x="378.0" y="565.0" font-size="11.5" fill="#64748b" text-anchor="start">CVE 比对与漏洞报告</text>
+<path d="M244.0,344.0 L290.4,344.0 L290.4,554.0 L354.0,554.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="296.4" y="449.0" font-size="11" fill="#64748b" text-anchor="start">扫描</text>
+</svg>

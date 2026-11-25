@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 470" width="920" height="470" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="920" height="470" fill="#ffffff"/>
+<text x="460.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">注解的作用域是 host，不是单个 Ingress</text>
+<text x="460.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">use-regex 写在一条 Ingress 上，同一 host 下所有 Ingress 的 Exact / Prefix path 都被当作正则</text>
+<rect x="50.0" y="112.0" width="820.0" height="56.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="70.0" y="136.0" font-size="13" fill="#0d9488" text-anchor="start" font-weight="700">host: regex-match.example.com</text>
+<text x="70.0" y="156.0" font-size="11.5" fill="#64748b" text-anchor="start">匹配语义按 host 聚合后再编译成 NGINX server 块</text>
+<rect x="50.0" y="196.0" width="330.0" height="118.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="68.0" y="222.0" font-size="13" fill="#2563eb" text-anchor="start" font-weight="700">Ingress: regex-match-ingress</text>
+<text x="68.0" y="244.0" font-size="11.5" fill="#64748b" text-anchor="start">annotations: use-regex: "true"</text>
+<text x="68.0" y="264.0" font-size="11.5" fill="#64748b" text-anchor="start">path: &lt;some regex pattern&gt;</text>
+<text x="68.0" y="286.0" font-size="11.5" fill="#64748b" text-anchor="start">ImplementationSpecific</text>
+<text x="68.0" y="304.0" font-size="11.5" fill="#2563eb" text-anchor="start">→ 触发开关</text>
+<rect x="430.0" y="196.0" width="440.0" height="118.0" rx="8" fill="#fef2f2" stroke="#dc2626" stroke-width="1.2"/>
+<text x="448.0" y="222.0" font-size="13" fill="#dc2626" text-anchor="start" font-weight="700">Ingress: regex-match-ingress-other</text>
+<text x="448.0" y="244.0" font-size="11.5" fill="#64748b" text-anchor="start">path: "/Header"  ← 本意是 /headers</text>
+<text x="448.0" y="264.0" font-size="11.5" fill="#64748b" text-anchor="start">pathType: Exact</text>
+<text x="448.0" y="286.0" font-size="11.5" fill="#dc2626" text-anchor="start">写的是 Exact，实际按正则执行</text>
+<text x="448.0" y="304.0" font-size="11.5" fill="#dc2626" text-anchor="start">→ 被静默当成 (?i)/Header 前缀模式</text>
+<path d="M380.0,256.0 L430.0,256.0" stroke="#dc2626" stroke-width="1.6" fill="none" marker-end="url(#a)" stroke-dasharray="5 4"/>
+<text x="350.0" y="188.0" font-size="11.5" fill="#dc2626" text-anchor="start">注解跨 Ingress 生效</text>
+<rect x="50.0" y="350.0" width="390.0" height="70.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="68.0" y="376.0" font-size="12.5" fill="#059669" text-anchor="start" font-weight="700">请求 /headers</text>
+<text x="68.0" y="398.0" font-size="11.5" fill="#64748b" text-anchor="start">Ingress-NGINX：200 OK（命中了 /Header 的大小写不敏感前缀）</text>
+<rect x="470.0" y="350.0" width="400.0" height="70.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="488.0" y="376.0" font-size="12.5" fill="#7c3aed" text-anchor="start" font-weight="700">同样的请求，迁移到 Gateway API 后</text>
+<text x="488.0" y="398.0" font-size="11.5" fill="#64748b" text-anchor="start">Exact 就是 Exact：404 Not Found</text>
+<text x="50.0" y="452.0" font-size="11.5" fill="#94a3b8" text-anchor="start">迁移建议：按 host 汇总全部 Ingress 再逐条核对 path，而不是逐条翻译单个 Ingress</text>
+</svg>

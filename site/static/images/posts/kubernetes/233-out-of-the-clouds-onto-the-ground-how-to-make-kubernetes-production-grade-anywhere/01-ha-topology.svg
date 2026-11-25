@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 660" width="960" height="660" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="960" height="660" fill="#ffffff"/>
+<text x="480.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">生产级 Kubernetes 的控制面与工作节点</text>
+<text x="480.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">API server 靠负载均衡做无状态冗余；scheduler 与 controller-manager 靠选主；etcd 靠法定人数</text>
+<rect x="30.0" y="84.0" width="900.0" height="330.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2" stroke-dasharray="5 4"/>
+<text x="50.0" y="108.0" font-size="13" fill="#2563eb" text-anchor="True">控制平面（通常 3 台 master 节点）</text>
+<rect x="50.0" y="128.0" width="130.0" height="62.0" rx="8" fill="#f1f5f9" stroke="#475569" stroke-width="1.2"/>
+<text x="115.0" y="154.0" font-size="12.5" fill="#475569" text-anchor="middle" font-weight="700">kubectl</text>
+<text x="115.0" y="174.0" font-size="10" fill="#64748b" text-anchor="middle">与各类客户端</text>
+<rect x="220.0" y="122.0" width="116.0" height="74.0" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.2"/>
+<text x="278.0" y="148.0" font-size="12.5" fill="#ea580c" text-anchor="middle" font-weight="700">负载均衡</text>
+<text x="278.0" y="168.0" font-size="10" fill="#64748b" text-anchor="middle">或 DNS 多条</text>
+<text x="278.0" y="184.0" font-size="10" fill="#64748b" text-anchor="middle">A 记录</text>
+<path d="M182.0,159.0 L216.0,159.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="380.0" y="108.0" width="176.0" height="46.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="468.0" y="128.0" font-size="12" fill="#2563eb" text-anchor="middle" font-weight="700">kube-apiserver #1</text>
+<text x="468.0" y="144.0" font-size="9.5" fill="#64748b" text-anchor="middle">无状态，可水平扩</text>
+<path d="M338.0,159.0 L376.0,131.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="380.0" y="164.0" width="176.0" height="46.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="468.0" y="184.0" font-size="12" fill="#2563eb" text-anchor="middle" font-weight="700">kube-apiserver #2</text>
+<text x="468.0" y="200.0" font-size="9.5" fill="#64748b" text-anchor="middle">无状态，可水平扩</text>
+<path d="M338.0,159.0 L376.0,187.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="380.0" y="220.0" width="176.0" height="46.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="468.0" y="240.0" font-size="12" fill="#2563eb" text-anchor="middle" font-weight="700">kube-apiserver #3</text>
+<text x="468.0" y="256.0" font-size="9.5" fill="#64748b" text-anchor="middle">无状态，可水平扩</text>
+<path d="M338.0,159.0 L376.0,243.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="608.0" y="100.0" width="304.0" height="200.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2" stroke-dasharray="5 4"/>
+<text x="626.0" y="124.0" font-size="12.5" fill="#7c3aed" text-anchor="True">etcd 集群（3 或 5 个成员）</text>
+<rect x="626.0" y="138.0" width="268.0" height="38.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="640.0" y="161.0" font-size="11.5" fill="#7c3aed" text-anchor="True">etcd member #1</text>
+<text x="766.0" y="161.0" font-size="10" fill="#64748b" text-anchor="start">全部对象状态</text>
+<path d="M558.0,131.0 L622.0,157.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="626.0" y="188.0" width="268.0" height="38.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="640.0" y="211.0" font-size="11.5" fill="#7c3aed" text-anchor="True">etcd member #2</text>
+<text x="766.0" y="211.0" font-size="10" fill="#64748b" text-anchor="start">全部对象状态</text>
+<path d="M558.0,187.0 L622.0,207.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="626.0" y="238.0" width="268.0" height="38.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="640.0" y="261.0" font-size="11.5" fill="#7c3aed" text-anchor="True">etcd member #3</text>
+<text x="766.0" y="261.0" font-size="10" fill="#64748b" text-anchor="start">全部对象状态</text>
+<path d="M558.0,243.0 L622.0,257.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="608.0" y="318.0" font-size="10" fill="#64748b" text-anchor="start">3 节点是生产下限，5 节点可在维护一台的同时容忍一台故障</text>
+<rect x="50.0" y="222.0" width="280.0" height="56.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="66.0" y="246.0" font-size="12" fill="#059669" text-anchor="True">kube-scheduler</text>
+<text x="66.0" y="265.0" font-size="10" fill="#64748b" text-anchor="start">选主：同一时刻只有一个实例在决策</text>
+<rect x="50.0" y="294.0" width="280.0" height="56.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="66.0" y="318.0" font-size="12" fill="#059669" text-anchor="True">kube-controller-manager</text>
+<text x="66.0" y="337.0" font-size="10" fill="#64748b" text-anchor="start">选主：同一时刻只有一个实例在调和</text>
+<rect x="30.0" y="434.0" width="900.0" height="142.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2" stroke-dasharray="5 4"/>
+<text x="50.0" y="458.0" font-size="13" fill="#0d9488" text-anchor="True">工作节点（数量按需，可跨可用区）</text>
+<rect x="60.0" y="474.0" width="186.0" height="86.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="153.0" y="496.0" font-size="12" fill="#0d9488" text-anchor="middle" font-weight="700">worker node #1</text>
+<text x="153.0" y="517.0" font-size="10" fill="#64748b" text-anchor="middle">kubelet 上报状态、拉起 Pod</text>
+<text x="153.0" y="534.0" font-size="10" fill="#64748b" text-anchor="middle">CRI 兼容的容器运行时</text>
+<text x="153.0" y="551.0" font-size="10" fill="#64748b" text-anchor="middle">可外加 hypervisor 层</text>
+<rect x="274.0" y="474.0" width="186.0" height="86.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="367.0" y="496.0" font-size="12" fill="#0d9488" text-anchor="middle" font-weight="700">worker node #2</text>
+<text x="367.0" y="517.0" font-size="10" fill="#64748b" text-anchor="middle">kubelet 上报状态、拉起 Pod</text>
+<text x="367.0" y="534.0" font-size="10" fill="#64748b" text-anchor="middle">CRI 兼容的容器运行时</text>
+<text x="367.0" y="551.0" font-size="10" fill="#64748b" text-anchor="middle">可外加 hypervisor 层</text>
+<rect x="488.0" y="474.0" width="186.0" height="86.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="581.0" y="496.0" font-size="12" fill="#0d9488" text-anchor="middle" font-weight="700">worker node #3</text>
+<text x="581.0" y="517.0" font-size="10" fill="#64748b" text-anchor="middle">kubelet 上报状态、拉起 Pod</text>
+<text x="581.0" y="534.0" font-size="10" fill="#64748b" text-anchor="middle">CRI 兼容的容器运行时</text>
+<text x="581.0" y="551.0" font-size="10" fill="#64748b" text-anchor="middle">可外加 hypervisor 层</text>
+<path d="M468.0,406.0 L468.0,470.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="478.0" y="432.0" font-size="10" fill="#64748b" text-anchor="start">kubelet 连 API server（经 LB）</text>
+<text x="40.0" y="614.0" font-size="11.5" fill="#64748b" text-anchor="start">冗余只能消除「单点」；硬件故障、软件缺陷、错误升级、人为误操作、网络中断、资源耗尽可能同时打掉多个副本，</text>
+<text x="40.0" y="634.0" font-size="11.5" fill="#64748b" text-anchor="start">所以「配了几个副本」和「够不够生产级」是两件事。</text>
+</svg>

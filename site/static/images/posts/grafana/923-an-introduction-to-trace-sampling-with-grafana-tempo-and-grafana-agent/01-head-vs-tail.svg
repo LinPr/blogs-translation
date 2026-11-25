@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 870 342" width="870" height="342" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="870" height="342" fill="#ffffff"/>
+<text x="435.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">两种采样时机的差别</text>
+<text x="435.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">head 在起点一刀切，tail 等信息齐了再判断；越靠后信息越全，代价也越高</text>
+<rect x="40.0" y="110.0" width="360.0" height="182.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="60.0" y="138.0" font-size="14" fill="#2563eb" text-anchor="start" font-weight="700">head sampling（头部）</text>
+<text x="60.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· 时机：trace 刚创建时</text>
+<text x="60.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· 位置：应用内 / SDK</text>
+<text x="60.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· 依据：端点、路径、固定比率</text>
+<text x="60.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· 开销：几乎为零，不缓存 span</text>
+<text x="60.0" y="260.0" font-size="12" fill="#64748b" text-anchor="start">· 盲区：看不到后续 span，无法按错误或延迟过滤</text>
+<rect x="470.0" y="110.0" width="360.0" height="182.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="490.0" y="138.0" font-size="14" fill="#2563eb" text-anchor="start" font-weight="700">tail sampling（尾部）</text>
+<text x="490.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· 时机：一条 trace 的 span 全部到齐</text>
+<text x="490.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· 位置：Agent / Collector（或后端）</text>
+<text x="490.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· 依据：status code、span 属性、延迟、比率</text>
+<text x="490.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· 开销：必须缓存整条 trace，资源占用高</text>
+<text x="490.0" y="260.0" font-size="12" fill="#64748b" text-anchor="start">· 优势：可按业务语义精准过滤，如只留 ERROR</text>
+<text x="435.0" y="205.0" font-size="13" fill="#94a3b8" text-anchor="middle" font-weight="700">vs</text>
+</svg>

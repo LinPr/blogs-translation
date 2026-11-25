@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 260" width="1000" height="260" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="1000" height="260" fill="#ffffff"/>
+<text x="500.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">DRA 的分配链路</text>
+<text x="500.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">从“我要什么样的设备”到“设备真的挂进容器”</text>
+<rect x="13.0" y="100.0" width="210.0" height="90.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="118.0" y="126.0" font-size="13.5" fill="#2563eb" text-anchor="middle" font-weight="700">Pod + ResourceClaim</text>
+<text x="118.0" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">声明需要的设备属性</text>
+<path d="M229.0,145.0 L389.0,145.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="309.0" y="137.0" font-size="11.5" fill="#64748b" text-anchor="middle">调度分配</text>
+<rect x="395.0" y="100.0" width="210.0" height="90.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="500.0" y="126.0" font-size="13.5" fill="#0d9488" text-anchor="middle" font-weight="700">kube-scheduler</text>
+<text x="500.0" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">匹配 DeviceClass 与切片</text>
+<path d="M611.0,145.0 L771.0,145.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="691.0" y="137.0" font-size="11.5" fill="#64748b" text-anchor="middle">NodePrepareResources</text>
+<rect x="777.0" y="100.0" width="210.0" height="90.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="882.0" y="126.0" font-size="13.5" fill="#7c3aed" text-anchor="middle" font-weight="700">kubelet + DRA driver</text>
+<text x="882.0" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">准备设备，上报 PodResources</text>
+</svg>

@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 430" width="940" height="430" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="940" height="430" fill="#ffffff"/>
+<text x="470.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">三类采集器，三个取数入口</text>
+<text x="470.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">同一个集群，指标来源完全不同：一个汇总、一个内嵌、一个只读对象状态</text>
+<rect x="44.0" y="202.0" width="190.0" height="92.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="139.0" y="232.0" font-size="13.5" fill="#2563eb" text-anchor="middle" font-weight="700">Kubernetes 集群</text>
+<text x="139.0" y="254.0" font-size="11.5" fill="#64748b" text-anchor="middle">kubelet + API Server</text>
+<text x="139.0" y="272.0" font-size="11.5" fill="#64748b" text-anchor="middle">指标本身不落盘</text>
+<rect x="520.0" y="112.0" width="360.0" height="76.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="538.0" y="138.0" font-size="13.5" fill="#0d9488" text-anchor="start" font-weight="700">Metrics Server</text>
+<text x="538.0" y="159.0" font-size="11.5" fill="#64748b" text-anchor="start">每 15 秒从各节点 kubelet 的 Summary API 汇总 CPU </text>
+<text x="538.0" y="175.0" font-size="11.5" fill="#64748b" text-anchor="start">/ 内存，供 kubectl top 与 HPA 使用</text>
+<path d="M238.0,248.0 L339.0,248.0 L339.0,150.0 L514.0,150.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="504.0" y="141.0" font-size="11" fill="#64748b" text-anchor="end">Summary API</text>
+<rect x="520.0" y="210.0" width="360.0" height="76.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="538.0" y="236.0" font-size="13.5" fill="#7c3aed" text-anchor="start" font-weight="700">cAdvisor</text>
+<text x="538.0" y="257.0" font-size="11.5" fill="#64748b" text-anchor="start">内嵌在 kubelet 里的容器资源采集器，每台节点暴露容器级</text>
+<text x="538.0" y="273.0" font-size="11.5" fill="#64748b" text-anchor="start">指标供 Prometheus 抓取</text>
+<path d="M238.0,248.0 L339.0,248.0 L339.0,248.0 L514.0,248.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="504.0" y="239.0" font-size="11" fill="#64748b" text-anchor="end">/metrics/cadvisor</text>
+<rect x="520.0" y="308.0" width="360.0" height="76.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="538.0" y="334.0" font-size="13.5" fill="#059669" text-anchor="start" font-weight="700">Kube-State-Metrics</text>
+<text x="538.0" y="355.0" font-size="11.5" fill="#64748b" text-anchor="start">只 watch API Server 里的对象，把期望态与状态翻译成指</text>
+<text x="538.0" y="371.0" font-size="11.5" fill="#64748b" text-anchor="start">标</text>
+<path d="M238.0,248.0 L339.0,248.0 L339.0,346.0 L514.0,346.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="504.0" y="337.0" font-size="11" fill="#64748b" text-anchor="end">watch</text>
+</svg>

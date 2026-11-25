@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 952 272" width="952" height="272" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="952" height="272" fill="#ffffff"/>
+<text x="476.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">NetBox Operator 的 claim 链路</text>
+<text x="476.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">意图与资源分离，operator 对账并保证并发安全</text>
+<rect x="40.0" y="100.0" width="170.0" height="74.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="125.0" y="126.0" font-size="13.5" fill="#2563eb" text-anchor="middle" font-weight="700">PrefixClaim CR</text>
+<text x="125.0" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">用户声明的意图</text>
+<text x="125.0" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">用户只写意图</text>
+<path d="M216.0,137.0 L268.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="242.0" y="129.0" font-size="9.5" fill="#64748b" text-anchor="middle">reconcile</text>
+<rect x="274.0" y="100.0" width="170.0" height="74.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="359.0" y="126.0" font-size="13.5" fill="#0d9488" text-anchor="middle" font-weight="700">operator</text>
+<text x="359.0" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">查 NetBox 选前缀</text>
+<text x="359.0" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">leaselocker 加锁</text>
+<path d="M450.0,137.0 L502.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="476.0" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">创建</text>
+<rect x="508.0" y="100.0" width="170.0" height="74.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="593.0" y="126.0" font-size="13.5" fill="#7c3aed" text-anchor="middle" font-weight="700">Prefix CR</text>
+<text x="593.0" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">实际被占用的资源</text>
+<text x="593.0" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">代表真实占用</text>
+<path d="M684.0,137.0 L736.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="710.0" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">引用</text>
+<rect x="742.0" y="100.0" width="170.0" height="74.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="827.0" y="126.0" font-size="13.5" fill="#059669" text-anchor="middle" font-weight="700">工作负载</text>
+<text x="827.0" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">引用该前缀</text>
+<text x="827.0" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">配置自动生成</text>
+</svg>

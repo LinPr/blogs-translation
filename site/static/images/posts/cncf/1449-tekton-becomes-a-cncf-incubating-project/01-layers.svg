@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 538" width="760" height="538" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="760" height="538" fill="#ffffff"/>
+<text x="380.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">Tekton 的执行模型：从 Pipeline 到容器</text>
+<text x="380.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">Steps → Tasks → Pipelines 是可组合原语，每一层都是 Kubernetes CRD</text>
+<rect x="80.0" y="100.0" width="600.0" height="86.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="100.0" y="126.0" font-size="13.5" fill="#2563eb" text-anchor="start" font-weight="700">Pipeline / PipelineRun</text>
+<text x="100.0" y="148.0" font-size="12" fill="#64748b" text-anchor="start">一次交付流程的声明与实例，可由 Git 事件经 Triggers 创建</text>
+<text x="100.0" y="165.0" font-size="12" fill="#64748b" text-anchor="start">也可由 CLI 或 Dashboard 手动触发</text>
+<path d="M380.0,188.0 L380.0,202.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="80.0" y="204.0" width="600.0" height="86.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="100.0" y="230.0" font-size="13.5" fill="#0d9488" text-anchor="start" font-weight="700">Task / TaskRun</text>
+<text x="100.0" y="252.0" font-size="12" fill="#64748b" text-anchor="start">最小可复用执行单元，声明输入、输出与 workspace</text>
+<text x="100.0" y="269.0" font-size="12" fill="#64748b" text-anchor="start">TaskRun 是它在集群里的一次具体执行</text>
+<path d="M380.0,292.0 L380.0,306.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="80.0" y="308.0" width="600.0" height="86.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="100.0" y="334.0" font-size="13.5" fill="#7c3aed" text-anchor="start" font-weight="700">Step（容器）</text>
+<text x="100.0" y="356.0" font-size="12" fill="#64748b" text-anchor="start">Task 内的顺序步骤，每个 Step 就是一个容器</text>
+<text x="100.0" y="373.0" font-size="12" fill="#64748b" text-anchor="start">天然继承 Kubernetes 的调度、隔离与资源管理</text>
+<path d="M380.0,396.0 L380.0,410.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="80.0" y="412.0" width="600.0" height="86.0" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.2"/>
+<text x="100.0" y="438.0" font-size="13.5" fill="#ea580c" text-anchor="start" font-weight="700">Workspace / Trusted Artifacts</text>
+<text x="100.0" y="460.0" font-size="12" fill="#64748b" text-anchor="start">Step 与 Task 之间传递数据的方式</text>
+<text x="100.0" y="477.0" font-size="12" fill="#64748b" text-anchor="start">Trusted Artifacts（TEP-0139）用于取代共享 PVC</text>
+</svg>

@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 870 318" width="870" height="318" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="870" height="318" fill="#ffffff"/>
+<text x="435.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">常量内存的真正门槛在索引</text>
+<text x="435.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">数据本身不是瓶颈，静态索引结构才是</text>
+<rect x="40.0" y="110.0" width="360.0" height="158.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="60.0" y="138.0" font-size="14" fill="#2563eb" text-anchor="start" font-weight="700">现在的 compaction</text>
+<text x="60.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· block 不可变，索引建好即静态</text>
+<text x="60.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· 合并多个 block 要重算整个索引</text>
+<text x="60.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· 代价随 block 大小上升</text>
+<text x="60.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· head 无法随意 compact</text>
+<rect x="470.0" y="110.0" width="360.0" height="158.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="490.0" y="138.0" font-size="14" fill="#2563eb" text-anchor="start" font-weight="700">streaming index / chunks</text>
+<text x="490.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· 索引可增量写入，block 可拼接</text>
+<text x="490.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· 合并 ≈ 拼两个索引 + 两个 chunk 文件</text>
+<text x="490.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· 几秒级 compaction 才有可能</text>
+<text x="490.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· 常量内存才谈得上</text>
+<text x="435.0" y="193.0" font-size="13" fill="#94a3b8" text-anchor="middle" font-weight="700">vs</text>
+</svg>

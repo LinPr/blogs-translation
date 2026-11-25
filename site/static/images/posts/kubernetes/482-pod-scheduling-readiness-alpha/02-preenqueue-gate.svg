@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 430" width="940" height="430" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="940" height="430" fill="#ffffff"/>
+<text x="470.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">PreEnqueue 门控插在调度周期之前</text>
+<text x="470.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">门控非空时 Pod 留在队列里，省掉一次约 20ms 的完整调度尝试</text>
+<rect x="48.0" y="140.0" width="150.0" height="80.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="123.0" y="170.0" font-size="12" fill="#7c3aed" text-anchor="middle" font-weight="700">scheduler 队列</text>
+<text x="123.0" y="192.0" font-size="10.5" fill="#64748b" text-anchor="middle">新建 Pod 入队</text>
+<rect x="268.0" y="132.0" width="176.0" height="96.0" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.2"/>
+<text x="356.0" y="158.0" font-size="12" fill="#ea580c" text-anchor="middle" font-weight="700">PreEnqueue 插件</text>
+<text x="356.0" y="180.0" font-size="10.5" fill="#64748b" text-anchor="middle">schedulingGates</text>
+<text x="356.0" y="198.0" font-size="10.5" fill="#64748b" text-anchor="middle">是否为空？</text>
+<text x="356.0" y="216.0" font-size="9.5" fill="#64748b" text-anchor="middle">（每周期开始时调用）</text>
+<path d="M202.0,180.0 L264.0,180.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="516.0" y="92.0" width="168.0" height="92.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="600.0" y="120.0" font-size="12" fill="#2563eb" text-anchor="middle" font-weight="700">调度周期</text>
+<text x="600.0" y="142.0" font-size="10.5" fill="#64748b" text-anchor="middle">过滤 / 打分 / 绑定</text>
+<text x="600.0" y="162.0" font-size="10.5" fill="#64748b" text-anchor="middle">约 20ms 或更长</text>
+<path d="M448.0,156.0 L476.0,156.0 L476.0,138.0 L512.0,138.0" stroke="#059669" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="462.0" y="122.0" font-size="10.5" fill="#059669" text-anchor="middle">是</text>
+<path d="M448.0,206.0 L476.0,206.0 L476.0,250.0 L202.0,250.0 L202.0,224.0" stroke="#ea580c" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="480.0" y="226.0" font-size="10.5" fill="#ea580c" text-anchor="start">否：状态 SchedulingGated，Pod 留在队列</text>
+<rect x="716.0" y="134.0" width="176.0" height="88.0" rx="8" fill="#f1f5f9" stroke="#475569" stroke-width="1.2"/>
+<text x="804.0" y="160.0" font-size="11.5" fill="#475569" text-anchor="middle" font-weight="700">scheduler 视角</text>
+<text x="804.0" y="182.0" font-size="10.5" fill="#64748b" text-anchor="middle">浪费的调度周期</text>
+<text x="804.0" y="200.0" font-size="10.5" fill="#64748b" text-anchor="middle">被前置判断省掉</text>
+<path d="M688.0,178.0 L712.0,178.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="48.0" y="300.0" width="844.0" height="96.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="68.0" y="326.0" font-size="12" fill="#0d9488" text-anchor="start" font-weight="700">清除门控的是「知道何时该调度」的外部控制器，不是 scheduler 自己</text>
+<text x="68.0" y="350.0" font-size="11" fill="#64748b" text-anchor="start">典型用法：mutating webhook 给所有新建 Pod 加上 example.com/quota-check 门控，</text>
+<text x="68.0" y="370.0" font-size="11" fill="#64748b" text-anchor="start">配额管理器检测到额度足够时，再把该条目从 spec.schedulingGates 中移除。</text>
+</svg>

@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 470" width="900" height="470" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="900" height="470" fill="#ffffff"/>
+<text x="450.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">多智能体协作的基础设施生命周期</text>
+<text x="450.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">六段流水线，末端的学习结果回流到入口</text>
+<rect x="15.0" y="108.0" width="250.0" height="96.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="140.0" y="138.0" font-size="14" fill="#2563eb" text-anchor="middle" font-weight="700">开发者意图</text>
+<text x="140.0" y="160.0" font-size="11.5" fill="#64748b" text-anchor="middle">用业务语言表达要什么，不写技术规格</text>
+<path d="M271.0,156.0 L319.0,156.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="325.0" y="108.0" width="250.0" height="96.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="450.0" y="138.0" font-size="14" fill="#0d9488" text-anchor="middle" font-weight="700">基础设施生成</text>
+<text x="450.0" y="160.0" font-size="11.5" fill="#64748b" text-anchor="middle">agent 生成 IaC 与 K8s 配置</text>
+<path d="M581.0,156.0 L629.0,156.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="635.0" y="108.0" width="250.0" height="96.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="760.0" y="138.0" font-size="14" fill="#7c3aed" text-anchor="middle" font-weight="700">智能供给</text>
+<text x="760.0" y="160.0" font-size="11.5" fill="#64748b" text-anchor="middle">按策略护栏自动创建并校验资源</text>
+<rect x="15.0" y="292.0" width="250.0" height="96.0" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.2"/>
+<text x="140.0" y="322.0" font-size="14" fill="#ea580c" text-anchor="middle" font-weight="700">AI 修复</text>
+<text x="140.0" y="344.0" font-size="11.5" fill="#64748b" text-anchor="middle">定位根因并执行安全范围内的补救</text>
+<path d="M271.0,340.0 L319.0,340.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="325.0" y="292.0" width="250.0" height="96.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="450.0" y="322.0" font-size="14" fill="#059669" text-anchor="middle" font-weight="700">智能监控</text>
+<text x="450.0" y="344.0" font-size="11.5" fill="#64748b" text-anchor="middle">持续比对实际状态与意图</text>
+<path d="M581.0,340.0 L629.0,340.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="635.0" y="292.0" width="250.0" height="96.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="760.0" y="322.0" font-size="14" fill="#2563eb" text-anchor="middle" font-weight="700">持续学习</text>
+<text x="760.0" y="344.0" font-size="11.5" fill="#64748b" text-anchor="middle">把结果沉淀成下一轮的决策依据</text>
+<path d="M760.0,208.0 L760.0,288.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<path d="M140.0,288.0 L140.0,208.0" stroke="#ea580c" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="152.0" y="252.0" font-size="11.5" fill="#ea580c" text-anchor="start">持续学习 → 下一轮意图</text>
+</svg>

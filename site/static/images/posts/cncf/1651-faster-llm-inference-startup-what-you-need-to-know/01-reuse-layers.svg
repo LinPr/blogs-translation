@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 548" width="800" height="548" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="800" height="548" fill="#ffffff"/>
+<text x="400.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">启动开销的复用层级：越往下复用越彻底</text>
+<text x="400.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">每一层只保留它下面尚未完成的工作，越靠下恢复越“接近可用”但约束也越硬</text>
+<rect x="40.0" y="100.0" width="720.0" height="64.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="60.0" y="126.0" font-size="13.5" fill="#2563eb" text-anchor="start" font-weight="700">模型文件</text>
+<text x="60.0" y="148.0" font-size="12" fill="#64748b" text-anchor="start">pre-staging 与高效 loader（llm-d model cache、fastsafetensors）：只省掉“读盘”，权重处理与初始化仍要做</text>
+<path d="M400.0,166.0 L400.0,180.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="40.0" y="182.0" width="720.0" height="80.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="60.0" y="208.0" font-size="13.5" fill="#0d9488" text-anchor="start" font-weight="700">编译产物与调优结果</text>
+<text x="60.0" y="230.0" font-size="12" fill="#64748b" text-anchor="start">持久化 cache（vLLM compilation / autotune cache）：省掉编译与 autotune，运行时装配与 graph capture </text>
+<text x="60.0" y="247.0" font-size="12" fill="#64748b" text-anchor="start">仍在</text>
+<path d="M400.0,264.0 L400.0,278.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="40.0" y="280.0" width="720.0" height="64.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="60.0" y="306.0" font-size="13.5" fill="#7c3aed" text-anchor="start" font-weight="700">处理后的权重</text>
+<text x="60.0" y="328.0" font-size="12" fill="#64748b" text-anchor="start">常驻 daemon + CUDA IPC（vLLM preload、SGLang weight cache、ModelExpress）：引擎其余部分仍需构建</text>
+<path d="M400.0,346.0 L400.0,360.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="40.0" y="362.0" width="720.0" height="64.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="60.0" y="388.0" font-size="13.5" fill="#059669" text-anchor="start" font-weight="700">一个活着的引擎</text>
+<text x="60.0" y="410.0" font-size="12" fill="#64748b" text-anchor="start">sleep / wake 与预热实例（vLLM sleep、SGLang memory saver、llm-d FMA）：需要把释放掉的资源还回来</text>
+<path d="M400.0,428.0 L400.0,442.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="40.0" y="444.0" width="720.0" height="64.0" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.2"/>
+<text x="60.0" y="470.0" font-size="13.5" fill="#ea580c" text-anchor="start" font-weight="700">已初始化的执行状态</text>
+<text x="60.0" y="492.0" font-size="12" fill="#64748b" text-anchor="start">引擎或容器快照（vLLM / SGLang snapshot、Snapshot、llm-d + GKE）：只剩校验、恢复与善后</text>
+</svg>

@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 272" width="1000" height="272" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="1000" height="272" fill="#ffffff"/>
+<text x="500.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">架构形态的三段演进</text>
+<text x="500.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">同一条业务线在规模与组织压力下的路线</text>
+<rect x="19.0" y="100.0" width="200.0" height="74.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="119.0" y="126.0" font-size="13.5" fill="#2563eb" text-anchor="middle" font-weight="700">Monolith</text>
+<text x="119.0" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">单 repo，团队抢同一批文件</text>
+<path d="M225.0,137.0 L394.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="309.5" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">组织膨胀 / Conway 定律</text>
+<rect x="400.0" y="100.0" width="200.0" height="74.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="500.0" y="126.0" font-size="13.5" fill="#0d9488" text-anchor="middle" font-weight="700">Microservices</text>
+<text x="500.0" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">每团队一个服务，峰值 1500+</text>
+<path d="M606.0,137.0 L775.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="690.5" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">服务数量失控 / 排障碎片化</text>
+<rect x="781.0" y="100.0" width="200.0" height="74.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="881.0" y="126.0" font-size="13.5" fill="#7c3aed" text-anchor="middle" font-weight="700">Monomicrolith</text>
+<text x="881.0" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">单二进制装多模块，target= 定角色</text>
+</svg>

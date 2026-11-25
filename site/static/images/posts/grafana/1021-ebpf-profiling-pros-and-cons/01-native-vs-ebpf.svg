@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 870 342" width="870" height="342" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="870" height="342" fill="#ffffff"/>
+<text x="435.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">两条取数路径：语言级 vs 内核级</text>
+<text x="435.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">两者的 cons 恰是对方的 pros，所以 Pyroscope 选择都支持并合并</text>
+<rect x="40.0" y="110.0" width="360.0" height="182.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="60.0" y="138.0" font-size="14" fill="#2563eb" text-anchor="start" font-weight="700">native 语言级 profiler</text>
+<text x="60.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· pprof / async-profiler / rbspy / py-spy</text>
+<text x="60.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· 在进程内取栈，符号与语言一致</text>
+<text x="60.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· 可打业务标签：span、controller、函数</text>
+<text x="60.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· 能做内存 / goroutine 等 profile 类型</text>
+<text x="60.0" y="260.0" font-size="12" fill="#64748b" text-anchor="start">· 需要每个服务自己接 SDK</text>
+<rect x="470.0" y="110.0" width="360.0" height="182.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="490.0" y="138.0" font-size="14" fill="#7c3aed" text-anchor="start" font-weight="700">eBPF / kernel 级 profiler</text>
+<text x="490.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· 内核按固定频率抓全系统栈（如 100Hz）</text>
+<text x="490.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· 零代码改动，一套装完整集群</text>
+<text x="490.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· 自动带上 pod / namespace 等元数据</text>
+<text x="490.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· 对特定 Linux 内核版本有要求</text>
+<text x="490.0" y="260.0" font-size="12" fill="#64748b" text-anchor="start">· 解释型语言（Ruby / Python）栈难解析</text>
+<text x="435.0" y="205.0" font-size="13" fill="#94a3b8" text-anchor="middle" font-weight="700">vs</text>
+</svg>

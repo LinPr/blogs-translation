@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 949 272" width="949" height="272" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="949" height="272" fill="#ffffff"/>
+<text x="474.5" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">CADF 审计数据联邦</text>
+<text x="474.5" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">把各家私有的审计格式收敛成同一套事件模型</text>
+<rect x="40.0" y="100.0" width="215.0" height="74.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="147.5" y="126.0" font-size="13.5" fill="#2563eb" text-anchor="middle" font-weight="700">云厂商审计接口</text>
+<text x="147.5" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">AWS / Azure / GCP</text>
+<text x="147.5" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">事件格式各异</text>
+<path d="M261.0,137.0 L361.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="311.0" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">映射 + 归一化</text>
+<rect x="367.0" y="100.0" width="215.0" height="74.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="474.5" y="126.0" font-size="13.5" fill="#0d9488" text-anchor="middle" font-weight="700">规范化 CADF 事件</text>
+<text x="474.5" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">who / what / action</text>
+<text x="474.5" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">统一 schema</text>
+<path d="M588.0,137.0 L688.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="638.0" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">统一查询</text>
+<rect x="694.0" y="100.0" width="215.0" height="74.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="801.5" y="126.0" font-size="13.5" fill="#7c3aed" text-anchor="middle" font-weight="700">企业审计消费端</text>
+<text x="801.5" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">SIEM · 报表 · 合规</text>
+<text x="801.5" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">只面对一种格式</text>
+</svg>

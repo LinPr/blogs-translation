@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 452" width="940" height="452" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="940" height="452" fill="#ffffff"/>
+<text x="470.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">三个副本写同一份日志，凭什么只落一份</text>
+<text x="470.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">复制因子 3 时，去重不靠协调服务，而靠每个 ingester 独立算出同一个 chunk ID</text>
+<rect x="50.0" y="160.0" width="200.0" height="66.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="150.0" y="188.0" font-size="13.5" fill="#2563eb" text-anchor="middle" font-weight="700">ingester-1</text>
+<text x="150.0" y="208.0" font-size="11.5" fill="#64748b" text-anchor="middle">切出 chunk A</text>
+<rect x="50.0" y="250.0" width="200.0" height="66.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="150.0" y="278.0" font-size="13.5" fill="#2563eb" text-anchor="middle" font-weight="700">ingester-2</text>
+<text x="150.0" y="298.0" font-size="11.5" fill="#64748b" text-anchor="middle">切出 chunk A</text>
+<rect x="50.0" y="340.0" width="200.0" height="66.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="150.0" y="368.0" font-size="13.5" fill="#2563eb" text-anchor="middle" font-weight="700">ingester-3</text>
+<text x="150.0" y="388.0" font-size="11.5" fill="#64748b" text-anchor="middle">切出 chunk A</text>
+<text x="150.0" y="148.0" font-size="11.5" fill="#64748b" text-anchor="middle">同一批日志行（复制 3 份）</text>
+<rect x="330.0" y="243.0" width="240.0" height="82.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="450.0" y="272.0" font-size="13.5" fill="#7c3aed" text-anchor="middle" font-weight="700">chunk ID</text>
+<text x="450.0" y="294.0" font-size="11.5" fill="#64748b" text-anchor="middle">hash(排序后的标签 + 内容)</text>
+<text x="450.0" y="312.0" font-size="11.5" fill="#64748b" text-anchor="middle">标签顺序一致 → ID 一致</text>
+<path d="M256.0,193.0 L290.0,193.0 L290.0,284.0 L324.0,284.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<path d="M256.0,283.0 L290.0,283.0 L290.0,284.0 L324.0,284.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<path d="M256.0,373.0 L290.0,373.0 L290.0,284.0 L324.0,284.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<line x1="576.0" y1="284.0" x2="626.0" y2="284.0" stroke="#94a3b8" stroke-width="1.6"/>
+<rect x="636.0" y="176.0" width="270.0" height="74.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="660.0" y="204.0" font-size="13.5" fill="#059669" text-anchor="start" font-weight="700">先到的那个</text>
+<text x="660.0" y="226.0" font-size="11.5" fill="#64748b" text-anchor="start">ID 未见过 → 写入对象存储</text>
+<text x="660.0" y="242.0" font-size="11.5" fill="#64748b" text-anchor="start">这就是盘上唯一的一份 chunk A</text>
+<rect x="636.0" y="322.0" width="270.0" height="74.0" rx="8" fill="#f1f5f9" stroke="#475569" stroke-width="1.2"/>
+<text x="660.0" y="350.0" font-size="13.5" fill="#475569" text-anchor="start" font-weight="700">后到的两个</text>
+<text x="660.0" y="372.0" font-size="11.5" fill="#64748b" text-anchor="start">Memcached 命中 → 跳过上传</text>
+<text x="660.0" y="388.0" font-size="11.5" fill="#64748b" text-anchor="start">再传也只会覆盖成同一个 chunk</text>
+<path d="M626.0,284.0 L626.0,213.0 L632.0,213.0" stroke="#059669" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="620.0" y="252.0" font-size="11" fill="#64748b" text-anchor="end">未命中</text>
+<path d="M626.0,284.0 L626.0,359.0 L632.0,359.0" stroke="#475569" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="620.0" y="322.0" font-size="11" fill="#64748b" text-anchor="end">命中</text>
+</svg>

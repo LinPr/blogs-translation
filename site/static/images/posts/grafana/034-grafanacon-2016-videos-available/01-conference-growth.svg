@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 300" width="900" height="300" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="900" height="300" fill="#ffffff"/>
+<text x="450.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">GrafanaCon 的规模变化</text>
+<text x="450.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">从 2015 年的「加强版 meetup」到 2016 年的两天正式会议</text>
+<text x="152.0" y="76.0" font-size="13" fill="#475569" text-anchor="middle" font-weight="700">2015</text>
+<rect x="26.0" y="100.0" width="252.0" height="104.0" rx="8" fill="#f1f5f9" stroke="#475569" stroke-width="1.2"/>
+<text x="40.0" y="125.0" font-size="14" fill="#475569" text-anchor="start" font-weight="700">GrafanaCon 2015</text>
+<text x="40.0" y="145.0" font-size="12" fill="#64748b" text-anchor="start">单场活动，自称「加强版 meetup」，</text>
+<text x="40.0" y="163.0" font-size="12" fill="#64748b" text-anchor="start">无完整会期与赞助体系。</text>
+<rect x="107.0" y="216.0" width="91.3" height="26.0" rx="13" fill="#f1f5f9" stroke="#475569" stroke-width="1"/>
+<text x="152.7" y="233.5" font-size="11.5" fill="#475569" text-anchor="middle">meetup 形态</text>
+<text x="450.0" y="76.0" font-size="13" fill="#2563eb" text-anchor="middle" font-weight="700">2016 年 11 月</text>
+<rect x="324.0" y="100.0" width="252.0" height="104.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="338.0" y="125.0" font-size="14" fill="#2563eb" text-anchor="start" font-weight="700">GrafanaCon 2016</text>
+<text x="338.0" y="145.0" font-size="12" fill="#64748b" text-anchor="start">开满两天：200+ 与会者、</text>
+<text x="338.0" y="163.0" font-size="12" fill="#64748b" text-anchor="start">10 家赞助商、30 场演讲；</text>
+<text x="338.0" y="181.0" font-size="12" fill="#64748b" text-anchor="start">场地在 Intrepid 航母博物馆。</text>
+<rect x="405.0" y="216.0" width="89.0" height="26.0" rx="13" fill="#eff6ff" stroke="#2563eb" stroke-width="1"/>
+<text x="449.5" y="233.5" font-size="11.5" fill="#2563eb" text-anchor="middle">正式会议形态</text>
+<text x="748.0" y="76.0" font-size="13" fill="#0d9488" text-anchor="middle" font-weight="700">2017</text>
+<rect x="622.0" y="100.0" width="252.0" height="104.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="636.0" y="125.0" font-size="14" fill="#0d9488" text-anchor="start" font-weight="700">GrafanaCon 2017</text>
+<text x="636.0" y="145.0" font-size="12" fill="#64748b" text-anchor="start">只承诺「希望再见到大家」，</text>
+<text x="636.0" y="163.0" font-size="12" fill="#64748b" text-anchor="start">规模与议程均未公布。</text>
+<rect x="703.0" y="216.0" width="43.0" height="26.0" rx="13" fill="#f0fdfa" stroke="#0d9488" stroke-width="1"/>
+<text x="724.5" y="233.5" font-size="11.5" fill="#0d9488" text-anchor="middle">待定</text>
+<path d="M284.0,152.0 L318.0,152.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<path d="M582.0,152.0 L616.0,152.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+</svg>

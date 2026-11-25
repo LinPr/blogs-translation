@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 520" width="940" height="520" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="940" height="520" fill="#ffffff"/>
+<text x="470.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">dockershim 移除前后：kubelet 与容器运行时之间少了什么</text>
+<text x="470.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">同一条调用链，区别只在中间那层 shim 由谁提供</text>
+<text x="50.0" y="108.0" font-size="13" fill="#475569" text-anchor="start" font-weight="700">1.23 及更早：kubelet 内置 dockershim 转译 Docker API</text>
+<rect x="50.0" y="128.0" width="176.0" height="74.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="138.0" y="158.0" font-size="13.5" fill="#2563eb" text-anchor="middle" font-weight="700">kubelet</text>
+<text x="138.0" y="180.0" font-size="11.5" fill="#64748b" text-anchor="middle">Pod 生命周期</text>
+<path d="M232.0,165.0 L280.0,165.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="286.0" y="128.0" width="176.0" height="74.0" rx="8" fill="#fef2f2" stroke="#dc2626" stroke-width="1.2" stroke-dasharray="5 4"/>
+<text x="374.0" y="158.0" font-size="13.5" fill="#dc2626" text-anchor="middle" font-weight="700">dockershim</text>
+<text x="374.0" y="180.0" font-size="11.5" fill="#64748b" text-anchor="middle">in-tree shim</text>
+<path d="M468.0,165.0 L516.0,165.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="522.0" y="128.0" width="176.0" height="74.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="610.0" y="158.0" font-size="13.5" fill="#0d9488" text-anchor="middle" font-weight="700">dockerd</text>
+<text x="610.0" y="180.0" font-size="11.5" fill="#64748b" text-anchor="middle">Docker Engine</text>
+<path d="M704.0,165.0 L752.0,165.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="758.0" y="128.0" width="176.0" height="74.0" rx="8" fill="#f1f5f9" stroke="#475569" stroke-width="1.2"/>
+<text x="846.0" y="158.0" font-size="13.5" fill="#475569" text-anchor="middle" font-weight="700">containerd</text>
+<text x="846.0" y="180.0" font-size="11.5" fill="#64748b" text-anchor="middle">实际运行时</text>
+<text x="50.0" y="228.0" font-size="11.5" fill="#64748b" text-anchor="start">dockershim 是特例：它不在 CRI 之内，而是 kubelet 里唯一内嵌的具体运行时适配层</text>
+<text x="50.0" y="288.0" font-size="13" fill="#475569" text-anchor="start" font-weight="700">1.24 起：kubelet 只认 CRI，运行时由节点自行选择</text>
+<rect x="50.0" y="308.0" width="176.0" height="74.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="138.0" y="338.0" font-size="13.5" fill="#2563eb" text-anchor="middle" font-weight="700">kubelet</text>
+<text x="138.0" y="360.0" font-size="11.5" fill="#64748b" text-anchor="middle">Pod 生命周期</text>
+<rect x="286.0" y="308.0" width="176.0" height="74.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="374.0" y="338.0" font-size="13.5" fill="#7c3aed" text-anchor="middle" font-weight="700">CRI (v1)</text>
+<text x="374.0" y="360.0" font-size="11.5" fill="#64748b" text-anchor="middle">统一接口</text>
+<path d="M232.0,345.0 L280.0,345.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="512.0" y="296.0" width="280.0" height="52.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="652.0" y="328.0" font-size="12.5" fill="#059669" text-anchor="middle">containerd</text>
+<path d="M468.0,345.0 L486.0,345.0 L486.0,322.0 L506.0,322.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="512.0" y="360.0" width="280.0" height="52.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="652.0" y="392.0" font-size="12.5" fill="#059669" text-anchor="middle">CRI-O</text>
+<path d="M468.0,345.0 L486.0,345.0 L486.0,386.0 L506.0,386.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="512.0" y="424.0" width="280.0" height="52.0" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.2"/>
+<text x="652.0" y="456.0" font-size="12.5" fill="#ea580c" text-anchor="middle">cri-dockerd → dockerd</text>
+<path d="M468.0,345.0 L486.0,345.0 L486.0,450.0 L506.0,450.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+</svg>

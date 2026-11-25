@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 400" width="940" height="400" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="940" height="400" fill="#ffffff"/>
+<text x="470.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">OpenCost 的成本归属链路</text>
+<text x="470.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">云资产账单 → 按概念拆解 → 分摊到工作负载 → 三种出口</text>
+<rect x="40.0" y="110.0" width="170.0" height="120.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="125.0" y="136.0" font-size="13" fill="#2563eb" text-anchor="middle" font-weight="700">云资产账单</text>
+<text x="125.0" y="156.0" font-size="11" fill="#64748b" text-anchor="middle">节点 / PV /</text>
+<text x="125.0" y="173.0" font-size="11" fill="#64748b" text-anchor="middle">load balancer</text>
+<text x="125.0" y="190.0" font-size="11" fill="#64748b" text-anchor="middle">GCP · AWS · Azure · 本地</text>
+<rect x="40.0" y="250.0" width="170.0" height="90.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="125.0" y="276.0" font-size="13" fill="#0d9488" text-anchor="middle" font-weight="700">Kubernetes 用量</text>
+<text x="125.0" y="296.0" font-size="11" fill="#64748b" text-anchor="middle">请求 / 实际用量</text>
+<text x="125.0" y="313.0" font-size="11" fill="#64748b" text-anchor="middle">按 namespace、workload</text>
+<rect x="280.0" y="150.0" width="190.0" height="140.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="375.0" y="176.0" font-size="13" fill="#7c3aed" text-anchor="middle" font-weight="700">OpenCost</text>
+<text x="375.0" y="196.0" font-size="11" fill="#64748b" text-anchor="middle">厂商中立规范</text>
+<text x="375.0" y="213.0" font-size="11" fill="#64748b" text-anchor="middle">对账单做拆解</text>
+<text x="375.0" y="230.0" font-size="11" fill="#64748b" text-anchor="middle">与用量求分摊</text>
+<rect x="540.0" y="100.0" width="170.0" height="80.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="625.0" y="126.0" font-size="13" fill="#059669" text-anchor="middle" font-weight="700">API</text>
+<text x="625.0" y="146.0" font-size="11" fill="#64748b" text-anchor="middle">供平台与财务系统</text>
+<rect x="540.0" y="196.0" width="170.0" height="80.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="625.0" y="222.0" font-size="13" fill="#059669" text-anchor="middle" font-weight="700">CLI</text>
+<text x="625.0" y="242.0" font-size="11" fill="#64748b" text-anchor="middle">单点排查</text>
+<rect x="540.0" y="292.0" width="170.0" height="80.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="625.0" y="318.0" font-size="13" fill="#059669" text-anchor="middle" font-weight="700">Web 界面</text>
+<text x="625.0" y="338.0" font-size="11" fill="#64748b" text-anchor="middle">非工程角色查看</text>
+<path d="M212.0,168.0 L278.0,185.0" stroke="#475569" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<path d="M212.0,292.0 L278.0,258.0" stroke="#475569" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<path d="M472.0,196.0 L538.0,140.0" stroke="#2563eb" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<path d="M472.0,220.0 L538.0,236.0" stroke="#2563eb" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<path d="M472.0,244.0 L538.0,332.0" stroke="#2563eb" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="760.0" y="190.0" font-size="12" fill="#64748b" text-anchor="middle">同一套成本模型</text>
+<text x="760.0" y="210.0" font-size="12" fill="#64748b" text-anchor="middle">三种读取方式</text>
+</svg>

@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 468" width="940" height="468" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="940" height="468" fill="#ffffff"/>
+<text x="470.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">v2alpha1 的 Decrypt 时序</text>
+<text x="470.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">annotations 里的 key id 让插件知道该用哪把 KEK，轮换后旧数据仍可解</text>
+<rect x="120.1" y="92.0" width="153.2" height="52.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="196.7" y="116.0" font-size="13" fill="#2563eb" text-anchor="middle" font-weight="700">kube-apiserver</text>
+<text x="196.7" y="134.0" font-size="11" fill="#64748b" text-anchor="middle">读 etcd 时解包</text>
+<line x1="196.7" y1="144.0" x2="196.7" y2="438.0" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="5 4"/>
+<rect x="384.8" y="92.0" width="170.3" height="52.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="470.0" y="116.0" font-size="13" fill="#0d9488" text-anchor="middle" font-weight="700">KMS 插件</text>
+<text x="470.0" y="134.0" font-size="11" fill="#64748b" text-anchor="middle">按 annotations 找 KEK</text>
+<line x1="470.0" y1="144.0" x2="470.0" y2="438.0" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="5 4"/>
+<rect x="661.5" y="92.0" width="163.6" height="52.0" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.2"/>
+<text x="743.3" y="116.0" font-size="13" fill="#ea580c" text-anchor="middle" font-weight="700">远程 KMS / vault</text>
+<text x="743.3" y="134.0" font-size="11" fill="#64748b" text-anchor="middle">缓存未命中才调用</text>
+<line x1="743.3" y1="144.0" x2="743.3" y2="438.0" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="5 4"/>
+<path d="M196.7,184.0 L470.0,184.0" stroke="#2563eb" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="333.3" y="174.0" font-size="11.5" fill="#2563eb" text-anchor="middle">DecryptRequest(ciphertext, UID)</text>
+<path d="M470.0,246.0 L743.3,246.0" stroke="#ea580c" stroke-width="1.6" fill="none" marker-end="url(#a)" stroke-dasharray="5 4"/>
+<text x="606.7" y="236.0" font-size="11.5" fill="#ea580c" text-anchor="middle">缓存未命中：按 key id 取回 KEK</text>
+<path d="M743.3,308.0 L470.0,308.0" stroke="#ea580c" stroke-width="1.6" fill="none" marker-end="url(#a)" stroke-dasharray="5 4"/>
+<text x="606.7" y="298.0" font-size="11.5" fill="#ea580c" text-anchor="middle">KEK 明文 / 解包能力</text>
+<path d="M470.0,370.0 L196.7,370.0" stroke="#059669" stroke-width="1.6" fill="none" marker-end="url(#a)" stroke-dasharray="5 4"/>
+<text x="333.3" y="360.0" font-size="11.5" fill="#059669" text-anchor="middle">DecryptResponse(DEK, annotations)</text>
+</svg>

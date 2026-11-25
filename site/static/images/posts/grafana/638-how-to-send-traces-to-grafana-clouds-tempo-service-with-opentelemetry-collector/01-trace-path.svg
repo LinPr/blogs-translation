@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 888 272" width="888" height="272" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="888" height="272" fill="#ffffff"/>
+<text x="444.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">用 OpenTelemetry Collector 向 Grafana Cloud 发送 trace</text>
+<text x="444.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">Collector 只做协议转换：Jaeger Thrift 收进来，OTLP/gRPC 发出去</text>
+<rect x="40.0" y="100.0" width="196.0" height="74.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="138.0" y="126.0" font-size="13.5" fill="#2563eb" text-anchor="middle" font-weight="700">Jaeger HotROD</text>
+<text x="138.0" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">示例应用，产生 trace</text>
+<text x="138.0" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle"></text>
+<path d="M242.0,137.0 L340.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="291.0" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">Thrift :6831</text>
+<rect x="346.0" y="100.0" width="196.0" height="74.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="444.0" y="126.0" font-size="13.5" fill="#0d9488" text-anchor="middle" font-weight="700">OTel Collector</text>
+<text x="444.0" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">jaeger → batch → otlp</text>
+<text x="444.0" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">无状态，可水平扩展</text>
+<path d="M548.0,137.0 L646.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="597.0" y="129.0" font-size="11.190476190476188" fill="#64748b" text-anchor="middle">OTLP/gRPC :443</text>
+<rect x="652.0" y="100.0" width="196.0" height="74.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="750.0" y="126.0" font-size="13.5" fill="#7c3aed" text-anchor="middle" font-weight="700">Grafana Cloud Tempo</text>
+<text x="750.0" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">托管 trace 后端（beta）</text>
+<text x="750.0" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">按 trace ID 检索</text>
+</svg>

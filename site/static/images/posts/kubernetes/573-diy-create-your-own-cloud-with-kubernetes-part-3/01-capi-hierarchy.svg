@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 560" width="960" height="560" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="960" height="560" fill="#ffffff"/>
+<text x="480.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">Cluster API 的对象关系</text>
+<text x="480.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">Cluster 是唯一的父对象，向下引用控制面与基础设施；MachineDeployment 管一组 worker</text>
+<rect x="330.0" y="96.0" width="300.0" height="60.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="480.0" y="121.0" font-size="14" fill="#2563eb" text-anchor="middle" font-weight="700">Cluster</text>
+<text x="480.0" y="140.0" font-size="11.5" fill="#64748b" text-anchor="middle">KubernetesCluster</text>
+<rect x="50.0" y="250.0" width="350.0" height="108.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="68.0" y="278.0" font-size="13.5" fill="#7c3aed" text-anchor="start" font-weight="700">KamajiControlPlane</text>
+<text x="68.0" y="304.0" font-size="11.5" fill="#64748b" text-anchor="start">租户控制面以 Pod 形式跑在管理集群里：</text>
+<text x="68.0" y="324.0" font-size="11.5" fill="#64748b" text-anchor="start">kube-apiserver · kube-scheduler</text>
+<text x="68.0" y="342.0" font-size="11.5" fill="#64748b" text-anchor="start">kube-controller-manager · etcd</text>
+<rect x="560.0" y="250.0" width="350.0" height="108.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="578.0" y="278.0" font-size="13.5" fill="#0d9488" text-anchor="start" font-weight="700">KubevirtCluster</text>
+<text x="578.0" y="304.0" font-size="11.5" fill="#64748b" text-anchor="start">描述集群在 KubeVirt 里的形态：</text>
+<text x="578.0" y="324.0" font-size="11.5" fill="#64748b" text-anchor="start">网络、负载均衡、镜像来源</text>
+<path d="M400.0,156.0 L400.0,202.0 L225.0,202.0 L225.0,246.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<path d="M560.0,156.0 L560.0,202.0 L735.0,202.0 L735.0,246.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="312.5" y="192.0" font-size="11" fill="#64748b" text-anchor="middle">controlPlaneRef</text>
+<text x="647.5" y="192.0" font-size="11" fill="#64748b" text-anchor="middle">infrastructureRef</text>
+<rect x="330.0" y="430.0" width="300.0" height="62.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="480.0" y="455.0" font-size="13.5" fill="#059669" text-anchor="middle" font-weight="700">MachineDeployment</text>
+<text x="480.0" y="475.0" font-size="11.5" fill="#64748b" text-anchor="middle">worker 节点组 · 副本数</text>
+<path d="M650.0,358.0 L650.0,392.0 L560.0,392.0 L560.0,426.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="664.0" y="383.0" font-size="11" fill="#64748b" text-anchor="start">按模板创建 VM</text>
+<text x="480.0" y="534.0" font-size="10.5" fill="#64748b" text-anchor="middle">MachineDeployment 以 cluster-name 归属同一个 Cluster；两个模板资源（KubevirtMachineTemplate / KubeadmConfigTemplate）未展开</text>
+</svg>

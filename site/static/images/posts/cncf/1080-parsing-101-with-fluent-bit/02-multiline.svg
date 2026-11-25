@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 870 318" width="870" height="318" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="870" height="318" fill="#ffffff"/>
+<text x="435.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">行式解析 vs 多行解析</text>
+<text x="435.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">同一段 Java 异常：左边被切成 6 条独立记录，右边合成 1 条</text>
+<rect x="40.0" y="110.0" width="360.0" height="158.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="60.0" y="138.0" font-size="14" fill="#2563eb" text-anchor="start" font-weight="700">行式解析（apache / json）</text>
+<text x="60.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· 一行日志 = 一个事件</text>
+<text x="60.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· 按单行正则或 JSON 逐行切分</text>
+<text x="60.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· 异常堆栈会被拆成 N 条独立记录</text>
+<text x="60.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· 下游按 traceback 聚合成本很高</text>
+<rect x="470.0" y="110.0" width="360.0" height="158.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="490.0" y="138.0" font-size="14" fill="#2563eb" text-anchor="start" font-weight="700">多行解析（java / python / go）</text>
+<text x="490.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· 约定的起始行 = 一个事件的开头</text>
+<text x="490.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· 后续缩进行并入同一事件</text>
+<text x="490.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· 整段堆栈成为一条 log 字段</text>
+<text x="490.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· multiline.parser 与 parser 可叠加</text>
+<text x="435.0" y="193.0" font-size="13" fill="#94a3b8" text-anchor="middle" font-weight="700">vs</text>
+</svg>

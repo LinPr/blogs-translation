@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 372" width="920" height="372" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="920" height="372" fill="#ffffff"/>
+<text x="460.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">2015 年 3 月用户调查的反馈回路</text>
+<text x="460.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">一次公开问卷 → 结果公开 → 影响产品取舍</text>
+<rect x="40.0" y="92.0" width="240.0" height="97.4" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="54.0" y="117.0" font-size="14" fill="#2563eb" text-anchor="start" font-weight="700">1. 征集（03-01）</text>
+<text x="54.0" y="137.0" font-size="12.5" fill="#64748b" text-anchor="start">公开问卷：Grafana 实际怎么被用、</text>
+<text x="54.0" y="155.1" font-size="12.5" fill="#64748b" text-anchor="start">缺什么，以及对若干「在考虑中」的</text>
+<text x="54.0" y="173.2" font-size="12.5" fill="#64748b" text-anchor="start">新功能表态。</text>
+<rect x="340.0" y="92.0" width="240.0" height="97.4" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="354.0" y="117.0" font-size="14" fill="#0d9488" text-anchor="start" font-weight="700">2. 回应</text>
+<text x="354.0" y="137.0" font-size="12.5" fill="#64748b" text-anchor="start">数量与质量都超出预期；高价值内容</text>
+<text x="354.0" y="155.1" font-size="12.5" fill="#64748b" text-anchor="start">是缺口清单，即「缺什么、哪里还能</text>
+<text x="354.0" y="173.2" font-size="12.5" fill="#64748b" text-anchor="start">更好」。</text>
+<rect x="640.0" y="92.0" width="240.0" height="79.2" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="654.0" y="117.0" font-size="14" fill="#7c3aed" text-anchor="start" font-weight="700">3. 结果公开</text>
+<text x="654.0" y="137.0" font-size="12.5" fill="#64748b" text-anchor="start">结果做成 infogr.am 上的信息图，</text>
+<text x="654.0" y="155.1" font-size="12.5" fill="#64748b" text-anchor="start">外链可访问。</text>
+<path d="M282.0,150.0 L338.0,150.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<path d="M582.0,150.0 L638.0,150.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="460.0" y="214.4" font-size="12" fill="#64748b" text-anchor="middle">反馈回到下一次产品决策</text>
+<path d="M760.0,189.4 L760.0,223.4 L160.0,223.4 L160.0,189.4" stroke="#64748b" stroke-width="1.6" fill="none" marker-end="url(#a)" stroke-dasharray="5 4"/>
+<rect x="120.0" y="243.4" width="300.0" height="61.1" rx="8" fill="#f1f5f9" stroke="#475569" stroke-width="1.2"/>
+<text x="134.0" y="268.4" font-size="14" fill="#475569" text-anchor="start" font-weight="700">用于判断：Grafana 怎么被用</text>
+<text x="134.0" y="288.4" font-size="12.5" fill="#64748b" text-anchor="start">部署形态、数据源、使用场景。</text>
+<rect x="500.0" y="243.4" width="300.0" height="61.1" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.2"/>
+<text x="514.0" y="268.4" font-size="14" fill="#ea580c" text-anchor="start" font-weight="700">用于判断：新功能怎么取舍</text>
+<text x="514.0" y="288.4" font-size="12.5" fill="#64748b" text-anchor="start">哪些设想值得做、优先级怎么排。</text>
+</svg>

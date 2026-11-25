@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 870 318" width="870" height="318" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="870" height="318" fill="#ffffff"/>
+<text x="435.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">list 与 watch list 的内存行为差异</text>
+<text x="435.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">旧路径一次性物化整个集合，新路径把开销摊到单条对象</text>
+<rect x="40.0" y="110.0" width="360.0" height="158.0" rx="8" fill="#fef2f2" stroke="#dc2626" stroke-width="1.2"/>
+<text x="60.0" y="138.0" font-size="14" fill="#dc2626" text-anchor="start" font-weight="700">list 请求（现状）</text>
+<text x="60.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· 首字节前必须组装完整响应</text>
+<text x="60.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· 取数 → 反序列化 → 整体序列化</text>
+<text x="60.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· 临时内存随对象数量与体积增长</text>
+<text x="60.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· 16 个 informer 就打崩测试集群</text>
+<rect x="470.0" y="110.0" width="360.0" height="158.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="490.0" y="138.0" font-size="14" fill="#059669" text-anchor="start" font-weight="700">watch list（流式）</text>
+<text x="490.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· 数据来自内存中的 watch cache</text>
+<text x="490.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· 逐条序列化、逐条发送</text>
+<text x="490.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· 峰值内存 ≈ 单个对象最大体积</text>
+<text x="490.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· 同一压测场景稳定在约 2 GB</text>
+<text x="435.0" y="193.0" font-size="13" fill="#94a3b8" text-anchor="middle" font-weight="700">vs</text>
+</svg>

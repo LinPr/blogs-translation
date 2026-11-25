@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 718" width="760" height="718" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="760" height="718" fill="#ffffff"/>
+<text x="380.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">Kubernetes Dashboard 五年时间线</text>
+<text x="380.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">两次真正的转折：2020 年完成的前端重写，以及尚未发生的 API 重写</text>
+<line x1="156.0" y1="100.0" x2="156.0" y2="688.0" stroke="#94a3b8" stroke-width="1.6"/>
+<text x="138.0" y="120.0" font-size="12" fill="#64748b" text-anchor="end" font-weight="700">2015-10-16</text>
+<rect x="151.0" y="113.0" width="10.0" height="10.0" rx="5" fill="#eff6ff" stroke="#2563eb" stroke-width="1.4"/>
+<text x="176.0" y="120.0" font-size="13" fill="#2563eb" text-anchor="start" font-weight="700">首个 commit</text>
+<text x="176.0" y="140.0" font-size="11.5" fill="#64748b" text-anchor="start">来自 Google 的 Filip Grządkowski 提交，距 Kubernetes 仓库初始 commit 仅数月</text>
+<text x="138.0" y="204.0" font-size="12" fill="#64748b" text-anchor="end" font-weight="700">2015-11</text>
+<rect x="151.0" y="197.0" width="10.0" height="10.0" rx="5" fill="#eff6ff" stroke="#2563eb" stroke-width="1.4"/>
+<text x="176.0" y="204.0" font-size="13" fill="#2563eb" text-anchor="start" font-weight="700">两位作者加入</text>
+<text x="176.0" y="224.0" font-size="11.5" fill="#64748b" text-anchor="start">Sebastian 11 月 16 日、Marcin 11 月 23 日首次提交，此后成为常规贡献者</text>
+<text x="138.0" y="288.0" font-size="12" fill="#64748b" text-anchor="end" font-weight="700">2018 初</text>
+<rect x="151.0" y="281.0" width="10.0" height="10.0" rx="5" fill="#eff6ff" stroke="#2563eb" stroke-width="1.4"/>
+<text x="176.0" y="288.0" font-size="13" fill="#2563eb" text-anchor="start" font-weight="700">AngularJS 迁移启动</text>
+<text x="176.0" y="308.0" font-size="11.5" fill="#64748b" text-anchor="start">框架临近生命周期终点，被迫重写整个前端（PR #2727）</text>
+<text x="138.0" y="372.0" font-size="12" fill="#64748b" text-anchor="end" font-weight="700">2019-07</text>
+<rect x="151.0" y="365.0" width="10.0" height="10.0" rx="5" fill="#eff6ff" stroke="#2563eb" stroke-width="1.4"/>
+<text x="176.0" y="372.0" font-size="13" fill="#2563eb" text-anchor="start" font-weight="700">v2.0.0-beta1</text>
+<text x="176.0" y="392.0" font-size="11.5" fill="#64748b" text-anchor="start">重写后的第一个 beta，社区贡献覆盖资源、版本支持与 i18n</text>
+<text x="138.0" y="456.0" font-size="12" fill="#64748b" text-anchor="end" font-weight="700">2020-04</text>
+<rect x="151.0" y="449.0" width="10.0" height="10.0" rx="5" fill="#eff6ff" stroke="#2563eb" stroke-width="1.4"/>
+<text x="176.0" y="456.0" font-size="13" fill="#2563eb" text-anchor="start" font-weight="700">v2.0.0 正式发布</text>
+<text x="176.0" y="476.0" font-size="11.5" fill="#64748b" text-anchor="start">迁移收尾，v2 系列上线</text>
+<text x="138.0" y="540.0" font-size="12" fill="#64748b" text-anchor="end" font-weight="700">2020-10</text>
+<rect x="151.0" y="533.0" width="10.0" height="10.0" rx="5" fill="#eff6ff" stroke="#2563eb" stroke-width="1.4"/>
+<text x="176.0" y="540.0" font-size="13" fill="#2563eb" text-anchor="start" font-weight="700">项目满五岁</text>
+<text x="176.0" y="560.0" font-size="11.5" fill="#64748b" text-anchor="start">Docker Hub 拉取突破 1 亿次</text>
+<text x="138.0" y="624.0" font-size="12" fill="#64748b" text-anchor="end" font-weight="700">2021-03</text>
+<rect x="151.0" y="617.0" width="10.0" height="10.0" rx="5" fill="#eff6ff" stroke="#2563eb" stroke-width="1.4"/>
+<text x="176.0" y="624.0" font-size="13" fill="#2563eb" text-anchor="start" font-weight="700">v2.2.0 / 本文</text>
+<text x="176.0" y="644.0" font-size="11.5" fill="#64748b" text-anchor="start">支持 Kubernetes v1.20；下一步是 gRPC + shared informers 与 UI/API 拆分</text>
+</svg>

@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 870 342" width="870" height="342" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="870" height="342" fill="#ffffff"/>
+<text x="435.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">RAPL 取数路径：Linux vs Windows</text>
+<text x="435.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">同样读 MSR，一个被 sysfs 抽象成文件，一个要自己写驱动</text>
+<rect x="40.0" y="110.0" width="360.0" height="182.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="60.0" y="138.0" font-size="14" fill="#2563eb" text-anchor="start" font-weight="700">GNU/Linux</text>
+<text x="60.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· Powercap 框架 + 内核模块</text>
+<text x="60.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· /sys/class/powercap 下一切皆文件</text>
+<text x="60.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· 每个 socket 一个目录</text>
+<text x="60.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· 每个 RAPL Domain 一个目录</text>
+<text x="60.0" y="260.0" font-size="12" fill="#64748b" text-anchor="start">· PSYS / MMIO 有独立目录</text>
+<rect x="470.0" y="110.0" width="360.0" height="182.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="490.0" y="138.0" font-size="14" fill="#2563eb" text-anchor="start" font-weight="700">Windows</text>
+<text x="490.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· 需自带内核态驱动读 MSR</text>
+<text x="490.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· Intel Power Gadget / CPU-Z 各自带驱动</text>
+<text x="490.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· Scaphandre 自研 windows-rapl-driver</text>
+<text x="490.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· 需 CPU 绑核以定位正确 socket</text>
+<text x="490.0" y="260.0" font-size="12" fill="#64748b" text-anchor="start">· 双路 / 四路机器尤其要注意</text>
+<text x="435.0" y="205.0" font-size="13" fill="#94a3b8" text-anchor="middle" font-weight="700">vs</text>
+</svg>

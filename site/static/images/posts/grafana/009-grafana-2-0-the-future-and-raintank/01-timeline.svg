@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 600" width="940" height="600" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="940" height="600" fill="#ffffff"/>
+<text x="470.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">从深夜 hack 到 Raintank：2013-12 → 2015-01</text>
+<text x="470.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">这篇博文真正在讲的项目史，以及每个节点上的关键决定</text>
+<line x1="146.0" y1="90.0" x2="146.0" y2="494.0" stroke="#cbd5e1" stroke-width="2"/>
+<text x="128.0" y="118.0" font-size="12.5" fill="#2563eb" text-anchor="end" font-weight="700">2013-12-05</text>
+<circle cx="146" cy="114" r="5" fill="#2563eb"/>
+<rect x="180.0" y="98.0" width="700.0" height="65.1" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="194.0" y="123.0" font-size="14" fill="#2563eb" text-anchor="start" font-weight="700">第一个 commit</text>
+<text x="194.0" y="143.0" font-size="12.5" fill="#64748b" text-anchor="start">把 Graphite 接进 Kibana 的 histogram 面板</text>
+<text x="128.0" y="188.0" font-size="12.5" fill="#2563eb" text-anchor="end" font-weight="700">2014-01-19</text>
+<circle cx="146" cy="184" r="5" fill="#2563eb"/>
+<rect x="180.0" y="168.0" width="700.0" height="65.1" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="194.0" y="193.0" font-size="14" fill="#2563eb" text-anchor="start" font-weight="700">Grafana 1.0 发布</text>
+<text x="194.0" y="213.0" font-size="12.5" fill="#64748b" text-anchor="start">当晚在 Graphite 社区传开，作者才意识到值得认真做</text>
+<text x="128.0" y="258.0" font-size="12.5" fill="#0d9488" text-anchor="end" font-weight="700">2014-05</text>
+<circle cx="146" cy="254" r="5" fill="#0d9488"/>
+<rect x="180.0" y="238.0" width="700.0" height="65.1" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="194.0" y="263.0" font-size="14" fill="#0d9488" text-anchor="start" font-weight="700">Monitorama（波特兰）演讲</text>
+<text x="194.0" y="283.0" font-size="12.5" fill="#64748b" text-anchor="start">认识 Graphite、InfluxDB、Hosted Graphite 的人</text>
+<text x="128.0" y="328.0" font-size="12.5" fill="#7c3aed" text-anchor="end" font-weight="700">2014-夏末</text>
+<circle cx="146" cy="324" r="5" fill="#7c3aed"/>
+<rect x="180.0" y="308.0" width="700.0" height="65.1" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="194.0" y="333.0" font-size="14" fill="#7c3aed" text-anchor="start" font-weight="700">辞掉外包，全职做 Grafana</text>
+<text x="194.0" y="353.0" font-size="12.5" fill="#64748b" text-anchor="start">靠公司储蓄撑约一年，同时尝试拉赞助</text>
+<text x="128.0" y="398.0" font-size="12.5" fill="#2563eb" text-anchor="end" font-weight="700">2014-08 / 09</text>
+<circle cx="146" cy="394" r="5" fill="#2563eb"/>
+<rect x="180.0" y="378.0" width="700.0" height="65.1" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="194.0" y="403.0" font-size="14" fill="#2563eb" text-anchor="start" font-weight="700">v1.7、v1.8 发布</text>
+<text x="194.0" y="423.0" font-size="12.5" fill="#64748b" text-anchor="start">用户与贡献持续增长，拿到第一批赞助商</text>
+<text x="128.0" y="468.0" font-size="12.5" fill="#059669" text-anchor="end" font-weight="700">2015-01</text>
+<circle cx="146" cy="464" r="5" fill="#059669"/>
+<rect x="180.0" y="448.0" width="700.0" height="65.1" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="194.0" y="473.0" font-size="14" fill="#059669" text-anchor="start" font-weight="700">与 Raj Dutt、Anthony Woods 创办 Raintank</text>
+<text x="194.0" y="493.0" font-size="12.5" fill="#64748b" text-anchor="start">放弃 Pro 版：后端 100% 开源，Grafana 2.0 提上日程</text>
+<text x="180.0" y="574.0" font-size="12.5" fill="#64748b" text-anchor="start">转折点在 2014 年夏末：全职之后才必须回答「钱从哪来」，答案最终是公司，而不是收费版。</text>
+</svg>

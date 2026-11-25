@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 272" width="920" height="272" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="920" height="272" fill="#ffffff"/>
+<text x="460.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">StatefulSet 滚动更新：逆序逐个替换</text>
+<text x="460.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">partition=0 时从最大序号开始，前一个 Running 且 Ready 之后才动下一个</text>
+<rect x="40.0" y="100.0" width="200.0" height="74.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="140.0" y="126.0" font-size="13.5" fill="#059669" text-anchor="middle" font-weight="700">kafka-2</text>
+<text x="140.0" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">先更新（序号最大）</text>
+<path d="M246.0,137.0 L354.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="300.0" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">Ready 后才继续</text>
+<rect x="360.0" y="100.0" width="200.0" height="74.0" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.2"/>
+<text x="460.0" y="126.0" font-size="13.5" fill="#ea580c" text-anchor="middle" font-weight="700">kafka-1</text>
+<text x="460.0" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">再更新</text>
+<path d="M566.0,137.0 L674.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="620.0" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">Ready 后才继续</text>
+<rect x="680.0" y="100.0" width="200.0" height="74.0" rx="8" fill="#f1f5f9" stroke="#475569" stroke-width="1.2"/>
+<text x="780.0" y="126.0" font-size="13.5" fill="#475569" text-anchor="middle" font-weight="700">kafka-0</text>
+<text x="780.0" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">最后更新</text>
+</svg>

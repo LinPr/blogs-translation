@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 416" width="840" height="416" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="840" height="416" fill="#ffffff"/>
+<text x="420.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">三种原生扩缩容机制，作用在不同层</text>
+<text x="420.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">不是三选一的替代关系：作用范围从单个 Pod 的规格、到副本数、再到节点池逐层放大</text>
+<rect x="40.0" y="100.0" width="760.0" height="80.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="60.0" y="126.0" font-size="13.5" fill="#2563eb" text-anchor="start" font-weight="700">HPA — 水平 Pod 自动扩缩</text>
+<text x="60.0" y="148.0" font-size="12" fill="#64748b" text-anchor="start">调整 Pod 副本数。基于 CPU 利用率等指标，受 Deployment 的 request/limit 约束：新副本能否排上，取决于节点剩余的可</text>
+<text x="60.0" y="165.0" font-size="12" fill="#64748b" text-anchor="start">分配资源。</text>
+<path d="M420.0,182.0 L420.0,196.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="40.0" y="198.0" width="760.0" height="80.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="60.0" y="224.0" font-size="13.5" fill="#0d9488" text-anchor="start" font-weight="700">VPA — 垂直 Pod 自动扩缩</text>
+<text x="60.0" y="246.0" font-size="12" fill="#64748b" text-anchor="start">调整单个 Pod 的 requests 与 limits。基于历史用量推荐或直接更新规格，改动通常触发 Pod 重建；把一个 Pod 调大，会改</text>
+<text x="60.0" y="263.0" font-size="12" fill="#64748b" text-anchor="start">变「一个节点能装几个 Pod」的算术。</text>
+<path d="M420.0,280.0 L420.0,294.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="40.0" y="296.0" width="760.0" height="80.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="60.0" y="322.0" font-size="13.5" fill="#7c3aed" text-anchor="start" font-weight="700">Cluster Autoscaler — 节点层</text>
+<text x="60.0" y="344.0" font-size="12" fill="#64748b" text-anchor="start">调整节点池大小。触发信号不是指标，而是「有 Pod 因资源不足处于 Pending」；扩节点要经过创建实例、加入集群、拉取镜像，通</text>
+<text x="60.0" y="361.0" font-size="12" fill="#64748b" text-anchor="start">常比前两者慢一个量级。</text>
+</svg>

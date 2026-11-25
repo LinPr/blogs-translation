@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 568" width="940" height="568" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="940" height="568" fill="#ffffff"/>
+<text x="470.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">InfluxQL → SQL 迁移对照</text>
+<text x="470.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">九项差异：左侧是 InfluxQL 的隐式约定，右侧是 SQL 里必须写出来的等价形式</text>
+<rect x="46.0" y="108.0" width="300.0" height="44.0" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.2"/>
+<text x="60.0" y="135.0" font-size="12.5" fill="#ea580c" text-anchor="start" font-weight="700">InfluxQL 写法</text>
+<rect x="364.0" y="108.0" width="96.0" height="44.0" rx="8" fill="#f1f5f9" stroke="#475569" stroke-width="1.2"/>
+<text x="412.0" y="135.0" font-size="12.5" fill="#1e293b" text-anchor="middle" font-weight="700">差异项</text>
+<rect x="478.0" y="108.0" width="416.0" height="44.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="492.0" y="135.0" font-size="12.5" fill="#2563eb" text-anchor="start" font-weight="700">SQL 写法</text>
+<rect x="46.0" y="152.0" width="848.0" height="38.0" rx="0" fill="#f8fafc" stroke="#475569" stroke-width="0"/>
+<text x="52.0" y="176.0" font-size="11.5" fill="#1e293b" text-anchor="start">默认返回时间列，按时间升序</text>
+<text x="412.0" y="176.0" font-size="11" fill="#ea580c" text-anchor="middle">时间列</text>
+<text x="484.0" y="176.0" font-size="11.5" fill="#1e293b" text-anchor="start">需显式 SELECT ts 并 ORDER BY ts ASC</text>
+<line x1="46.0" y1="190.0" x2="894.0" y2="190.0" stroke="#cbd5e1" stroke-width="0.8"/>
+<text x="52.0" y="214.0" font-size="11.5" fill="#1e293b" text-anchor="start">SLIMIT / SOFFSET</text>
+<text x="412.0" y="214.0" font-size="11" fill="#ea580c" text-anchor="middle">序列切分</text>
+<text x="484.0" y="214.0" font-size="11.5" fill="#1e293b" text-anchor="start">DISTINCT ON (host) ... ORDER BY host, ts DESC</text>
+<line x1="46.0" y1="228.0" x2="894.0" y2="228.0" stroke="#cbd5e1" stroke-width="0.8"/>
+<rect x="46.0" y="228.0" width="848.0" height="38.0" rx="0" fill="#f8fafc" stroke="#475569" stroke-width="0"/>
+<text x="52.0" y="252.0" font-size="11.5" fill="#1e293b" text-anchor="start">1d / 12m</text>
+<text x="412.0" y="252.0" font-size="11" fill="#64748b" text-anchor="middle">区间字面量</text>
+<text x="484.0" y="252.0" font-size="11.5" fill="#1e293b" text-anchor="start">INTERVAL '1 DAY'</text>
+<line x1="46.0" y1="266.0" x2="894.0" y2="266.0" stroke="#cbd5e1" stroke-width="0.8"/>
+<text x="52.0" y="290.0" font-size="11.5" fill="#1e293b" text-anchor="start">data 列与 tag 列分层，::field / ::tag</text>
+<text x="412.0" y="290.0" font-size="11" fill="#ea580c" text-anchor="middle">列模型</text>
+<text x="484.0" y="290.0" font-size="11.5" fill="#1e293b" text-anchor="start">统一按普通列处理，映射交给实现</text>
+<line x1="46.0" y1="304.0" x2="894.0" y2="304.0" stroke="#cbd5e1" stroke-width="0.8"/>
+<rect x="46.0" y="304.0" width="848.0" height="38.0" rx="0" fill="#f8fafc" stroke="#475569" stroke-width="0"/>
+<text x="52.0" y="328.0" font-size="11.5" fill="#1e293b" text-anchor="start">MEAN</text>
+<text x="412.0" y="328.0" font-size="11" fill="#64748b" text-anchor="middle">函数名</text>
+<text x="484.0" y="328.0" font-size="11.5" fill="#1e293b" text-anchor="start">AVG</text>
+<line x1="46.0" y1="342.0" x2="894.0" y2="342.0" stroke="#cbd5e1" stroke-width="0.8"/>
+<text x="52.0" y="366.0" font-size="11.5" fill="#1e293b" text-anchor="start">强制双引号，大小写敏感</text>
+<text x="412.0" y="366.0" font-size="11" fill="#ea580c" text-anchor="middle">标识符</text>
+<text x="484.0" y="366.0" font-size="11.5" fill="#1e293b" text-anchor="start">允许裸标识符，默认大小写不敏感</text>
+<line x1="46.0" y1="380.0" x2="894.0" y2="380.0" stroke="#cbd5e1" stroke-width="0.8"/>
+<rect x="46.0" y="380.0" width="848.0" height="38.0" rx="0" fill="#f8fafc" stroke="#475569" stroke-width="0"/>
+<text x="52.0" y="404.0" font-size="11.5" fill="#1e293b" text-anchor="start">不支持</text>
+<text x="412.0" y="404.0" font-size="11" fill="#ea580c" text-anchor="middle">JOIN</text>
+<text x="484.0" y="404.0" font-size="11.5" fill="#1e293b" text-anchor="start">INNER / LEFT / RIGHT / FULL OUTER</text>
+<line x1="46.0" y1="418.0" x2="894.0" y2="418.0" stroke="#cbd5e1" stroke-width="0.8"/>
+<text x="52.0" y="442.0" font-size="11.5" fill="#1e293b" text-anchor="start">GROUP BY time(10s)</text>
+<text x="412.0" y="442.0" font-size="11" fill="#ea580c" text-anchor="middle">时间窗口</text>
+<text x="484.0" y="442.0" font-size="11.5" fill="#1e293b" text-anchor="start">avg(cpu) RANGE '10s' FILL LINEAR</text>
+<line x1="46.0" y1="456.0" x2="894.0" y2="456.0" stroke="#cbd5e1" stroke-width="0.8"/>
+<rect x="46.0" y="456.0" width="848.0" height="38.0" rx="0" fill="#f8fafc" stroke="#475569" stroke-width="0"/>
+<text x="52.0" y="480.0" font-size="11.5" fill="#1e293b" text-anchor="start">continuous query</text>
+<text x="412.0" y="480.0" font-size="11" fill="#ea580c" text-anchor="middle">连续聚合</text>
+<text x="484.0" y="480.0" font-size="11.5" fill="#1e293b" text-anchor="start">materialized view / flow engine</text>
+<line x1="46.0" y1="494.0" x2="894.0" y2="494.0" stroke="#cbd5e1" stroke-width="0.8"/>
+<rect x="46.0" y="515.0" width="12.0" height="12.0" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.2"/>
+<text x="66.0" y="526.0" font-size="11" fill="#64748b" text-anchor="start">语义真的变了：同样的查询，结果集与排序都会不同</text>
+<rect x="376.0" y="515.0" width="12.0" height="12.0" rx="8" fill="#f1f5f9" stroke="#475569" stroke-width="1.2"/>
+<text x="396.0" y="526.0" font-size="11" fill="#64748b" text-anchor="start">只是语法改写：结果一致，照抄即可</text>
+</svg>

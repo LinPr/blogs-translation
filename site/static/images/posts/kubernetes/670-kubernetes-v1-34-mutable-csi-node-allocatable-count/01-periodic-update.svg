@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 951 272" width="951" height="272" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="951" height="272" fill="#ffffff"/>
+<text x="475.5" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">周期性更新：让节点容量跟上真实情况</text>
+<text x="475.5" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">用于外部挂载、动态网卡等容量漂移场景，最小间隔 10 秒</text>
+<rect x="40.0" y="100.0" width="160.0" height="74.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="120.0" y="126.0" font-size="13.5" fill="#2563eb" text-anchor="middle" font-weight="700">CSIDriver</text>
+<text x="120.0" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">声明刷新间隔</text>
+<text x="120.0" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">驱动侧声明</text>
+<path d="M206.0,137.0 L271.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="238.5" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">每 N 秒</text>
+<rect x="277.0" y="100.0" width="160.0" height="74.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="357.0" y="126.0" font-size="13.5" fill="#0d9488" text-anchor="middle" font-weight="700">kubelet</text>
+<text x="357.0" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">定期调 NodeGetInfo</text>
+<text x="357.0" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">N 不得小于 10s</text>
+<path d="M443.0,137.0 L508.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="475.5" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">上报</text>
+<rect x="514.0" y="100.0" width="160.0" height="74.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="594.0" y="126.0" font-size="13.5" fill="#7c3aed" text-anchor="middle" font-weight="700">CSINode</text>
+<text x="594.0" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">刷新 allocatable</text>
+<text x="594.0" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">spec.drivers[].allocatable</text>
+<path d="M680.0,137.0 L745.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="712.5" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">读取</text>
+<rect x="751.0" y="100.0" width="160.0" height="74.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="831.0" y="126.0" font-size="13.5" fill="#059669" text-anchor="middle" font-weight="700">scheduler</text>
+<text x="831.0" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">按最新容量决策</text>
+<text x="831.0" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">减少误调度</text>
+</svg>

@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 870 342" width="870" height="342" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="870" height="342" fill="#ffffff"/>
+<text x="435.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">两种直方图在 TSDB 里的存储形态</text>
+<text x="435.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">同一个指标、同样的观测次数，series 数量相差 17 倍</text>
+<rect x="40.0" y="110.0" width="360.0" height="182.0" rx="8" fill="#fef2f2" stroke="#dc2626" stroke-width="1.2"/>
+<text x="60.0" y="138.0" font-size="14" fill="#dc2626" text-anchor="start" font-weight="700">传统直方图：每次观测铺开 17 条 series</text>
+<text x="60.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· 每个 bucket 一条 series，带 le 标签</text>
+<text x="60.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· 再加 +Inf、_sum、_count 三条</text>
+<text x="60.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· bucket 由用户手写，边界靠猜</text>
+<text x="60.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· 不同 bucket 布局无法直接合并</text>
+<text x="60.0" y="260.0" font-size="12" fill="#64748b" text-anchor="start">· 一条 PromQL 要跨 17 条 series 聚合</text>
+<rect x="470.0" y="110.0" width="360.0" height="182.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="490.0" y="138.0" font-size="14" fill="#059669" text-anchor="start" font-weight="700">稀疏直方图：一条 series 装下所有 bucket</text>
+<text x="490.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· bucket 数按数据动态分配，实测 1–128</text>
+<text x="490.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· 布局写进 chunk 头部元数据</text>
+<text x="490.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· 布局兼容即可无损合并</text>
+<text x="490.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· 索引项只剩 1/17，索引体积降 93%</text>
+<text x="490.0" y="260.0" font-size="12" fill="#64748b" text-anchor="start">· 分区（按 status、route）重新变得划算</text>
+<text x="435.0" y="205.0" font-size="13" fill="#94a3b8" text-anchor="middle" font-weight="700">vs</text>
+</svg>

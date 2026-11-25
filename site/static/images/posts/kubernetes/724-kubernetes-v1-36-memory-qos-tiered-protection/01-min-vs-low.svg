@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 910 342" width="910" height="342" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="910" height="342" fill="#ffffff"/>
+<text x="455.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">两种预留策略的差别</text>
+<text x="455.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">同样的 request 总量，落到 cgroup v2 的「硬度」完全不同</text>
+<rect x="40.0" y="110.0" width="380.0" height="182.0" rx="8" fill="#fef2f2" stroke="#dc2626" stroke-width="1.2"/>
+<text x="60.0" y="138.0" font-size="14" fill="#dc2626" text-anchor="start" font-weight="700">v1.27：一律 memory.min</text>
+<text x="60.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· 所有带 request 的容器都写 memory.min</text>
+<text x="60.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· 8 GiB 节点上 7 GiB request → 7 GiB 不可回收</text>
+<text x="60.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· 内核 / 系统守护进程 / BestEffort 只剩 1 GiB</text>
+<text x="60.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· 压力上来直接 OOM kill</text>
+<text x="60.0" y="260.0" font-size="12" fill="#64748b" text-anchor="start">· 打开特性门控即生效，无法只开节流</text>
+<rect x="490.0" y="110.0" width="380.0" height="182.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="510.0" y="138.0" font-size="14" fill="#059669" text-anchor="start" font-weight="700">v1.36：TieredReservation</text>
+<text x="510.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· Guaranteed → memory.min（硬保护）</text>
+<text x="510.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· Burstable → memory.low（软保护，可回收）</text>
+<text x="510.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· BestEffort → 两者都不写</text>
+<text x="510.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· 极端压力下内核可回收 Burstable 的一部分</text>
+<text x="510.0" y="260.0" font-size="12" fill="#64748b" text-anchor="start">· 默认 None，需显式开启预留</text>
+<text x="455.0" y="205.0" font-size="13" fill="#94a3b8" text-anchor="middle" font-weight="700">vs</text>
+</svg>

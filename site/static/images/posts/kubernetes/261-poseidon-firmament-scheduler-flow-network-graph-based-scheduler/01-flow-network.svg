@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 540" width="900" height="540" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="900" height="540" fill="#ffffff"/>
+<text x="450.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">一次调度 = 一次最小费用最大流求解</text>
+<text x="450.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">任务（Pod）是流量源头，机器（Node）是中间通路，所有流量最终汇入 sink S</text>
+<rect x="70.0" y="200.0" width="130.0" height="58.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="135.0" y="226.0" font-size="13.5" fill="#2563eb" text-anchor="middle" font-weight="700">Pod A</text>
+<text x="135.0" y="246.0" font-size="11.5" fill="#64748b" text-anchor="middle">流量 = 1</text>
+<rect x="70.0" y="340.0" width="130.0" height="58.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="135.0" y="366.0" font-size="13.5" fill="#2563eb" text-anchor="middle" font-weight="700">Pod B</text>
+<text x="135.0" y="386.0" font-size="11.5" fill="#64748b" text-anchor="middle">流量 = 1</text>
+<rect x="390.0" y="120.0" width="140.0" height="58.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="460.0" y="146.0" font-size="13.5" fill="#0d9488" text-anchor="middle" font-weight="700">Node 1</text>
+<text x="460.0" y="166.0" font-size="11" fill="#64748b" text-anchor="middle">cap = 节点余量</text>
+<rect x="390.0" y="220.0" width="140.0" height="58.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="460.0" y="246.0" font-size="13.5" fill="#0d9488" text-anchor="middle" font-weight="700">Node 2</text>
+<text x="460.0" y="266.0" font-size="11" fill="#64748b" text-anchor="middle">cap = 节点余量</text>
+<rect x="390.0" y="330.0" width="140.0" height="58.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="460.0" y="356.0" font-size="13.5" fill="#0d9488" text-anchor="middle" font-weight="700">Node 3</text>
+<text x="460.0" y="376.0" font-size="11" fill="#64748b" text-anchor="middle">cap = 节点余量</text>
+<rect x="390.0" y="430.0" width="140.0" height="58.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="460.0" y="456.0" font-size="13.5" fill="#0d9488" text-anchor="middle" font-weight="700">Node 4</text>
+<text x="460.0" y="476.0" font-size="11" fill="#64748b" text-anchor="middle">cap = 节点余量</text>
+<rect x="720.0" y="240.0" width="100.0" height="70.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="770.0" y="272.0" font-size="20" fill="#7c3aed" text-anchor="middle" font-weight="700">S</text>
+<text x="770.0" y="294.0" font-size="11.5" fill="#64748b" text-anchor="middle">sink</text>
+<path d="M204.0,229.0 L386.0,149.0" stroke="#94a3b8" stroke-width="1.0" fill="none" marker-end="url(#a)"/>
+<path d="M204.0,229.0 L386.0,249.0" stroke="#94a3b8" stroke-width="1.0" fill="none" marker-end="url(#a)"/>
+<path d="M204.0,229.0 L386.0,359.0" stroke="#94a3b8" stroke-width="1.0" fill="none" marker-end="url(#a)"/>
+<path d="M204.0,229.0 L386.0,459.0" stroke="#94a3b8" stroke-width="1.0" fill="none" marker-end="url(#a)"/>
+<path d="M204.0,369.0 L386.0,149.0" stroke="#94a3b8" stroke-width="1.0" fill="none" marker-end="url(#a)"/>
+<path d="M204.0,369.0 L386.0,249.0" stroke="#94a3b8" stroke-width="1.0" fill="none" marker-end="url(#a)"/>
+<path d="M204.0,369.0 L386.0,359.0" stroke="#94a3b8" stroke-width="1.0" fill="none" marker-end="url(#a)"/>
+<path d="M204.0,369.0 L386.0,459.0" stroke="#94a3b8" stroke-width="1.0" fill="none" marker-end="url(#a)"/>
+<text x="300.0" y="165.0" font-size="10.5" fill="#64748b" text-anchor="start">cost 1 / cap 1</text>
+<text x="300.0" y="385.0" font-size="10.5" fill="#64748b" text-anchor="start">cost 3 / cap 1</text>
+<path d="M534.0,149.0 L716.0,275.0" stroke="#94a3b8" stroke-width="1.0" fill="none" marker-end="url(#a)"/>
+<path d="M534.0,249.0 L716.0,275.0" stroke="#94a3b8" stroke-width="1.0" fill="none" marker-end="url(#a)"/>
+<path d="M534.0,359.0 L716.0,275.0" stroke="#94a3b8" stroke-width="1.0" fill="none" marker-end="url(#a)"/>
+<path d="M534.0,459.0 L716.0,275.0" stroke="#94a3b8" stroke-width="1.0" fill="none" marker-end="url(#a)"/>
+<text x="70.0" y="500.0" font-size="11.5" fill="#64748b" text-anchor="start">每条弧带 capacity 与 cost：capacity 限制能通过多少流量，cost 表达放置偏好（同机架、低碎片等）</text>
+</svg>

@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 520" width="900" height="520" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="900" height="520" fill="#ffffff"/>
+<text x="450.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">velocity 气泡图怎么读</text>
+<text x="450.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">三个维度压在一张 log-log 图上：位置看活跃度，面积看参与人数（示意，非实际数据）</text>
+<line x1="160.0" y1="400.0" x2="820.0" y2="400.0" stroke="#94a3b8" stroke-width="1.4"/>
+<line x1="160.0" y1="400.0" x2="160.0" y2="105.0" stroke="#94a3b8" stroke-width="1.4"/>
+<path d="M818.0,400.0 L828.0,400.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<path d="M160.0,115.0 L160.0,101.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="818.0" y="428.0" font-size="12" fill="#64748b" text-anchor="end">commits（对数刻度）→</text>
+<text x="96.0" y="252.5" font-size="12" fill="#64748b" text-anchor="middle" transform="rotate(-90 96.0 252.5)">PR + issue 总数（对数刻度）</text>
+<line x1="325.0" y1="400.0" x2="325.0" y2="111.0" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="5 4"/>
+<line x1="154.0" y1="326.2" x2="820.0" y2="326.2" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="5 4"/>
+<line x1="490.0" y1="400.0" x2="490.0" y2="111.0" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="5 4"/>
+<line x1="154.0" y1="252.5" x2="820.0" y2="252.5" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="5 4"/>
+<line x1="655.0" y1="400.0" x2="655.0" y2="111.0" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="5 4"/>
+<line x1="154.0" y1="178.8" x2="820.0" y2="178.8" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="5 4"/>
+<circle cx="300" cy="318" r="38" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.4"/>
+<text x="300.0" y="271.0" font-size="11.5" fill="#7c3aed" text-anchor="middle" font-weight="700">Backstage</text>
+<circle cx="470" cy="296" r="44" fill="#fff7ed" stroke="#ea580c" stroke-width="1.4"/>
+<text x="470.0" y="357.0" font-size="11.5" fill="#ea580c" text-anchor="middle" font-weight="700">Crossplane</text>
+<circle cx="600" cy="186" r="48" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.4"/>
+<text x="600.0" y="129.0" font-size="11.5" fill="#0d9488" text-anchor="middle" font-weight="700">Kubeflow</text>
+<circle cx="750" cy="250" r="56" fill="#eff6ff" stroke="#2563eb" stroke-width="1.4"/>
+<text x="750.0" y="254.0" font-size="11.5" fill="#2563eb" text-anchor="middle" font-weight="700">Kubernetes</text>
+<circle cx="620" cy="332" r="34" fill="#ecfdf5" stroke="#059669" stroke-width="1.4"/>
+<text x="620.0" y="383.0" font-size="11.5" fill="#059669" text-anchor="middle" font-weight="700">OpenTelemetry</text>
+<text x="130.0" y="452.0" font-size="12" fill="#64748b" text-anchor="start">气泡面积 ∝ 作者数：位置相同的情况下，气泡越大说明参与的人越多</text>
+<rect x="130" y="468" width="14" height="14" rx="3" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="152.0" y="479.0" font-size="11.5" fill="#64748b" text-anchor="start">横轴走得多 = 提交多；纵轴上得高 = PR/issue 讨论多；两者叠加才是 "velocity" 的完整含义</text>
+</svg>

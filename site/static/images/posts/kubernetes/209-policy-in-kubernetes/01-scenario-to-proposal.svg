@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 560" width="940" height="560" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="940" height="560" fill="#ffffff"/>
+<text x="470.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">三个场景 → 三个提案 → 三个执行点</text>
+<text x="470.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">Policy WG 做的是把散落在各组件里的策略收敛成一张可对照的图，而非替换既有实现</text>
+<text x="60.0" y="96.0" font-size="12" fill="#64748b" text-anchor="start" font-weight="700">场景（use case）</text>
+<text x="480.0" y="96.0" font-size="12" fill="#64748b" text-anchor="start" font-weight="700">讨论中得出的执行点 / 提案</text>
+<rect x="50.0" y="108.0" width="380.0" height="84.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="68.0" y="138.0" font-size="13" fill="#2563eb" text-anchor="start" font-weight="700">Legislation / regulation</text>
+<text x="68.0" y="160.0" font-size="11.5" fill="#64748b" text-anchor="start">合规（GDPR、PCI、HIPAA）</text>
+<rect x="470.0" y="108.0" width="400.0" height="84.0" rx="8" fill="#ffffff" stroke="#475569" stroke-width="1.2" stroke-dasharray="5 4"/>
+<text x="488.0" y="138.0" font-size="12.5" fill="#475569" text-anchor="start" font-weight="700">datapolicy controller</text>
+<text x="488.0" y="160.0" font-size="11.5" fill="#64748b" text-anchor="start">负责审计</text>
+<path d="M436.0,150.0 L462.0,150.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="50.0" y="210.0" width="380.0" height="84.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="68.0" y="240.0" font-size="13" fill="#0d9488" text-anchor="start" font-weight="700">Capacity leasing</text>
+<text x="68.0" y="262.0" font-size="11.5" fill="#64748b" text-anchor="start">多租户配额 / 容量租借</text>
+<rect x="470.0" y="210.0" width="400.0" height="84.0" rx="8" fill="#ffffff" stroke="#475569" stroke-width="1.2" stroke-dasharray="5 4"/>
+<text x="488.0" y="240.0" font-size="12.5" fill="#475569" text-anchor="start" font-weight="700">multi-tenant controller</text>
+<text x="488.0" y="262.0" font-size="11.5" fill="#64748b" text-anchor="start">作为配额执行点（参考 kube-arbitrator）</text>
+<path d="M436.0,252.0 L462.0,252.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="50.0" y="312.0" width="380.0" height="84.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="68.0" y="342.0" font-size="13" fill="#7c3aed" text-anchor="start" font-weight="700">Cluster policy</text>
+<text x="68.0" y="364.0" font-size="11.5" fill="#64748b" text-anchor="start">集群级 + namespace 级安全与资源控制</text>
+<rect x="470.0" y="312.0" width="400.0" height="84.0" rx="8" fill="#ffffff" stroke="#475569" stroke-width="1.2" stroke-dasharray="5 4"/>
+<text x="488.0" y="342.0" font-size="12.5" fill="#475569" text-anchor="start" font-weight="700">Kubernetes Security Profile</text>
+<text x="488.0" y="364.0" font-size="11.5" fill="#64748b" text-anchor="start">提案 + PoC</text>
+<path d="M436.0,354.0 L462.0,354.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="50.0" y="418.0" width="820.0" height="62.0" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.2"/>
+<text x="68.0" y="444.0" font-size="12.5" fill="#ea580c" text-anchor="start" font-weight="700">其余两个提案</text>
+<text x="68.0" y="466.0" font-size="11.5" fill="#64748b" text-anchor="start">scheduling policy（部分覆盖容量租借）· topology service policy（服务路由层的亲和性执行）</text>
+<text x="470.0" y="538.0" font-size="11.5" fill="#64748b" text-anchor="middle">共同缺口：全局图景 / 共同语言 / 扩展一致性 / 统一审计</text>
+</svg>

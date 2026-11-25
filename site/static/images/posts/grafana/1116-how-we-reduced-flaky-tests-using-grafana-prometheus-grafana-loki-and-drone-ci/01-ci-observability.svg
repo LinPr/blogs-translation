@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1140 450" width="1140" height="450" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="1140" height="450" fill="#ffffff"/>
+<text x="570.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">CI 可观测性链路</text>
+<text x="570.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">Drone server 把构建事件推给 listener，一路变成指标，一路变成日志，最终在 Grafana 汇合</text>
+<rect x="30.0" y="170.0" width="185.0" height="77.3" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="44.0" y="194.5" font-size="13.5" fill="#2563eb" text-anchor="start" font-weight="700">Drone server</text>
+<text x="44.0" y="214.5" font-size="12.0" fill="#64748b" text-anchor="start">构建完成即推送
+webhook </text>
+<text x="44.0" y="231.9" font-size="12.0" fill="#64748b" text-anchor="start">事件</text>
+<rect x="300.0" y="170.0" width="235.0" height="77.3" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="314.0" y="194.5" font-size="13.5" fill="#0d9488" text-anchor="start" font-weight="700">webhook listener</text>
+<text x="314.0" y="214.5" font-size="12.0" fill="#64748b" text-anchor="start">接收事件，用自研
+exporter 导出指</text>
+<text x="314.0" y="231.9" font-size="12.0" fill="#64748b" text-anchor="start">标</text>
+<rect x="655.0" y="88.0" width="200.0" height="59.9" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="669.0" y="112.5" font-size="13.5" fill="#7c3aed" text-anchor="start" font-weight="700">Grafana Mimir</text>
+<text x="669.0" y="132.5" font-size="12.0" fill="#64748b" text-anchor="start">drone_webhook_* 指标</text>
+<rect x="655.0" y="300.0" width="200.0" height="77.3" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.2"/>
+<text x="669.0" y="324.5" font-size="13.5" fill="#ea580c" text-anchor="start" font-weight="700">Loki + GCS</text>
+<text x="669.0" y="344.5" font-size="12.0" fill="#64748b" text-anchor="start">Drone 日志落 GCS 桶
+再按字</text>
+<text x="669.0" y="361.9" font-size="12.0" fill="#64748b" text-anchor="start">段检索</text>
+<rect x="925.0" y="180.0" width="185.0" height="59.9" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="939.0" y="204.5" font-size="13.5" fill="#059669" text-anchor="start" font-weight="700">Grafana</text>
+<text x="939.0" y="224.5" font-size="12.0" fill="#64748b" text-anchor="start">dashboard 与 Alerting</text>
+<path d="M219.0,208.7 L294.0,208.7" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="230.0" y="199.7" font-size="10.5" fill="#64748b" text-anchor="start">webhook</text>
+<path d="M539.0,194.0 L570.0,194.0 L570.0,120.0 L649.0,120.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="577.0" y="114.0" font-size="10.5" fill="#64748b" text-anchor="start">指标</text>
+<path d="M539.0,223.3 L570.0,223.3 L570.0,332.0 L649.0,332.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="577.0" y="326.0" font-size="10.5" fill="#64748b" text-anchor="start">日志</text>
+<path d="M859.0,120.0 L890.0,120.0 L890.0,202.0 L919.0,202.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<path d="M859.0,332.0 L890.0,332.0 L890.0,254.0 L919.0,254.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="30.0" y="410.0" font-size="11.5" fill="#64748b" text-anchor="start">指标回答「成功率掉了没」，日志回答「哪个测试、哪一步挂了」；两路都通过 PromQL / LogQL 在 Grafana 里查询</text>
+</svg>

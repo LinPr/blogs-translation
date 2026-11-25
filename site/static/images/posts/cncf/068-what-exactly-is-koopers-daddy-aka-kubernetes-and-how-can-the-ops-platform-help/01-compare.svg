@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 870 342" width="870" height="342" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="870" height="342" fill="#ffffff"/>
+<text x="435.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">两条部署路径的差别</text>
+<text x="435.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">同一份改动，进入集群的方式决定了停机窗口与可回滚性</text>
+<rect x="40.0" y="110.0" width="360.0" height="182.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="60.0" y="138.0" font-size="14" fill="#2563eb" text-anchor="start" font-weight="700">手工 SSH 部署（旧做法）</text>
+<text x="60.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· ssh 进 EC2，cd 到项目目录</text>
+<text x="60.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· Ctrl-C 停掉在跑的应用</text>
+<text x="60.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· git pull origin master</text>
+<text x="60.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· 手动敲启动命令，祈祷它起来</text>
+<text x="60.0" y="260.0" font-size="12" fill="#64748b" text-anchor="start">· 停机窗口 = 从停到起之间的全部时间</text>
+<rect x="470.0" y="110.0" width="360.0" height="182.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="490.0" y="138.0" font-size="14" fill="#2563eb" text-anchor="start" font-weight="700">kubectl apply（声明式）</text>
+<text x="490.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· 本地 kubectl apply -f deployment.yaml</text>
+<text x="490.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· API Server 更新 Deployment 对象</text>
+<text x="490.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· 逐个替换 Pod（滚动更新，非一次性停机）</text>
+<text x="490.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· 副本数与自动扩缩由对象里的字段决定</text>
+<text x="490.0" y="260.0" font-size="12" fill="#64748b" text-anchor="start">· 一台机器 / 一个节点挂了不影响整体</text>
+<text x="435.0" y="205.0" font-size="13" fill="#94a3b8" text-anchor="middle" font-weight="700">vs</text>
+</svg>

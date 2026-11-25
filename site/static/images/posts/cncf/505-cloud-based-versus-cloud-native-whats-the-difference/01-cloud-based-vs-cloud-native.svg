@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 870 342" width="870" height="342" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="870" height="342" fill="#ffffff"/>
+<text x="435.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">两种「上云」的本质差别</text>
+<text x="435.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">同一朵云，架构起点不同，得到的运维模型就不同</text>
+<rect x="40.0" y="110.0" width="360.0" height="182.0" rx="8" fill="#f1f5f9" stroke="#475569" stroke-width="1.2"/>
+<text x="60.0" y="138.0" font-size="14" fill="#475569" text-anchor="start" font-weight="700">cloud-based：搬上云</text>
+<text x="60.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· 单体、组件紧耦合</text>
+<text x="60.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· 为本地服务器 / PC 设计后迁移</text>
+<text x="60.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· 一部分升级可能整体停机</text>
+<text x="60.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· 交付慢，受硬件软件安装拖累</text>
+<text x="60.0" y="260.0" font-size="12" fill="#64748b" text-anchor="start">· 只用到云的一部分能力</text>
+<rect x="470.0" y="110.0" width="360.0" height="182.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="490.0" y="138.0" font-size="14" fill="#2563eb" text-anchor="start" font-weight="700">cloud-native：为云而生</text>
+<text x="490.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· 微服务、服务间独立</text>
+<text x="490.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· 一开始就按云环境设计</text>
+<text x="490.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· 单个服务可独立更新 / 扩容</text>
+<text x="490.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· 无硬件安装，部署更快</text>
+<text x="490.0" y="260.0" font-size="12" fill="#64748b" text-anchor="start">· 弹性、可扩展、韧性内建</text>
+<text x="435.0" y="205.0" font-size="13" fill="#94a3b8" text-anchor="middle" font-weight="700">vs</text>
+</svg>

@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 400" width="900" height="400" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="900" height="400" fill="#ffffff"/>
+<text x="450.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">LaunchDarkly 的功能开关求值链路</text>
+<text x="450.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">开关定义与目标规则在平台侧，求值发生在应用自己的进程里</text>
+<rect x="30.0" y="130.0" width="170.0" height="120.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="115.0" y="162.0" font-size="14" fill="#2563eb" text-anchor="middle" font-weight="700">LaunchDarkly</text>
+<text x="115.0" y="182.0" font-size="12" fill="#2563eb" text-anchor="middle">SaaS 平台</text>
+<text x="115.0" y="208.0" font-size="11.5" fill="#64748b" text-anchor="middle">Flag 定义 / 变体</text>
+<text x="115.0" y="225.0" font-size="11.5" fill="#64748b" text-anchor="middle">Targeting 规则</text>
+<text x="115.0" y="242.0" font-size="11.5" fill="#64748b" text-anchor="middle">Production · Test</text>
+<rect x="300.0" y="118.0" width="250.0" height="72.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="425.0" y="143.0" font-size="12.5" fill="#0d9488" text-anchor="middle" font-weight="700">launchdarkly-server-sdk</text>
+<text x="425.0" y="163.0" font-size="11.5" fill="#64748b" text-anchor="middle">InMemoryFeatureStore + 长连接同步</text>
+<text x="425.0" y="179.0" font-size="11.5" fill="#64748b" text-anchor="middle">Flask 应用内单实例（singleton）</text>
+<rect x="300.0" y="214.0" width="250.0" height="72.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="425.0" y="239.0" font-size="12.5" fill="#7c3aed" text-anchor="middle" font-weight="700">launchdarkly-js-client-sdk</text>
+<text x="425.0" y="259.0" font-size="11.5" fill="#64748b" text-anchor="middle">bootstrap 注入 all_flags 快照</text>
+<text x="425.0" y="275.0" font-size="11.5" fill="#64748b" text-anchor="middle">首屏直接拿到值，避免闪烁</text>
+<rect x="620.0" y="130.0" width="240.0" height="120.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="740.0" y="158.0" font-size="13" fill="#059669" text-anchor="middle" font-weight="700">ldclient.variation()</text>
+<text x="740.0" y="182.0" font-size="11.5" fill="#64748b" text-anchor="middle">flag key + user context</text>
+<text x="740.0" y="199.0" font-size="11.5" fill="#64748b" text-anchor="middle">+ default 值 → 变体</text>
+<text x="740.0" y="226.0" font-size="11" fill="#64748b" text-anchor="middle">True/False、日志级别 10/20、count 字段</text>
+<path d="M200.0,175.0 L240.0,175.0 L240.0,154.0 L294.0,154.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<path d="M200.0,175.0 L240.0,175.0 L240.0,250.0 L294.0,250.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="294.0" y="138.0" font-size="10.5" fill="#64748b" text-anchor="end">SDK key</text>
+<text x="294.0" y="272.0" font-size="10.5" fill="#64748b" text-anchor="end">Client-side ID</text>
+<path d="M550.0,154.0 L614.0,154.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<path d="M550.0,250.0 L590.0,250.0 L590.0,200.0 L614.0,200.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="450.0" y="360.0" font-size="11.5" fill="#64748b" text-anchor="middle">两个 SDK 的职责相同：把「服务端的规则」翻译成「本进程里的一个值」</text>
+</svg>

@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 430" width="940" height="430" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="940" height="430" fill="#ffffff"/>
+<text x="470.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">两种身份来源：IP 缓存 vs 密码学证书</text>
+<text x="470.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">同样是「知道对端是谁」，在 Pod 高频变更下可靠性差一个量级</text>
+<rect x="40.0" y="110.0" width="390.0" height="250.0" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.2"/>
+<text x="60.0" y="140.0" font-size="14" fill="#ea580c" text-anchor="start" font-weight="700">IP 身份缓存（最终一致）</text>
+<text x="60.0" y="172.0" font-size="12" fill="#64748b" text-anchor="start">· 依赖同步器推送映射</text>
+<text x="60.0" y="198.0" font-size="12" fill="#64748b" text-anchor="start">· 非 ACID，无事务语义</text>
+<text x="60.0" y="224.0" font-size="12" fill="#64748b" text-anchor="start">· 缓存未命中 → 连接关闭</text>
+<text x="60.0" y="250.0" font-size="12" fill="#64748b" text-anchor="start">· IP 复用 → 身份错配</text>
+<text x="60.0" y="276.0" font-size="12" fill="#64748b" text-anchor="start">· 同步停滞 5 分钟 ≈ 7.5% 陈旧</text>
+<text x="60.0" y="302.0" font-size="12" fill="#64748b" text-anchor="start">· 无法审计证明未被篡改</text>
+<text x="60.0" y="328.0" font-size="12" fill="#64748b" text-anchor="start">· 无 IP 的工作负载无法覆盖</text>
+<rect x="510.0" y="110.0" width="390.0" height="250.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="530.0" y="140.0" font-size="14" fill="#059669" text-anchor="start" font-weight="700">密码学证书（CA 签发）</text>
+<text x="530.0" y="172.0" font-size="12" fill="#64748b" text-anchor="start">· 身份随连接一起走</text>
+<text x="530.0" y="198.0" font-size="12" fill="#64748b" text-anchor="start">· 验证方自证，无需缓存</text>
+<text x="530.0" y="224.0" font-size="12" fill="#64748b" text-anchor="start">· IP / 节点变化不影响身份</text>
+<text x="530.0" y="250.0" font-size="12" fill="#64748b" text-anchor="start">· 单一根证书即可跨集群</text>
+<text x="530.0" y="276.0" font-size="12" fill="#64748b" text-anchor="start">· 吊销 + 短周期轮换兜底</text>
+<text x="530.0" y="302.0" font-size="12" fill="#64748b" text-anchor="start">· 审计链：CA → 中间 CA → 证书</text>
+<text x="530.0" y="328.0" font-size="12" fill="#64748b" text-anchor="start">· 覆盖 Lambda 等无 IP 场景</text>
+<rect x="40.0" y="385.0" width="345.0" height="26.0" rx="13" fill="#f0fdfa" stroke="#0d9488" stroke-width="1"/>
+<text x="212.5" y="402.5" font-size="12.5" fill="#0d9488" text-anchor="middle">两列不是替代关系：证书是「真相源」，缓存只是加速手段</text>
+</svg>

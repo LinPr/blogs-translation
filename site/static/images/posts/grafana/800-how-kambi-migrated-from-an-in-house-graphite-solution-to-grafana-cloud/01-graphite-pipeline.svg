@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 996 272" width="996" height="272" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="996" height="272" fill="#ffffff"/>
+<text x="498.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">Kambi 原来的自建 Graphite 写入链路</text>
+<text x="498.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">6 个 carbon-relay 按 CPU 扩展性选定，数据最终落成本地磁盘上的 whisper 文件</text>
+<rect x="40.0" y="100.0" width="132.0" height="74.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="106.0" y="126.0" font-size="13.5" fill="#2563eb" text-anchor="middle" font-weight="700">500 个服务</text>
+<text x="106.0" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">约 20 万条/秒</text>
+<path d="M178.0,137.0 L230.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="204.0" y="129.0" font-size="11.428571428571429" fill="#64748b" text-anchor="middle">~200k/s</text>
+<rect x="236.0" y="100.0" width="132.0" height="74.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="302.0" y="126.0" font-size="13.5" fill="#0d9488" text-anchor="middle" font-weight="700">HAProxy</text>
+<text x="302.0" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">分流</text>
+<path d="M374.0,137.0 L426.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="400.0" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">均摊</text>
+<rect x="432.0" y="100.0" width="132.0" height="74.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="498.0" y="126.0" font-size="13.5" fill="#7c3aed" text-anchor="middle" font-weight="700">carbon-relay ×6</text>
+<text x="498.0" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">CPU 打满</text>
+<path d="M570.0,137.0 L622.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="596.0" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">转发</text>
+<rect x="628.0" y="100.0" width="132.0" height="74.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="694.0" y="126.0" font-size="13.5" fill="#059669" text-anchor="middle" font-weight="700">carbon-cache</text>
+<text x="694.0" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">已换 go-carbon</text>
+<path d="M766.0,137.0 L818.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="792.0" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">落盘</text>
+<rect x="824.0" y="100.0" width="132.0" height="74.0" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.2"/>
+<text x="890.0" y="126.0" font-size="13.5" fill="#ea580c" text-anchor="middle" font-weight="700">whisper</text>
+<text x="890.0" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">磁盘 I/O 瓶颈</text>
+</svg>

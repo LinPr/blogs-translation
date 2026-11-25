@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 498" width="760" height="498" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="760" height="498" fill="#ffffff"/>
+<text x="380.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">软件供应链的四个校验面</text>
+<text x="380.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">CNCF Security TAG 的自评框架：每一环的产出都要能被下游验证</text>
+<rect x="60.0" y="100.0" width="640.0" height="80.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="80.0" y="126.0" font-size="13.5" fill="#2563eb" text-anchor="start" font-weight="700">① 源码 Source Code</text>
+<text x="80.0" y="148.0" font-size="12" fill="#64748b" text-anchor="start">要求签名提交；用 git hook 或自动扫描阻止密钥进版本库；为漏洞定义不可接受的风险等级，例如禁止提交含</text>
+<text x="80.0" y="165.0" font-size="12" fill="#64748b" text-anchor="start"> Critical / High 漏洞的代码。</text>
+<path d="M380.0,182.0 L380.0,196.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="60.0" y="198.0" width="640.0" height="80.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="80.0" y="224.0" font-size="13.5" fill="#0d9488" text-anchor="start" font-weight="700">② 物料 Materials</text>
+<text x="80.0" y="246.0" font-size="12" fill="#64748b" text-anchor="start">校验依赖是否满足质量与可靠性的最低门槛；自动扫描依赖的安全问题与许可证合规性；在下载/安装依赖时自动</text>
+<text x="80.0" y="263.0" font-size="12" fill="#64748b" text-anchor="start">做软件成分分析（SCA）。</text>
+<path d="M380.0,280.0 L380.0,294.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="60.0" y="296.0" width="640.0" height="80.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="80.0" y="322.0" font-size="13.5" fill="#7c3aed" text-anchor="start" font-weight="700">③ 构建流水线 Build Pipelines</text>
+<text x="80.0" y="344.0" font-size="12" fill="#64748b" text-anchor="start">构建 worker 基于加固过的最小化容器；构建与测试流水线以 Infrastructure-as-Code 维护；除代码评</text>
+<text x="80.0" y="361.0" font-size="12" fill="#64748b" text-anchor="start">审与最终签核外，每一步都自动化。</text>
+<path d="M380.0,378.0 L380.0,392.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="60.0" y="394.0" width="640.0" height="64.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="80.0" y="420.0" font-size="13.5" fill="#059669" text-anchor="start" font-weight="700">④ 产物与部署 Artefacts &amp; Deployments</text>
+<text x="80.0" y="442.0" font-size="12" fill="#64748b" text-anchor="start">产出的每一个制品（含元数据与中间产物）都要签名；元数据的分发方式必须能被下游消费者验证。</text>
+</svg>

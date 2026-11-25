@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 384" width="760" height="384" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="760" height="384" fill="#ffffff"/>
+<text x="380.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">Optum 的三层监控架构</text>
+<text x="380.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">统一发生在查询层，而不是采集中间件层</text>
+<rect x="100.0" y="100.0" width="560.0" height="64.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="120.0" y="126.0" font-size="13.5" fill="#2563eb" text-anchor="start" font-weight="700">数据源层：保持分散</text>
+<text x="120.0" y="148.0" font-size="12" fill="#64748b" text-anchor="start">多家外部监控厂商 + 内部指标 / 日志 / 浏览器 RUM，几十个团队各管一摊，不做集中重写</text>
+<path d="M380.0,166.0 L380.0,180.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="100.0" y="182.0" width="560.0" height="64.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="120.0" y="208.0" font-size="13.5" fill="#0d9488" text-anchor="start" font-weight="700">查询与可视化层：Grafana Enterprise</text>
+<text x="120.0" y="230.0" font-size="12" fill="#64748b" text-anchor="start">data source 插件按需联合查询，无需迁移数据；维护量小，5 人团队即可跟上发布节奏</text>
+<path d="M380.0,248.0 L380.0,262.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="100.0" y="264.0" width="560.0" height="80.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="120.0" y="290.0" font-size="13.5" fill="#7c3aed" text-anchor="start" font-weight="700">消费层：按角色分层 dashboard</text>
+<text x="120.0" y="312.0" font-size="12" fill="#64748b" text-anchor="start">高管：红黄绿快照 + 历史趋势；研发：加载时间、错误码、浏览器分布，可下钻到 API / 服务</text>
+<text x="120.0" y="329.0" font-size="12" fill="#64748b" text-anchor="start"> / 基础设施</text>
+</svg>

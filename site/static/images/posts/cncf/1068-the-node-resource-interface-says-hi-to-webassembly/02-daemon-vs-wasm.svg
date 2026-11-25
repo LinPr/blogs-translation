@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 870 342" width="870" height="342" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="870" height="342" fill="#ffffff"/>
+<text x="435.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">两种插件形态的取舍</text>
+<text x="435.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">NRI 同时支持 OCI hook 式二进制插件与 Wasm 插件</text>
+<rect x="40.0" y="110.0" width="360.0" height="182.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="60.0" y="138.0" font-size="14" fill="#2563eb" text-anchor="start" font-weight="700">守护进程插件（ttRPC over UDS）</text>
+<text x="60.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· 插件是独立常驻进程</text>
+<text x="60.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· 状态天然跨事件保留</text>
+<text x="60.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· 每次事件一次 RPC 往返</text>
+<text x="60.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· 需为各架构分别构建二进制</text>
+<text x="60.0" y="260.0" font-size="12" fill="#64748b" text-anchor="start">· 额外进程带来管理与性能开销</text>
+<rect x="470.0" y="110.0" width="360.0" height="182.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="490.0" y="138.0" font-size="14" fill="#059669" text-anchor="start" font-weight="700">Wasm 插件（go-plugin）</text>
+<text x="490.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· 插件编译成 .wasm 模块</text>
+<text x="490.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· 实例加载进运行时内存</text>
+<text x="490.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· 调用是内存内函数调用</text>
+<text x="490.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· 一份二进制跨平台通用</text>
+<text x="490.0" y="260.0" font-size="12" fill="#64748b" text-anchor="start">· 自动沙箱、内存安全、体积小</text>
+<text x="435.0" y="205.0" font-size="13" fill="#94a3b8" text-anchor="middle" font-weight="700">vs</text>
+</svg>

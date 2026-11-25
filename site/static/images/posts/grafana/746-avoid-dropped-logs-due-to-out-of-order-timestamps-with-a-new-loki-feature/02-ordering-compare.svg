@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 870 318" width="870" height="318" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="870" height="318" fill="#ffffff"/>
+<text x="435.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">乱序写入开关前后</text>
+<text x="435.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">约束取消不等于放弃优化：有序数据仍按原路径处理</text>
+<rect x="40.0" y="110.0" width="360.0" height="158.0" rx="8" fill="#fef2f2" stroke="#dc2626" stroke-width="1.2"/>
+<text x="60.0" y="138.0" font-size="14" fill="#dc2626" text-anchor="start" font-weight="700">v2.4 之前：严格有序</text>
+<text x="60.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· 同一 stream 内时间戳必须单调递增</text>
+<text x="60.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· 乱序到达的行被直接丢弃</text>
+<text x="60.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· Lambda 等短生命周期任务最易触发</text>
+<text x="60.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· 规避手段：加 label 或堆 Promtail</text>
+<rect x="470.0" y="110.0" width="360.0" height="158.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="490.0" y="138.0" font-size="14" fill="#059669" text-anchor="start" font-weight="700">v2.4：accept out-of-order</text>
+<text x="490.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· 配置项开启后接受乱序写入</text>
+<text x="490.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· 可按集群或按 tenant 粒度开启</text>
+<text x="490.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· 时间窗口限定「能旧到多久」</text>
+<text x="490.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· 已有序的数据仍走原优化路径</text>
+<text x="435.0" y="193.0" font-size="13" fill="#94a3b8" text-anchor="middle" font-weight="700">vs</text>
+</svg>

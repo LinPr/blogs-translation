@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 870 342" width="870" height="342" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="870" height="342" fill="#ffffff"/>
+<text x="435.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">应用层 write 不变，对端 read 次数不同</text>
+<text x="435.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">响应体仅 178 字节时，省下的系统调用超过 mTLS 与额外跳数的成本</text>
+<rect x="40.0" y="110.0" width="360.0" height="182.0" rx="8" fill="#f1f5f9" stroke="#475569" stroke-width="1.2"/>
+<text x="60.0" y="138.0" font-size="14" fill="#475569" text-anchor="start" font-weight="700">无 mesh：应用直连</text>
+<text x="60.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· write(9, headers) 180 字节</text>
+<text x="60.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· write(9, body) 178 字节</text>
+<text x="60.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· 对端 read ×2（头、体分开）</text>
+<text x="60.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· 无加密、无 L4 观测</text>
+<text x="60.0" y="260.0" font-size="12" fill="#64748b" text-anchor="start">· 系统调用数 = 基线</text>
+<rect x="470.0" y="110.0" width="360.0" height="182.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="490.0" y="138.0" font-size="14" fill="#059669" text-anchor="start" font-weight="700">Ambient：经 ztunnel 中转</text>
+<text x="490.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· write(9, headers) 180 字节</text>
+<text x="490.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· write(9, body) 178 字节</text>
+<text x="490.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· ztunnel 合并为一次网络写</text>
+<text x="490.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· 对端 read ×1（358 字节）</text>
+<text x="490.0" y="260.0" font-size="12" fill="#64748b" text-anchor="start">· 系统调用 -60%，峰值 CPU -25%</text>
+<text x="435.0" y="205.0" font-size="13" fill="#94a3b8" text-anchor="middle" font-weight="700">vs</text>
+</svg>

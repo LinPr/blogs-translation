@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 870 366" width="870" height="366" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="870" height="366" fill="#ffffff"/>
+<text x="435.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">为什么要把 k6 和 Flagger 拼起来</text>
+<text x="435.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">各自缺口恰好互补：Flagger 管流量与编排，k6 管「这次改动到底对不对」</text>
+<rect x="40.0" y="110.0" width="360.0" height="206.0" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.2"/>
+<text x="60.0" y="138.0" font-size="14" fill="#ea580c" text-anchor="start" font-weight="700">单用其中一个</text>
+<text x="60.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· k6 只能对着已有的 service 跑</text>
+<text x="60.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· k6 无法控制部署与流量</text>
+<text x="60.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· Flagger 自带 load tester 是 fire-and-forget</text>
+<text x="60.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· Flagger 无法按响应体判定 canary</text>
+<text x="60.0" y="260.0" font-size="12" fill="#64748b" text-anchor="start">· 复杂测试用例写不出来</text>
+<text x="60.0" y="284.0" font-size="12" fill="#64748b" text-anchor="start">· 必须给服务埋好指标</text>
+<rect x="470.0" y="110.0" width="360.0" height="206.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="490.0" y="138.0" font-size="14" fill="#059669" text-anchor="start" font-weight="700">两者组合后</text>
+<text x="490.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· webhook 在 pre-rollout 阶段调 k6</text>
+<text x="490.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· 脚本直接写在 Canary CR 里</text>
+<text x="490.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· 按 k6 的 thresholds 决定成败</text>
+<text x="490.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· 失败即拦下，不切流量</text>
+<text x="490.0" y="260.0" font-size="12" fill="#64748b" text-anchor="start">· 任意 HTTP 断言都可用</text>
+<text x="490.0" y="284.0" font-size="12" fill="#64748b" text-anchor="start">· 同一个脚本可本地复跑</text>
+<text x="435.0" y="217.0" font-size="13" fill="#94a3b8" text-anchor="middle" font-weight="700">vs</text>
+</svg>

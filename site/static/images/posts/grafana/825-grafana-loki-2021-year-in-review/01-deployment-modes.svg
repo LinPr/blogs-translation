@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 392" width="920" height="392" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="920" height="392" fill="#ffffff"/>
+<text x="460.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">Loki 的三种部署形态</text>
+<text x="460.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">2021 年 2.4 用 simple scalable 补上了「单机」与「微服务」之间的空档</text>
+<rect x="21.0" y="118.0" width="270.0" height="186.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="156.0" y="144.0" font-size="15" fill="#2563eb" text-anchor="middle" font-weight="700">Monolithic</text>
+<text x="156.0" y="164.0" font-size="11.5" fill="#64748b" text-anchor="middle">single binary</text>
+<text x="35.0" y="188.0" font-size="11.2" fill="#64748b" text-anchor="start">一个进程承担全部角色：</text>
+<text x="35.0" y="203.5" font-size="11.2" fill="#64748b" text-anchor="start">distributor、ingester、</text>
+<text x="35.0" y="219.0" font-size="11.2" fill="#64748b" text-anchor="start">querier、compactor</text>
+<text x="35.0" y="242.5" font-size="11.5" fill="#1e293b" text-anchor="start">· 部署最简单</text>
+<text x="35.0" y="263.5" font-size="11.5" fill="#1e293b" text-anchor="start">· 受单机资源上限约束</text>
+<text x="35.0" y="284.5" font-size="11.5" fill="#1e293b" text-anchor="start">· 适合小规模 / 开发环境</text>
+<path d="M298.0,158.0 L318.0,158.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="325.0" y="118.0" width="270.0" height="186.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="460.0" y="144.0" font-size="15" fill="#059669" text-anchor="middle" font-weight="700">Simple Scalable</text>
+<text x="460.0" y="164.0" font-size="11.5" fill="#64748b" text-anchor="middle">2.4 新增，推荐默认</text>
+<text x="339.0" y="188.0" font-size="11.2" fill="#64748b" text-anchor="start">同一套二进制，按 -target</text>
+<text x="339.0" y="203.5" font-size="11.2" fill="#64748b" text-anchor="start">拆成 read / write /</text>
+<text x="339.0" y="219.0" font-size="11.2" fill="#64748b" text-anchor="start">backend 三种角色扩展</text>
+<text x="339.0" y="242.5" font-size="11.5" fill="#1e293b" text-anchor="start">· 一次扩容一组角色</text>
+<text x="339.0" y="263.5" font-size="11.5" fill="#1e293b" text-anchor="start">· 规模上限远高于单机</text>
+<text x="339.0" y="284.5" font-size="11.5" fill="#1e293b" text-anchor="start">· 运维复杂度居中</text>
+<path d="M602.0,158.0 L622.0,158.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="629.0" y="118.0" width="270.0" height="186.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="764.0" y="144.0" font-size="15" fill="#7c3aed" text-anchor="middle" font-weight="700">Microservices</text>
+<text x="764.0" y="164.0" font-size="11.5" fill="#64748b" text-anchor="middle">每个组件独立部署</text>
+<text x="643.0" y="188.0" font-size="11.2" fill="#64748b" text-anchor="start">distributor、ingester、</text>
+<text x="643.0" y="203.5" font-size="11.2" fill="#64748b" text-anchor="start">querier、index-gateway</text>
+<text x="643.0" y="219.0" font-size="11.2" fill="#64748b" text-anchor="start">等组件各自独立伸缩</text>
+<text x="643.0" y="242.5" font-size="11.5" fill="#1e293b" text-anchor="start">· 资源利用最精细</text>
+<text x="643.0" y="263.5" font-size="11.5" fill="#1e293b" text-anchor="start">· 组件与配置最多</text>
+<text x="643.0" y="284.5" font-size="11.5" fill="#1e293b" text-anchor="start">· 适合超大规模</text>
+<text x="460.0" y="336.0" font-size="12" fill="#64748b" text-anchor="middle">规模与运维复杂度从左到右递增；2.4 之前只有两端可选，中间地带只能自己拼。</text>
+</svg>

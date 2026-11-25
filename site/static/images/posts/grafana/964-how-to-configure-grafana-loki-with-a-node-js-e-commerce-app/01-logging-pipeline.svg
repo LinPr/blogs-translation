@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 863 272" width="863" height="272" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="863" height="272" fill="#ffffff"/>
+<text x="431.5" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">日志从 Express 到 Grafana Cloud 的路径</text>
+<text x="431.5" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">两个中间件记录耗时与错误，winston-loki 批量推到 Loki</text>
+<rect x="40.0" y="100.0" width="150.0" height="74.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="115.0" y="126.0" font-size="13.5" fill="#2563eb" text-anchor="middle" font-weight="700">浏览器请求</text>
+<text x="115.0" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">购物 / 登录 / 下单</text>
+<path d="M196.0,137.0 L245.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="220.5" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">HTTP</text>
+<rect x="251.0" y="100.0" width="150.0" height="74.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="326.0" y="126.0" font-size="13.5" fill="#0d9488" text-anchor="middle" font-weight="700">Express 中间件</text>
+<text x="326.0" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">labels: origin=api</text>
+<path d="M407.0,137.0 L456.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="431.5" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">JSON</text>
+<rect x="462.0" y="100.0" width="150.0" height="74.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="537.0" y="126.0" font-size="13.5" fill="#7c3aed" text-anchor="middle" font-weight="700">winston-loki</text>
+<text x="537.0" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">批处理 + 时间戳</text>
+<path d="M618.0,137.0 L667.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="642.5" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">push</text>
+<rect x="673.0" y="100.0" width="150.0" height="74.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="748.0" y="126.0" font-size="13.5" fill="#059669" text-anchor="middle" font-weight="700">Grafana Cloud Logs</text>
+<text x="748.0" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">Explore / 面板</text>
+</svg>

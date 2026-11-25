@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 480" width="920" height="480" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="920" height="480" fill="#ffffff"/>
+<text x="460.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">StatefulSet 的 Pod 与可用区：两种都「合法」的布局</text>
+<text x="460.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">反亲和只约束「同一 zone 不放两个」，不保证缩容后仍覆盖全部 zone</text>
+<text x="40.0" y="100.0" font-size="13" fill="('#059669', '#ecfdf5')" text-anchor="start" font-weight="700">布局 A：ordinal 与 zone 交错，缩容后仍覆盖三个 zone</text>
+<rect x="40.0" y="112.0" width="240.0" height="104.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="54.0" y="136.0" font-size="13" fill="#2563eb" text-anchor="start" font-weight="700">AZ-A</text>
+<rect x="54.0" y="152.0" width="32.0" height="28.0" rx="6" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="70.0" y="171.0" font-size="12.5" fill="#7c3aed" text-anchor="middle" font-weight="700">0</text>
+<rect x="94.0" y="152.0" width="32.0" height="28.0" rx="6" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="110.0" y="171.0" font-size="12.5" fill="#7c3aed" text-anchor="middle" font-weight="700">3</text>
+<rect x="320.0" y="112.0" width="240.0" height="104.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="334.0" y="136.0" font-size="13" fill="#2563eb" text-anchor="start" font-weight="700">AZ-B</text>
+<rect x="334.0" y="152.0" width="32.0" height="28.0" rx="6" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="350.0" y="171.0" font-size="12.5" fill="#7c3aed" text-anchor="middle" font-weight="700">1</text>
+<rect x="374.0" y="152.0" width="32.0" height="28.0" rx="6" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="390.0" y="171.0" font-size="12.5" fill="#7c3aed" text-anchor="middle" font-weight="700">4</text>
+<rect x="600.0" y="112.0" width="240.0" height="104.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="614.0" y="136.0" font-size="13" fill="#2563eb" text-anchor="start" font-weight="700">AZ-C</text>
+<rect x="614.0" y="152.0" width="32.0" height="28.0" rx="6" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="630.0" y="171.0" font-size="12.5" fill="#7c3aed" text-anchor="middle" font-weight="700">2</text>
+<rect x="654.0" y="152.0" width="32.0" height="28.0" rx="6" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="670.0" y="171.0" font-size="12.5" fill="#7c3aed" text-anchor="middle" font-weight="700">5</text>
+<text x="40.0" y="242.0" font-size="12.5" fill="#059669" text-anchor="start">缩容（移除 5、4、3）→ 剩 0 / 1 / 2，仍分别落在 AZ-A / B / C</text>
+<text x="40.0" y="280.0" font-size="13" fill="('#ea580c', '#fff7ed')" text-anchor="start" font-weight="700">布局 B：按创建顺序依次填满，同样是合法调度结果</text>
+<rect x="40.0" y="292.0" width="240.0" height="104.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="54.0" y="316.0" font-size="13" fill="#2563eb" text-anchor="start" font-weight="700">AZ-A</text>
+<rect x="54.0" y="332.0" width="32.0" height="28.0" rx="6" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="70.0" y="351.0" font-size="12.5" fill="#7c3aed" text-anchor="middle" font-weight="700">0</text>
+<rect x="94.0" y="332.0" width="32.0" height="28.0" rx="6" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="110.0" y="351.0" font-size="12.5" fill="#7c3aed" text-anchor="middle" font-weight="700">1</text>
+<rect x="134.0" y="332.0" width="32.0" height="28.0" rx="6" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="150.0" y="351.0" font-size="12.5" fill="#7c3aed" text-anchor="middle" font-weight="700">2</text>
+<rect x="320.0" y="292.0" width="240.0" height="104.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="334.0" y="316.0" font-size="13" fill="#2563eb" text-anchor="start" font-weight="700">AZ-B</text>
+<rect x="334.0" y="332.0" width="32.0" height="28.0" rx="6" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="350.0" y="351.0" font-size="12.5" fill="#7c3aed" text-anchor="middle" font-weight="700">3</text>
+<rect x="374.0" y="332.0" width="32.0" height="28.0" rx="6" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="390.0" y="351.0" font-size="12.5" fill="#7c3aed" text-anchor="middle" font-weight="700">4</text>
+<rect x="600.0" y="292.0" width="240.0" height="104.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="614.0" y="316.0" font-size="13" fill="#2563eb" text-anchor="start" font-weight="700">AZ-C</text>
+<rect x="614.0" y="332.0" width="32.0" height="28.0" rx="6" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="630.0" y="351.0" font-size="12.5" fill="#7c3aed" text-anchor="middle" font-weight="700">5</text>
+<text x="40.0" y="422.0" font-size="12.5" fill="#dc2626" text-anchor="start">缩容（移除 5、4、3）→ 只剩 0 / 1 / 2，全在 AZ-A；AZ-C 失去实例</text>
+<text x="40.0" y="462.0" font-size="11.5" fill="#64748b" text-anchor="start">注：两种布局都满足反亲和约束，差别只在 ordinal 与 zone 的对应关系。</text>
+</svg>

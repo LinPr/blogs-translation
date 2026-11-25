@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 984 420" width="984" height="420" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="984" height="420" fill="#ffffff"/>
+<text x="492.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">IDP / 门户 / PaaS 的定位差异</text>
+<text x="492.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">一个是平台层，一个是接口，一个是买来的成品</text>
+<rect x="28.0" y="104.0" width="288.0" height="184.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="46.0" y="132.0" font-size="13.5" fill="#2563eb" text-anchor="start" font-weight="700">IDP（平台）</text>
+<text x="48.0" y="160.0" font-size="11.5" fill="#64748b" text-anchor="start">· 自建，由专属平台团队交付</text>
+<text x="48.0" y="184.0" font-size="11.5" fill="#64748b" text-anchor="start">· 五个平面 + 编排层</text>
+<text x="48.0" y="208.0" font-size="11.5" fill="#64748b" text-anchor="start">· 以产品方式迭代（平台即产品）</text>
+<text x="48.0" y="232.0" font-size="11.5" fill="#64748b" text-anchor="start">· 覆盖棕地企业边缘场景</text>
+<text x="48.0" y="256.0" font-size="11.5" fill="#64748b" text-anchor="start">· 买不到</text>
+<rect x="348.0" y="104.0" width="288.0" height="184.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="366.0" y="132.0" font-size="13.5" fill="#0d9488" text-anchor="start" font-weight="700">Portal（门户）</text>
+<text x="368.0" y="160.0" font-size="11.5" fill="#64748b" text-anchor="start">· 只是进入 IDP 的接口</text>
+<text x="368.0" y="184.0" font-size="11.5" fill="#64748b" text-anchor="start">· 位于 Developer Control Plane 内</text>
+<text x="368.0" y="208.0" font-size="11.5" fill="#64748b" text-anchor="start">· service catalog / 脚手架 / scorecard</text>
+<text x="368.0" y="232.0" font-size="11.5" fill="#64748b" text-anchor="start">· Backstage 或商业替代品</text>
+<text x="368.0" y="256.0" font-size="11.5" fill="#64748b" text-anchor="start">· 做得好仍不等于平台</text>
+<rect x="668.0" y="104.0" width="288.0" height="184.0" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.2"/>
+<text x="686.0" y="132.0" font-size="13.5" fill="#ea580c" text-anchor="start" font-weight="700">PaaS（成品）</text>
+<text x="688.0" y="160.0" font-size="11.5" fill="#64748b" text-anchor="start">· 厂商交付，今天就能用</text>
+<text x="688.0" y="184.0" font-size="11.5" fill="#64748b" text-anchor="start">· 适合小团队 / 绿地场景</text>
+<text x="688.0" y="208.0" font-size="11.5" fill="#64748b" text-anchor="start">· 常绑定单一技术栈或云厂商</text>
+<text x="688.0" y="232.0" font-size="11.5" fill="#64748b" text-anchor="start">· 难融入 Helm、Terraform、GitOps</text>
+<text x="688.0" y="256.0" font-size="11.5" fill="#64748b" text-anchor="start">· 不遵循 IDP 设计原则</text>
+<rect x="28.0" y="318.0" width="928.0" height="58.0" rx="8" fill="#f1f5f9" stroke="#475569" stroke-width="1.2"/>
+<text x="46.0" y="343.0" font-size="12" fill="#475569" text-anchor="start">一句话判据：能买到的是 PaaS；门户是买来的或自建的界面；IDP 只能由你的团队按自己的边缘场景长出来。</text>
+</svg>

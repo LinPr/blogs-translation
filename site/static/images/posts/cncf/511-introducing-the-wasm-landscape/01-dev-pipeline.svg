@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 931 272" width="931" height="272" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="931" height="272" fill="#ffffff"/>
+<text x="465.5" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">Wasm 应用的构建与运行链路</text>
+<text x="465.5" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">语言先降到 .wasm 字节码，再由运行时在沙箱里执行；跨平台性来自字节码这一层</text>
+<rect x="40.0" y="100.0" width="170.0" height="74.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="125.0" y="126.0" font-size="13.5" fill="#2563eb" text-anchor="middle" font-weight="700">源码</text>
+<text x="125.0" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">C/C++/Rust · Go · JS </text>
+<text x="125.0" y="161.0" font-size="11.5" fill="#64748b" text-anchor="middle">· Python</text>
+<text x="125.0" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">四类语言，一个目标</text>
+<path d="M216.0,137.0 L261.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="238.5" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">编译</text>
+<rect x="267.0" y="100.0" width="170.0" height="74.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="352.0" y="126.0" font-size="13.5" fill="#0d9488" text-anchor="middle" font-weight="700">工具链</text>
+<text x="352.0" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">LLVM / cargo / WIT</text>
+<text x="352.0" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">把源语言降到字节码</text>
+<path d="M443.0,137.0 L488.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="465.5" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">分发</text>
+<rect x="494.0" y="100.0" width="170.0" height="74.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="579.0" y="126.0" font-size="13.5" fill="#7c3aed" text-anchor="middle" font-weight="700">.wasm 字节码</text>
+<text x="579.0" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">平台无关，可分发</text>
+<text x="579.0" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">跨 OS 与 CPU 复用</text>
+<path d="M670.0,137.0 L715.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="692.5" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">加载</text>
+<rect x="721.0" y="100.0" width="170.0" height="74.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="806.0" y="126.0" font-size="13.5" fill="#059669" text-anchor="middle" font-weight="700">Wasm runtime</text>
+<text x="806.0" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">WasmEdge / Wasmtime /</text>
+<text x="806.0" y="161.0" font-size="11.5" fill="#64748b" text-anchor="middle"> WAMR</text>
+<text x="806.0" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">经 WASI 访问宿主</text>
+</svg>

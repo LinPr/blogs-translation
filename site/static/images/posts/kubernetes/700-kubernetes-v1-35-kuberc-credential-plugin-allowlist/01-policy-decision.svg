@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 520" width="900" height="520" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="900" height="520" fill="#ffffff"/>
+<text x="450.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">kuberc 如何限制 kubectl 执行的凭据插件</text>
+<text x="450.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">策略与白名单都写在 kuberc 里；两个字段都不配时，行为与过去完全一致</text>
+<rect x="42.0" y="108.0" width="214.0" height="77.3" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="56.0" y="132.5" font-size="13.5" fill="#2563eb" text-anchor="start" font-weight="700">kubeconfig</text>
+<text x="56.0" y="152.5" font-size="12.0" fill="#64748b" text-anchor="start">users[n].exec.command 指定</text>
+<text x="56.0" y="169.9" font-size="12.0" fill="#64748b" text-anchor="start">要运行的凭据插件</text>
+<rect x="324.0" y="132.0" width="246.0" height="96.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="338.0" y="158.0" font-size="13.5" fill="#7c3aed" text-anchor="start" font-weight="700">kuberc</text>
+<text x="338.0" y="184.0" font-size="12" fill="#64748b" text-anchor="start">credentialPluginPolicy</text>
+<text x="338.0" y="206.0" font-size="12" fill="#64748b" text-anchor="start">credentialPluginAllowlist</text>
+<path d="M261.0,146.7 L319.0,146.7" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="287.0" y="137.7" font-size="11" fill="#64748b" text-anchor="middle">校验</text>
+<rect x="620.0" y="96.0" width="236.0" height="59.9" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="634.0" y="120.5" font-size="13.5" fill="#059669" text-anchor="start" font-weight="700">AllowAll</text>
+<text x="634.0" y="140.5" font-size="12.0" fill="#64748b" text-anchor="start">任意插件都放行，等价于旧行为</text>
+<path d="M575.0,180.0 L585.0,180.0 L585.0,126.0 L615.0,126.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="620.0" y="206.0" width="236.0" height="59.9" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="634.0" y="230.5" font-size="13.5" fill="#0d9488" text-anchor="start" font-weight="700">Allowlist</text>
+<text x="634.0" y="250.5" font-size="12.0" fill="#64748b" text-anchor="start">只有 name 命中的插件可执行</text>
+<path d="M575.0,180.0 L585.0,180.0 L585.0,235.9 L615.0,235.9" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="620.0" y="316.0" width="236.0" height="59.9" rx="8" fill="#fef2f2" stroke="#dc2626" stroke-width="1.2"/>
+<text x="634.0" y="340.5" font-size="13.5" fill="#dc2626" text-anchor="start" font-weight="700">DenyAll</text>
+<text x="634.0" y="360.5" font-size="12.0" fill="#64748b" text-anchor="start">全部拒绝，报错里会打印插件名</text>
+<path d="M575.0,180.0 L585.0,180.0 L585.0,345.9 L615.0,345.9" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="42.0" y="448.0" font-size="12" fill="#64748b" text-anchor="start">① 白名单条目目前只有 name 一个字段；只写 basename 时走 exec.LookPath，不展开 glob。</text>
+<text x="42.0" y="474.0" font-size="12" fill="#64748b" text-anchor="start">② 写全路径比写 basename 更严格，是推荐做法。</text>
+<text x="42.0" y="500.0" font-size="12" fill="#64748b" text-anchor="start">③ 策略字段本身是集群无关的本地配置，改完立刻对新执行的命令生效。</text>
+</svg>

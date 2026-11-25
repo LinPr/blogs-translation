@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 870 342" width="870" height="342" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="870" height="342" fill="#ffffff"/>
+<text x="435.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">两代入口标准的分工差异</text>
+<text x="435.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">Calico v3.30 起用 Envoy 实现 Gateway API</text>
+<rect x="40.0" y="110.0" width="360.0" height="182.0" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.2"/>
+<text x="60.0" y="138.0" font-size="14" fill="#ea580c" text-anchor="start" font-weight="700">Ingress</text>
+<text x="60.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· 每家的 annotation 各不相同</text>
+<text x="60.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· 「厂商注解堆」不可移植</text>
+<text x="60.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· 基础设施与应用职责混在一起</text>
+<text x="60.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· 协议支持受实现限制</text>
+<text x="60.0" y="260.0" font-size="12" fill="#64748b" text-anchor="start">· CVE 修复要等控制器发版</text>
+<rect x="470.0" y="110.0" width="360.0" height="182.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="490.0" y="138.0" font-size="14" fill="#2563eb" text-anchor="start" font-weight="700">Gateway API</text>
+<text x="490.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· 标准 CRD，换实现只换 class</text>
+<text x="490.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· Gateway 由平台团队持有</text>
+<text x="490.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· HTTPRoute 由应用团队持有</text>
+<text x="490.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· 原生支持 HTTP/gRPC/TCP/TLS</text>
+<text x="490.0" y="260.0" font-size="12" fill="#64748b" text-anchor="start">· 职责边界即权限边界</text>
+<text x="435.0" y="205.0" font-size="13" fill="#94a3b8" text-anchor="middle" font-weight="700">vs</text>
+</svg>

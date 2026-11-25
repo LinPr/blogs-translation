@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 258" width="1000" height="258" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="1000" height="258" fill="#ffffff"/>
+<text x="500.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">一条注解如何变成 SD-WAN 策略</text>
+<text x="500.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">operator 在 Kubernetes 与控制面之间持续翻译，无需人工改网络设备配置</text>
+<rect x="35.0" y="100.0" width="146.0" height="88.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="108.0" y="126.0" font-size="13.5" fill="#2563eb" text-anchor="middle" font-weight="700">带注解的 Service</text>
+<text x="108.0" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">声明隧道与加密要求</text>
+<path d="M187.0,144.0 L225.0,144.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="206.0" y="136.0" font-size="11.333333333333334" fill="#64748b" text-anchor="middle">watch</text>
+<rect x="231.0" y="100.0" width="146.0" height="88.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="304.0" y="126.0" font-size="13.5" fill="#0d9488" text-anchor="middle" font-weight="700">SD-WAN Operator</text>
+<text x="304.0" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">watch Service 变更</text>
+<path d="M383.0,144.0 L421.0,144.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="402.0" y="136.0" font-size="11.5" fill="#64748b" text-anchor="middle">解析</text>
+<rect x="427.0" y="100.0" width="146.0" height="88.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="500.0" y="126.0" font-size="13.5" fill="#7c3aed" text-anchor="middle" font-weight="700">端点 IP / 端口</text>
+<text x="500.0" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">从 Pod 提取三元组</text>
+<path d="M579.0,144.0 L617.0,144.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="598.0" y="136.0" font-size="9.5" fill="#64748b" text-anchor="middle">program</text>
+<rect x="623.0" y="100.0" width="146.0" height="88.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="696.0" y="126.0" font-size="13.5" fill="#059669" text-anchor="middle" font-weight="700">SD-WAN 策略</text>
+<text x="696.0" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">生成隧道选择规则</text>
+<path d="M775.0,144.0 L813.0,144.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="794.0" y="136.0" font-size="11.5" fill="#64748b" text-anchor="middle">下发</text>
+<rect x="819.0" y="100.0" width="146.0" height="88.0" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.2"/>
+<text x="892.0" y="126.0" font-size="13.5" fill="#ea580c" text-anchor="middle" font-weight="700">业务专线</text>
+<text x="892.0" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">只走 bizinternet </text>
+<text x="892.0" y="161.0" font-size="11.5" fill="#64748b" text-anchor="middle">隧道</text>
+</svg>

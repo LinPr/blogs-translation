@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 400" width="1000" height="400" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="1000" height="400" fill="#ffffff"/>
+<text x="500.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">play-with-grafana-mimir 教程架构</text>
+<text x="500.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">三个 Mimir 实例、复制因子 3，MinIO 存放数据与规则</text>
+<rect x="40.0" y="160.0" width="170.0" height="76.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="125.0" y="190.0" font-size="13.5" fill="#0d9488" text-anchor="middle" font-weight="700">Grafana</text>
+<text x="125.0" y="214.0" font-size="11.5" fill="#64748b" text-anchor="middle">预装仪表盘</text>
+<rect x="280.0" y="128.0" width="140.0" height="140.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="350.0" y="162.0" font-size="13.5" fill="#2563eb" text-anchor="middle" font-weight="700">Nginx</text>
+<text x="350.0" y="188.0" font-size="11.5" fill="#64748b" text-anchor="middle">负载均衡</text>
+<text x="350.0" y="210.0" font-size="11.5" fill="#64748b" text-anchor="middle">分流读 / 写</text>
+<path d="M216.0,198.0 L274.0,198.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="510.0" y="108.0" width="180.0" height="66.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="530.0" y="136.0" font-size="13" fill="#059669" text-anchor="start" font-weight="700">mimir-1</text>
+<text x="530.0" y="158.0" font-size="11.5" fill="#64748b" text-anchor="start">healthy</text>
+<path d="M426.0,198.0 L496.0,198.0 L496.0,141.0 L504.0,141.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="510.0" y="194.0" width="180.0" height="66.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="530.0" y="222.0" font-size="13" fill="#059669" text-anchor="start" font-weight="700">mimir-2</text>
+<text x="530.0" y="244.0" font-size="11.5" fill="#64748b" text-anchor="start">healthy</text>
+<path d="M426.0,198.0 L496.0,198.0 L496.0,227.0 L504.0,227.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="510.0" y="280.0" width="180.0" height="66.0" rx="8" fill="#fef2f2" stroke="#dc2626" stroke-width="1.2" stroke-dasharray="5 4"/>
+<text x="530.0" y="308.0" font-size="13" fill="#dc2626" text-anchor="start" font-weight="700">mimir-3</text>
+<text x="530.0" y="330.0" font-size="11.5" fill="#64748b" text-anchor="start">simulated failure</text>
+<path d="M426.0,198.0 L496.0,198.0 L496.0,313.0 L504.0,313.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="786.0" y="134.0" width="176.0" height="150.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="874.0" y="168.0" font-size="13.5" fill="#7c3aed" text-anchor="middle" font-weight="700">MinIO</text>
+<text x="874.0" y="194.0" font-size="11.5" fill="#64748b" text-anchor="middle">对象存储</text>
+<text x="874.0" y="216.0" font-size="11.5" fill="#64748b" text-anchor="middle">时序数据</text>
+<text x="874.0" y="238.0" font-size="11.5" fill="#64748b" text-anchor="middle">规则配置</text>
+<path d="M696.0,141.0 L780.0,141.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<path d="M696.0,227.0 L780.0,227.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<path d="M696.0,313.0 L780.0,313.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="500.0" y="362.0" font-size="12" fill="#64748b" text-anchor="middle">复制因子 3：任一实例失效，读写仍由其余两个副本承担</text>
+</svg>

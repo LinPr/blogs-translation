@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 498" width="760" height="498" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="760" height="498" fill="#ffffff"/>
+<text x="380.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">三层平台如何被同一套 GitOps 收敛</text>
+<text x="380.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">从 Git 到节点、集群、DNS：每一层都是声明式产物，漂移在结构上被防止</text>
+<rect x="100.0" y="100.0" width="560.0" height="80.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="120.0" y="126.0" font-size="13.5" fill="#2563eb" text-anchor="start" font-weight="700">Git：唯一事实来源</text>
+<text x="120.0" y="148.0" font-size="12" fill="#64748b" text-anchor="start">集群清单（k0rdent/CAPI）、节点 cloud-config（Kairos）、DNS 的 DNSZone/ARecor</text>
+<text x="120.0" y="165.0" font-size="12" fill="#64748b" text-anchor="start">d CRD，全部是版本化文本</text>
+<path d="M380.0,182.0 L380.0,196.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="100.0" y="198.0" width="560.0" height="64.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="120.0" y="224.0" font-size="13.5" fill="#7c3aed" text-anchor="start" font-weight="700">FluxCD：单一对账平面</text>
+<text x="120.0" y="246.0" font-size="12" fill="#64748b" text-anchor="start">持续比对 Git 期望状态与集群真实状态，把每一类平台资源拉回一致，无需人工执行命令</text>
+<path d="M380.0,264.0 L380.0,278.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="100.0" y="280.0" width="560.0" height="80.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="120.0" y="306.0" font-size="13.5" fill="#0d9488" text-anchor="start" font-weight="700">三类 Operator 各管一层</text>
+<text x="120.0" y="328.0" font-size="12" fill="#64748b" text-anchor="start">k0rdent + k0smotron（集群生命周期） · VirtRigaud（VM 声明式创建） · bindy（DN</text>
+<text x="120.0" y="345.0" font-size="12" fill="#64748b" text-anchor="start">S 记录）</text>
+<path d="M380.0,362.0 L380.0,376.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="100.0" y="378.0" width="560.0" height="80.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="120.0" y="404.0" font-size="13.5" fill="#059669" text-anchor="start" font-weight="700">不可变底座</text>
+<text x="120.0" y="426.0" font-size="12" fill="#64748b" text-anchor="start">Kairos 节点从 OCI 镜像启动（无 apt/yum 漂移） · k0s 单二进制 Kubernetes · 生产</text>
+<text x="120.0" y="443.0" font-size="12" fill="#64748b" text-anchor="start">节点只读</text>
+</svg>

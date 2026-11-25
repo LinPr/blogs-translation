@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 440" width="940" height="440" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="940" height="440" fill="#ffffff"/>
+<text x="470.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">BackendTLSPolicy：补上 Gateway 到后端这一段 TLS</text>
+<text x="470.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">客户端到 Gateway 一直有 TLS，缺失的是 Gateway 到 Pod 的这一跳</text>
+<rect x="50.0" y="128.0" width="190.0" height="61.1" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="64.0" y="153.0" font-size="14" fill="#2563eb" text-anchor="start" font-weight="700">Client</text>
+<text x="64.0" y="173.0" font-size="12.5" fill="#64748b" text-anchor="start">到 Gateway 一段已有 TLS</text>
+<rect x="370.0" y="128.0" width="250.0" height="79.2" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="384.0" y="153.0" font-size="14" fill="#7c3aed" text-anchor="start" font-weight="700">Gateway</text>
+<text x="384.0" y="173.0" font-size="12.5" fill="#64748b" text-anchor="start">BackendTLSPolicy 决定这一段如何</text>
+<text x="384.0" y="191.1" font-size="12.5" fill="#64748b" text-anchor="start">握手与校验后端证书</text>
+<rect x="740.0" y="128.0" width="150.0" height="79.2" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="754.0" y="153.0" font-size="14" fill="#059669" text-anchor="start" font-weight="700">Backend Pods</text>
+<text x="754.0" y="173.0" font-size="12.5" fill="#64748b" text-anchor="start">auth Service 的 </text>
+<text x="754.0" y="191.1" font-size="12.5" fill="#64748b" text-anchor="start">https 端口</text>
+<path d="M242.0,167.6 L366.0,167.6" stroke="#059669" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="246.0" y="158.6" font-size="11.5" fill="#64748b" text-anchor="start">TLS</text>
+<path d="M622.0,167.6 L736.0,167.6" stroke="#ea580c" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="626.0" y="158.6" font-size="11.5" fill="#64748b" text-anchor="start">TLS 由 policy 定义</text>
+<text x="50.0" y="284.0" font-size="13" fill="#64748b" text-anchor="start">validation 的三个要素：</text>
+<rect x="50.0" y="300.0" width="250.0" height="79.2" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="64.0" y="325.0" font-size="14" fill="#0d9488" text-anchor="start" font-weight="700">hostname</text>
+<text x="64.0" y="345.0" font-size="12.5" fill="#64748b" text-anchor="start">用作 SNI；未指定 SAN 时也是证书校</text>
+<text x="64.0" y="363.1" font-size="12.5" fill="#64748b" text-anchor="start">验目标</text>
+<rect x="340.0" y="300.0" width="250.0" height="79.2" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="354.0" y="325.0" font-size="14" fill="#2563eb" text-anchor="start" font-weight="700">caCertificateRefs</text>
+<text x="354.0" y="345.0" font-size="12.5" fill="#64748b" text-anchor="start">信任根，最多 8 份 PEM；也可用 wel</text>
+<text x="354.0" y="363.1" font-size="12.5" fill="#64748b" text-anchor="start">lKnownCACertificates</text>
+<rect x="630.0" y="300.0" width="260.0" height="79.2" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.2"/>
+<text x="644.0" y="325.0" font-size="14" fill="#ea580c" text-anchor="start" font-weight="700">subjectAltNames（可选）</text>
+<text x="644.0" y="345.0" font-size="12.5" fill="#64748b" text-anchor="start">指定后校验改看 SAN，hostname 只用</text>
+<text x="644.0" y="363.1" font-size="12.5" fill="#64748b" text-anchor="start">于 SNI</text>
+<text x="50.0" y="422.0" font-size="12" fill="#64748b" text-anchor="start">是否指定 SAN 决定「拿什么去比」：不配就比 hostname，配了则需把 hostname 一并加入 SAN 才能继续通过。</text>
+</svg>

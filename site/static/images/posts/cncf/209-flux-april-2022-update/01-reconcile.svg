@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 536" width="980" height="536" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="980" height="536" fill="#ffffff"/>
+<text x="490.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">Flux reconcile 链路与 0.29 的改动落点</text>
+<text x="490.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">4 项 breaking change 收紧的是「controller 如何拿到集群凭证」；新增可调参数集中在 source 产物与重试节奏上</text>
+<rect x="36.0" y="118.0" width="200.0" height="97.4" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="50.0" y="143.0" font-size="14" fill="#2563eb" text-anchor="start" font-weight="700">Git / Helm 仓库</text>
+<text x="50.0" y="163.0" font-size="12.5" fill="#64748b" text-anchor="start">经 KubeConfig 连接；文件</text>
+<text x="50.0" y="181.1" font-size="12.5" fill="#64748b" text-anchor="start">式凭证与 ExecProvider 在</text>
+<text x="50.0" y="199.2" font-size="12.5" fill="#64748b" text-anchor="start"> 0.29 起收紧</text>
+<rect x="288.0" y="100.0" width="224.0" height="115.5" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="302.0" y="125.0" font-size="14" fill="#7c3aed" text-anchor="start" font-weight="700">source-controller</text>
+<text x="302.0" y="145.0" font-size="12.5" fill="#64748b" text-anchor="start">拉取并生成 artifact；GC 保留</text>
+<text x="302.0" y="163.1" font-size="12.5" fill="#64748b" text-anchor="start">策略可配：--artifact-retent</text>
+<text x="302.0" y="181.2" font-size="12.5" fill="#64748b" text-anchor="start">ion-ttl（60s）、--artifact-</text>
+<text x="302.0" y="199.4" font-size="12.5" fill="#64748b" text-anchor="start">retention-records（2）</text>
+<rect x="564.0" y="100.0" width="200.0" height="115.5" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="578.0" y="125.0" font-size="14" fill="#0d9488" text-anchor="start" font-weight="700">helm / kustomize</text>
+<text x="578.0" y="145.0" font-size="12.5" fill="#64748b" text-anchor="start">按 artifact reconcile；</text>
+<text x="578.0" y="163.1" font-size="12.5" fill="#64748b" text-anchor="start">退避改为 --min-retry-del</text>
+<text x="578.0" y="181.2" font-size="12.5" fill="#64748b" text-anchor="start">ay 750ms / --max-retry</text>
+<text x="578.0" y="199.4" font-size="12.5" fill="#64748b" text-anchor="start">-delay 15min</text>
+<rect x="816.0" y="118.0" width="128.0" height="61.1" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="830.0" y="143.0" font-size="14" fill="#059669" text-anchor="start" font-weight="700">K8s 集群</text>
+<text x="830.0" y="163.0" font-size="12.5" fill="#64748b" text-anchor="start">apply 资源</text>
+<path d="M238.0,158.0 L286.0,158.0" stroke="#" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="262.0" y="146.0" font-size="10.5" fill="#64748b" text-anchor="middle">pull</text>
+<path d="M514.0,158.0 L562.0,158.0" stroke="#" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="538.0" y="146.0" font-size="10.5" fill="#64748b" text-anchor="middle">artifact</text>
+<path d="M766.0,158.0 L814.0,158.0" stroke="#" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="564.0" y="300.0" width="200.0" height="97.4" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.2"/>
+<text x="578.0" y="325.0" font-size="14" fill="#ea580c" text-anchor="start" font-weight="700">notification</text>
+<text x="578.0" y="345.0" font-size="12.5" fill="#64748b" text-anchor="start">0.29 新增「恢复」事件：失</text>
+<text x="578.0" y="363.1" font-size="12.5" fill="#64748b" text-anchor="start">败 reconcile 之后紧跟一次</text>
+<text x="578.0" y="381.2" font-size="12.5" fill="#64748b" text-anchor="start">成功即发出通知</text>
+<path d="M664.0,216.0 L664.0,298.0" stroke="#ea580c" stroke-width="1.6" fill="none" marker-end="url(#a)" stroke-dasharray="5 4"/>
+<text x="674.0" y="258.0" font-size="11" fill="#ea580c" text-anchor="start">reconcile 结果</text>
+<rect x="36.0" y="300.0" width="470.0" height="118.0" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.2"/>
+<text x="52.0" y="326.0" font-size="13" fill="#ea580c" text-anchor="start" font-weight="700">0.29 的 breaking change 落点</text>
+<text x="52.0" y="350.0" font-size="11.3" fill="#64748b" text-anchor="start">· 文件式 KubeConfig：CAFile / KeyFile / CertFile / BearerTokenFile —— 永久禁用</text>
+<text x="52.0" y="367.0" font-size="11.3" fill="#64748b" text-anchor="start">· TLSClientConfig.Insecure —— 默认关闭，需 --insecure-kubeconfig-tls</text>
+<text x="52.0" y="384.0" font-size="11.3" fill="#64748b" text-anchor="start">· ExecProvider —— 默认关闭，需 --insecure-kubeconfig-exec</text>
+<text x="52.0" y="401.0" font-size="11.3" fill="#64748b" text-anchor="start">· RUNTIME_NAMESPACE —— 不再用于配置对外 HTTP/S 地址，改用变量替换</text>
+<text x="36.0" y="466.0" font-size="12" fill="#64748b" text-anchor="start">为什么这么改：controller 拥有跨集群写权限，一旦被攻破，能从自己容器文件系统读到凭证或执行任意命令的入口，就是横向移动的跳板。</text>
+<text x="36.0" y="492.0" font-size="12" fill="#64748b" text-anchor="start">注意「永久禁用」与「默认关闭」的区别：前者升级即断，后者只是需要显式打开一个带 insecure 字样的 flag。</text>
+</svg>

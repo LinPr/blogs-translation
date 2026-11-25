@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 244" width="1000" height="244" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="1000" height="244" fill="#ffffff"/>
+<text x="500.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">Heapster 的采集链路</text>
+<text x="500.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">每一层只做一件事：采集 → 汇总 → 聚合 → 存储与展示</text>
+<rect x="-6.5" y="100.0" width="185.0" height="74.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="86.0" y="126.0" font-size="13.5" fill="#2563eb" text-anchor="middle" font-weight="700">cAdvisor</text>
+<text x="86.0" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">采集容器 CPU / 内存 / 文件</text>
+<text x="86.0" y="161.0" font-size="11.5" fill="#64748b" text-anchor="middle">系统 / 网络</text>
+<path d="M184.5,137.0 L263.5,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="224.0" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">本机数据</text>
+<rect x="269.5" y="100.0" width="185.0" height="74.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="362.0" y="126.0" font-size="13.5" fill="#0d9488" text-anchor="middle" font-weight="700">Kubelet</text>
+<text x="362.0" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">汇总成 pod 维度，暴露 REST</text>
+<text x="362.0" y="161.0" font-size="11.5" fill="#64748b" text-anchor="middle"> API</text>
+<path d="M460.5,137.0 L539.5,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="500.0" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">REST 查询</text>
+<rect x="545.5" y="100.0" width="185.0" height="74.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="638.0" y="126.0" font-size="13.5" fill="#7c3aed" text-anchor="middle" font-weight="700">Heapster</text>
+<text x="638.0" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">按 pod 与 label 聚合，定</text>
+<text x="638.0" y="161.0" font-size="11.5" fill="#64748b" text-anchor="middle">期抓取</text>
+<path d="M736.5,137.0 L815.5,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="776.0" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">push</text>
+<rect x="821.5" y="100.0" width="185.0" height="74.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="914.0" y="126.0" font-size="13.5" fill="#059669" text-anchor="middle" font-weight="700">存储后端</text>
+<text x="914.0" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">InfluxDB+Grafana / Clou</text>
+<text x="914.0" y="161.0" font-size="11.5" fill="#64748b" text-anchor="middle">d Monitoring</text>
+</svg>

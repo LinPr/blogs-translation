@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 990 318" width="990" height="318" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="990" height="318" fill="#ffffff"/>
+<text x="495.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">两种定位 trace 的方式</text>
+<text x="495.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">exemplar 把「搜索」换成「已知目标的一次寻址」</text>
+<rect x="40.0" y="110.0" width="420.0" height="158.0" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.2"/>
+<text x="60.0" y="138.0" font-size="14" fill="#ea580c" text-anchor="start" font-weight="700">把 trace 的全部上下文写进索引</text>
+<text x="60.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· service、pod、http.route 都要倒排</text>
+<text x="60.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· 每个查询维度都是一份额外成本</text>
+<text x="60.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· 写入放大，随基数线性增长</text>
+<text x="60.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· 仍然是在干草堆里搜索</text>
+<rect x="530.0" y="110.0" width="420.0" height="158.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="550.0" y="138.0" font-size="14" fill="#059669" text-anchor="start" font-weight="700">只索引 trace ID，上下文复用别处</text>
+<text x="550.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· trace 本体按对象存储摆放，成本接近 S3</text>
+<text x="550.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· 上下文直接从 metrics / logs 的标签借来</text>
+<text x="550.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· 跳转前就已经知道「为什么看这条」</text>
+<text x="550.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· 几乎没有索引维护成本</text>
+<text x="495.0" y="193.0" font-size="13" fill="#94a3b8" text-anchor="middle" font-weight="700">vs</text>
+</svg>

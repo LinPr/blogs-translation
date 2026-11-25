@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" width="960" height="600" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="960" height="600" fill="#ffffff"/>
+<text x="480.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">管理集群里套着租户集群</text>
+<text x="480.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">租户的控制面是 Pod，worker 是虚拟机；用户只看到自己的 API 地址</text>
+<rect x="40.0" y="96.0" width="880.0" height="460.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2" stroke-dasharray="5 4"/>
+<text x="60.0" y="122.0" font-size="13.5" fill="#2563eb" text-anchor="start" font-weight="700">管理集群（Management Cluster）</text>
+<rect x="66.0" y="150.0" width="400.0" height="120.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="84.0" y="176.0" font-size="13" fill="#7c3aed" text-anchor="start" font-weight="700">Kamaji：租户控制面（Pod）</text>
+<text x="84.0" y="200.0" font-size="11.5" fill="#64748b" text-anchor="start">kube-apiserver · kube-scheduler</text>
+<text x="84.0" y="220.0" font-size="11.5" fill="#64748b" text-anchor="start">kube-controller-manager · etcd</text>
+<text x="84.0" y="244.0" font-size="11" fill="#64748b" text-anchor="start">没有独立的控制面节点</text>
+<rect x="66.0" y="320.0" width="400.0" height="210.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2" stroke-dasharray="5 4"/>
+<text x="84.0" y="346.0" font-size="13" fill="#0d9488" text-anchor="start" font-weight="700">租户 worker（KubeVirt 虚拟机）</text>
+<rect x="84.0" y="364.0" width="364.0" height="104.0" rx="8" fill="#f1f5f9" stroke="#475569" stroke-width="1.2" stroke-dasharray="5 4"/>
+<text x="98.0" y="388.0" font-size="12" fill="#475569" text-anchor="start" font-weight="700">kubelet · containerd · CNI</text>
+<text x="98.0" y="410.0" font-size="11.5" fill="#64748b" text-anchor="start">租户的业务 Pod 跑在这里</text>
+<text x="98.0" y="430.0" font-size="11.5" fill="#64748b" text-anchor="start">csi-node 负责把卷挂进去</text>
+<text x="84.0" y="496.0" font-size="11" fill="#64748b" text-anchor="start">用户在这台虚拟机里有 root，但出不去</text>
+<rect x="540.0" y="150.0" width="350.0" height="380.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2" stroke-dasharray="5 4"/>
+<text x="558.0" y="176.0" font-size="13.5" fill="#059669" text-anchor="start" font-weight="700">集群级共享组件</text>
+<text x="558.0" y="206.0" font-size="12" fill="#059669" text-anchor="start" font-weight="700">LINSTOR + DRBD</text>
+<text x="558.0" y="223.0" font-size="11" fill="#64748b" text-anchor="start">块存储与副本</text>
+<text x="558.0" y="278.0" font-size="12" fill="#059669" text-anchor="start" font-weight="700">MetalLB</text>
+<text x="558.0" y="295.0" font-size="11" fill="#64748b" text-anchor="start">对外 VIP</text>
+<text x="558.0" y="350.0" font-size="12" fill="#059669" text-anchor="start" font-weight="700">FluxCD</text>
+<text x="558.0" y="367.0" font-size="11" fill="#64748b" text-anchor="start">同时向管理集群与租户集群投递</text>
+<text x="558.0" y="422.0" font-size="12" fill="#059669" text-anchor="start" font-weight="700">KubeVirt CSI Driver</text>
+<text x="558.0" y="439.0" font-size="11" fill="#64748b" text-anchor="start">把租户 PVC 映射成管理集群 PVC</text>
+<path d="M466.0,210.0 L534.0,210.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<path d="M466.0,425.0 L534.0,425.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+</svg>

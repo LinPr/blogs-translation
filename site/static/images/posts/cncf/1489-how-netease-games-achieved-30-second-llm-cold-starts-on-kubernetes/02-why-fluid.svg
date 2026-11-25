@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 870 342" width="870" height="342" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="870" height="342" fill="#ffffff"/>
+<text x="435.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">为什么不是直接跑 Alluxio</text>
+<text x="435.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">差别在操作单元：缓存集群 vs 数据集加运行时</text>
+<rect x="40.0" y="110.0" width="360.0" height="182.0" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.2"/>
+<text x="60.0" y="138.0" font-size="14" fill="#ea580c" text-anchor="start" font-weight="700">直接运行 Alluxio：每团队一套栈</text>
+<text x="60.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· 每个 namespace 各自缓存同一基础模型</text>
+<text x="60.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· master / worker 手工部署与运维</text>
+<text x="60.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· 缓存不跟随 HPA/KEDA 弹性伸缩</text>
+<text x="60.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· 运行时与部署强绑定，难替换</text>
+<text x="60.0" y="260.0" font-size="12" fill="#64748b" text-anchor="start">· 多租户隔离靠手工配额设计</text>
+<rect x="470.0" y="110.0" width="360.0" height="182.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="490.0" y="138.0" font-size="14" fill="#059669" text-anchor="start" font-weight="700">Fluid：DataSet + Runtime</text>
+<text x="490.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· 预热一次，跨 namespace 引用共享</text>
+<text x="490.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· 运行时自动部署与生命周期管理</text>
+<text x="490.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· 预取：定时 / 事件 / 主动三种触发</text>
+<text x="490.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· 运行时可选 Alluxio / JindoCache / JuiceFS</text>
+<text x="490.0" y="260.0" font-size="12" fill="#64748b" text-anchor="start">· CSI 与 Sidecar 两种访问模式</text>
+<text x="435.0" y="205.0" font-size="13" fill="#94a3b8" text-anchor="middle" font-weight="700">vs</text>
+</svg>

@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 560" width="960" height="560" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="960" height="560" fill="#ffffff"/>
+<text x="480.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">本期六个插件分别挂到哪个扩展点</text>
+<text x="480.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">插件从 grafana.com 注册表装进实例，落到 datasource / panel / annotation 三类钩子上</text>
+<rect x="40.0" y="92.0" width="200.0" height="80.0" rx="8" fill="#f1f5f9" stroke="#475569" stroke-width="1.2"/>
+<text x="54.0" y="117.0" font-size="14" fill="#475569" text-anchor="start" font-weight="700">grafana.com 插件注册表</text>
+<text x="54.0" y="137.0" font-size="12.5" fill="#64748b" text-anchor="start">v3 起累计安装量</text>
+<text x="54.0" y="155.1" font-size="12.5" fill="#64748b" text-anchor="start">超过 100,000 次</text>
+<rect x="330.0" y="92.0" width="250.0" height="80.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="344.0" y="117.0" font-size="14" fill="#2563eb" text-anchor="start" font-weight="700">Grafana 实例（自建 / Hosted）</text>
+<text x="344.0" y="137.0" font-size="12.5" fill="#64748b" text-anchor="start">插件装进实例后</text>
+<text x="344.0" y="155.1" font-size="12.5" fill="#64748b" text-anchor="start">按下方的扩展点生效</text>
+<path d="M244.0,132.0 L322.0,132.0" stroke="#475569" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="248.0" y="122.0" font-size="11.5" fill="#64748b" text-anchor="start">安装 / 升级</text>
+<rect x="40.0" y="236.0" width="248.0" height="60.5" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="54.0" y="261.0" font-size="14" fill="#059669" text-anchor="start" font-weight="700">Datasource 插件</text>
+<text x="54.0" y="281.0" font-size="12.5" fill="#64748b" text-anchor="start">服务端把查询翻译成后端协议</text>
+<path d="M455.0,176.0 L164.0,230.0" stroke="#059669" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="40.0" y="312.5" width="248.0" height="40.5" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="54.0" y="337.0" font-size="13.5" fill="#059669" text-anchor="start" font-weight="700">SimpleJson</text>
+<rect x="40.0" y="363.0" width="248.0" height="40.5" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="54.0" y="387.5" font-size="13.5" fill="#059669" text-anchor="start" font-weight="700">NetXMS</text>
+<rect x="356.0" y="236.0" width="248.0" height="60.5" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="370.0" y="261.0" font-size="14" fill="#2563eb" text-anchor="start" font-weight="700">Panel 插件</text>
+<text x="370.0" y="281.0" font-size="12.5" fill="#64748b" text-anchor="start">前端注册一种新的可视化类型</text>
+<path d="M455.0,176.0 L480.0,230.0" stroke="#2563eb" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="356.0" y="312.5" width="248.0" height="40.5" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="370.0" y="337.0" font-size="13.5" fill="#2563eb" text-anchor="start" font-weight="700">Discrete Panel</text>
+<rect x="356.0" y="363.0" width="248.0" height="40.5" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="370.0" y="387.5" font-size="13.5" fill="#2563eb" text-anchor="start" font-weight="700">Alarm Box</text>
+<rect x="356.0" y="413.5" width="248.0" height="40.5" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="370.0" y="438.0" font-size="13.5" fill="#2563eb" text-anchor="start" font-weight="700">Status Dot</text>
+<rect x="672.0" y="236.0" width="248.0" height="60.5" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="686.0" y="261.0" font-size="14" fill="#7c3aed" text-anchor="start" font-weight="700">Annotation 来源</text>
+<text x="686.0" y="281.0" font-size="12.5" fill="#64748b" text-anchor="start">往时间轴上写事件标记</text>
+<path d="M455.0,176.0 L796.0,230.0" stroke="#7c3aed" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="672.0" y="312.5" width="248.0" height="40.5" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="686.0" y="337.0" font-size="13.5" fill="#7c3aed" text-anchor="start" font-weight="700">GoogleCalendar</text>
+<text x="40.0" y="528.0" font-size="12" fill="#64748b" text-anchor="start">同一份插件包里可以同时提供 datasource 与 panel；本期的 SimpleJson 就是把任意 HTTP 接口变成 Grafana 数据源的通用底座。</text>
+</svg>

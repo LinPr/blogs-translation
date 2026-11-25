@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 870 342" width="870" height="342" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="870" height="342" fill="#ffffff"/>
+<text x="435.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">Loki 行过滤的两条执行路径</text>
+<text x="435.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">|~ 过滤器能拆成字面量，就不进正则引擎</text>
+<rect x="40.0" y="110.0" width="360.0" height="182.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="60.0" y="138.0" font-size="14" fill="#2563eb" text-anchor="start" font-weight="700">路径 A：Go regexp 引擎</text>
+<text x="60.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· 逐行喂给 regexp.MatchString</text>
+<text x="60.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· 每字节维护活跃状态集合</text>
+<text x="60.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· 线性时间，常数因子大</text>
+<text x="60.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· 对 (DEBUG|WARNING) 也照跑状态机</text>
+<text x="60.0" y="260.0" font-size="12" fill="#64748b" text-anchor="start">· 保留 ReDoS 防护，但每行都贵</text>
+<rect x="470.0" y="110.0" width="360.0" height="182.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="490.0" y="138.0" font-size="14" fill="#2563eb" text-anchor="start" font-weight="700">路径 B：bytes.Contains</text>
+<text x="490.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· regexp/syntax 解析出 AST</text>
+<text x="490.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· 确认只过滤、无需捕获</text>
+<text x="490.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· 改写为若干字面量子串</text>
+<text x="490.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· 每行做 N 次字节查找</text>
+<text x="490.0" y="260.0" font-size="12" fill="#64748b" text-anchor="start">· 无可简化结构时退回路径 A</text>
+<text x="435.0" y="205.0" font-size="13" fill="#94a3b8" text-anchor="middle" font-weight="700">vs</text>
+</svg>

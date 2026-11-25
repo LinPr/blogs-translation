@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 550" width="760" height="550" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="760" height="550" fill="#ffffff"/>
+<text x="380.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">Medallia 走向集中式可观测性的路径</text>
+<text x="380.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">六年迭代：从云厂商托管到 TICK stack，再到 Prometheus + Thanos</text>
+<line x1="156.0" y1="100.0" x2="156.0" y2="520.0" stroke="#94a3b8" stroke-width="1.6"/>
+<text x="138.0" y="120.0" font-size="12" fill="#64748b" text-anchor="end" font-weight="700">约 2012 年</text>
+<rect x="151.0" y="113.0" width="10.0" height="10.0" rx="5" fill="#eff6ff" stroke="#2563eb" stroke-width="1.4"/>
+<text x="176.0" y="120.0" font-size="13" fill="#2563eb" text-anchor="start" font-weight="700">拐点：系统过度分化</text>
+<text x="176.0" y="140.0" font-size="11.5" fill="#64748b" text-anchor="start">有机增长加并购之后，各团队为不同的可观测性支柱各建一套方案，三类信号分散在不同界面。</text>
+<text x="138.0" y="204.0" font-size="12" fill="#64748b" text-anchor="end" font-weight="700">阶段一</text>
+<rect x="151.0" y="197.0" width="10.0" height="10.0" rx="5" fill="#eff6ff" stroke="#2563eb" stroke-width="1.4"/>
+<text x="176.0" y="204.0" font-size="13" fill="#2563eb" text-anchor="start" font-weight="700">引入云 metrics 平台</text>
+<text x="176.0" y="224.0" font-size="11.5" fill="#64748b" text-anchor="start">第一步先获得这类新工具的使用能力，但按写入量计费，随公司规模指数增长账单也同步膨胀。</text>
+<text x="138.0" y="288.0" font-size="12" fill="#64748b" text-anchor="end" font-weight="700">阶段二</text>
+<rect x="151.0" y="281.0" width="10.0" height="10.0" rx="5" fill="#eff6ff" stroke="#2563eb" stroke-width="1.4"/>
+<text x="176.0" y="288.0" font-size="13" fill="#2563eb" text-anchor="start" font-weight="700">换成 TICK stack 自建</text>
+<text x="176.0" y="308.0" font-size="11.5" fill="#64748b" text-anchor="start">Telegraf + InfluxDB + Chronograf + Kapacitor，push 模型贴近原厂商用法，Grafana 作为</text>
+<text x="176.0" y="324.0" font-size="11.5" fill="#64748b" text-anchor="start">可视化层，支持多数据源。</text>
+<text x="138.0" y="372.0" font-size="12" fill="#64748b" text-anchor="end" font-weight="700">阶段三</text>
+<rect x="151.0" y="365.0" width="10.0" height="10.0" rx="5" fill="#eff6ff" stroke="#2563eb" stroke-width="1.4"/>
+<text x="176.0" y="372.0" font-size="13" fill="#2563eb" text-anchor="start" font-weight="700">加入 Thanos</text>
+<text x="176.0" y="392.0" font-size="11.5" fill="#64748b" text-anchor="start">用对象存储做低成本长期保留而不牺牲查询延迟，Prometheus 可按水平分片绕开 cardinality 瓶颈</text>
+<text x="176.0" y="408.0" font-size="11.5" fill="#64748b" text-anchor="start">，联邦查询给出单一视图。</text>
+<text x="138.0" y="456.0" font-size="12" fill="#64748b" text-anchor="end" font-weight="700">当前</text>
+<rect x="151.0" y="449.0" width="10.0" height="10.0" rx="5" fill="#eff6ff" stroke="#2563eb" stroke-width="1.4"/>
+<text x="176.0" y="456.0" font-size="13" fill="#2563eb" text-anchor="start" font-weight="700">统一采集、存储与查询</text>
+<text x="176.0" y="476.0" font-size="11.5" fill="#64748b" text-anchor="start">250M 活跃时间序列、21 套环境、300+ Prometheus 实例、1 年保留期；Grafana 成为所有指标的</text>
+<text x="176.0" y="492.0" font-size="11.5" fill="#64748b" text-anchor="start">唯一入口。</text>
+</svg>

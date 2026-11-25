@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 244" width="1000" height="244" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="1000" height="244" fill="#ffffff"/>
+<text x="500.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">从指标面板造一个 Logs 面板</text>
+<text x="500.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">四个动作，顺序不能颠倒：查询必须在切换数据源之前复制出来</text>
+<rect x="-3.5" y="100.0" width="170.0" height="74.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="81.5" y="126.0" font-size="13.5" fill="#2563eb" text-anchor="middle" font-weight="700">复制指标面板</text>
+<text x="81.5" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">保留时间范围与变量</text>
+<path d="M172.5,137.0 L269.5,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="221.0" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">复制</text>
+<rect x="275.5" y="100.0" width="170.0" height="74.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="360.5" y="126.0" font-size="13.5" fill="#0d9488" text-anchor="middle" font-weight="700">先复制查询</text>
+<text x="360.5" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">换源后原查询不可见</text>
+<path d="M451.5,137.0 L548.5,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="500.0" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">粘贴</text>
+<rect x="554.5" y="100.0" width="170.0" height="74.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="639.5" y="126.0" font-size="13.5" fill="#7c3aed" text-anchor="middle" font-weight="700">切换数据源</text>
+<text x="639.5" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">改为 Loki</text>
+<path d="M730.5,137.0 L827.5,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="779.0" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">改写为 LogQL</text>
+<rect x="833.5" y="100.0" width="170.0" height="74.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="918.5" y="126.0" font-size="13.5" fill="#059669" text-anchor="middle" font-weight="700">选 Logs 可视化</text>
+<text x="918.5" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">同一时间窗口看日志</text>
+</svg>

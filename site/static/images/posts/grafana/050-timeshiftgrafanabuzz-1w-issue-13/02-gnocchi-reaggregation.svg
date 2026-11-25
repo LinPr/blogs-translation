@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 440" width="940" height="440" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="940" height="440" fill="#ffffff"/>
+<text x="470.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">Gnocchi 的两段聚合：写入时预聚合，查询时再聚合</text>
+<text x="470.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">Grafana 的 Gnocchi 数据源插件新增 reaggregation —— 对已经聚合过的序列再做一次聚合</text>
+<rect x="30.0" y="96.0" width="240.0" height="79.2" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="44.0" y="121.0" font-size="14" fill="#2563eb" text-anchor="start" font-weight="700">数据写入</text>
+<text x="44.0" y="141.0" font-size="12.5" fill="#64748b" text-anchor="start">OpenStack 资源指标（CPU、磁盘、</text>
+<text x="44.0" y="159.1" font-size="12.5" fill="#64748b" text-anchor="start">网络等）持续写入 Gnocchi</text>
+<rect x="330.0" y="96.0" width="280.0" height="97.4" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="344.0" y="121.0" font-size="14" fill="#7c3aed" text-anchor="start" font-weight="700">Gnocchi 存储：预聚合</text>
+<text x="344.0" y="141.0" font-size="12.5" fill="#64748b" text-anchor="start">写入时按 archive policy 预先算好聚合</text>
+<text x="344.0" y="159.1" font-size="12.5" fill="#64748b" text-anchor="start">：例如每 10 分钟一个均值，保留 1 年。</text>
+<text x="344.0" y="177.2" font-size="12.5" fill="#64748b" text-anchor="start">落盘的值本身已经是聚合结果，不是原始点</text>
+<rect x="670.0" y="96.0" width="240.0" height="97.4" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="684.0" y="121.0" font-size="14" fill="#059669" text-anchor="start" font-weight="700">Grafana 查询</text>
+<text x="684.0" y="141.0" font-size="12.5" fill="#64748b" text-anchor="start">Gnocchi 数据源插件在查询时对取回</text>
+<text x="684.0" y="159.1" font-size="12.5" fill="#64748b" text-anchor="start">的序列做 (re)aggregation，再交</text>
+<text x="684.0" y="177.2" font-size="12.5" fill="#64748b" text-anchor="start">给 panel 渲染</text>
+<path d="M272.0,142.0 L328.0,142.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<path d="M612.0,142.0 L668.0,142.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="330.0" y="250.0" width="580.0" height="146.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="348.0" y="278.0" font-size="14" fill="#0d9488" text-anchor="start" font-weight="700">两段聚合的分工</text>
+<text x="348.0" y="302.0" font-size="12.5" fill="#64748b" text-anchor="start">第一段（写入时）：单条序列 × 时间窗口 → 一个值，例如 10 分钟的均值。</text>
+<text x="348.0" y="320.1" font-size="12.5" fill="#64748b" text-anchor="start">第二段（查询时，本期新增）：多条已聚合序列 → 一个值，把若干实例的均值合成总体均值。</text>
+<text x="348.0" y="338.2" font-size="12.5" fill="#64748b" text-anchor="start">因为第一段已经丢掉原始点，第二段只能基于聚合值运算，结果与直接对原始点聚合并不等价。</text>
+<path d="M470.0,193.4 L470.0,246.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<path d="M790.0,193.4 L790.0,246.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="30.0" y="250.0" width="240.0" height="146.0" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.2"/>
+<text x="48.0" y="278.0" font-size="14" fill="#ea580c" text-anchor="start" font-weight="700">本期两个插件</text>
+<text x="48.0" y="302.0" font-size="12.5" fill="#64748b" text-anchor="start">更新 Gnocchi Data Source：</text>
+<text x="48.0" y="320.1" font-size="12.5" fill="#64748b" text-anchor="start">新增 reaggregation，</text>
+<text x="48.0" y="338.2" font-size="12.5" fill="#64748b" text-anchor="start">由社区贡献者 sileht 提交。</text>
+<text x="48.0" y="356.4" font-size="12.5" fill="#64748b" text-anchor="start">新增 Simple Annotations：</text>
+<text x="48.0" y="374.5" font-size="12.5" fill="#64748b" text-anchor="start">任意数据源都能叠注解。</text>
+</svg>

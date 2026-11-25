@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 660" width="960" height="660" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="960" height="660" fill="#ffffff"/>
+<text x="480.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">宿主机数量决定 etcd 该放在哪</text>
+<text x="480.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">etcd 的可用性由 quorum 决定：写入与线性一致读都需要多数派成员在场</text>
+<text x="40.0" y="98.0" font-size="12" fill="#1e293b" text-anchor="True">① 单机：仍然建议 3 实例</text>
+<rect x="40.0" y="110.0" width="300.0" height="196.0" rx="8" fill="#f1f5f9" stroke="#475569" stroke-width="1.2"/>
+<text x="54.0" y="134.0" font-size="12" fill="#475569" text-anchor="True">1 台宿主机</text>
+<rect x="54.0" y="152.0" width="72.5" height="26.0" rx="13" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1"/>
+<text x="90.2" y="169.5" font-size="12.5" fill="#7c3aed" text-anchor="middle">etcd #1</text>
+<rect x="54.0" y="186.0" width="72.5" height="26.0" rx="13" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1"/>
+<text x="90.2" y="203.5" font-size="12.5" fill="#7c3aed" text-anchor="middle">etcd #2</text>
+<rect x="54.0" y="220.0" width="72.5" height="26.0" rx="13" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1"/>
+<text x="90.2" y="237.5" font-size="12.5" fill="#7c3aed" text-anchor="middle">etcd #3</text>
+<text x="54.0" y="294.0" font-size="9.8" fill="#64748b" text-anchor="start">各用独立物理盘，或做镜像 / RAID</text>
+<text x="620.0" y="98.0" font-size="12" fill="#1e293b" text-anchor="True">③ 三机：etcd 分开放</text>
+<rect x="620.0" y="110.0" width="300.0" height="196.0" rx="8" fill="#f1f5f9" stroke="#475569" stroke-width="1.2"/>
+<text x="634.0" y="134.0" font-size="12" fill="#475569" text-anchor="True">3 台宿主机</text>
+<rect x="634.0" y="152.0" width="72.5" height="26.0" rx="13" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1"/>
+<text x="670.2" y="169.5" font-size="12.5" fill="#7c3aed" text-anchor="middle">etcd #1</text>
+<rect x="634.0" y="186.0" width="72.5" height="26.0" rx="13" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1"/>
+<text x="670.2" y="203.5" font-size="12.5" fill="#7c3aed" text-anchor="middle">etcd #2</text>
+<rect x="634.0" y="220.0" width="72.5" height="26.0" rx="13" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1"/>
+<text x="670.2" y="237.5" font-size="12.5" fill="#7c3aed" text-anchor="middle">etcd #3</text>
+<text x="634.0" y="294.0" font-size="9.8" fill="#64748b" text-anchor="start">每台一个实例，任一台故障仍有 2/3 多数派</text>
+<text x="40.0" y="354.0" font-size="12" fill="#1e293b" text-anchor="True">② 双机 · 方案 A（推荐）</text>
+<rect x="40.0" y="366.0" width="300.0" height="196.0" rx="8" fill="#f1f5f9" stroke="#475569" stroke-width="1.2"/>
+<text x="54.0" y="390.0" font-size="12" fill="#475569" text-anchor="True">全部放在一台</text>
+<rect x="54.0" y="408.0" width="72.5" height="26.0" rx="13" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1"/>
+<text x="90.2" y="425.5" font-size="12.5" fill="#7c3aed" text-anchor="middle">etcd #1</text>
+<rect x="54.0" y="442.0" width="72.5" height="26.0" rx="13" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1"/>
+<text x="90.2" y="459.5" font-size="12.5" fill="#7c3aed" text-anchor="middle">etcd #2</text>
+<rect x="54.0" y="476.0" width="72.5" height="26.0" rx="13" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1"/>
+<text x="90.2" y="493.5" font-size="12.5" fill="#7c3aed" text-anchor="middle">etcd #3</text>
+<text x="54.0" y="550.0" font-size="9.8" fill="#64748b" text-anchor="start">集中在更可靠的那台，丢机只丢冗余、不丢服务</text>
+<text x="320.0" y="354.0" font-size="12" fill="#1e293b" text-anchor="True">② 双机 · 方案 B（不推荐）</text>
+<rect x="320.0" y="366.0" width="300.0" height="196.0" rx="8" fill="#f1f5f9" stroke="#475569" stroke-width="1.2"/>
+<text x="334.0" y="390.0" font-size="12" fill="#475569" text-anchor="True">2 + 1 分开</text>
+<rect x="334.0" y="408.0" width="72.5" height="26.0" rx="13" fill="#fef2f2" stroke="#dc2626" stroke-width="1"/>
+<text x="370.2" y="425.5" font-size="12.5" fill="#dc2626" text-anchor="middle">etcd #1</text>
+<rect x="334.0" y="442.0" width="72.5" height="26.0" rx="13" fill="#fef2f2" stroke="#dc2626" stroke-width="1"/>
+<text x="370.2" y="459.5" font-size="12.5" fill="#dc2626" text-anchor="middle">etcd #2</text>
+<text x="334.0" y="550.0" font-size="9.8" fill="#64748b" text-anchor="start">这台的 2 个即多数派，一挂就整体中断</text>
+<rect x="690.0" y="404.0" width="138.8" height="26.0" rx="13" fill="#fef2f2" stroke="#dc2626" stroke-width="1"/>
+<text x="759.4" y="421.5" font-size="11" fill="#dc2626" text-anchor="middle">etcd #3 在另一台主机</text>
+<path d="M622.0,417.0 L686.0,417.0" stroke="#dc2626" stroke-width="1.6" fill="none" marker-end="url(#a)" stroke-dasharray="5 4"/>
+<text x="690.0" y="450.0" font-size="10" fill="#64748b" text-anchor="start">它不在这台机器上，</text>
+<text x="690.0" y="466.0" font-size="10" fill="#64748b" text-anchor="start">于是这台只要挂掉，</text>
+<text x="690.0" y="482.0" font-size="10" fill="#64748b" text-anchor="start">多数派就没了。</text>
+<text x="40.0" y="600.0" font-size="11.5" fill="#64748b" text-anchor="start">方案 B 看起来「更分散所以更安全」，但多数派（2 个）压在同一台机器上，那台一挂服务就直接不可用；</text>
+<text x="40.0" y="620.0" font-size="11.5" fill="#64748b" text-anchor="start">方案 A 把 3 个实例挤在一台，反而把「丢掉一台」的后果从「中断」降级为「暂时失去冗余」。</text>
+<text x="40.0" y="640.0" font-size="11.5" fill="#64748b" text-anchor="start">这条与直觉相反的结论，正是 quorum 而非「多放几份」决定可用性的直接后果。</text>
+</svg>

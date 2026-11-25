@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 520" width="960" height="520" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="960" height="520" fill="#ffffff"/>
+<text x="480.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">六项配置分别作用在 Pod 生命周期的哪一段</text>
+<text x="480.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">同一份报告里，缺口的失效模式并不相同</text>
+<rect x="22.0" y="96.0" width="172.0" height="54.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="34.0" y="118.0" font-size="12" fill="#0d9488" text-anchor="start" font-weight="700">① 调度落点</text>
+<text x="34.0" y="138.0" font-size="10" fill="#64748b" text-anchor="start">requests 决定放哪</text>
+<rect x="208.0" y="96.0" width="172.0" height="54.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="220.0" y="118.0" font-size="12" fill="#0d9488" text-anchor="start" font-weight="700">② 镜像拉取</text>
+<text x="220.0" y="138.0" font-size="10" fill="#64748b" text-anchor="start">policy 决定用哪份</text>
+<rect x="394.0" y="96.0" width="172.0" height="54.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="406.0" y="118.0" font-size="12" fill="#0d9488" text-anchor="start" font-weight="700">③ 容器启动</text>
+<text x="406.0" y="138.0" font-size="10" fill="#64748b" text-anchor="start">readiness 决定接不接流量</text>
+<rect x="580.0" y="96.0" width="172.0" height="54.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="592.0" y="118.0" font-size="12" fill="#0d9488" text-anchor="start" font-weight="700">④ 运行中</text>
+<text x="592.0" y="138.0" font-size="10" fill="#64748b" text-anchor="start">liveness 与 limits 决定稳</text>
+<rect x="766.0" y="96.0" width="172.0" height="54.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="778.0" y="118.0" font-size="12" fill="#0d9488" text-anchor="start" font-weight="700">⑤ 故障</text>
+<text x="778.0" y="138.0" font-size="10" fill="#64748b" text-anchor="start">replicas 决定替不替换</text>
+<rect x="22.0" y="172.0" width="172.0" height="86.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="34.0" y="196.0" font-size="11.5" fill="#0d9488" text-anchor="start" font-weight="700">CPU requests</text>
+<text x="34.0" y="216.0" font-size="10.5" fill="#64748b" text-anchor="start">缺失即视为 0，调度器按错误</text>
+<text x="34.0" y="231.0" font-size="10.5" fill="#64748b" text-anchor="start">容量选节点</text>
+<rect x="208.0" y="172.0" width="172.0" height="86.0" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.2"/>
+<text x="220.0" y="196.0" font-size="11.5" fill="#ea580c" text-anchor="start" font-weight="700">imagePullPolicy</text>
+<text x="220.0" y="216.0" font-size="10.5" fill="#64748b" text-anchor="start">缓存镜像不校验来源，同节点可</text>
+<text x="220.0" y="231.0" font-size="10.5" fill="#64748b" text-anchor="start">能多版本并存</text>
+<rect x="394.0" y="172.0" width="172.0" height="86.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="406.0" y="196.0" font-size="11.5" fill="#7c3aed" text-anchor="start" font-weight="700">readiness probe</text>
+<text x="406.0" y="216.0" font-size="10.5" fill="#64748b" text-anchor="start">依赖未就绪就接流量，用户看到</text>
+<text x="406.0" y="231.0" font-size="10.5" fill="#64748b" text-anchor="start">错误</text>
+<rect x="580.0" y="172.0" width="172.0" height="86.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="592.0" y="196.0" font-size="11.5" fill="#2563eb" text-anchor="start" font-weight="700">liveness probe</text>
+<text x="592.0" y="216.0" font-size="10.5" fill="#64748b" text-anchor="start">进程假死但端口仍监听，收不到</text>
+<text x="592.0" y="231.0" font-size="10.5" fill="#64748b" text-anchor="start">重启信号</text>
+<rect x="580.0" y="268.0" width="172.0" height="86.0" rx="8" fill="#f1f5f9" stroke="#475569" stroke-width="1.2"/>
+<text x="592.0" y="292.0" font-size="11.5" fill="#475569" text-anchor="start" font-weight="700">CPU limits</text>
+<text x="592.0" y="312.0" font-size="10.5" fill="#64748b" text-anchor="start">无上限时密集型容器会吃光节点</text>
+<text x="592.0" y="327.0" font-size="10.5" fill="#64748b" text-anchor="start"> CPU</text>
+<rect x="766.0" y="172.0" width="172.0" height="86.0" rx="8" fill="#fef2f2" stroke="#dc2626" stroke-width="1.2"/>
+<text x="778.0" y="196.0" font-size="11.5" fill="#dc2626" text-anchor="start" font-weight="700">replicas</text>
+<text x="778.0" y="216.0" font-size="10.5" fill="#64748b" text-anchor="start">单副本失败后无控制器补齐</text>
+<path d="M22.0,392.0 L938.0,392.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="938.0" y="412.0" font-size="10.5" fill="#64748b" text-anchor="end">Pod 生命周期 →</text>
+<text x="480.0" y="448.0" font-size="10.5" fill="#64748b" text-anchor="middle">读法：requests 与 limits 作用在调度与运行时资源分配，探针作用在健康判定，replicas 作用在故障替换——缺口的后果互不相同。</text>
+<text x="480.0" y="474.0" font-size="10.5" fill="#64748b" text-anchor="middle">口径提醒：CPU limits 一项是「不足 10% 工作负载缺上限」的组织占比，CPU requests 一项是「≥10% 工作负载缺 requests」的组织占比，其余均指受影响组织占比。</text>
+</svg>

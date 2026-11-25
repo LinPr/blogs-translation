@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 560" width="960" height="560" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="960" height="560" fill="#ffffff"/>
+<text x="480.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">Grafana 4.6：查询与告警走同一条后端链路</text>
+<text x="480.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">浏览器不再直连数据源；TLS 校验、alerting 评估、instant query 都落在这条路径上</text>
+<rect x="36.0" y="196.0" width="196.0" height="80.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="50.0" y="221.0" font-size="14" fill="#2563eb" text-anchor="start" font-weight="700">浏览器 / Graph 面板</text>
+<text x="50.0" y="241.0" font-size="12.5" fill="#64748b" text-anchor="start">面板发起查询并渲染</text>
+<text x="50.0" y="259.1" font-size="12.5" fill="#64748b" text-anchor="start">折线、标注与告警阈值</text>
+<rect x="300.0" y="168.0" width="256.0" height="99.5" rx="8" fill="#f1f5f9" stroke="#475569" stroke-width="1.2"/>
+<text x="314.0" y="193.0" font-size="14" fill="#475569" text-anchor="start" font-weight="700">Grafana 后端</text>
+<text x="314.0" y="213.0" font-size="12.5" fill="#64748b" text-anchor="start">datasource proxy 统一代理</text>
+<text x="314.0" y="231.1" font-size="12.5" fill="#64748b" text-anchor="start">alerting 复用同一取数路径</text>
+<text x="314.0" y="249.2" font-size="12.5" fill="#64748b" text-anchor="start">默认校验数据源 TLS</text>
+<path d="M236.0,236.0 L294.0,236.0" stroke="#2563eb" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="238.0" y="226.0" font-size="11.5" fill="#64748b" text-anchor="start">HTTP API</text>
+<rect x="632.0" y="96.0" width="292.0" height="80.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="646.0" y="121.0" font-size="14" fill="#059669" text-anchor="start" font-weight="700">Postgres（4.6 新增）</text>
+<text x="646.0" y="141.0" font-size="12.5" fill="#64748b" text-anchor="start">内置 datasource 插件</text>
+<text x="646.0" y="159.1" font-size="12.5" fill="#64748b" text-anchor="start">有日志或指标即可画图并配告警</text>
+<rect x="632.0" y="198.0" width="292.0" height="80.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="646.0" y="223.0" font-size="14" fill="#059669" text-anchor="start" font-weight="700">CloudWatch</text>
+<text x="646.0" y="243.0" font-size="12.5" fill="#64748b" text-anchor="start">任意 CloudWatch metric</text>
+<text x="646.0" y="261.1" font-size="12.5" fill="#64748b" text-anchor="start">均可建立告警规则</text>
+<rect x="632.0" y="300.0" width="292.0" height="80.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="646.0" y="325.0" font-size="14" fill="#2563eb" text-anchor="start" font-weight="700">Prometheus</text>
+<text x="646.0" y="345.0" font-size="12.5" fill="#64748b" text-anchor="start">instant query 取单点值</text>
+<text x="646.0" y="363.1" font-size="12.5" fill="#64748b" text-anchor="start">label 名/值自动补全</text>
+<rect x="632.0" y="402.0" width="292.0" height="80.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="646.0" y="427.0" font-size="14" fill="#7c3aed" text-anchor="start" font-weight="700">Jaeger</text>
+<text x="646.0" y="447.0" font-size="12.5" fill="#64748b" text-anchor="start">新增 OpenTracing 支持</text>
+<text x="646.0" y="465.1" font-size="12.5" fill="#64748b" text-anchor="start">在 Grafana 里查看调用链</text>
+<path d="M560.0,217.8 L624.0,136.0" stroke="#059669" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<path d="M560.0,217.8 L624.0,238.0" stroke="#059669" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<path d="M560.0,217.8 L624.0,340.0" stroke="#2563eb" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<path d="M560.0,217.8 L624.0,442.0" stroke="#7c3aed" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="36.0" y="500.0" width="125.0" height="26.0" rx="13" fill="#fff7ed" stroke="#ea580c" stroke-width="1"/>
+<text x="98.5" y="517.5" font-size="12.5" fill="#ea580c" text-anchor="middle">TLS 校验默认开启</text>
+<text x="196.0" y="517.0" font-size="12.5" fill="#64748b" text-anchor="start">4.6 起 datasource 的 HTTP 请求默认校验证书（#9371 / #5334 / #8812）；</text>
+<text x="196.0" y="537.0" font-size="12.5" fill="#64748b" text-anchor="start">自签证书的内网数据源需显式开 skip verify，否则升级后查询直接失败。</text>
+</svg>

@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 480" width="1000" height="480" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="1000" height="480" fill="#ffffff"/>
+<text x="500.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">一个 GPU Pod 的调度往返</text>
+<text x="500.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">虚线那一跳是唯一真正的集成风险：API server 要穿过 Konnectivity 才能碰到 HAMi 的 webhook</text>
+<rect x="45.0" y="122.0" width="190.0" height="92.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="140.0" y="150.0" font-size="12.5" fill="#2563eb" text-anchor="middle" font-weight="700">kubectl</text>
+<text x="140.0" y="172.0" font-size="10.8" fill="#64748b" text-anchor="middle">apply 一个 GPU Pod</text>
+<rect x="285.0" y="122.0" width="190.0" height="92.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="380.0" y="150.0" font-size="12.5" fill="#7c3aed" text-anchor="middle" font-weight="700">租户 kube-apiserver</text>
+<text x="380.0" y="172.0" font-size="10.8" fill="#64748b" text-anchor="middle">在管理集群内，经 MetalLB IP </text>
+<text x="380.0" y="186.0" font-size="10.8" fill="#64748b" text-anchor="middle">暴露</text>
+<rect x="525.0" y="122.0" width="190.0" height="92.0" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.2"/>
+<text x="620.0" y="150.0" font-size="12.5" fill="#ea580c" text-anchor="middle" font-weight="700">konnectivity-server</text>
+<text x="620.0" y="172.0" font-size="10.8" fill="#64748b" text-anchor="middle">隧道管理集群一端</text>
+<rect x="765.0" y="122.0" width="190.0" height="92.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="860.0" y="150.0" font-size="12.5" fill="#0d9488" text-anchor="middle" font-weight="700">HAMi webhook</text>
+<text x="860.0" y="172.0" font-size="10.8" fill="#64748b" text-anchor="middle">在租户 worker 上做准入</text>
+<path d="M233.0,182.0 L277.0,182.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="255.0" y="172.0" font-size="10.5" fill="#64748b" text-anchor="middle">请求</text>
+<path d="M473.0,182.0 L517.0,182.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="495.0" y="172.0" font-size="10.5" fill="#64748b" text-anchor="middle">准入</text>
+<path d="M713.0,182.0 L757.0,182.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="735.0" y="172.0" font-size="10.5" fill="#64748b" text-anchor="middle">隧道</text>
+<path d="M860.0,218.0 L860.0,262.0 L380.0,262.0 L380.0,218.0" stroke="#ea580c" stroke-width="1.6" fill="none" marker-end="url(#a)" stroke-dasharray="5 4"/>
+<text x="620.0" y="284.0" font-size="11" fill="#ea580c" text-anchor="middle">响应：允许，或注入 schedulerName=hami-scheduler</text>
+<rect x="230.0" y="340.0" width="330.0" height="96.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="248.0" y="368.0" font-size="12.5" fill="#059669" text-anchor="start" font-weight="700">hami-scheduler 过滤并绑定</text>
+<text x="248.0" y="390.0" font-size="10.8" fill="#64748b" text-anchor="start">CardInsufficientCore / CardInsufficientMemory</text>
+<text x="248.0" y="410.0" font-size="10.8" fill="#64748b" text-anchor="start">成功后写 hami.io/vgpu-devices-allocated</text>
+<rect x="620.0" y="340.0" width="330.0" height="96.0" rx="8" fill="#f1f5f9" stroke="#475569" stroke-width="1.2"/>
+<text x="638.0" y="368.0" font-size="12.5" fill="#dc2626" text-anchor="start" font-weight="700">失败模式：隧道断了</text>
+<text x="638.0" y="390.0" font-size="10.8" fill="#64748b" text-anchor="start">Pod 退回默认调度器，HAMi 不生效</text>
+<text x="638.0" y="410.0" font-size="10.8" fill="#64748b" text-anchor="start">不报错，只是悄悄失效</text>
+<path d="M320.0,218.0 L320.0,336.0" stroke="#059669" stroke-width="1.6" fill="none" marker-end="url(#a)" stroke-dasharray="5 4"/>
+<text x="332.0" y="300.0" font-size="10.5" fill="#059669" text-anchor="start">准入通过后</text>
+</svg>

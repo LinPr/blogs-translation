@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 272" width="1000" height="272" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="1000" height="272" fill="#ffffff"/>
+<text x="500.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">Kepler 的数据路径</text>
+<text x="500.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">资源利用率与实时功耗在此汇合，再按占比拆到进程 / 容器 / Pod</text>
+<rect x="6.0" y="100.0" width="148.0" height="74.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="80.0" y="126.0" font-size="13.5" fill="#2563eb" text-anchor="middle" font-weight="700">BPF 程序</text>
+<text x="80.0" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">进程级利用率</text>
+<path d="M160.0,137.0 L210.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="185.0" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">利用率</text>
+<rect x="216.0" y="100.0" width="148.0" height="74.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="290.0" y="126.0" font-size="13.5" fill="#0d9488" text-anchor="middle" font-weight="700">功耗 API</text>
+<text x="290.0" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">RAPL/NVML/ACPI</text>
+<path d="M370.0,137.0 L420.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="395.0" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">绝对功耗</text>
+<rect x="426.0" y="100.0" width="148.0" height="74.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="500.0" y="126.0" font-size="13.5" fill="#7c3aed" text-anchor="middle" font-weight="700">Ratio Power</text>
+<text x="500.0" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">动态按占比·空闲按大小</text>
+<path d="M580.0,137.0 L630.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="605.0" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">拆分</text>
+<rect x="636.0" y="100.0" width="148.0" height="74.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="710.0" y="126.0" font-size="13.5" fill="#059669" text-anchor="middle" font-weight="700">聚合</text>
+<text x="710.0" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">容器 → Pod</text>
+<path d="M790.0,137.0 L840.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="815.0" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">汇总</text>
+<rect x="846.0" y="100.0" width="148.0" height="74.0" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.2"/>
+<text x="920.0" y="126.0" font-size="13.5" fill="#ea580c" text-anchor="middle" font-weight="700">Prometheus</text>
+<text x="920.0" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">存储与查询</text>
+</svg>

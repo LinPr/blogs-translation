@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 486" width="900" height="486" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="900" height="486" fill="#ffffff"/>
+<text x="450.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">1.7.0 里三条彼此独立的链路</text>
+<text x="450.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">dashboard 存在哪、指标从哪查、annotation 从哪读，是三个可分别配置的后端</text>
+<rect x="250.0" y="88.0" width="400.0" height="79.2" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="264.0" y="113.0" font-size="14" fill="#2563eb" text-anchor="start" font-weight="700">Grafana 前端（浏览器）</text>
+<text x="264.0" y="133.0" font-size="12.5" fill="#64748b" text-anchor="start">面板渲染、dashboard 的增删改查、annotation 查询都在这里</text>
+<text x="264.0" y="151.1" font-size="12.5" fill="#64748b" text-anchor="start">发起</text>
+<rect x="42.0" y="236.0" width="262.0" height="182.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2" stroke-dasharray="5 4"/>
+<text x="58.0" y="262.0" font-size="14" fill="#7c3aed" text-anchor="start" font-weight="700">① dashboard 存储</text>
+<rect x="58.0" y="280.0" width="111.2" height="26.0" rx="13" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1"/>
+<text x="113.6" y="297.5" font-size="12" fill="#7c3aed" text-anchor="middle">本地 JSON 文件</text>
+<rect x="58.0" y="316.0" width="113.6" height="26.0" rx="13" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1"/>
+<text x="114.8" y="333.5" font-size="12" fill="#7c3aed" text-anchor="middle">Elasticsearch</text>
+<rect x="58.0" y="352.0" width="154.4" height="26.0" rx="13" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1"/>
+<text x="135.2" y="369.5" font-size="12" fill="#7c3aed" text-anchor="middle">InfluxDB（1.7 新增）</text>
+<path d="M450.0,169.2 L450.0,208.0 L173.0,208.0 L173.0,232.0" stroke="#475569" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="330.0" y="236.0" width="262.0" height="182.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2" stroke-dasharray="5 4"/>
+<text x="346.0" y="262.0" font-size="14" fill="#2563eb" text-anchor="start" font-weight="700">② 指标数据源</text>
+<rect x="346.0" y="280.0" width="77.6" height="26.0" rx="13" fill="#eff6ff" stroke="#2563eb" stroke-width="1"/>
+<text x="384.8" y="297.5" font-size="12" fill="#2563eb" text-anchor="middle">Graphite</text>
+<rect x="346.0" y="316.0" width="233.6" height="26.0" rx="13" fill="#eff6ff" stroke="#2563eb" stroke-width="1"/>
+<text x="462.8" y="333.5" font-size="12" fill="#2563eb" text-anchor="middle">InfluxDB（alias patterns 增强）</text>
+<rect x="346.0" y="352.0" width="77.6" height="26.0" rx="13" fill="#eff6ff" stroke="#2563eb" stroke-width="1"/>
+<text x="384.8" y="369.5" font-size="12" fill="#2563eb" text-anchor="middle">OpenTSDB</text>
+<path d="M450.0,169.2 L450.0,208.0 L461.0,208.0 L461.0,232.0" stroke="#475569" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="618.0" y="236.0" width="262.0" height="182.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2" stroke-dasharray="5 4"/>
+<text x="634.0" y="262.0" font-size="14" fill="#0d9488" text-anchor="start" font-weight="700">③ annotation 数据源</text>
+<rect x="634.0" y="280.0" width="77.6" height="26.0" rx="13" fill="#f0fdfa" stroke="#0d9488" stroke-width="1"/>
+<text x="672.8" y="297.5" font-size="12" fill="#0d9488" text-anchor="middle">Graphite</text>
+<rect x="634.0" y="316.0" width="154.4" height="26.0" rx="13" fill="#f0fdfa" stroke="#0d9488" stroke-width="1"/>
+<text x="711.2" y="333.5" font-size="12" fill="#0d9488" text-anchor="middle">InfluxDB（1.7 新增）</text>
+<rect x="634.0" y="352.0" width="190.4" height="26.0" rx="13" fill="#f0fdfa" stroke="#0d9488" stroke-width="1"/>
+<text x="729.2" y="369.5" font-size="12" fill="#0d9488" text-anchor="middle">Elasticsearch（1.7 新增）</text>
+<path d="M450.0,169.2 L450.0,208.0 L749.0,208.0 L749.0,232.0" stroke="#475569" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="42.0" y="424.0" width="562.4" height="26.0" rx="13" fill="#f1f5f9" stroke="#475569" stroke-width="1"/>
+<text x="323.2" y="441.5" font-size="12" fill="#475569" text-anchor="middle">InfluxDB 在 1.7 里同时占了两格：既是 dashboard 存储，也是指标与 annotation 的数据源</text>
+<text x="42.0" y="470.0" font-size="12" fill="#64748b" text-anchor="start">注：三条链路可分别指向不同后端，互不依赖。</text>
+</svg>

@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 946 272" width="946" height="272" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="946" height="272" fill="#ffffff"/>
+<text x="473.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">Chaos Mesh 日报系统的每日链路</text>
+<text x="473.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">清晨由 crond 触发，报告落到 static 目录，供 Web 前端直接读取</text>
+<rect x="40.0" y="100.0" width="176.0" height="74.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="128.0" y="126.0" font-size="13.5" fill="#2563eb" text-anchor="middle" font-weight="700">CI/CD 产出镜像</text>
+<text x="128.0" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">build / 单测 / SonarQube</text>
+<path d="M222.0,137.0 L264.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="270.0" y="100.0" width="176.0" height="74.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="358.0" y="126.0" font-size="13.5" fill="#0d9488" text-anchor="middle" font-weight="700">Chaos Mesh 注入故障</text>
+<text x="358.0" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">网络与 Pod 类故障</text>
+<path d="M452.0,137.0 L494.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="500.0" y="100.0" width="176.0" height="74.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="588.0" y="126.0" font-size="13.5" fill="#7c3aed" text-anchor="middle" font-weight="700">采集并过滤日志</text>
+<text x="588.0" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">kubectl logs --since=24h</text>
+<path d="M682.0,137.0 L724.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="730.0" y="100.0" width="176.0" height="74.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="818.0" y="126.0" font-size="13.5" fill="#059669" text-anchor="middle" font-weight="700">出图 → PDF 日报</text>
+<text x="818.0" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">gnuplot / gopdf</text>
+</svg>

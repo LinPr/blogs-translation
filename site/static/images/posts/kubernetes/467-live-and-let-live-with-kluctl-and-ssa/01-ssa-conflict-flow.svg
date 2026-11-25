@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 568" width="940" height="568" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="940" height="568" fill="#ffffff"/>
+<text x="470.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">SSA 冲突处理回路</text>
+<text x="470.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">Kluctl 提交 manifest，按 409 响应逐字段决定覆盖还是放手</text>
+<rect x="60.0" y="96.0" width="300.0" height="79.2" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="74.0" y="121.0" font-size="14" fill="#2563eb" text-anchor="start" font-weight="700">1. 本地 manifest</text>
+<text x="74.0" y="141.0" font-size="12.5" fill="#64748b" text-anchor="start">只包含 Kluctl 想拥有的字段；省掉的字段即</text>
+<text x="74.0" y="159.1" font-size="12.5" fill="#64748b" text-anchor="start">「放弃所有权」</text>
+<rect x="60.0" y="221.2" width="300.0" height="79.2" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="74.0" y="246.2" font-size="14" fill="#2563eb" text-anchor="start" font-weight="700">2. PATCH + fieldManager</text>
+<text x="74.0" y="266.2" font-size="12.5" fill="#64748b" text-anchor="start">每个 manifest 一次 SSA 请求，服务端据此</text>
+<text x="74.0" y="284.4" font-size="12.5" fill="#64748b" text-anchor="start">记账</text>
+<rect x="60.0" y="346.5" width="300.0" height="79.2" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="74.0" y="371.5" font-size="14" fill="#0d9488" text-anchor="start" font-weight="700">3. API server 合并</text>
+<text x="74.0" y="391.5" font-size="12.5" fill="#64748b" text-anchor="start">对比 managedFields，判定字段是否已被他人</text>
+<text x="74.0" y="409.6" font-size="12.5" fill="#64748b" text-anchor="start">占用</text>
+<path d="M210.0,175.2 L210.0,219.2" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<path d="M210.0,300.5 L210.0,344.5" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="480.0" y="100.0" width="410.0" height="61.1" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="494.0" y="125.0" font-size="14" fill="#059669" text-anchor="start" font-weight="700">200 OK</text>
+<text x="494.0" y="145.0" font-size="12.5" fill="#64748b" text-anchor="start">无冲突，直接落地；所有权记到 Kluctl 名下</text>
+<path d="M360.0,376.5 L472.0,130.6" stroke="#059669" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="480.0" y="201.1" width="410.0" height="61.1" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.2"/>
+<text x="494.0" y="226.1" font-size="14" fill="#ea580c" text-anchor="start" font-weight="700">409 Conflict</text>
+<text x="494.0" y="246.1" font-size="12.5" fill="#64748b" text-anchor="start">响应体列出冲突字段及其 field manager</text>
+<path d="M360.0,409.8 L472.0,231.7" stroke="#ea580c" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="480.0" y="306.2" width="410.0" height="61.1" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="494.0" y="331.2" font-size="14" fill="#7c3aed" text-anchor="start" font-weight="700">逐字段判定：忽略 / 强制覆盖</text>
+<text x="494.0" y="351.2" font-size="12.5" fill="#64748b" text-anchor="start">kubectl、k9s 等手工工具的占用视为临时改动，直接覆盖</text>
+<path d="M685.0,262.2 L685.0,304.2" stroke="#7c3aed" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="480.0" y="411.4" width="195.0" height="61.1" rx="8" fill="#f1f5f9" stroke="#475569" stroke-width="1.2"/>
+<text x="494.0" y="436.4" font-size="14" fill="#475569" text-anchor="start" font-weight="700">忽略冲突</text>
+<text x="494.0" y="456.4" font-size="12.5" fill="#64748b" text-anchor="start">省略该字段，并向用户告警</text>
+<rect x="695.0" y="411.4" width="195.0" height="61.1" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.2"/>
+<text x="709.0" y="436.4" font-size="14" fill="#ea580c" text-anchor="start" font-weight="700">force 重试</text>
+<text x="709.0" y="456.4" font-size="12.5" fill="#64748b" text-anchor="start">省略被忽略的字段后重发</text>
+<path d="M673.0,367.4 L577.5,409.4" stroke="#475569" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<path d="M697.0,367.4 L792.5,409.4" stroke="#ea580c" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<path d="M792.5,472.5 L792.5,502.5 L410.0,502.5 L410.0,260.9 L364.0,260.9" stroke="#ea580c" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="424.0" y="493.5" font-size="11.5" fill="#ea580c" text-anchor="start">force 重试后字段已被 Kluctl 接管，不再冲突</text>
+<text x="470.0" y="552.0" font-size="11.5" fill="#64748b" text-anchor="middle">控制冲突粒度的是「提交哪些字段」，而不是「是否 force」——kubectl 只有全 force 或全不 force 两档。</text>
+</svg>

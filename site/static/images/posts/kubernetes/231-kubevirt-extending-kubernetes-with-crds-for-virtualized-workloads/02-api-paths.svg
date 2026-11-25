@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 604" width="980" height="604" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="980" height="604" fill="#ffffff"/>
+<text x="490.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">KubeVirt 的 API 请求走哪两条路</text>
+<text x="490.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">资源读写走 CRD（进 etcd）；子资源访问走一个无状态的 aggregated API server（不进 etcd）</text>
+<text x="40.0" y="112.0" font-size="13.5" fill="#1e293b" text-anchor="True">① 资源请求：CRD + 准入 webhook</text>
+<rect x="40.0" y="130.0" width="170.0" height="76.0" rx="8" fill="#f1f5f9" stroke="#475569" stroke-width="1.2"/>
+<text x="125.0" y="160.0" font-size="13.5" fill="#475569" text-anchor="middle" font-weight="700">kubectl</text>
+<text x="125.0" y="182.0" font-size="11.5" fill="#64748b" text-anchor="middle">create/update VM</text>
+<rect x="280.0" y="130.0" width="220.0" height="76.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="390.0" y="156.0" font-size="13.5" fill="#2563eb" text-anchor="middle" font-weight="700">kube-apiserver</text>
+<text x="390.0" y="178.0" font-size="11.5" fill="#64748b" text-anchor="middle">admission chain</text>
+<text x="390.0" y="194.0" font-size="11.5" fill="#64748b" text-anchor="middle">mutating → validating</text>
+<path d="M212.0,168.0 L276.0,168.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="244.0" y="160.0" font-size="11" fill="#64748b" text-anchor="middle">POST</text>
+<rect x="590.0" y="118.0" width="320.0" height="66.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2" stroke-dasharray="5 4"/>
+<text x="610.0" y="143.0" font-size="13" fill="#7c3aed" text-anchor="start" font-weight="700">MutatingAdmissionWebhook</text>
+<text x="610.0" y="165.0" font-size="11.5" fill="#64748b" text-anchor="start">注入 VMPreset 默认值，改完再交回 API server</text>
+<rect x="590.0" y="204.0" width="320.0" height="66.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2" stroke-dasharray="5 4"/>
+<text x="610.0" y="229.0" font-size="13" fill="#059669" text-anchor="start" font-weight="700">ValidatingAdmissionWebhook</text>
+<text x="610.0" y="251.0" font-size="11.5" fill="#64748b" text-anchor="start">virtualmachine-validator.kubevirt.io 拒绝非法 spec</text>
+<path d="M500.0,152.0 L586.0,152.0" stroke="#7c3aed" stroke-width="1.6" fill="none" marker-end="url(#a)" stroke-dasharray="5 4"/>
+<path d="M500.0,236.0 L586.0,236.0" stroke="#059669" stroke-width="1.6" fill="none" marker-end="url(#a)" stroke-dasharray="5 4"/>
+<text x="543.0" y="144.0" font-size="10.5" fill="#7c3aed" text-anchor="middle">HTTPS</text>
+<text x="543.0" y="228.0" font-size="10.5" fill="#059669" text-anchor="middle">HTTPS</text>
+<rect x="280.0" y="236.0" width="220.0" height="62.0" rx="8" fill="#f1f5f9" stroke="#475569" stroke-width="1.2"/>
+<text x="390.0" y="262.0" font-size="13.5" fill="#475569" text-anchor="middle" font-weight="700">etcd</text>
+<text x="390.0" y="284.0" font-size="11.5" fill="#64748b" text-anchor="middle">对象最终持久化于此</text>
+<path d="M390.0,208.0 L390.0,232.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="414.0" y="224.0" font-size="11" fill="#64748b" text-anchor="start">通过校验才写入</text>
+<path d="M586.0,262.0 L504.0,262.0" stroke="#059669" stroke-width="1.6" fill="none" marker-end="url(#a)" stroke-dasharray="5 4"/>
+<text x="545.0" y="254.0" font-size="10.5" fill="#059669" text-anchor="middle">allow</text>
+<line x1="40.0" y1="330.0" x2="940.0" y2="330.0" stroke="#94a3b8" stroke-width="1" stroke-dasharray="5 4"/>
+<text x="40.0" y="372.0" font-size="13.5" fill="#1e293b" text-anchor="True">② 子资源请求：无状态 aggregated API server</text>
+<rect x="40.0" y="392.0" width="170.0" height="76.0" rx="8" fill="#f1f5f9" stroke="#475569" stroke-width="1.2"/>
+<text x="125.0" y="422.0" font-size="13" fill="#475569" text-anchor="middle" font-weight="700">kubectl / virtctl</text>
+<text x="125.0" y="444.0" font-size="11.5" fill="#64748b" text-anchor="middle">vnc / console / spice</text>
+<rect x="280.0" y="392.0" width="240.0" height="76.0" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.2"/>
+<text x="400.0" y="418.0" font-size="13.5" fill="#ea580c" text-anchor="middle" font-weight="700">aggregated API server</text>
+<text x="400.0" y="440.0" font-size="11.5" fill="#64748b" text-anchor="middle">subresources.kubevirt.io</text>
+<text x="400.0" y="456.0" font-size="11.5" fill="#64748b" text-anchor="middle">无状态：不碰 etcd</text>
+<rect x="590.0" y="392.0" width="200.0" height="76.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="690.0" y="422.0" font-size="13" fill="#0d9488" text-anchor="middle" font-weight="700">VMI 所在节点</text>
+<text x="690.0" y="444.0" font-size="11.5" fill="#64748b" text-anchor="middle">virt-handler 转发到 guest</text>
+<rect x="820.0" y="392.0" width="120.0" height="76.0" rx="8" fill="#f1f5f9" stroke="#475569" stroke-width="1.2"/>
+<text x="880.0" y="422.0" font-size="13" fill="#475569" text-anchor="middle" font-weight="700">etcd</text>
+<text x="880.0" y="444.0" font-size="11.5" fill="#64748b" text-anchor="middle">不参与</text>
+<path d="M212.0,430.0 L276.0,430.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<path d="M522.0,430.0 L586.0,430.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<path d="M792.0,430.0 L816.0,430.0" stroke="#475569" stroke-width="1.6" fill="none" marker-end="url(#a)" stroke-dasharray="5 4"/>
+<text x="40.0" y="520.0" font-size="12" fill="#64748b" text-anchor="start">为什么拆成两个 GroupName：CRD 与 aggregated API server 不能共用同一个 API GroupName，</text>
+<text x="40.0" y="540.0" font-size="12" fill="#64748b" text-anchor="start">于是资源在 kubevirt.io，子资源在 subresources.kubevirt.io，REST 路径的基础前缀因此不同。</text>
+<text x="40.0" y="578.0" font-size="12" fill="#64748b" text-anchor="start">两者合并起来，才是用户看到的完整 KubeVirt API。</text>
+</svg>

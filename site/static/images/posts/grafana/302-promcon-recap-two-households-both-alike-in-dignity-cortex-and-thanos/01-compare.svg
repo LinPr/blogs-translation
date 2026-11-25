@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 870 318" width="870" height="318" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="870" height="318" fill="#ffffff"/>
+<text x="435.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">同一个问题的两种解法</text>
+<text x="435.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">全球视图 / 无空洞 HA / 长期存储</text>
+<rect x="40.0" y="110.0" width="360.0" height="158.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="60.0" y="138.0" font-size="14" fill="#2563eb" text-anchor="start" font-weight="700">Cortex：push 模型</text>
+<text x="60.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· 边缘 Prometheus remote_write 到中心集群</text>
+<text x="60.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· 数据集中存储，查询在本地做</text>
+<text x="60.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· 边缘失联，已有数据仍可查</text>
+<text x="60.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· 需自建 Cortex 集群 + 存储</text>
+<rect x="470.0" y="110.0" width="360.0" height="158.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="490.0" y="138.0" font-size="14" fill="#2563eb" text-anchor="start" font-weight="700">Thanos：pull 模型</text>
+<text x="490.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· 复用现有 Prometheus + sidecar</text>
+<text x="490.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· Querier 向边缘 fan-out 查询</text>
+<text x="490.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· 广域网中断影响查询可用性</text>
+<text x="490.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· 数据块卸载到对象存储</text>
+<text x="435.0" y="193.0" font-size="13" fill="#94a3b8" text-anchor="middle" font-weight="700">vs</text>
+</svg>

@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 870 318" width="870" height="318" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="870" height="318" fill="#ffffff"/>
+<text x="435.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">控制面放在哪里，决定规模化成本</text>
+<text x="435.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">同样的工作负载，两种拓扑的资源账完全不同</text>
+<rect x="40.0" y="110.0" width="360.0" height="158.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="60.0" y="138.0" font-size="14" fill="#2563eb" text-anchor="start" font-weight="700">传统：每个集群自带控制面</text>
+<text x="60.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· 每个集群至少 3 个节点只跑 API server / etcd</text>
+<text x="60.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· dev / staging / prod 各一套，资源先被空转吃掉</text>
+<text x="60.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· 升级逐个集群排队，版本漂移难收敛</text>
+<text x="60.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· 每个集群是孤岛，工具与注意力被切成 N 份</text>
+<rect x="470.0" y="110.0" width="360.0" height="158.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="490.0" y="138.0" font-size="14" fill="#2563eb" text-anchor="start" font-weight="700">HCP：控制面收进管理集群</text>
+<text x="490.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· 控制面集中在管理集群，只有 worker 落到 OpenStack</text>
+<text x="490.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· VM 数量与成本随集群数增长得慢得多</text>
+<text x="490.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· 一处升级、一处观测、一处策略</text>
+<text x="490.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· 新建集群退化为一次声明式 apply</text>
+<text x="435.0" y="193.0" font-size="13" fill="#94a3b8" text-anchor="middle" font-weight="700">vs</text>
+</svg>

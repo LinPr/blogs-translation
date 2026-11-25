@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 870 342" width="870" height="342" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="870" height="342" fill="#ffffff"/>
+<text x="435.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">kubeadm 配置格式 v1beta3 → v1beta4</text>
+<text x="435.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">v1beta3 至少支持到 3 个 Kubernetes 小版本之后，迁移工具 kubeadm config migrate 可自动转换</text>
+<rect x="40.0" y="110.0" width="360.0" height="182.0" rx="8" fill="#f1f5f9" stroke="#475569" stroke-width="1.2"/>
+<text x="60.0" y="138.0" font-size="14" fill="#475569" text-anchor="start" font-weight="700">v1beta3（已弃用）</text>
+<text x="60.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· extraArgs 是 map[string]string</text>
+<text x="60.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· 同名参数不能重复出现</text>
+<text x="60.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· 无 timeouts 结构，超时字段散落</text>
+<text x="60.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· 证书有效期写死在代码里</text>
+<text x="60.0" y="260.0" font-size="12" fill="#64748b" text-anchor="start">· 无 Reset / Upgrade 配置类型</text>
+<rect x="470.0" y="110.0" width="360.0" height="182.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="490.0" y="138.0" font-size="14" fill="#2563eb" text-anchor="start" font-weight="700">v1beta4（v1.31 起）</text>
+<text x="490.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· extraArgs 改为 [{name,value}] 列表</text>
+<text x="490.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· 同名参数可重复，顺序保留</text>
+<text x="490.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· 统一 timeouts 结构覆盖 init/join/upgrade/reset</text>
+<text x="490.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· certificateValidityPeriod 可配置</text>
+<text x="490.0" y="260.0" font-size="12" fill="#64748b" text-anchor="start">· 新增 ResetConfiguration、UpgradeConfiguration</text>
+<text x="435.0" y="205.0" font-size="13" fill="#94a3b8" text-anchor="middle" font-weight="700">vs</text>
+</svg>

@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 860" width="780" height="860" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="780" height="860" fill="#ffffff"/>
+<text x="390.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">AI factory 的分层：大部分层是 Kubernetes 原生或 CNCF 项目</text>
+<text x="390.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">越往下越接近硬件，越往上越接近租户；每一层都能「自建」或「组装」</text>
+<rect x="40.0" y="100.0" width="700.0" height="64.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="60.0" y="126.0" font-size="13.5" fill="#2563eb" text-anchor="start" font-weight="700">硬件生命周期</text>
+<text x="60.0" y="148.0" font-size="12" fill="#64748b" text-anchor="start">Metal3 / Ironic、Tinkerbell、Redfish、NetBox：发现、装机、烧机验证、回收</text>
+<path d="M390.0,166.0 L390.0,180.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="40.0" y="182.0" width="700.0" height="64.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="60.0" y="208.0" font-size="13.5" fill="#2563eb" text-anchor="start" font-weight="700">集群生命周期</text>
+<text x="60.0" y="230.0" font-size="12" fill="#64748b" text-anchor="start">Cluster API、Argo CD / Flux、NVIDIA AICR：建集群、版本化、GitOps</text>
+<path d="M390.0,248.0 L390.0,262.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="40.0" y="264.0" width="700.0" height="64.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="60.0" y="290.0" font-size="13.5" fill="#0d9488" text-anchor="start" font-weight="700">节点清单</text>
+<text x="60.0" y="312.0" font-size="12" fill="#64748b" text-anchor="start">Node Feature Discovery、GPU &amp; Network Operator：给 GPU / NIC / MIG / 拓扑打标签</text>
+<path d="M390.0,330.0 L390.0,344.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="40.0" y="346.0" width="700.0" height="64.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="60.0" y="372.0" font-size="13.5" fill="#7c3aed" text-anchor="start" font-weight="700">租户隔离</text>
+<text x="60.0" y="394.0" font-size="12" fill="#64748b" text-anchor="start">vCluster 租户集群 + 沙箱运行时：同一批硬件上把团队隔开</text>
+<path d="M390.0,412.0 L390.0,426.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="40.0" y="428.0" width="700.0" height="64.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="60.0" y="454.0" font-size="13.5" fill="#7c3aed" text-anchor="start" font-weight="700">GPU 分配</text>
+<text x="60.0" y="476.0" font-size="12" fill="#64748b" text-anchor="start">DRA、MIG、HAMi、time-slicing；KAI Scheduler、Volcano、Kueue 负责放置与配额</text>
+<path d="M390.0,494.0 L390.0,508.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="40.0" y="510.0" width="700.0" height="64.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="60.0" y="536.0" font-size="13.5" fill="#059669" text-anchor="start" font-weight="700">工作负载</text>
+<text x="60.0" y="558.0" font-size="12" fill="#64748b" text-anchor="start">vLLM / KServe / llm-d 推理，Slinky 跑 Slurm，KubeVirt 跑虚机</text>
+<path d="M390.0,576.0 L390.0,590.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="40.0" y="592.0" width="700.0" height="64.0" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.2"/>
+<text x="60.0" y="618.0" font-size="13.5" fill="#ea580c" text-anchor="start" font-weight="700">网络 / 存储 / 可观测</text>
+<text x="60.0" y="640.0" font-size="12" fill="#64748b" text-anchor="start">Cilium、Multus、SR-IOV、RDMA；CSI、Rook-Ceph；Prometheus、OpenTelemetry、DCGM</text>
+<path d="M390.0,658.0 L390.0,672.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="40.0" y="674.0" width="700.0" height="64.0" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.2"/>
+<text x="60.0" y="700.0" font-size="13.5" fill="#ea580c" text-anchor="start" font-weight="700">可靠性与安全</text>
+<text x="60.0" y="722.0" font-size="12" fill="#64748b" text-anchor="start">DCGM 健康检查、Node Problem Detector、Keycloak、OpenBao、Kyverno、Falco</text>
+<path d="M390.0,740.0 L390.0,754.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="40.0" y="756.0" width="700.0" height="64.0" rx="8" fill="#f1f5f9" stroke="#475569" stroke-width="1.2"/>
+<text x="60.0" y="782.0" font-size="13.5" fill="#475569" text-anchor="start" font-weight="700">自助与计费</text>
+<text x="60.0" y="804.0" font-size="12" fill="#64748b" text-anchor="start">API / OpenTofu / GitOps 自助开通，OpenCost 把 GPU 秒数变成账单</text>
+</svg>

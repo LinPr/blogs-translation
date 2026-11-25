@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 360" width="960" height="360" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="960" height="360" fill="#ffffff"/>
+<text x="480.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">OpenSaaS：开源软件 + 可选托管服务</text>
+<text x="480.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">raintank 的收入模型，以及为什么「大多数用户不付钱」依然成立</text>
+<rect x="50.0" y="105.0" width="250.0" height="79.2" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="64.0" y="130.0" font-size="14" fill="#2563eb" text-anchor="start" font-weight="700">开源软件</text>
+<text x="64.0" y="150.0" font-size="12.5" fill="#64748b" text-anchor="start">Grafana 及整套栈全部在公开仓库里</text>
+<text x="64.0" y="168.1" font-size="12.5" fill="#64748b" text-anchor="start">开发</text>
+<rect x="355.0" y="105.0" width="250.0" height="79.2" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="369.0" y="130.0" font-size="14" fill="#0d9488" text-anchor="start" font-weight="700">分发渠道</text>
+<text x="369.0" y="150.0" font-size="12.5" fill="#64748b" text-anchor="start">免费下载、第三方托管；使用者常靠推</text>
+<text x="369.0" y="168.1" font-size="12.5" fill="#64748b" text-anchor="start">文、招聘、issue 才被看见</text>
+<rect x="660.0" y="105.0" width="250.0" height="79.2" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="674.0" y="130.0" font-size="14" fill="#059669" text-anchor="start" font-weight="700">OpenSaaS 托管服务</text>
+<text x="674.0" y="150.0" font-size="12.5" fill="#64748b" text-anchor="start">可选付费；托管服务本身同样由开源软</text>
+<text x="674.0" y="168.1" font-size="12.5" fill="#64748b" text-anchor="start">件驱动</text>
+<path d="M304.0,144.6 L351.0,144.6" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="327.5" y="136.6" font-size="11" fill="#64748b" text-anchor="middle">免费</text>
+<path d="M609.0,144.6 L656.0,144.6" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="632.5" y="136.6" font-size="10.5" fill="#64748b" text-anchor="middle">少数付费</text>
+<rect x="50.0" y="226.2" width="860.0" height="61.1" rx="8" fill="#f1f5f9" stroke="#475569" stroke-width="1.2"/>
+<text x="64.0" y="251.2" font-size="14" fill="#475569" text-anchor="start" font-weight="700">为什么这没问题</text>
+<text x="64.0" y="271.2" font-size="12.5" fill="#64748b" text-anchor="start">开源先把软件做好，再换来一条「花钱也买不到」的分发渠道；预期之内的是大多数用户只下载、不付费，少数用户为托管服务付费即可覆盖成本。</text>
+<text x="50.0" y="317.4" font-size="11.5" fill="#64748b" text-anchor="start">图注：左侧免费扩散，右侧收费变现，中间那条线是「看得见用户」——开源最难的一环。</text>
+</svg>

@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 342" width="840" height="342" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="840" height="342" fill="#ffffff"/>
+<text x="420.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">为什么动态日志能绕开访问与工具两重限制</text>
+<text x="420.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">同一个问题，左边要跨一次发布周期，右边在运行中的 pod 里直接回答</text>
+<rect x="40.0" y="110.0" width="350.0" height="182.0" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.2"/>
+<text x="60.0" y="138.0" font-size="14" fill="#ea580c" text-anchor="start" font-weight="700">静态日志（传统做法）</text>
+<text x="60.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· 改代码加日志 → 构建镜像 → 重新部署</text>
+<text x="60.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· 日志常驻代码库，问题解决后无人清理</text>
+<text x="60.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· 每次提问都要等一轮发布</text>
+<text x="60.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· 只能覆盖事先想到的情况</text>
+<text x="60.0" y="260.0" font-size="12" fill="#64748b" text-anchor="start">· 采集/存储成本随日志量线性上涨</text>
+<rect x="450.0" y="110.0" width="350.0" height="182.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="470.0" y="138.0" font-size="14" fill="#2563eb" text-anchor="start" font-weight="700">动态日志（运行时注入）</text>
+<text x="470.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· IDE 内下断点式日志，无需改代码</text>
+<text x="470.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· 有生命周期，到期自动失效</text>
+<text x="470.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· 条件、粒度可精确到单条日志</text>
+<text x="470.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· 按需添加，问题解决即停</text>
+<text x="470.0" y="260.0" font-size="12" fill="#64748b" text-anchor="start">· 受限的只是注入与回传开销</text>
+<text x="420.0" y="205.0" font-size="13" fill="#94a3b8" text-anchor="middle" font-weight="700">vs</text>
+</svg>

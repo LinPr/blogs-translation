@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 883 272" width="883" height="272" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="883" height="272" fill="#ffffff"/>
+<text x="441.5" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">把 REST API 当成 SQL 表来查</text>
+<text x="441.5" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">ODBC 驱动负责把 REST 调用翻译成关系型表，Grafana 只看到表</text>
+<rect x="40.0" y="100.0" width="155.0" height="74.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="117.5" y="126.0" font-size="13.5" fill="#2563eb" text-anchor="middle" font-weight="700">ClickUp REST API</text>
+<text x="117.5" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">Tasks / Teams 接口</text>
+<path d="M201.0,137.0 L250.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="225.5" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">ODBC</text>
+<rect x="256.0" y="100.0" width="155.0" height="74.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="333.5" y="126.0" font-size="13.5" fill="#0d9488" text-anchor="middle" font-weight="700">CData API Driver</text>
+<text x="333.5" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">profile + API Key</text>
+<path d="M417.0,137.0 L466.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="441.5" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">SQL</text>
+<rect x="472.0" y="100.0" width="155.0" height="74.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="549.5" y="126.0" font-size="13.5" fill="#7c3aed" text-anchor="middle" font-weight="700">Sqlyze 数据源</text>
+<text x="549.5" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">变量注入 $list</text>
+<path d="M633.0,137.0 L682.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="657.5" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">SQL</text>
+<rect x="688.0" y="100.0" width="155.0" height="74.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="765.5" y="126.0" font-size="13.5" fill="#059669" text-anchor="middle" font-weight="700">Grafana 面板</text>
+<text x="765.5" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">Table / Stat 面板</text>
+</svg>

@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 430" width="920" height="430" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="920" height="430" fill="#ffffff"/>
+<text x="460.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">CRA 的责任边界错位</text>
+<text x="460.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">上游只掌握代码，下游才掌握用途与环境；义务应锚在信息所在的一侧</text>
+<rect x="48.0" y="108.0" width="320.0" height="168.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="68.0" y="136.0" font-size="14.5" fill="#0d9488" text-anchor="start" font-weight="700">上游开源项目 / 贡献者</text>
+<text x="68.0" y="162.0" font-size="12" fill="#64748b" text-anchor="start">掌握的只有：源代码本身、许可证、</text>
+<text x="68.0" y="179.4" font-size="12" fill="#64748b" text-anchor="start">公开可见的已知用法。</text>
+<text x="68.0" y="196.8" font-size="12" fill="#64748b" text-anchor="start">对下游把它嵌进什么系统、跑在什么</text>
+<text x="68.0" y="214.2" font-size="12" fill="#64748b" text-anchor="start">环境里，没有任何可见性。</text>
+<rect x="552.0" y="108.0" width="320.0" height="168.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="572.0" y="136.0" font-size="14.5" fill="#2563eb" text-anchor="start" font-weight="700">制造商 / 产品投放方</text>
+<text x="572.0" y="162.0" font-size="12" fill="#64748b" text-anchor="start">掌握的是：产品声明的用途、集成后的</text>
+<text x="572.0" y="179.4" font-size="12" fill="#64748b" text-anchor="start">运行环境、上市时间与支持周期。</text>
+<text x="572.0" y="196.8" font-size="12" fill="#64748b" text-anchor="start">「把产品投放市场」这个动作由它完成，</text>
+<text x="572.0" y="214.2" font-size="12" fill="#64748b" text-anchor="start">可预见用途也由它界定。</text>
+<path d="M372.0,172.0 L546.0,172.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="459.0" y="162.0" font-size="11.5" fill="#64748b" text-anchor="middle">代码被集成</text>
+<text x="459.0" y="197.0" font-size="11" fill="#64748b" text-anchor="middle">（一次性的上游行为）</text>
+<path d="M700.0,282.0 L700.0,330.0 L208.0,330.0 L208.0,282.0" stroke="#dc2626" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="454.0" y="320.0" font-size="12" fill="#dc2626" text-anchor="middle" font-weight="700">CRA 现草案：漏洞责任沿链条倒推到最缺上下文的一端</text>
+<text x="454.0" y="352.0" font-size="11.5" fill="#64748b" text-anchor="middle">结果：上游要为「自己无法预见的用法」承担产品级义务</text>
+</svg>

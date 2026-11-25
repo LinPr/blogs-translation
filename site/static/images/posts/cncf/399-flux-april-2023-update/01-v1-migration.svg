@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 990 244" width="990" height="244" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="990" height="244" fill="#ffffff"/>
+<text x="495.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">Flux v2.0 的 API 迁移路径</text>
+<text x="495.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">顺序不能颠倒：CRD 必须先就位，清单才能改版本</text>
+<rect x="40.0" y="100.0" width="172.0" height="74.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="126.0" y="126.0" font-size="13.5" fill="#2563eb" text-anchor="middle" font-weight="700">升级 Flux</text>
+<text x="126.0" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">bootstrap 装上 rc.1</text>
+<path d="M218.0,137.0 L280.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="249.0" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">先装 CRD</text>
+<rect x="286.0" y="100.0" width="172.0" height="74.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="372.0" y="126.0" font-size="13.5" fill="#0d9488" text-anchor="middle" font-weight="700">装 v1 CRD</text>
+<text x="372.0" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">controller 同时识别新旧</text>
+<text x="372.0" y="161.0" font-size="11.5" fill="#64748b" text-anchor="middle">版本</text>
+<path d="M464.0,137.0 L526.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="495.0" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">兼容期</text>
+<rect x="532.0" y="100.0" width="172.0" height="74.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="618.0" y="126.0" font-size="13.5" fill="#7c3aed" text-anchor="middle" font-weight="700">改清单版本</text>
+<text x="618.0" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">三处 apiVersion，并清弃</text>
+<text x="618.0" y="161.0" font-size="11.5" fill="#64748b" text-anchor="middle">用字段</text>
+<path d="M710.0,137.0 L772.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="741.0" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">倒计时</text>
+<rect x="778.0" y="100.0" width="172.0" height="74.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="864.0" y="126.0" font-size="13.5" fill="#059669" text-anchor="middle" font-weight="700">beta 移除</text>
+<text x="864.0" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">存量对象会变成孤儿</text>
+</svg>

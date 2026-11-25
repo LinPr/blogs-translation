@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 886 272" width="886" height="272" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="886" height="272" fill="#ffffff"/>
+<text x="443.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">manifest 策略的生命周期</text>
+<text x="443.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">启动失败即拒绝启动，运行期失败则保留上一份</text>
+<rect x="40.0" y="100.0" width="158.0" height="74.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="119.0" y="126.0" font-size="13.5" fill="#2563eb" text-anchor="middle" font-weight="700">staticManifestsDir</text>
+<text x="119.0" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">--admission-control-config-file</text>
+<path d="M204.0,137.0 L250.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="227.0" y="129.0" font-size="9.5" fill="#64748b" text-anchor="middle">读取 YAML</text>
+<rect x="256.0" y="100.0" width="158.0" height="74.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="335.0" y="126.0" font-size="13.5" fill="#0d9488" text-anchor="middle" font-weight="700">启动时加载校验</text>
+<text x="335.0" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">任一非法则不启动</text>
+<path d="M420.0,137.0 L466.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="443.0" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">注册</text>
+<rect x="472.0" y="100.0" width="158.0" height="74.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="551.0" y="126.0" font-size="13.5" fill="#7c3aed" text-anchor="middle" font-weight="700">准入链</text>
+<text x="551.0" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">缓存生效版本</text>
+<path d="M636.0,137.0 L682.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="659.0" y="129.0" font-size="10.5" fill="#64748b" text-anchor="middle">原子替换</text>
+<rect x="688.0" y="100.0" width="158.0" height="74.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="767.0" y="126.0" font-size="13.5" fill="#059669" text-anchor="middle" font-weight="700">运行期 watch 重载</text>
+<text x="767.0" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">校验失败保留旧配置</text>
+</svg>

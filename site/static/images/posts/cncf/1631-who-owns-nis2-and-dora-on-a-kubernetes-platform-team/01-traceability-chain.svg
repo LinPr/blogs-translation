@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 470" width="940" height="470" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="940" height="470" fill="#ffffff"/>
+<text x="470.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">从法规条文到 Kubernetes 对象的可追溯链路</text>
+<text x="470.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">前一半是解释（谁在范围内、控制项要回答什么），后一半是交付（谁在哪个 sprint 把它做出来）</text>
+<rect x="70.0" y="128.0" width="250.0" height="84.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="84.0" y="152.5" font-size="13.5" fill="#0d9488" text-anchor="start" font-weight="700">1. 范围（scope）</text>
+<text x="84.0" y="172.5" font-size="12.0" fill="#64748b" text-anchor="start">哪些实体与服务在范围内，本国如何转化</text>
+<rect x="345.0" y="128.0" width="250.0" height="84.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="359.0" y="152.5" font-size="13.5" fill="#0d9488" text-anchor="start" font-weight="700">2. 控制问题</text>
+<text x="359.0" y="172.5" font-size="12.0" fill="#64748b" text-anchor="start">这条控制项到底要回答什么问题</text>
+<rect x="620.0" y="128.0" width="250.0" height="84.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="634.0" y="152.5" font-size="13.5" fill="#0d9488" text-anchor="start" font-weight="700">3. 证据定义</text>
+<text x="634.0" y="172.5" font-size="12.0" fill="#64748b" text-anchor="start">检查时能出示的具体证据是什么</text>
+<rect x="70.0" y="306.0" width="250.0" height="84.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="84.0" y="330.5" font-size="13.5" fill="#2563eb" text-anchor="start" font-weight="700">4. 操作产物（artifact）</text>
+<text x="84.0" y="350.5" font-size="12.0" fill="#64748b" text-anchor="start">审计策略、准入策略、SBOM、runbook</text>
+<rect x="345.0" y="306.0" width="250.0" height="84.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="359.0" y="330.5" font-size="13.5" fill="#2563eb" text-anchor="start" font-weight="700">5. sprint 工作项</text>
+<text x="359.0" y="350.5" font-size="12.0" fill="#64748b" text-anchor="start">进某个 sprint，有具名的工程经理</text>
+<rect x="620.0" y="306.0" width="250.0" height="84.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="634.0" y="330.5" font-size="13.5" fill="#2563eb" text-anchor="start" font-weight="700">6. 例行运营</text>
+<text x="634.0" y="350.5" font-size="12.0" fill="#64748b" text-anchor="start">周期性重建与保留，不是一次性脚本</text>
+<text x="72.0" y="114.0" font-size="12" fill="#0d9488" text-anchor="start" font-weight="700">风险 / 法务 / 安全</text>
+<text x="72.0" y="292.0" font-size="12" fill="#2563eb" text-anchor="start" font-weight="700">平台团队 / 应用团队</text>
+<path d="M325.0,170.0 L341.0,170.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<path d="M600.0,170.0 L616.0,170.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<path d="M812.0,214.0 L812.0,303.0" stroke="#7c3aed" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="616.0" y="268.0" width="199.4" height="26.0" rx="13" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1"/>
+<text x="715.7" y="285.5" font-size="11.5" fill="#7c3aed" text-anchor="middle">交接物 = artifact，不是条款号</text>
+<path d="M870.0,348.0 L916.0,348.0 L916.0,98.0 L812.0,98.0 L812.0,125.0" stroke="#ea580c" stroke-width="1.6" fill="none" marker-end="url(#a)" stroke-dasharray="5 4"/>
+<text x="798.0" y="92.0" font-size="11.5" fill="#ea580c" text-anchor="end">证据按例行节奏回流到风险 / 审计 / SOC，而不是检查前三天救火</text>
+</svg>

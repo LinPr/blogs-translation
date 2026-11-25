@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 258" width="1000" height="258" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="1000" height="258" fill="#ffffff"/>
+<text x="500.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">CNCF 电信云原生化三条腿</text>
+<text x="500.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">人产生需求，流程沉淀实践，工具把实践变成可执行的检查</text>
+<rect x="40.0" y="100.0" width="152.0" height="88.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="116.0" y="126.0" font-size="13.5" fill="#2563eb" text-anchor="middle" font-weight="700">TUG</text>
+<text x="116.0" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">Telecom User Group</text>
+<text x="116.0" y="161.0" font-size="11.5" fill="#64748b" text-anchor="middle">
+人：提需求、写白皮书</text>
+<path d="M198.0,144.0 L290.0,144.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="244.0" y="136.0" font-size="11.5" fill="#64748b" text-anchor="middle">需求</text>
+<rect x="296.0" y="100.0" width="152.0" height="88.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="372.0" y="126.0" font-size="13.5" fill="#0d9488" text-anchor="middle" font-weight="700">CNF WG</text>
+<text x="372.0" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">流程：沉淀最佳实践</text>
+<path d="M454.0,144.0 L546.0,144.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="500.0" y="136.0" font-size="11.5" fill="#64748b" text-anchor="middle">实践</text>
+<rect x="552.0" y="100.0" width="152.0" height="88.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="628.0" y="126.0" font-size="13.5" fill="#7c3aed" text-anchor="middle" font-weight="700">CNF Test Suite</text>
+<text x="628.0" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">工具：逐项打分</text>
+<path d="M710.0,144.0 L802.0,144.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="756.0" y="136.0" font-size="11.5" fill="#64748b" text-anchor="middle">验证</text>
+<rect x="808.0" y="100.0" width="152.0" height="88.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="884.0" y="126.0" font-size="13.5" fill="#059669" text-anchor="middle" font-weight="700">Telco 平台</text>
+<text x="884.0" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">据此改造 CNF</text>
+</svg>

@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 270" width="1000" height="270" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="1000" height="270" fill="#ffffff"/>
+<text x="500.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">原地扩容抢占闭环</text>
+<text x="500.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">抢占只在 Deferred Pod 所在节点发生；扩容所需资源一经预留即视为已消费</text>
+<rect x="-4.0" y="100.0" width="160.0" height="76.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="76.0" y="130.0" font-size="12" fill="#2563eb" text-anchor="middle" font-weight="700">Kubelet
+发现余量不足</text>
+<path d="M161.0,138.0 L203.0,138.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="208.0" y="100.0" width="160.0" height="76.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="288.0" y="130.0" font-size="12" fill="#0d9488" text-anchor="middle" font-weight="700">置 Deferred
+状态</text>
+<path d="M373.0,138.0 L415.0,138.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="420.0" y="100.0" width="160.0" height="76.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="500.0" y="130.0" font-size="12" fill="#7c3aed" text-anchor="middle" font-weight="700">调度器
+发起单节点抢占</text>
+<path d="M585.0,138.0 L627.0,138.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="632.0" y="100.0" width="160.0" height="76.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="712.0" y="130.0" font-size="12" fill="#059669" text-anchor="middle" font-weight="700">驱逐低优先级
+Pod</text>
+<path d="M797.0,138.0 L839.0,138.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="844.0" y="100.0" width="160.0" height="76.0" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.2"/>
+<text x="924.0" y="130.0" font-size="12" fill="#ea580c" text-anchor="middle" font-weight="700">Kubelet
+执行扩容</text>
+<path d="M924.0,178.0 L924.0,222.0 L76.0,222.0 L76.0,180.0" stroke="#ea580c" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="500.0" y="213.0" font-size="11.5" fill="#ea580c" text-anchor="middle">驱逐后仍不足 → 保持 Deferred，交由 autoscaler 换更大节点</text>
+</svg>

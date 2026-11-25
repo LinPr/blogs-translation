@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 272" width="1000" height="272" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="1000" height="272" fill="#ffffff"/>
+<text x="500.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">从 Measurement 到 Metric 的采集路径</text>
+<text x="500.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">View 定数据形状，Reader 定时间窗口与 Cumulative/Delta 语义</text>
+<rect x="37.0" y="100.0" width="176.0" height="74.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="125.0" y="126.0" font-size="13.5" fill="#2563eb" text-anchor="middle" font-weight="700">Instrument</text>
+<text x="125.0" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">代码里的 add / record</text>
+<text x="125.0" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">同步或异步</text>
+<path d="M219.0,137.0 L281.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="250.0" y="129.0" font-size="9.5" fill="#64748b" text-anchor="middle">Measurement</text>
+<rect x="287.0" y="100.0" width="176.0" height="74.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="375.0" y="126.0" font-size="13.5" fill="#0d9488" text-anchor="middle" font-weight="700">View（聚合）</text>
+<text x="375.0" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">Sum / Last Value / 桶</text>
+<text x="375.0" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">唯一可改聚合的环节</text>
+<path d="M469.0,137.0 L531.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="500.0" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">持续更新</text>
+<rect x="537.0" y="100.0" width="176.0" height="74.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="625.0" y="126.0" font-size="13.5" fill="#7c3aed" text-anchor="middle" font-weight="700">Metric</text>
+<text x="625.0" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">该时刻的聚合值</text>
+<text x="625.0" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">按类型取默认聚合</text>
+<path d="M719.0,137.0 L781.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="750.0" y="129.0" font-size="9.666666666666666" fill="#64748b" text-anchor="middle">每 60s 抓取</text>
+<rect x="787.0" y="100.0" width="176.0" height="74.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="875.0" y="126.0" font-size="13.5" fill="#059669" text-anchor="middle" font-weight="700">Reader + Exporter</text>
+<text x="875.0" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">定时抓取 + temporality</text>
+<text x="875.0" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">push 或 pull 到后端</text>
+</svg>

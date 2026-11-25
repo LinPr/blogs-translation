@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 368" width="760" height="368" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="760" height="368" fill="#ffffff"/>
+<text x="380.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">三层失败预算</text>
+<text x="380.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">预算从 Job 共享下沉到 index 独立，再保留一道 Job 级护栏</text>
+<rect x="100.0" y="100.0" width="560.0" height="64.0" rx="8" fill="#f1f5f9" stroke="#475569" stroke-width="1.2"/>
+<text x="120.0" y="126.0" font-size="13.5" fill="#475569" text-anchor="start" font-weight="700">Pod 级预算：spec.backoffLimit</text>
+<text x="120.0" y="148.0" font-size="12" fill="#64748b" text-anchor="start">v1.33 之前唯一的手段：整个 Job 共享一份失败预算，某个 index 快速失败会吃掉全部额度</text>
+<path d="M380.0,166.0 L380.0,180.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="100.0" y="182.0" width="560.0" height="64.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="120.0" y="208.0" font-size="13.5" fill="#2563eb" text-anchor="start" font-weight="700">Index 级预算：spec.backoffLimitPerIndex</text>
+<text x="120.0" y="230.0" font-size="12" fill="#64748b" text-anchor="start">每个 index 各自独立计数，超出后该 index 记为失败并写入 status.failedIndexes</text>
+<path d="M380.0,248.0 L380.0,262.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="100.0" y="264.0" width="560.0" height="64.0" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.2"/>
+<text x="120.0" y="290.0" font-size="13.5" fill="#ea580c" text-anchor="start" font-weight="700">Job 级护栏：spec.maxFailedIndexes</text>
+<text x="120.0" y="312.0" font-size="12" fill="#64748b" text-anchor="start">失败 index 总数超过上限时终止整个 Job，避免在坏数据上继续烧算力</text>
+</svg>

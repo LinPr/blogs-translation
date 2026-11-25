@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 470" width="900" height="470" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="900" height="470" fill="#ffffff"/>
+<text x="450.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">同一块卷，两条打标签的路径</text>
+<text x="450.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">左：容器运行时递归重写每个文件的 SELinux 标签；右：内核在挂载时一次性给整个卷定标签</text>
+<rect x="60.0" y="92.0" width="360.0" height="300.0" rx="8" fill="#ffffff" stroke="#ea580c" stroke-width="1.2"/>
+<text x="80.0" y="118.0" font-size="14" fill="#ea580c" text-anchor="start" font-weight="700">传统做法：递归 relabel</text>
+<text x="80.0" y="142.0" font-size="11" fill="#64748b" text-anchor="start">kubelet 只把 securityContext 里的标签透传给运行时</text>
+<text x="80.0" y="160.0" font-size="11" fill="#64748b" text-anchor="start">运行时遍历卷上每个文件并改写标签 → 耗时随文件数增长</text>
+<rect x="80.0" y="180.0" width="320.0" height="150.0" rx="8" fill="#ffffff" stroke="#475569" stroke-width="1.2"/>
+<text x="92.0" y="200.0" font-size="11.5" fill="#475569" text-anchor="start" font-weight="700">卷（可能挂在远端文件系统上）</text>
+<rect x="92.0" y="216.0" width="44.0" height="20.0" rx="4" fill="#fff7ed" stroke="#ea580c" stroke-width="1"/>
+<text x="114.0" y="230.0" font-size="9.5" fill="#ea580c" text-anchor="middle">file</text>
+<rect x="144.0" y="216.0" width="44.0" height="20.0" rx="4" fill="#fff7ed" stroke="#ea580c" stroke-width="1"/>
+<text x="166.0" y="230.0" font-size="9.5" fill="#ea580c" text-anchor="middle">file</text>
+<rect x="196.0" y="216.0" width="44.0" height="20.0" rx="4" fill="#fff7ed" stroke="#ea580c" stroke-width="1"/>
+<text x="218.0" y="230.0" font-size="9.5" fill="#ea580c" text-anchor="middle">file</text>
+<rect x="248.0" y="216.0" width="44.0" height="20.0" rx="4" fill="#fff7ed" stroke="#ea580c" stroke-width="1"/>
+<text x="270.0" y="230.0" font-size="9.5" fill="#ea580c" text-anchor="middle">file</text>
+<rect x="300.0" y="216.0" width="44.0" height="20.0" rx="4" fill="#fff7ed" stroke="#ea580c" stroke-width="1"/>
+<text x="322.0" y="230.0" font-size="9.5" fill="#ea580c" text-anchor="middle">file</text>
+<rect x="352.0" y="216.0" width="44.0" height="20.0" rx="4" fill="#fff7ed" stroke="#ea580c" stroke-width="1"/>
+<text x="374.0" y="230.0" font-size="9.5" fill="#ea580c" text-anchor="middle">file</text>
+<rect x="92.0" y="244.0" width="44.0" height="20.0" rx="4" fill="#fff7ed" stroke="#ea580c" stroke-width="1"/>
+<text x="114.0" y="258.0" font-size="9.5" fill="#ea580c" text-anchor="middle">file</text>
+<rect x="144.0" y="244.0" width="44.0" height="20.0" rx="4" fill="#fff7ed" stroke="#ea580c" stroke-width="1"/>
+<text x="166.0" y="258.0" font-size="9.5" fill="#ea580c" text-anchor="middle">file</text>
+<rect x="196.0" y="244.0" width="44.0" height="20.0" rx="4" fill="#fff7ed" stroke="#ea580c" stroke-width="1"/>
+<text x="218.0" y="258.0" font-size="9.5" fill="#ea580c" text-anchor="middle">file</text>
+<rect x="248.0" y="244.0" width="44.0" height="20.0" rx="4" fill="#fff7ed" stroke="#ea580c" stroke-width="1"/>
+<text x="270.0" y="258.0" font-size="9.5" fill="#ea580c" text-anchor="middle">file</text>
+<rect x="300.0" y="244.0" width="44.0" height="20.0" rx="4" fill="#fff7ed" stroke="#ea580c" stroke-width="1"/>
+<text x="322.0" y="258.0" font-size="9.5" fill="#ea580c" text-anchor="middle">file</text>
+<rect x="352.0" y="244.0" width="44.0" height="20.0" rx="4" fill="#fff7ed" stroke="#ea580c" stroke-width="1"/>
+<text x="374.0" y="258.0" font-size="9.5" fill="#ea580c" text-anchor="middle">file</text>
+<rect x="92.0" y="272.0" width="44.0" height="20.0" rx="4" fill="#fff7ed" stroke="#ea580c" stroke-width="1"/>
+<text x="114.0" y="286.0" font-size="9.5" fill="#ea580c" text-anchor="middle">file</text>
+<rect x="144.0" y="272.0" width="44.0" height="20.0" rx="4" fill="#fff7ed" stroke="#ea580c" stroke-width="1"/>
+<text x="166.0" y="286.0" font-size="9.5" fill="#ea580c" text-anchor="middle">file</text>
+<rect x="196.0" y="272.0" width="44.0" height="20.0" rx="4" fill="#fff7ed" stroke="#ea580c" stroke-width="1"/>
+<text x="218.0" y="286.0" font-size="9.5" fill="#ea580c" text-anchor="middle">file</text>
+<rect x="248.0" y="272.0" width="44.0" height="20.0" rx="4" fill="#fff7ed" stroke="#ea580c" stroke-width="1"/>
+<text x="270.0" y="286.0" font-size="9.5" fill="#ea580c" text-anchor="middle">file</text>
+<rect x="300.0" y="272.0" width="44.0" height="20.0" rx="4" fill="#fff7ed" stroke="#ea580c" stroke-width="1"/>
+<text x="322.0" y="286.0" font-size="9.5" fill="#ea580c" text-anchor="middle">file</text>
+<rect x="352.0" y="272.0" width="44.0" height="20.0" rx="4" fill="#fff7ed" stroke="#ea580c" stroke-width="1"/>
+<text x="374.0" y="286.0" font-size="9.5" fill="#ea580c" text-anchor="middle">file</text>
+<rect x="92.0" y="300.0" width="44.0" height="20.0" rx="4" fill="#fff7ed" stroke="#ea580c" stroke-width="1"/>
+<text x="114.0" y="314.0" font-size="9.5" fill="#ea580c" text-anchor="middle">file</text>
+<rect x="144.0" y="300.0" width="44.0" height="20.0" rx="4" fill="#fff7ed" stroke="#ea580c" stroke-width="1"/>
+<text x="166.0" y="314.0" font-size="9.5" fill="#ea580c" text-anchor="middle">file</text>
+<rect x="196.0" y="300.0" width="44.0" height="20.0" rx="4" fill="#fff7ed" stroke="#ea580c" stroke-width="1"/>
+<text x="218.0" y="314.0" font-size="9.5" fill="#ea580c" text-anchor="middle">file</text>
+<rect x="248.0" y="300.0" width="44.0" height="20.0" rx="4" fill="#fff7ed" stroke="#ea580c" stroke-width="1"/>
+<text x="270.0" y="314.0" font-size="9.5" fill="#ea580c" text-anchor="middle">file</text>
+<rect x="300.0" y="300.0" width="44.0" height="20.0" rx="4" fill="#fff7ed" stroke="#ea580c" stroke-width="1"/>
+<text x="322.0" y="314.0" font-size="9.5" fill="#ea580c" text-anchor="middle">file</text>
+<rect x="352.0" y="300.0" width="44.0" height="20.0" rx="4" fill="#fff7ed" stroke="#ea580c" stroke-width="1"/>
+<text x="374.0" y="314.0" font-size="9.5" fill="#ea580c" text-anchor="middle">file</text>
+<text x="240.0" y="340.0" font-size="11.5" fill="#ea580c" text-anchor="middle" font-weight="700">N 个文件 → N 次标签写入（O(N)）</text>
+<rect x="480.0" y="92.0" width="360.0" height="300.0" rx="8" fill="#ffffff" stroke="#059669" stroke-width="1.2"/>
+<text x="500.0" y="118.0" font-size="14" fill="#059669" text-anchor="start" font-weight="700">v1.27：挂载时带 context</text>
+<text x="500.0" y="142.0" font-size="11" fill="#64748b" text-anchor="start">kubelet 直接把 -o context=&lt;label&gt; 交给卷插件 / CSI driver</text>
+<text x="500.0" y="160.0" font-size="11" fill="#64748b" text-anchor="start">内核在 mount 时给整个卷（含未来新增文件）定标签 → O(1)</text>
+<rect x="500.0" y="180.0" width="320.0" height="150.0" rx="8" fill="#ffffff" stroke="#059669" stroke-width="1.2"/>
+<text x="512.0" y="200.0" font-size="11.5" fill="#059669" text-anchor="start" font-weight="700">卷（同一份数据，不再逐文件改写）</text>
+<rect x="512.0" y="220.0" width="296.0" height="88.0" rx="6" fill="#ecfdf5" stroke="#059669" stroke-width="1.4"/>
+<text x="660.0" y="256.0" font-size="11.5" fill="#059669" text-anchor="middle" font-weight="700">mount -o context=system_u:...:s0:c123,c456</text>
+<text x="660.0" y="278.0" font-size="11" fill="#64748b" text-anchor="middle">整卷一次生效，容器运行时无需再 relabel</text>
+<text x="660.0" y="340.0" font-size="11.5" fill="#059669" text-anchor="middle" font-weight="700">1 次挂载（O(1)）</text>
+<path d="M430.0,240.0 L470.0,240.0" stroke="#94a3b8" stroke-width="2" fill="none" marker-end="url(#a)"/>
+<rect x="60.0" y="408.0" width="780.0" height="46.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="80.0" y="428.0" font-size="11" fill="#0d9488" text-anchor="start" font-weight="700">启用条件（全部满足才走右路）：SELinux 支持 · ReadWriteOncePod + SELinuxMountReadWriteOncePod gate · 至少设置 level ·</text>
+<text x="80.0" y="446.0" font-size="11" fill="#64748b" text-anchor="start">PV 访问模式为 ReadWriteOncePod（不支持 subPath 场景）· 卷插件或 CSI driver 声明支持 -o context</text>
+</svg>

@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 720" width="840" height="720" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="840" height="720" fill="#ffffff"/>
+<text x="420.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">CoCo 的准入与证明流程</text>
+<text x="420.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">Kyverno 只做运维自动化；信任判定发生在运行时远程证明</text>
+<rect x="40.0" y="100.0" width="240.0" height="73.3" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="52.0" y="122.5" font-size="13.5" fill="#0d9488" text-anchor="start" font-weight="700">平台团队</text>
+<text x="52.0" y="142.5" font-size="12.0" fill="#64748b" text-anchor="start">管理命名空间，把 initdata 配置装进</text>
+<text x="52.0" y="159.9" font-size="12.0" fill="#64748b" text-anchor="start">集群</text>
+<rect x="300.0" y="100.0" width="240.0" height="73.3" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="312.0" y="122.5" font-size="13.5" fill="#7c3aed" text-anchor="start" font-weight="700">App Security 团队</text>
+<text x="312.0" y="142.5" font-size="12.0" fill="#64748b" text-anchor="start">提供 initdata（证明服务器、镜像策</text>
+<text x="312.0" y="159.9" font-size="12.0" fill="#64748b" text-anchor="start">略、kata-agent 策略）</text>
+<rect x="560.0" y="100.0" width="240.0" height="55.9" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="572.0" y="122.5" font-size="13.5" fill="#2563eb" text-anchor="start" font-weight="700">App Dev 团队</text>
+<text x="572.0" y="142.5" font-size="12.0" fill="#64748b" text-anchor="start">只提交业务 manifest</text>
+<rect x="40.0" y="219.3" width="760.0" height="83.2" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.2"/>
+<text x="56.0" y="246.3" font-size="14" fill="#ea580c" text-anchor="start" font-weight="700">Kyverno（准入阶段）</text>
+<text x="56.0" y="266.3" font-size="12.5" fill="#64748b" text-anchor="start">mutate：按命名空间策略自动注入 runtimeClass、initdata 等字段；validate：initdata 结构、annotation、策略字</text>
+<text x="56.0" y="284.4" font-size="12.5" fill="#64748b" text-anchor="start">段不完整就拒绝，把错误挡在 Pod 创建之前</text>
+<path d="M160.0,175.3 L160.0,215.3" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<path d="M420.0,175.3 L420.0,215.3" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<path d="M680.0,157.9 L680.0,215.3" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="40.0" y="342.6" width="760.0" height="83.2" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="56.0" y="369.6" font-size="14" fill="#2563eb" text-anchor="start" font-weight="700">最终 Pod spec</text>
+<text x="56.0" y="389.6" font-size="12.5" fill="#64748b" text-anchor="start">runtimeClass + initdata（+ 可选 sealed secrets、attestation initcar、mTLS sidecar）—— 由控制平面经手</text>
+<text x="56.0" y="407.7" font-size="12.5" fill="#64748b" text-anchor="start">，因此一律视为不可信输入</text>
+<path d="M420.0,305.6 L420.0,338.6" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="40.0" y="465.8" width="760.0" height="83.2" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="56.0" y="492.8" font-size="14" fill="#059669" text-anchor="start" font-weight="700">运行时远程证明（真正的安全判定点）</text>
+<text x="56.0" y="512.8" font-size="12.5" fill="#64748b" text-anchor="start">校验 initdata 摘要与签名镜像，Kata agent policy 校验 Pod spec；控制平面对 initdata 的任何改动都会在证明时暴</text>
+<text x="56.0" y="530.9" font-size="12.5" fill="#64748b" text-anchor="start">露</text>
+<path d="M420.0,428.8 L420.0,461.8" stroke="#059669" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="40.0" y="591.0" width="360.0" height="55.9" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="52.0" y="613.5" font-size="13.5" fill="#059669" text-anchor="start" font-weight="700">证明通过</text>
+<text x="52.0" y="633.5" font-size="12.0" fill="#64748b" text-anchor="start">下发 sealed secrets 与镜像签名密钥，容器启动</text>
+<rect x="440.0" y="591.0" width="360.0" height="55.9" rx="8" fill="#fef2f2" stroke="#dc2626" stroke-width="1.2"/>
+<text x="452.0" y="613.5" font-size="13.5" fill="#dc2626" text-anchor="start" font-weight="700">证明失败</text>
+<text x="452.0" y="633.5" font-size="12.0" fill="#64748b" text-anchor="start">不提供任何密钥，工作负载拒绝启动</text>
+<path d="M220.0,552.0 L220.0,587.0" stroke="#059669" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<path d="M620.0,552.0 L620.0,587.0" stroke="#dc2626" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="220.0" y="672.9" font-size="11.5" fill="#64748b" text-anchor="middle">密钥下发点 = 信任边界</text>
+<text x="620.0" y="672.9" font-size="11.5" fill="#64748b" text-anchor="middle">篡改的代价从「悄悄生效」变成「拿不到密钥」</text>
+</svg>

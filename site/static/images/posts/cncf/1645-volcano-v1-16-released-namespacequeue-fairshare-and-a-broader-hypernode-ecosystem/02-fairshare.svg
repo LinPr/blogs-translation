@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 342" width="940" height="342" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="940" height="342" fill="#ffffff"/>
+<text x="470.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">fairshare 补的是「跨时间」的公平</text>
+<text x="470.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">两者互补：DRF 管当下，fairshare 管历史；插件顺序上 fairshare 应放在 drf 之前</text>
+<rect x="40.0" y="110.0" width="400.0" height="182.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="60.0" y="138.0" font-size="14" fill="#2563eb" text-anchor="start" font-weight="700">只看当前分配：DRF</text>
+<text x="60.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· 比较各 namespace 此刻的资源占用</text>
+<text x="60.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· 刚提交的 Job 与老用户同一把尺子</text>
+<text x="60.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· 累计消耗不进入决策</text>
+<text x="60.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· 短任务密集的 namespace 占优</text>
+<text x="60.0" y="260.0" font-size="12" fill="#64748b" text-anchor="start">· 不需要额外状态</text>
+<rect x="500.0" y="110.0" width="400.0" height="182.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="520.0" y="138.0" font-size="14" fill="#7c3aed" text-anchor="start" font-weight="700">叠加历史用量：fairshare</text>
+<text x="520.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· 按 namespace 累计 resource-seconds</text>
+<text x="520.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· 指数衰减，半衰期默认 4 小时</text>
+<text x="520.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· 历史消耗低者更早被考虑</text>
+<text x="520.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· 只影响 pending 排序，不抢占</text>
+<text x="520.0" y="260.0" font-size="12" fill="#64748b" text-anchor="start">· 可选持久化到 ConfigMap</text>
+<text x="470.0" y="205.0" font-size="13" fill="#94a3b8" text-anchor="middle" font-weight="700">vs</text>
+</svg>

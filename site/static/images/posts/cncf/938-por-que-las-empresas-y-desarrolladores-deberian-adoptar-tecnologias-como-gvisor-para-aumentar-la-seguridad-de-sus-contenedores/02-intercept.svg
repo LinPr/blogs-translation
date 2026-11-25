@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 466" width="760" height="466" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="760" height="466" fill="#ffffff"/>
+<text x="380.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">gVisor 的拦截层位置</text>
+<text x="380.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">syscall 被用户态内核接住，宿主内核只看到极少量调用</text>
+<rect x="80.0" y="100.0" width="600.0" height="64.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="100.0" y="126.0" font-size="13.5" fill="#2563eb" text-anchor="start" font-weight="700">应用进程（app container）</text>
+<text x="100.0" y="148.0" font-size="12" fill="#64748b" text-anchor="start">运行时 system call 不再直接进入宿主内核。</text>
+<path d="M380.0,166.0 L380.0,180.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="80.0" y="182.0" width="600.0" height="80.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="100.0" y="208.0" font-size="13.5" fill="#7c3aed" text-anchor="start" font-weight="700">gVisor Sentry：用户态内核</text>
+<text x="100.0" y="230.0" font-size="12" fill="#64748b" text-anchor="start">用 Go 实现大部分 Linux syscall，在受限的 seccomp 沙箱里运行，自行完成内存管理与文件系统</text>
+<text x="100.0" y="247.0" font-size="12" fill="#64748b" text-anchor="start">语义。</text>
+<path d="M380.0,264.0 L380.0,278.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="80.0" y="280.0" width="600.0" height="64.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="100.0" y="306.0" font-size="13.5" fill="#0d9488" text-anchor="start" font-weight="700">Gofer 进程</text>
+<text x="100.0" y="328.0" font-size="12" fill="#64748b" text-anchor="start">代 Sentry 访问宿主机文件系统，把文件操作收敛到少数几个受控接口。</text>
+<path d="M380.0,346.0 L380.0,360.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="80.0" y="362.0" width="600.0" height="64.0" rx="8" fill="#f1f5f9" stroke="#475569" stroke-width="1.2"/>
+<text x="100.0" y="388.0" font-size="13.5" fill="#475569" text-anchor="start" font-weight="700">宿主 Linux 内核</text>
+<text x="100.0" y="410.0" font-size="12" fill="#64748b" text-anchor="start">只暴露极小的 syscall 面，即使应用被攻破也难以触达内核漏洞。</text>
+</svg>

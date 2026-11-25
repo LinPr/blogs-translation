@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 870 318" width="870" height="318" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="870" height="318" fill="#ffffff"/>
+<text x="435.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">Litmus helper Pod 模型变化</text>
+<text x="435.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">3.0 Beta 中实验可扩展性的关键优化</text>
+<rect x="40.0" y="110.0" width="360.0" height="158.0" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.2"/>
+<text x="60.0" y="138.0" font-size="14" fill="#ea580c" text-anchor="start" font-weight="700">旧：per-pod helper</text>
+<text x="60.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· 每个目标 Pod 一个 helper Pod</text>
+<text x="60.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· 10 个目标 → 10 个特权 Pod</text>
+<text x="60.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· 节点资源占用随目标数线性上升</text>
+<text x="60.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· 优势：故障域隔离最细</text>
+<rect x="470.0" y="110.0" width="360.0" height="158.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="490.0" y="138.0" font-size="14" fill="#2563eb" text-anchor="start" font-weight="700">新：per-node helper</text>
+<text x="490.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· 每个节点一个 helper Pod</text>
+<text x="490.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· 10 个目标 → 1 个特权 Pod</text>
+<text x="490.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· 资源占用与目标数解耦</text>
+<text x="490.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· 保持 just-in-time，混沌结束即回收</text>
+<text x="435.0" y="193.0" font-size="13" fill="#94a3b8" text-anchor="middle" font-weight="700">vs</text>
+</svg>

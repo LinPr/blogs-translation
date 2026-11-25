@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 272" width="1000" height="272" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="1000" height="272" fill="#ffffff"/>
+<text x="500.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">Kube-OVN 下的 KubeVirt 热迁移：网络侧发生了什么</text>
+<text x="500.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">断点集中在「源停用」到「RARP 生效」之间，其余时间流量一直在复制</text>
+<rect x="40.0" y="100.0" width="170.0" height="74.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="125.0" y="126.0" font-size="13.5" fill="#2563eb" text-anchor="middle" font-weight="700">源 Pod 运行中</text>
+<text x="125.0" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">VM 在源节点正常收发，IP </text>
+<text x="125.0" y="161.0" font-size="11.5" fill="#64748b" text-anchor="middle">不变</text>
+<text x="125.0" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">状态 1</text>
+<path d="M216.0,137.0 L284.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="250.0" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">迁移启动</text>
+<rect x="290.0" y="100.0" width="170.0" height="74.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="375.0" y="126.0" font-size="13.5" fill="#0d9488" text-anchor="middle" font-weight="700">目标 Pod 创建</text>
+<text x="375.0" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">Kube-OVN 复用源 Pod 的</text>
+<text x="375.0" y="161.0" font-size="11.5" fill="#64748b" text-anchor="middle">网络端口信息</text>
+<text x="375.0" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">状态 2：双端绑定同一 IP</text>
+<path d="M466.0,137.0 L534.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="500.0" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">同一 IP</text>
+<rect x="540.0" y="100.0" width="170.0" height="74.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="625.0" y="126.0" font-size="13.5" fill="#7c3aed" text-anchor="middle" font-weight="700">流量复制</text>
+<text x="625.0" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">入口流量同时复制到两端，</text>
+<text x="625.0" y="161.0" font-size="11.5" fill="#64748b" text-anchor="middle">目标端口暂禁用</text>
+<text x="625.0" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">状态 3：只有源端真正收包</text>
+<path d="M716.0,137.0 L784.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="750.0" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">切换</text>
+<rect x="790.0" y="100.0" width="170.0" height="74.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="875.0" y="126.0" font-size="13.5" fill="#059669" text-anchor="middle" font-weight="700">RARP 激活目标</text>
+<text x="875.0" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">源停用、目标启用，libvir</text>
+<text x="875.0" y="161.0" font-size="11.5" fill="#64748b" text-anchor="middle">t 发 RARP 刷新 ARP</text>
+<text x="875.0" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">状态 4–7：断点 &lt; 0.5 s</text>
+</svg>

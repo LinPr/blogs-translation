@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 400" width="760" height="400" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="760" height="400" fill="#ffffff"/>
+<text x="380.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">Pod Security Standards 的三个级别</text>
+<text x="380.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">同一个集群里按 Namespace 选档：越靠下越安全，可用能力越少</text>
+<rect x="100.0" y="100.0" width="560.0" height="64.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="120.0" y="126.0" font-size="13.5" fill="#2563eb" text-anchor="start" font-weight="700">privileged</text>
+<text x="120.0" y="148.0" font-size="12" fill="#64748b" text-anchor="start">几乎不设限：允许已知的特权提升方式，适合 kube-system、CNI、存储等系统组件</text>
+<path d="M380.0,166.0 L380.0,180.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="100.0" y="182.0" width="560.0" height="80.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="120.0" y="208.0" font-size="13.5" fill="#0d9488" text-anchor="start" font-weight="700">baseline</text>
+<text x="120.0" y="230.0" font-size="12" fill="#64748b" text-anchor="start">挡住已知的危险字段：禁止 privileged、hostPath 的敏感用法、hostNetwork 滥用等，保</text>
+<text x="120.0" y="247.0" font-size="12" fill="#64748b" text-anchor="start">留常规工作负载能力</text>
+<path d="M380.0,264.0 L380.0,278.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="100.0" y="280.0" width="560.0" height="80.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="120.0" y="306.0" font-size="13.5" fill="#7c3aed" text-anchor="start" font-weight="700">restricted</text>
+<text x="120.0" y="328.0" font-size="12" fill="#64748b" text-anchor="start">在 baseline 之上强制现代最佳实践：runAsNonRoot、capabilities.drop=ALL、allow</text>
+<text x="120.0" y="345.0" font-size="12" fill="#64748b" text-anchor="start">PrivilegeEscalation=false、seccompProfile=RuntimeDefault</text>
+</svg>

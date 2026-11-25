@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1096 300" width="1096" height="300" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="1096" height="300" fill="#ffffff"/>
+<text x="548.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">Helios 的 trace 告警链路</text>
+<text x="548.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">span 在 Collector 内被过滤并转成 metric 写入 Prometheus；告警触发后按 metric 标签里的 trace ID 回查原始链路</text>
+<rect x="40.0" y="104.0" width="176.0" height="86.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="128.0" y="130.0" font-size="13" fill="#2563eb" text-anchor="middle" font-weight="700">客户 OTel SDK</text>
+<text x="128.0" y="151.0" font-size="11.5" fill="#64748b" text-anchor="middle">产生 span，经 OTLP 发出</text>
+<path d="M221.0,147.0 L245.0,147.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="250.0" y="104.0" width="176.0" height="86.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="338.0" y="130.0" font-size="13" fill="#0d9488" text-anchor="middle" font-weight="700">frontline Collector</text>
+<text x="338.0" y="151.0" font-size="11.5" fill="#64748b" text-anchor="middle">接收后写入 Kafka</text>
+<path d="M431.0,147.0 L455.0,147.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="460.0" y="104.0" width="176.0" height="86.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="548.0" y="130.0" font-size="13" fill="#7c3aed" text-anchor="middle" font-weight="700">alert matcher</text>
+<text x="548.0" y="151.0" font-size="11.5" fill="#64748b" text-anchor="middle">按客户配置的过滤器筛 span</text>
+<path d="M641.0,147.0 L665.0,147.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="670.0" y="104.0" width="176.0" height="86.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="758.0" y="130.0" font-size="13" fill="#059669" text-anchor="middle" font-weight="700">spans-to-metrics</text>
+<text x="758.0" y="151.0" font-size="11.5" fill="#64748b" text-anchor="middle">命中 span 转成 metric</text>
+<path d="M851.0,147.0 L875.0,147.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="880.0" y="104.0" width="176.0" height="86.0" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.2"/>
+<text x="968.0" y="130.0" font-size="13" fill="#ea580c" text-anchor="middle" font-weight="700">Prometheus</text>
+<text x="968.0" y="151.0" font-size="11.5" fill="#64748b" text-anchor="middle">存时序，评估 PromQL 告警</text>
+<path d="M968.0,194.0 L968.0,234.0 L128.0,234.0 L128.0,196.0" stroke="#ea580c" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="548.0" y="224.0" font-size="11.5" fill="#ea580c" text-anchor="middle">告警负载只带 metric 标签，回查 span/trace 需要再查一次 Prometheus</text>
+</svg>

@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 450" width="780" height="450" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="780" height="450" fill="#ffffff"/>
+<text x="390.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">Volcano 的三层演进：从批处理调度到 AI 全场景平台</text>
+<text x="390.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">v1.14 管调度，Kthena 管推理服务，AgentCube 管 Agent 运行时；三层共用同一个集群</text>
+<rect x="40.0" y="100.0" width="700.0" height="64.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="60.0" y="126.0" font-size="13.5" fill="#7c3aed" text-anchor="start" font-weight="700">AgentCube  ——  Agent 层</text>
+<text x="60.0" y="148.0" font-size="12" fill="#64748b" text-anchor="start">serverless 沙箱：Warm Pool 预热 MicroVM、内置 Session 管理、生命周期自动回收</text>
+<path d="M390.0,166.0 L390.0,180.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="40.0" y="182.0" width="700.0" height="64.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="60.0" y="208.0" font-size="13.5" fill="#0d9488" text-anchor="start" font-weight="700">Kthena v0.3.0  ——  LLM 推理服务层</text>
+<text x="60.0" y="230.0" font-size="12" fill="#64748b" text-anchor="start">控制面 + 数据面拆分：Prefill/Decode 分离、拓扑感知、Smart Router、ModelBooster、异构弹性伸缩</text>
+<path d="M390.0,248.0 L390.0,262.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="40.0" y="264.0" width="700.0" height="64.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="60.0" y="290.0" font-size="13.5" fill="#2563eb" text-anchor="start" font-weight="700">Volcano v1.14  ——  统一调度层</text>
+<text x="60.0" y="312.0" font-size="12" fill="#64748b" text-anchor="start">Sharding Controller 动态划分资源池；Agent Scheduler（Alpha）为短生命周期高并发任务提供快路径</text>
+<path d="M390.0,330.0 L390.0,344.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="40.0" y="346.0" width="700.0" height="64.0" rx="8" fill="#f1f5f9" stroke="#475569" stroke-width="1.2"/>
+<text x="60.0" y="372.0" font-size="13.5" fill="#475569" text-anchor="start" font-weight="700">Kubernetes + 异构算力</text>
+<text x="60.0" y="394.0" font-size="12" fill="#64748b" text-anchor="start">GPU / Ascend vNPU、CPU Throttling、Memory QoS、通用 Linux OS（Ubuntu / CentOS）</text>
+</svg>

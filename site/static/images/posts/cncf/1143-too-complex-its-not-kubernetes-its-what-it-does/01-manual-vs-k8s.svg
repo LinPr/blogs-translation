@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 870 366" width="870" height="366" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="870" height="366" fill="#ffffff"/>
+<text x="435.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">同一套电商系统的两种落地方式</text>
+<text x="435.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">右侧不是「更简单」，而是「复杂度被平台吸收」</text>
+<rect x="40.0" y="110.0" width="360.0" height="206.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="60.0" y="138.0" font-size="14" fill="#2563eb" text-anchor="start" font-weight="700">不用 Kubernetes：自己拼</text>
+<text x="60.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· 负载均衡器 + 其自身的高可用</text>
+<text x="60.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· 会话数据一致性（粘性 / 外置存储）</text>
+<text x="60.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· 容器生命周期与崩溃拉起</text>
+<text x="60.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· 滚动更新与回滚编排</text>
+<text x="60.0" y="260.0" font-size="12" fill="#64748b" text-anchor="start">· 健康检查与流量摘除</text>
+<text x="60.0" y="284.0" font-size="12" fill="#64748b" text-anchor="start">· 跨主机调度与容量规划</text>
+<rect x="470.0" y="110.0" width="360.0" height="206.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="490.0" y="138.0" font-size="14" fill="#2563eb" text-anchor="start" font-weight="700">用 Kubernetes：交给平台</text>
+<text x="490.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· Service / Ingress 承担负载均衡</text>
+<text x="490.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· Pod 被杀死后由控制器重建</text>
+<text x="490.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· Deployment 声明式滚动更新</text>
+<text x="490.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· readinessProbe 决定是否接流量</text>
+<text x="490.0" y="260.0" font-size="12" fill="#64748b" text-anchor="start">· 调度器按资源与约束选节点</text>
+<text x="490.0" y="284.0" font-size="12" fill="#64748b" text-anchor="start">· kubelet 上报状态，控制面收敛</text>
+<text x="435.0" y="217.0" font-size="13" fill="#94a3b8" text-anchor="middle" font-weight="700">vs</text>
+</svg>

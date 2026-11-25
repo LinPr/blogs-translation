@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 540" width="1000" height="540" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="1000" height="540" fill="#ffffff"/>
+<text x="500.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">两仓库 GitOps：集成逻辑只写一次</text>
+<text x="500.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">平台仓库放「接法」，配置仓库放「环境差异」，Argo CD 把两者合成到每朵云</text>
+<rect x="24.0" y="100.0" width="250.0" height="109.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="38.0" y="127.0" font-size="13" fill="#7c3aed" text-anchor="start" font-weight="700">platform repo</text>
+<text x="38.0" y="148.0" font-size="11.5" fill="#64748b" text-anchor="start">100+ Helm chart</text>
+<text x="38.0" y="165.2" font-size="11.5" fill="#64748b" text-anchor="start">Cilium NetworkPolicy 内建</text>
+<text x="38.0" y="182.5" font-size="11.5" fill="#64748b" text-anchor="start">ServiceMonitor 预先接好</text>
+<text x="38.0" y="199.8" font-size="11.5" fill="#64748b" text-anchor="start">cert-manager 注解按挑战类型配好</text>
+<rect x="24.0" y="233.0" width="250.0" height="91.8" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="38.0" y="260.0" font-size="13" fill="#0d9488" text-anchor="start" font-weight="700">config repo</text>
+<text x="38.0" y="281.0" font-size="11.5" fill="#64748b" text-anchor="start">每个客户 / 环境一份</text>
+<text x="38.0" y="298.2" font-size="11.5" fill="#64748b" text-anchor="start">域名、节点数、GCP project ID</text>
+<text x="38.0" y="315.5" font-size="11.5" fill="#64748b" text-anchor="start">AWS role、Hetzner 机型</text>
+<rect x="358.0" y="158.0" width="170.0" height="74.5" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="372.0" y="185.0" font-size="13" fill="#2563eb" text-anchor="start" font-weight="700">Argo CD</text>
+<text x="372.0" y="206.0" font-size="11.5" fill="#64748b" text-anchor="start">watch 两个仓库</text>
+<text x="372.0" y="223.2" font-size="11.5" fill="#64748b" text-anchor="start">持续 reconcile</text>
+<path d="M274.0,152.0 L312.0,152.0 L312.0,195.2 L352.0,195.2" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<path d="M274.0,285.0 L312.0,285.0 L312.0,195.2 L352.0,195.2" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="620.0" y="96.0" width="356.0" height="74.5" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="634.0" y="123.0" font-size="13" fill="#059669" text-anchor="start" font-weight="700">AWS · CAPA</text>
+<text x="634.0" y="144.0" font-size="11.5" fill="#64748b" text-anchor="start">EKS 工作负载集群</text>
+<text x="634.0" y="161.2" font-size="11.5" fill="#64748b" text-anchor="start">同一份集成规则 + 本环境 values</text>
+<path d="M528.0,195.2 L566.0,195.2 L566.0,148.0 L614.0,148.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="620.0" y="204.0" width="356.0" height="74.5" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="634.0" y="231.0" font-size="13" fill="#2563eb" text-anchor="start" font-weight="700">GCP · CAPG</text>
+<text x="634.0" y="252.0" font-size="11.5" fill="#64748b" text-anchor="start">GKE 工作负载集群</text>
+<text x="634.0" y="269.2" font-size="11.5" fill="#64748b" text-anchor="start">同一份集成规则 + 本环境 values</text>
+<path d="M528.0,195.2 L566.0,195.2 L566.0,256.0 L614.0,256.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="620.0" y="312.0" width="356.0" height="74.5" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="634.0" y="339.0" font-size="13" fill="#059669" text-anchor="start" font-weight="700">Azure · CAPZ</text>
+<text x="634.0" y="360.0" font-size="11.5" fill="#64748b" text-anchor="start">AKS 工作负载集群</text>
+<text x="634.0" y="377.2" font-size="11.5" fill="#64748b" text-anchor="start">同一份集成规则 + 本环境 values</text>
+<path d="M528.0,195.2 L566.0,195.2 L566.0,364.0 L614.0,364.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="620.0" y="420.0" width="356.0" height="74.5" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="634.0" y="447.0" font-size="13" fill="#2563eb" text-anchor="start" font-weight="700">Hetzner · CAPH</text>
+<text x="634.0" y="468.0" font-size="11.5" fill="#64748b" text-anchor="start">裸金属工作负载集群</text>
+<text x="634.0" y="485.2" font-size="11.5" fill="#64748b" text-anchor="start">同一份集成规则 + 本环境 values</text>
+<path d="M528.0,195.2 L566.0,195.2 L566.0,472.0 L614.0,472.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="470.0" y="512.0" font-size="12" fill="#64748b" text-anchor="middle">修一次 relabel 规则 → 一次版本号 bump → 四朵云同步生效</text>
+</svg>

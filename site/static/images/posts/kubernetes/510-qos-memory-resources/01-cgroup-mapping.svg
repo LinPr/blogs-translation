@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 470" width="940" height="470" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="940" height="470" fill="#ffffff"/>
+<text x="470.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">Pod 的资源声明如何落到 cgroups v2 的三个水位</text>
+<text x="470.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">Memory QoS 把 requests / limits 映射成 kernel 的保留、限流、硬上限</text>
+<rect x="56.0" y="96.0" width="244.0" height="306.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="74.0" y="124.0" font-size="13.5" fill="#2563eb" text-anchor="start" font-weight="700">Pod spec</text>
+<text x="74.0" y="146.0" font-size="11.5" fill="#64748b" text-anchor="start">.spec.containers[].resources</text>
+<rect x="72.0" y="172.0" width="212.0" height="54.0" rx="8" fill="#f1f5f9" stroke="#475569" stroke-width="1.2" stroke-dasharray="5 4"/>
+<text x="88.0" y="196.0" font-size="12.5" fill="#1e293b" text-anchor="start" font-weight="700">requests.memory</text>
+<text x="88.0" y="215.0" font-size="11.5" fill="#64748b" text-anchor="start">调度依据 + 保留量</text>
+<rect x="72.0" y="238.0" width="212.0" height="54.0" rx="8" fill="#f1f5f9" stroke="#475569" stroke-width="1.2" stroke-dasharray="5 4"/>
+<text x="88.0" y="262.0" font-size="12.5" fill="#1e293b" text-anchor="start" font-weight="700">limits.memory</text>
+<text x="88.0" y="281.0" font-size="11.5" fill="#64748b" text-anchor="start">容器能用的上限</text>
+<rect x="72.0" y="314.0" width="212.0" height="62.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2" stroke-dasharray="5 4"/>
+<text x="88.0" y="338.0" font-size="12" fill="#0d9488" text-anchor="start" font-weight="700">memoryThrottlingFactor</text>
+<text x="88.0" y="357.0" font-size="11.5" fill="#64748b" text-anchor="start">默认 0.9，kubelet 配置项</text>
+<rect x="612.0" y="96.0" width="272.0" height="84.0" rx="8" fill="#fef2f2" stroke="#dc2626" stroke-width="1.2"/>
+<text x="630.0" y="122.0" font-size="13" fill="#dc2626" text-anchor="start" font-weight="700">memory.max</text>
+<text x="630.0" y="142.0" font-size="11.5" fill="#64748b" text-anchor="start">硬上限，越过即 OOM Kill</text>
+<text x="630.0" y="164.0" font-size="11" fill="#dc2626" text-anchor="start">= limits.memory</text>
+<rect x="612.0" y="210.0" width="272.0" height="84.0" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.2"/>
+<text x="630.0" y="236.0" font-size="13" fill="#ea580c" text-anchor="start" font-weight="700">memory.high</text>
+<text x="630.0" y="256.0" font-size="11.5" fill="#64748b" text-anchor="start">限流 + 强制回收，尽量避免 OOM</text>
+<text x="630.0" y="278.0" font-size="11" fill="#ea580c" text-anchor="start">= req + f×(limits−req)</text>
+<rect x="612.0" y="324.0" width="272.0" height="84.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="630.0" y="350.0" font-size="13" fill="#059669" text-anchor="start" font-weight="700">memory.min</text>
+<text x="630.0" y="370.0" font-size="11.5" fill="#64748b" text-anchor="start">永不回收的保留量</text>
+<text x="630.0" y="392.0" font-size="11" fill="#059669" text-anchor="start">= requests.memory</text>
+<path d="M300.0,199.0 L424.0,199.0 L424.0,366.0 L608.0,366.0" stroke="#059669" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<path d="M300.0,265.0 L476.0,265.0 L476.0,138.0 L608.0,138.0" stroke="#dc2626" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<path d="M300.0,345.0 L528.0,345.0 L528.0,252.0 L608.0,252.0" stroke="#ea580c" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="308.0" y="192.0" font-size="10.5" fill="#059669" text-anchor="start">requests</text>
+<text x="308.0" y="258.0" font-size="10.5" fill="#dc2626" text-anchor="start">limits</text>
+<text x="308.0" y="338.0" font-size="10.5" fill="#0d9488" text-anchor="start">factor</text>
+<text x="470.0" y="452.0" font-size="12.5" fill="#1e293b" text-anchor="middle">memory.high 只在容器级 cgroup 设置；memory.min 在容器、Pod、节点三级都要设</text>
+</svg>

@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 272" width="1000" height="272" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="1000" height="272" fill="#ffffff"/>
+<text x="500.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">直方图到热力图：预分桶数据怎么变成热力图</text>
+<text x="500.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">纵向是桶（bucket），横向是时间；每个格子是该时间片落入该桶的计数，颜色越深计数越大</text>
+<rect x="-138.5" y="100.0" width="170.0" height="74.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="-53.5" y="126.0" font-size="13.5" fill="#2563eb" text-anchor="middle" font-weight="700">Prometheus</text>
+<text x="-53.5" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">抓取应用暴露的直方图指标</text>
+<text x="-53.5" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">_bucket{le="..."} 累积计数</text>
+<path d="M37.5,137.0 L224.5,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="131.0" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">scrape</text>
+<rect x="230.5" y="100.0" width="170.0" height="74.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="315.5" y="126.0" font-size="13.5" fill="#0d9488" text-anchor="middle" font-weight="700">histogram</text>
+<text x="315.5" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">le 分桶计数：累积桶</text>
+<text x="315.5" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">关掉累积后得到每桶增量</text>
+<path d="M406.5,137.0 L593.5,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="500.0" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">query_range: series × le</text>
+<rect x="599.5" y="100.0" width="170.0" height="74.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="684.5" y="126.0" font-size="13.5" fill="#7c3aed" text-anchor="middle" font-weight="700">Grafana</text>
+<text x="684.5" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">按桶边界与时间切片</text>
+<text x="684.5" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">Heatmap 面板 Pre-bucketed data</text>
+<path d="M775.5,137.0 L962.5,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="869.0" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">bucket → y 轴</text>
+<rect x="968.5" y="100.0" width="170.0" height="74.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="1053.5" y="126.0" font-size="13.5" fill="#059669" text-anchor="middle" font-weight="700">Heatmap</text>
+<text x="1053.5" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">每个时间片一格，颜色=该桶</text>
+<text x="1053.5" y="161.0" font-size="11.5" fill="#64748b" text-anchor="middle">计数</text>
+<text x="1053.5" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">Legend 显示每桶区间</text>
+</svg>

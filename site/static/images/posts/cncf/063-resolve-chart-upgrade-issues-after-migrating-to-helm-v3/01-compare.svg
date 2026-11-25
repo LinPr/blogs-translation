@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 870 318" width="870" height="318" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="870" height="318" fill="#ffffff"/>
+<text x="435.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">两种绕过「不可变字段」报错的路径</text>
+<text x="435.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">前者搬数据，后者搬存储卷；选择取决于应用是否自带备份能力</text>
+<rect x="40.0" y="110.0" width="360.0" height="158.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="60.0" y="138.0" font-size="14" fill="#2563eb" text-anchor="start" font-weight="700">方法一：应用自带备份工具</text>
+<text x="60.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· pg_dumpall 导出逻辑数据</text>
+<text x="60.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· 空集群 + 相同凭据新建 release</text>
+<text x="60.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· psql 回灌</text>
+<text x="60.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· 无需额外组件，但要求应用支持</text>
+<rect x="470.0" y="110.0" width="360.0" height="158.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="490.0" y="138.0" font-size="14" fill="#2563eb" text-anchor="start" font-weight="700">方法二：Velero 搬持久卷</text>
+<text x="490.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· 备份 PVC/PV</text>
+<text x="490.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· 跨 namespace 还原</text>
+<text x="490.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· 删除 slave 卷，只留 master</text>
+<text x="490.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· 用 existingClaim 复用旧卷</text>
+<text x="435.0" y="193.0" font-size="13" fill="#94a3b8" text-anchor="middle" font-weight="700">vs</text>
+</svg>

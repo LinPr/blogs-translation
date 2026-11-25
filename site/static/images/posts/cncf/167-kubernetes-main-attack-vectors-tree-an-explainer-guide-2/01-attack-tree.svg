@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 470" width="760" height="470" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="760" height="470" fill="#ffffff"/>
+<text x="380.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">四棵自下而上的攻击树：从立足点到攻击目标</text>
+<text x="380.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">CNCF 金融用户组按 STRIDE 拆解 Kubernetes 架构，每个目标一棵树</text>
+<rect x="40.0" y="215.0" width="200.0" height="90.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="140.0" y="243.0" font-size="13.5" fill="#2563eb" text-anchor="middle" font-weight="700">初始立足点</text>
+<text x="140.0" y="265.0" font-size="11.5" fill="#64748b" text-anchor="middle">外部攻击者 / 恶意容器 / 被窃</text>
+<text x="140.0" y="280.0" font-size="11.5" fill="#64748b" text-anchor="middle">凭据</text>
+<rect x="360.0" y="100.0" width="300.0" height="68.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="378.0" y="126.0" font-size="13" fill="#0d9488" text-anchor="start" font-weight="700">恶意代码执行</text>
+<text x="378.0" y="145.0" font-size="11.5" fill="#64748b" text-anchor="start">攻破提供容器访问的应用 → 注入更多恶意代码；拿</text>
+<text x="378.0" y="160.0" font-size="11.5" fill="#64748b" text-anchor="start">到 image pull secret 还能投毒镜像仓库</text>
+<path d="M244.0,260.0 L290.4,260.0 L290.4,134.0 L354.0,134.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="360.0" y="184.0" width="300.0" height="68.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="378.0" y="210.0" font-size="13" fill="#7c3aed" text-anchor="start" font-weight="700">建立持久化</text>
+<text x="378.0" y="229.0" font-size="11.5" fill="#64748b" text-anchor="start">读集群内 Secret，或利用配置错误让后门熬过容</text>
+<text x="378.0" y="244.0" font-size="11.5" fill="#64748b" text-anchor="start">器、节点、pod 重启</text>
+<path d="M244.0,260.0 L290.4,260.0 L290.4,218.0 L354.0,218.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="360.0" y="268.0" width="300.0" height="68.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="378.0" y="294.0" font-size="13" fill="#059669" text-anchor="start" font-weight="700">访问敏感数据</text>
+<text x="378.0" y="313.0" font-size="11.5" fill="#64748b" text-anchor="start">利用 RBAC 越权直接从集群读 Secret，或翻日志</text>
+<text x="378.0" y="328.0" font-size="11.5" fill="#64748b" text-anchor="start">「旁听」流量与通信</text>
+<path d="M244.0,260.0 L290.4,260.0 L290.4,302.0 L354.0,302.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="360.0" y="352.0" width="300.0" height="68.0" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.2"/>
+<text x="378.0" y="378.0" font-size="13" fill="#ea580c" text-anchor="start" font-weight="700">拒绝服务 DoS</text>
+<text x="378.0" y="397.0" font-size="11.5" fill="#64748b" text-anchor="start">从被攻破容器内部耗尽资源，或从网络侧打控制平</text>
+<text x="378.0" y="412.0" font-size="11.5" fill="#64748b" text-anchor="start">面端点</text>
+<path d="M244.0,260.0 L290.4,260.0 L290.4,386.0 L354.0,386.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+</svg>

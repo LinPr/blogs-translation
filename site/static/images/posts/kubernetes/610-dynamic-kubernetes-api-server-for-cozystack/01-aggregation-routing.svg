@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 430" width="920" height="430" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="920" height="430" fill="#ffffff"/>
+<text x="460.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">聚合层如何把请求路由到扩展 API Server</text>
+<text x="460.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">以 apps.cozystack.io 为例，kube-apiserver 只做转发，业务逻辑在扩展侧</text>
+<rect x="40.0" y="108.0" width="160.0" height="96.0" rx="8" fill="#f1f5f9" stroke="#475569" stroke-width="1.2"/>
+<text x="120.0" y="138.0" font-size="13" fill="#475569" text-anchor="middle" font-weight="700">kubectl / 客户端</text>
+<text x="120.0" y="162.0" font-size="11.5" fill="#64748b" text-anchor="middle">访问 kind: Postgres</text>
+<text x="120.0" y="180.0" font-size="11.5" fill="#64748b" text-anchor="middle">而非 HelmRelease</text>
+<rect x="290.0" y="108.0" width="220.0" height="96.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="400.0" y="138.0" font-size="13.5" fill="#2563eb" text-anchor="middle" font-weight="700">kube-apiserver</text>
+<text x="400.0" y="162.0" font-size="11.5" fill="#64748b" text-anchor="middle">匹配 APIService</text>
+<text x="400.0" y="180.0" font-size="10.5" fill="#64748b" text-anchor="middle">v1alpha1.apps.cozystack.io</text>
+<rect x="600.0" y="108.0" width="280.0" height="96.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="740.0" y="138.0" font-size="13.5" fill="#7c3aed" text-anchor="middle" font-weight="700">cozystack-api</text>
+<text x="740.0" y="162.0" font-size="11.5" fill="#64748b" text-anchor="middle">扩展 API Server（自建）</text>
+<text x="740.0" y="180.0" font-size="11.5" fill="#64748b" text-anchor="middle">按 ConfigMap 动态注册 kind</text>
+<path d="M204.0,156.0 L286.0,156.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="245.0" y="146.0" font-size="11" fill="#64748b" text-anchor="middle">① 请求</text>
+<path d="M514.0,156.0 L596.0,156.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="555.0" y="146.0" font-size="11" fill="#64748b" text-anchor="middle">② 转发</text>
+<rect x="600.0" y="280.0" width="280.0" height="100.0" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.2"/>
+<text x="740.0" y="310.0" font-size="13.5" fill="#ea580c" text-anchor="middle" font-weight="700">HelmRelease（etcd）</text>
+<text x="740.0" y="334.0" font-size="11.5" fill="#64748b" text-anchor="middle">真实存储的唯一对象</text>
+<text x="740.0" y="352.0" font-size="11.5" fill="#64748b" text-anchor="middle">扩展侧不落任何状态</text>
+<rect x="290.0" y="280.0" width="220.0" height="100.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="400.0" y="310.0" font-size="13.5" fill="#0d9488" text-anchor="middle" font-weight="700">FluxCD</text>
+<text x="400.0" y="334.0" font-size="11.5" fill="#64748b" text-anchor="middle">监听 HelmRelease</text>
+<text x="400.0" y="352.0" font-size="11.5" fill="#64748b" text-anchor="middle">渲染并 apply</text>
+<rect x="40.0" y="280.0" width="160.0" height="100.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="120.0" y="310.0" font-size="13.5" fill="#059669" text-anchor="middle" font-weight="700">Helm chart</text>
+<text x="120.0" y="334.0" font-size="11.5" fill="#64748b" text-anchor="middle">每类应用一个 chart</text>
+<text x="120.0" y="352.0" font-size="10.5" fill="#64748b" text-anchor="middle">kubernetes / postgres …</text>
+<path d="M740.0,208.0 L740.0,276.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="752.0" y="246.0" font-size="11.5" fill="#64748b" text-anchor="start">③ 双向转换</text>
+<path d="M596.0,330.0 L514.0,330.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="555.0" y="320.0" font-size="11" fill="#64748b" text-anchor="middle">④ 部署</text>
+<path d="M286.0,330.0 L204.0,330.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="245.0" y="320.0" font-size="11" fill="#64748b" text-anchor="middle">⑤ 安装</text>
+</svg>

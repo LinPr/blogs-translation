@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 870 342" width="870" height="342" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="870" height="342" fill="#ffffff"/>
+<text x="435.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">两种 GitOps 驱动的控制面位置</text>
+<text x="435.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">Argo CD / Flux 走 Pull；传统 CI/CD 走 Push</text>
+<rect x="40.0" y="110.0" width="360.0" height="182.0" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.2"/>
+<text x="60.0" y="138.0" font-size="14" fill="#ea580c" text-anchor="start" font-weight="700">Push 模型</text>
+<text x="60.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· CI 流水线直接 kubectl apply</text>
+<text x="60.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· 集群需要向 CI 暴露凭据</text>
+<text x="60.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· 部署顺序由流水线编排</text>
+<text x="60.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· 触发点是事件：合并、打 tag</text>
+<text x="60.0" y="260.0" font-size="12" fill="#64748b" text-anchor="start">· 流水线挂了就部署不了</text>
+<rect x="470.0" y="110.0" width="360.0" height="182.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="490.0" y="138.0" font-size="14" fill="#2563eb" text-anchor="start" font-weight="700">Pull 模型</text>
+<text x="490.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· 集群内 agent 拉 Git 并 apply</text>
+<text x="490.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· 凭据只留在集群侧</text>
+<text x="490.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· 收敛由 reconcile 循环保证</text>
+<text x="490.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· 触发点是状态差异（drift）</text>
+<text x="490.0" y="260.0" font-size="12" fill="#64748b" text-anchor="start">· Git 不可达时保持现状</text>
+<text x="435.0" y="205.0" font-size="13" fill="#94a3b8" text-anchor="middle" font-weight="700">vs</text>
+</svg>

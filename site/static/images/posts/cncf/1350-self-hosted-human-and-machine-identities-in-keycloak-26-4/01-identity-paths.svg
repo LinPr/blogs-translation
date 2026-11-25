@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 566" width="920" height="566" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="920" height="566" fill="#ffffff"/>
+<text x="460.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">Keycloak 26.4 的两条认证路径</text>
+<text x="460.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">人身份靠 Passkeys / OTP；机器身份复用平台已有的 workload 凭据，省掉一对需要分发轮换的密钥</text>
+<rect x="56.0" y="92.0" width="117.5" height="26.0" rx="13" fill="#ecfdf5" stroke="#059669" stroke-width="1"/>
+<text x="114.8" y="109.5" font-size="12.5" fill="#059669" text-anchor="middle">人身份 · human</text>
+<rect x="56.0" y="132.0" width="380.0" height="118.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="74.0" y="160.0" font-size="13.5" fill="#059669" text-anchor="start" font-weight="700">Passkeys（26.4 完整支持）</text>
+<text x="74.0" y="186.0" font-size="11.5" fill="#64748b" text-anchor="start">WebAuthn 凭据绑定到设备，配置即可用；</text>
+<text x="74.0" y="204.0" font-size="11.5" fill="#64748b" text-anchor="start">无法采用的环境保留 OTP 与恢复码。</text>
+<rect x="56.0" y="280.0" width="380.0" height="118.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2" stroke-dasharray="5 4"/>
+<text x="74.0" y="308.0" font-size="13.5" fill="#2563eb" text-anchor="start" font-weight="700">Public client + DPoP / FAPI 2.0</text>
+<text x="74.0" y="334.0" font-size="11.5" fill="#64748b" text-anchor="start">每次请求附带一次性签名证明，把 token 绑到</text>
+<text x="74.0" y="352.0" font-size="11.5" fill="#64748b" text-anchor="start">持有私钥的设备上，被窃取也无法异地重放。</text>
+<rect x="504.0" y="92.0" width="145.0" height="26.0" rx="13" fill="#fff7ed" stroke="#ea580c" stroke-width="1"/>
+<text x="576.5" y="109.5" font-size="12.5" fill="#ea580c" text-anchor="middle">机器身份 · machine</text>
+<rect x="504.0" y="132.0" width="376.0" height="266.0" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.2" stroke-dasharray="5 4"/>
+<text x="522.0" y="160.0" font-size="13.5" fill="#ea580c" text-anchor="start" font-weight="700">Signed JWT – Federated（preview）</text>
+<text x="522.0" y="186.0" font-size="11.5" fill="#64748b" text-anchor="start">Client Authenticator 指向已注册的身份提供方，</text>
+<text x="522.0" y="204.0" font-size="11.5" fill="#64748b" text-anchor="start">并校验 JWT 里的预期 subject。</text>
+<text x="522.0" y="248.0" font-size="12" fill="#1e293b" text-anchor="start" font-weight="700">需要启用的 feature flag</text>
+<rect x="522.0" y="262.0" width="178.4" height="26.0" rx="13" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1"/>
+<text x="611.2" y="279.5" font-size="11" fill="#7c3aed" text-anchor="middle">client-auth-federated:v1</text>
+<rect x="522.0" y="302.0" width="79.4" height="26.0" rx="13" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1"/>
+<text x="561.7" y="319.5" font-size="11" fill="#7c3aed" text-anchor="middle">spiffe:v1</text>
+<rect x="522.0" y="342.0" width="218.0" height="26.0" rx="13" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1"/>
+<text x="631.0" y="359.5" font-size="11" fill="#7c3aed" text-anchor="middle">kubernetes-service-accounts:v1</text>
+<path d="M444.0,190.0 L494.0,190.0" stroke="#059669" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<path d="M444.0,330.0 L494.0,330.0" stroke="#ea580c" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="56.0" y="428.0" font-size="12.5" fill="#1e293b" text-anchor="start" font-weight="700">机器身份的凭据从哪来（K8s 内外各有一条路）</text>
+<rect x="56.0" y="446.0" width="384.0" height="56.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="74.0" y="480.0" font-size="12" fill="#059669" text-anchor="start">K8s 自动注入到每个 Pod 的 service account token</text>
+<rect x="448.0" y="446.0" width="384.0" height="56.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="466.0" y="480.0" font-size="12" fill="#0d9488" text-anchor="start">SPIFFE / SPIRE 签发的 SVID，K8s 内外通用</text>
+<text x="460.0" y="544.0" font-size="11.5" fill="#64748b" text-anchor="middle">虚线框 = Keycloak 26.4 中的预览能力；实线框 = 正式能力</text>
+</svg>

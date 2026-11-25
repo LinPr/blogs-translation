@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 506" width="760" height="506" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="760" height="506" fill="#ffffff"/>
+<text x="380.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">k0rdent 的三层职责切分</text>
+<text x="380.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">每层只做一件事：基础设施、控制面拓扑、Kubernetes 引导</text>
+<rect x="100.0" y="100.0" width="560.0" height="80.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="120.0" y="126.0" font-size="13.5" fill="#2563eb" text-anchor="start" font-weight="700">Infrastructure Provider（自建 Helm Chart）</text>
+<text x="120.0" y="148.0" font-size="12" fill="#64748b" text-anchor="start">调用 Proxmox API，从既有 VM 模板克隆机器，设置 CPU/内存/网络，注入 SSH key，回传</text>
+<text x="120.0" y="165.0" font-size="12" fill="#64748b" text-anchor="start"> VM 元数据</text>
+<path d="M380.0,182.0 L380.0,204.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="100.0" y="206.0" width="560.0" height="64.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="120.0" y="232.0" font-size="13.5" fill="#0d9488" text-anchor="start" font-weight="700">Control Plane Provider</text>
+<text x="120.0" y="254.0" font-size="12" fill="#64748b" text-anchor="start">决定哪些节点是 control plane，下发集群级配置，与 bootstrap provider 协同</text>
+<path d="M380.0,272.0 L380.0,294.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="100.0" y="296.0" width="560.0" height="80.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="120.0" y="322.0" font-size="13.5" fill="#7c3aed" text-anchor="start" font-weight="700">Bootstrap Provider（K3s，v0.3.0）</text>
+<text x="120.0" y="344.0" font-size="12" fill="#64748b" text-anchor="start">在首个 control plane 节点安装 K3s，取出 cluster token，拉入其余节点并生成 kube</text>
+<text x="120.0" y="361.0" font-size="12" fill="#64748b" text-anchor="start">config</text>
+<path d="M380.0,378.0 L380.0,400.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="100.0" y="402.0" width="560.0" height="64.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="120.0" y="428.0" font-size="13.5" fill="#059669" text-anchor="start" font-weight="700">运行中的 K3s 集群</text>
+<text x="120.0" y="450.0" font-size="12" fill="#64748b" text-anchor="start">control plane 与 worker 节点全部由声明式配置产生，可随时重建 / 扩缩 / 销毁</text>
+</svg>

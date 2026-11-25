@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 480" width="960" height="480" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="960" height="480" fill="#ffffff"/>
+<text x="480.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">本期三篇社区文章的取数链路</text>
+<text x="480.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">左端各不相同，右端收敛到「谁来画」</text>
+<rect x="40.0" y="95.0" width="180.0" height="76.0" rx="8" fill="#f1f5f9" stroke="#475569" stroke-width="1.2"/>
+<text x="54.0" y="119.5" font-size="13.5" fill="#475569" text-anchor="start" font-weight="700">气象站数据</text>
+<text x="54.0" y="139.5" font-size="12.0" fill="#64748b" text-anchor="start">只有最近 24 小时</text>
+<rect x="270.0" y="95.0" width="180.0" height="76.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="284.0" y="119.5" font-size="13.5" fill="#2563eb" text-anchor="start" font-weight="700">Kafka</text>
+<text x="284.0" y="139.5" font-size="12.0" fill="#64748b" text-anchor="start">接住短窗口的实时流</text>
+<rect x="500.0" y="95.0" width="180.0" height="76.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="514.0" y="119.5" font-size="13.5" fill="#2563eb" text-anchor="start" font-weight="700">Graphite</text>
+<text x="514.0" y="139.5" font-size="12.0" fill="#64748b" text-anchor="start">时序存储</text>
+<rect x="730.0" y="95.0" width="190.0" height="76.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="744.0" y="119.5" font-size="13.5" fill="#0d9488" text-anchor="start" font-weight="700">Grafana</text>
+<text x="744.0" y="139.5" font-size="12.0" fill="#64748b" text-anchor="start">查 Graphite 画图</text>
+<rect x="40.0" y="215.0" width="180.0" height="76.0" rx="8" fill="#f1f5f9" stroke="#475569" stroke-width="1.2"/>
+<text x="54.0" y="239.5" font-size="13.5" fill="#475569" text-anchor="start" font-weight="700">JMeter</text>
+<text x="54.0" y="259.5" font-size="12.0" fill="#64748b" text-anchor="start">压测时生成请求</text>
+<rect x="500.0" y="215.0" width="180.0" height="76.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="514.0" y="239.5" font-size="13.5" fill="#2563eb" text-anchor="start" font-weight="700">Prometheus</text>
+<text x="514.0" y="259.5" font-size="12.0" fill="#64748b" text-anchor="start">抓取并长期存储</text>
+<rect x="730.0" y="215.0" width="190.0" height="76.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="744.0" y="239.5" font-size="13.5" fill="#0d9488" text-anchor="start" font-weight="700">Grafana</text>
+<text x="744.0" y="259.5" font-size="12.0" fill="#64748b" text-anchor="start">面板 + 告警</text>
+<rect x="40.0" y="335.0" width="180.0" height="76.0" rx="8" fill="#f1f5f9" stroke="#475569" stroke-width="1.2"/>
+<text x="54.0" y="359.5" font-size="13.5" fill="#475569" text-anchor="start" font-weight="700">syslog server</text>
+<text x="54.0" y="379.5" font-size="12.0" fill="#64748b" text-anchor="start">日志集中写入</text>
+<rect x="500.0" y="335.0" width="180.0" height="76.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="514.0" y="359.5" font-size="13.5" fill="#2563eb" text-anchor="start" font-weight="700">索引数据库</text>
+<text x="514.0" y="379.5" font-size="12.0" fill="#64748b" text-anchor="start">日志进库才可查</text>
+<rect x="730.0" y="335.0" width="190.0" height="76.0" rx="8" fill="#f1f5f9" stroke="#475569" stroke-width="1.2" stroke-dasharray="5 4"/>
+<text x="744.0" y="359.5" font-size="13.5" fill="#475569" text-anchor="start" font-weight="700">Web 界面</text>
+<text x="744.0" y="379.5" font-size="12.0" fill="#64748b" text-anchor="start">日志系统的 GUI</text>
+<path d="M220.0,133.0 L270.0,133.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<path d="M450.0,133.0 L500.0,133.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<path d="M680.0,133.0 L730.0,133.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<path d="M220.0,253.0 L500.0,253.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<path d="M680.0,253.0 L730.0,253.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<path d="M220.0,373.0 L500.0,373.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<path d="M680.0,373.0 L730.0,373.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="45.0" y="448.0" font-size="11.8" fill="#64748b" text-anchor="start">前两篇最终都落在「能被 Grafana 查询的时序库」上；第三篇只做到「日志进索引库 + 自己的 Web 查询界面」，</text>
+<text x="45.0" y="465.1" font-size="11.8" fill="#64748b" text-anchor="start">从头到尾没有 Grafana 参与——所以它盘点的是 GUI 工具，而不是 dashboard 怎么配。</text>
+</svg>

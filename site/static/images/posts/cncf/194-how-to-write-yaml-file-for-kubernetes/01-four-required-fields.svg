@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 498" width="760" height="498" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="760" height="498" fill="#ffffff"/>
+<text x="380.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">Kubernetes 对象 YAML 的四个必填字段</text>
+<text x="380.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">自上而下逐层收窄：选 API → 选类型 → 定身份 → 写期望状态</text>
+<rect x="100.0" y="100.0" width="560.0" height="80.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="120.0" y="126.0" font-size="13.5" fill="#2563eb" text-anchor="start" font-weight="700">apiVersion</text>
+<text x="120.0" y="148.0" font-size="12" fill="#64748b" text-anchor="start">声明用哪个 API 组与版本创建对象，如 v1（核心对象）、apps/v1（Deployment、Replica</text>
+<text x="120.0" y="165.0" font-size="12" fill="#64748b" text-anchor="start">Set）；它决定了下面能写哪些字段。</text>
+<path d="M380.0,182.0 L380.0,196.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="100.0" y="198.0" width="560.0" height="80.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="120.0" y="224.0" font-size="13.5" fill="#0d9488" text-anchor="start" font-weight="700">kind</text>
+<text x="120.0" y="246.0" font-size="12" fill="#64748b" text-anchor="start">对象类型，必须与 apiVersion 匹配：Pod、Service、DaemonSet、Secret……kind 决定 </text>
+<text x="120.0" y="263.0" font-size="12" fill="#64748b" text-anchor="start">spec 的结构。</text>
+<path d="M380.0,280.0 L380.0,294.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="100.0" y="296.0" width="560.0" height="64.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="120.0" y="322.0" font-size="13.5" fill="#7c3aed" text-anchor="start" font-weight="700">metadata</text>
+<text x="120.0" y="344.0" font-size="12" fill="#64748b" text-anchor="start">对象的身份信息：name、namespace、uuid、labels 等；其他对象通过这里的名字引用它。</text>
+<path d="M380.0,362.0 L380.0,376.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="100.0" y="378.0" width="560.0" height="80.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="120.0" y="404.0" font-size="13.5" fill="#059669" text-anchor="start" font-weight="700">spec</text>
+<text x="120.0" y="426.0" font-size="12" fill="#64748b" text-anchor="start">期望状态：容器、镜像、端口、副本数、环境变量等。同一对象在不同 apiVersion 下可用的 </text>
+<text x="120.0" y="443.0" font-size="12" fill="#64748b" text-anchor="start">spec 字段可能不同。</text>
+</svg>

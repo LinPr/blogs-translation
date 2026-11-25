@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 470" width="980" height="470" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="980" height="470" fill="#ffffff"/>
+<text x="490.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">策略执行的四个位点：反馈速度 vs 强制力度</text>
+<text x="490.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">越靠左反馈越快、上下文越完整；越靠右强制力越强、反馈越晚</text>
+<rect x="50.0" y="108.0" width="205.0" height="82.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="152.5" y="136.0" font-size="13.5" fill="#2563eb" text-anchor="middle" font-weight="700">Edit-time</text>
+<text x="152.5" y="160.0" font-size="11" fill="#64748b" text-anchor="middle">IDE / CLI</text>
+<text x="152.5" y="176.0" font-size="11" fill="#64748b" text-anchor="middle">linters、IDE 插件</text>
+<text x="58.0" y="224.0" font-size="11.5" fill="#64748b" text-anchor="start">反馈速度</text>
+<rect x="58.0" y="232.0" width="132.0" height="12.0" rx="8" fill="#f4f6fb" stroke="#2563eb" stroke-width="1.2"/>
+<rect x="58.0" y="232.0" width="132.0" height="12.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="58.0" y="270.0" font-size="11.5" fill="#64748b" text-anchor="start">强制力度</text>
+<rect x="58.0" y="278.0" width="132.0" height="12.0" rx="8" fill="#f4f6fb" stroke="#2563eb" stroke-width="1.2"/>
+<rect x="58.0" y="278.0" width="23.8" height="12.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="198.0" y="242.0" font-size="10.5" fill="#64748b" text-anchor="start">100%</text>
+<text x="198.0" y="288.0" font-size="10.5" fill="#64748b" text-anchor="start">18%</text>
+<rect x="275.0" y="108.0" width="205.0" height="82.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="377.5" y="136.0" font-size="13.5" fill="#0d9488" text-anchor="middle" font-weight="700">Review-time</text>
+<text x="377.5" y="160.0" font-size="11" fill="#64748b" text-anchor="middle">Pull Request</text>
+<text x="377.5" y="176.0" font-size="11" fill="#64748b" text-anchor="middle">浏览器内 policy 引擎</text>
+<text x="283.0" y="224.0" font-size="11.5" fill="#64748b" text-anchor="start">反馈速度</text>
+<rect x="283.0" y="232.0" width="132.0" height="12.0" rx="8" fill="#f4f6fb" stroke="#0d9488" stroke-width="1.2"/>
+<rect x="283.0" y="232.0" width="95.0" height="12.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="283.0" y="270.0" font-size="11.5" fill="#64748b" text-anchor="start">强制力度</text>
+<rect x="283.0" y="278.0" width="132.0" height="12.0" rx="8" fill="#f4f6fb" stroke="#0d9488" stroke-width="1.2"/>
+<rect x="283.0" y="278.0" width="52.8" height="12.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="423.0" y="242.0" font-size="10.5" fill="#64748b" text-anchor="start">72%</text>
+<text x="423.0" y="288.0" font-size="10.5" fill="#64748b" text-anchor="start">40%</text>
+<rect x="500.0" y="108.0" width="205.0" height="82.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="602.5" y="136.0" font-size="13.5" fill="#7c3aed" text-anchor="middle" font-weight="700">Pipeline-time</text>
+<text x="602.5" y="160.0" font-size="11" fill="#64748b" text-anchor="middle">CI/CD</text>
+<text x="602.5" y="176.0" font-size="11" fill="#64748b" text-anchor="middle">Conftest、OPA</text>
+<text x="508.0" y="224.0" font-size="11.5" fill="#64748b" text-anchor="start">反馈速度</text>
+<rect x="508.0" y="232.0" width="132.0" height="12.0" rx="8" fill="#f4f6fb" stroke="#7c3aed" stroke-width="1.2"/>
+<rect x="508.0" y="232.0" width="58.1" height="12.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="508.0" y="270.0" font-size="11.5" fill="#64748b" text-anchor="start">强制力度</text>
+<rect x="508.0" y="278.0" width="132.0" height="12.0" rx="8" fill="#f4f6fb" stroke="#7c3aed" stroke-width="1.2"/>
+<rect x="508.0" y="278.0" width="89.8" height="12.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="648.0" y="242.0" font-size="10.5" fill="#64748b" text-anchor="start">44%</text>
+<text x="648.0" y="288.0" font-size="10.5" fill="#64748b" text-anchor="start">68%</text>
+<rect x="725.0" y="108.0" width="205.0" height="82.0" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.2"/>
+<text x="827.5" y="136.0" font-size="13.5" fill="#ea580c" text-anchor="middle" font-weight="700">Admission</text>
+<text x="827.5" y="160.0" font-size="11" fill="#64748b" text-anchor="middle">集群边界</text>
+<text x="827.5" y="176.0" font-size="11" fill="#64748b" text-anchor="middle">Kyverno、OPA Gatekeeper</text>
+<text x="733.0" y="224.0" font-size="11.5" fill="#64748b" text-anchor="start">反馈速度</text>
+<rect x="733.0" y="232.0" width="132.0" height="12.0" rx="8" fill="#f4f6fb" stroke="#ea580c" stroke-width="1.2"/>
+<rect x="733.0" y="232.0" width="26.4" height="12.0" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.2"/>
+<text x="733.0" y="270.0" font-size="11.5" fill="#64748b" text-anchor="start">强制力度</text>
+<rect x="733.0" y="278.0" width="132.0" height="12.0" rx="8" fill="#f4f6fb" stroke="#ea580c" stroke-width="1.2"/>
+<rect x="733.0" y="278.0" width="132.0" height="12.0" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.2"/>
+<text x="873.0" y="242.0" font-size="10.5" fill="#64748b" text-anchor="start">20%</text>
+<text x="873.0" y="288.0" font-size="10.5" fill="#64748b" text-anchor="start">100%</text>
+<path d="M50.0,320.0 L930.0,320.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="50.0" y="344.0" font-size="12" fill="#059669" text-anchor="start">← 反馈更早、上下文更完整、修复成本更低</text>
+<text x="930.0" y="344.0" font-size="12" fill="#dc2626" text-anchor="end">反馈更晚、强制力更强、修复成本更高 →</text>
+<rect x="50.0" y="366.0" width="195.0" height="26.0" rx="13" fill="#fff7ed" stroke="#ea580c" stroke-width="1"/>
+<text x="147.5" y="383.5" font-size="12.5" fill="#ea580c" text-anchor="middle">多数团队的布点集中在右侧两格</text>
+<text x="370.0" y="384.0" font-size="12" fill="#64748b" text-anchor="start">左侧的覆盖缺口，正是 review-time 想补的位置</text>
+</svg>

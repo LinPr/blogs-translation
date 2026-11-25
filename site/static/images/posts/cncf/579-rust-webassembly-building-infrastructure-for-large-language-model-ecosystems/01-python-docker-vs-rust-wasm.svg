@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 870 366" width="870" height="366" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="870" height="366" fill="#ffffff"/>
+<text x="435.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">同一件事的两种实现路径：LLM 应用的运行时基座</text>
+<text x="435.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">讨论的前提是「为 LLM 应用搭基础设施」，不是「训练模型」——训练侧 Python 仍是主流</text>
+<rect x="40.0" y="110.0" width="360.0" height="206.0" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.2"/>
+<text x="60.0" y="138.0" font-size="14" fill="#ea580c" text-anchor="start" font-weight="700">Python + Docker</text>
+<text x="60.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· 解释执行，矩阵乘法比 C 慢约 50 倍</text>
+<text x="60.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· GIL 限制多核并行</text>
+<text x="60.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· 冷启动以秒计</text>
+<text x="60.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· 容器体积以 GiB 计</text>
+<text x="60.0" y="260.0" font-size="12" fill="#64748b" text-anchor="start">· 依赖宿主 OS 用户权限做隔离</text>
+<text x="60.0" y="284.0" font-size="12" fill="#64748b" text-anchor="start">· 与 C/C++ 桥接需 Pybind11 等胶水层</text>
+<rect x="470.0" y="110.0" width="360.0" height="206.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="490.0" y="138.0" font-size="14" fill="#059669" text-anchor="start" font-weight="700">Rust + WebAssembly</text>
+<text x="490.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· 编译为 wasm，启动毫秒级</text>
+<text x="490.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· 无 GIL，编译期拦截数据竞争</text>
+<text x="490.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· 字节码执行前先做校验</text>
+<text x="490.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· 模块体积小，按需加载</text>
+<text x="490.0" y="260.0" font-size="12" fill="#64748b" text-anchor="start">· 默认沙箱，不依赖宿主用户权限</text>
+<text x="490.0" y="284.0" font-size="12" fill="#64748b" text-anchor="start">· Rust 原生实现，无跨语言胶水</text>
+<text x="435.0" y="217.0" font-size="13" fill="#94a3b8" text-anchor="middle" font-weight="700">vs</text>
+</svg>

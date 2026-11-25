@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 870 342" width="870" height="342" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="870" height="342" fill="#ffffff"/>
+<text x="435.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">为什么非生产环境用时间驱动更划算</text>
+<text x="435.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">时间驱动是「计划」，负载驱动是「反馈」；两者互补而非替代</text>
+<rect x="40.0" y="110.0" width="360.0" height="182.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="60.0" y="138.0" font-size="14" fill="#2563eb" text-anchor="start" font-weight="700">时间驱动（Winter Soldier）</text>
+<text x="60.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· 已知流量规律时最省</text>
+<text x="60.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· 周五晚降到 0，周一早拉起</text>
+<text x="60.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· 无需请求即可预先腾出容量</text>
+<text x="60.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· 不依赖 metrics，无冷启动抖动</text>
+<text x="60.0" y="260.0" font-size="12" fill="#64748b" text-anchor="start">· 按 CR 里的时间窗执行</text>
+<rect x="470.0" y="110.0" width="360.0" height="182.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="490.0" y="138.0" font-size="14" fill="#2563eb" text-anchor="start" font-weight="700">负载驱动（HPA / KEDA）</text>
+<text x="490.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· 按 CPU、内存或事件扩缩</text>
+<text x="490.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· 必须先有请求才触发扩容</text>
+<text x="490.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· 0 → N 需要等待调度与拉起</text>
+<text x="490.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· 适合不可预测的峰值流量</text>
+<text x="490.0" y="260.0" font-size="12" fill="#64748b" text-anchor="start">· 无法表达「周末关机」</text>
+<text x="435.0" y="205.0" font-size="13" fill="#94a3b8" text-anchor="middle" font-weight="700">vs</text>
+</svg>

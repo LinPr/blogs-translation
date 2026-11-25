@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 336" width="940" height="336" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="940" height="336" fill="#ffffff"/>
+<text x="470.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">标识符规则：三套方言的差异</text>
+<text x="470.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">同一列名在不同方言里的大小写与引用方式不同，迁移时最容易静默出错</text>
+<rect x="42.0" y="106.0" width="268.0" height="170.0" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.2"/>
+<text x="58.0" y="136.0" font-size="13" fill="#ea580c" text-anchor="start" font-weight="700">InfluxQL</text>
+<text x="58.0" y="166.0" font-size="11.5" fill="#1e293b" text-anchor="start">· 标识符一律双引号</text>
+<text x="58.0" y="192.0" font-size="11.5" fill="#1e293b" text-anchor="start">· "water_level" ≠ "Water_Level"</text>
+<text x="58.0" y="218.0" font-size="11.5" fill="#1e293b" text-anchor="start">· 未加引号即语法错误</text>
+<text x="58.0" y="244.0" font-size="11.5" fill="#1e293b" text-anchor="start">· 列名大小写原样保留</text>
+<rect x="336.0" y="106.0" width="268.0" height="170.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="352.0" y="136.0" font-size="13" fill="#2563eb" text-anchor="start" font-weight="700">MySQL 方言</text>
+<text x="352.0" y="166.0" font-size="11.5" fill="#1e293b" text-anchor="start">· 可写裸标识符：water_level</text>
+<text x="352.0" y="192.0" font-size="11.5" fill="#1e293b" text-anchor="start">· 默认大小写不敏感</text>
+<text x="352.0" y="218.0" font-size="11.5" fill="#1e293b" text-anchor="start">· 反引号用于转义特殊字符</text>
+<text x="352.0" y="244.0" font-size="11.5" fill="#1e293b" text-anchor="start">· 具体行为受列排序规则影响</text>
+<rect x="630.0" y="106.0" width="268.0" height="170.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="646.0" y="136.0" font-size="13" fill="#0d9488" text-anchor="start" font-weight="700">PostgreSQL 方言</text>
+<text x="646.0" y="166.0" font-size="11.5" fill="#1e293b" text-anchor="start">· 裸标识符会被折叠成小写</text>
+<text x="646.0" y="192.0" font-size="11.5" fill="#1e293b" text-anchor="start">· 双引号保留大小写</text>
+<text x="646.0" y="218.0" font-size="11.5" fill="#1e293b" text-anchor="start">· "Water_Level" ≠ water_level</text>
+<text x="646.0" y="244.0" font-size="11.5" fill="#1e293b" text-anchor="start">· GreptimeDB 直连时默认双引号</text>
+<text x="470.0" y="314.0" font-size="11.5" fill="#64748b" text-anchor="middle">迁移动作：把 InfluxQL 的双引号标识符原样带过来，再按目标方言确认大小写是否被折叠</text>
+</svg>

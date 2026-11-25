@@ -1,0 +1,66 @@
+{{ define "main" }}
+{{ $sec := .CurrentSection }}
+<div class="article-wrap">
+    <nav class="breadcrumb">
+        <a href="{{ "/" | relURL }}">首页</a>
+        <span class="sep">/</span>
+        <span class="cur">{{ .Title }}</span>
+    </nav>
+
+    <header class="dir-head">
+        <h1>{{ .Title }}</h1>
+        <p class="muted">
+            {{ if eq .Title "专题" }}
+                共 {{ len .RegularPages }} 篇原创整理 · <strong>最新在前</strong>
+            {{ else }}
+                共 {{ len .RegularPages }} 篇 · 按原文发布年份分目录，<strong>最新在前</strong>（年份倒序、同一年内也倒序）
+            {{ end }}
+        </p>
+        {{ with .Params.desc }}<p class="muted">{{ . }}</p>{{ end }}
+    </header>
+
+    {{/* ---------- 年份目录导航 ---------- */}}
+    {{ $byYear := .RegularPages.GroupByDate "2006" }}
+    {{ $years := slice }}
+    {{ range $byYear }}{{ $years = $years | append .Key }}{{ end }}
+    {{/* 倒序：最新年份在前 */}}
+    {{ $years = sort $years "value" "desc" }}
+    {{ if ne .Title "专题" }}
+    <nav class="dir-index" aria-label="年份目录">
+        <span class="dir-index-label">年份</span>
+        {{ range $years }}
+        {{ $y := . }}
+        {{ range $byYear }}{{ if eq .Key $y }}
+        <a class="chip" href="#y{{ .Key }}">{{ .Key }}<span class="chip-n">{{ len .Pages }}</span></a>
+        {{ end }}{{ end }}
+        {{ end }}
+    </nav>
+    {{ end }}
+
+    {{/* ---------- 逐年列出 ---------- */}}
+    {{ range $years }}
+    {{ $y := . }}
+    {{ range $byYear }}{{ if eq .Key $y }}
+    <section class="year-group" id="y{{ .Key }}">
+        <h3 class="year-title">
+            <span class="year-path">{{ $sec.Title }} / {{ .Key }}</span>
+            <span class="year-count">{{ len .Pages }} 篇</span>
+        </h3>
+        <ul class="post-list">
+            {{ range .Pages.ByDate.Reverse }}
+            <li>
+                {{ if ne $sec.Title "专题" }}<span class="no">{{ with .Params.no }}{{ . }}{{ else }}—{{ end }}</span>{{ end }}
+                <span class="date">{{ .Date.Format "2006-01-02" }}</span>
+                <a href="{{ .RelPermalink }}">{{ .Title }}</a>
+            </li>
+            {{ end }}
+        </ul>
+    </section>
+    {{ end }}{{ end }}
+    {{ end }}
+
+    {{ if eq (len .RegularPages) 0 }}
+    <p class="muted">这个目录下还没有译文。</p>
+    {{ end }}
+</div>
+{{ end }}

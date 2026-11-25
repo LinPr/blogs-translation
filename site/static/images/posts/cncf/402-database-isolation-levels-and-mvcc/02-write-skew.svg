@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 380" width="900" height="380" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="900" height="380" fill="#ffffff"/>
+<text x="450.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">Snapshot 只保证写写不冲突</text>
+<text x="450.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">两个写集合相交的事务不能并行提交；读集合相交则允许</text>
+<rect x="90.0" y="110.0" width="320.0" height="96.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="110.0" y="138.0" font-size="12.5" fill="#2563eb" text-anchor="start" font-weight="700">写写冲突：T1 与 T2 都写 Key1</text>
+<text x="110.0" y="162.0" font-size="11.5" fill="#64748b" text-anchor="start">Snapshot 要求串行执行，后提交者 Rollback 或等待</text>
+<text x="110.0" y="184.0" font-size="11.5" fill="#64748b" text-anchor="start">隔离在这里生效</text>
+<rect x="490.0" y="110.0" width="320.0" height="96.0" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.2"/>
+<text x="510.0" y="138.0" font-size="12.5" fill="#ea580c" text-anchor="start" font-weight="700">读写交叉：T1 读 Key1、写 Key2</text>
+<text x="510.0" y="162.0" font-size="11.5" fill="#64748b" text-anchor="start">T2 读 Key2、写 Key1</text>
+<text x="510.0" y="184.0" font-size="11.5" fill="#64748b" text-anchor="start">两者可并行，最终两个 Key 的值互换（write skew）</text>
+<path d="M418.0,158.0 L482.0,158.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="450.0" y="148.0" font-size="11.5" fill="#64748b" text-anchor="middle">对比</text>
+<text x="450.0" y="290.0" font-size="12" fill="#64748b" text-anchor="middle">Serializable 会把这两种情况都当作冲突；Snapshot 只处理前者。</text>
+</svg>

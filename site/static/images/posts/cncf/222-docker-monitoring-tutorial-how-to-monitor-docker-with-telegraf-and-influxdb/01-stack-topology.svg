@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 272" width="1000" height="272" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="1000" height="272" fill="#ffffff"/>
+<text x="500.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">Docker 监控栈的连接关系</text>
+<text x="500.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">一条 bridge 网络 influxdb-net 串起采集、存储与查询</text>
+<rect x="31.0" y="100.0" width="176.0" height="74.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="119.0" y="126.0" font-size="13.5" fill="#2563eb" text-anchor="middle" font-weight="700">Docker Engine</text>
+<text x="119.0" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">宿主机上的容器</text>
+<text x="119.0" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">挂载进 Telegraf 容器</text>
+<path d="M213.0,137.0 L279.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="246.0" y="129.0" font-size="9.5" fill="#64748b" text-anchor="middle">docker.sock</text>
+<rect x="285.0" y="100.0" width="176.0" height="74.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="373.0" y="126.0" font-size="13.5" fill="#0d9488" text-anchor="middle" font-weight="700">Telegraf</text>
+<text x="373.0" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">inputs.docker 每 10s </text>
+<text x="373.0" y="161.0" font-size="11.5" fill="#64748b" text-anchor="middle">采集</text>
+<text x="373.0" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">--net=influxdb-net</text>
+<path d="M467.0,137.0 L533.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="500.0" y="129.0" font-size="9.5" fill="#64748b" text-anchor="middle">influxdb:8086</text>
+<rect x="539.0" y="100.0" width="176.0" height="74.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="627.0" y="126.0" font-size="13.5" fill="#7c3aed" text-anchor="middle" font-weight="700">InfluxDB 2.1.1</text>
+<text x="627.0" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">写入 bucket 并落盘</text>
+<text x="627.0" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">--volume 持久化 /var/lib/influxdb2</text>
+<path d="M721.0,137.0 L787.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="754.0" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">HTTP 查询</text>
+<rect x="793.0" y="100.0" width="176.0" height="74.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="881.0" y="126.0" font-size="13.5" fill="#059669" text-anchor="middle" font-weight="700">浏览器 UI</text>
+<text x="881.0" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">Data Explorer / Flux</text>
+<text x="881.0" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">宿主机 8086 端口</text>
+</svg>

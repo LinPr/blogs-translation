@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 893 272" width="893" height="272" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="893" height="272" fill="#ffffff"/>
+<text x="446.5" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">新 Job controller 的三段式记账</text>
+<text x="446.5" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">每一步都对应一次 API 调用，跨对象的更新不可能是原子的</text>
+<rect x="40.0" y="100.0" width="215.0" height="74.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="147.5" y="126.0" font-size="13.5" fill="#2563eb" text-anchor="middle" font-weight="700">Stage 1</text>
+<text x="147.5" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">把已终止 Pod 的 UID
+记入 Job </text>
+<text x="147.5" y="161.0" font-size="11.5" fill="#64748b" text-anchor="middle">的 status</text>
+<text x="147.5" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">API call ①</text>
+<path d="M261.0,137.0 L333.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="297.0" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">写 Job</text>
+<rect x="339.0" y="100.0" width="215.0" height="74.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="446.5" y="126.0" font-size="13.5" fill="#0d9488" text-anchor="middle" font-weight="700">Stage 2</text>
+<text x="446.5" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">从 Pod 上摘掉
+finalizer</text>
+<text x="446.5" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">API call ②</text>
+<path d="M560.0,137.0 L632.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="596.0" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">更新 Pod</text>
+<rect x="638.0" y="100.0" width="215.0" height="74.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="745.5" y="126.0" font-size="13.5" fill="#7c3aed" text-anchor="middle" font-weight="700">Stage 3</text>
+<text x="745.5" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">清空 UID 列表，
+累加成功/失败计</text>
+<text x="745.5" y="161.0" font-size="11.5" fill="#64748b" text-anchor="middle">数</text>
+<text x="745.5" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">API call ③</text>
+</svg>

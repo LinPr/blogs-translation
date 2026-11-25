@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 400" width="940" height="400" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="940" height="400" fill="#ffffff"/>
+<text x="470.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">推荐的 CSI 驱动部署形态</text>
+<text x="470.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">一个 StatefulSet Pod 内放驱动与三个 sidecar，全部以容器形式运行</text>
+<rect x="40.0" y="96.0" width="580.0" height="268.0" rx="14" fill="#f1f5f9" stroke="#475569" stroke-width="1.2" stroke-dasharray="5 4"/>
+<text x="60.0" y="122.0" font-size="12.5" fill="#64748b" text-anchor="start" font-weight="700">StatefulSet Pod（节点上）</text>
+<rect x="70.0" y="146.0" width="186.0" height="196.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="84.0" y="176.0" font-size="13.5" fill="#2563eb" text-anchor="start" font-weight="700">CSI driver</text>
+<text x="84.0" y="204.0" font-size="11.5" fill="#64748b" text-anchor="start">容器化驱动</text>
+<text x="84.0" y="226.0" font-size="11.5" fill="#64748b" text-anchor="start">实现 CreateSnapshot</text>
+<text x="84.0" y="248.0" font-size="11.5" fill="#64748b" text-anchor="start">对外暴露 gRPC 端点</text>
+<rect x="320.0" y="146.0" width="268.0" height="62.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="334.0" y="170.0" font-size="12.5" fill="#0d9488" text-anchor="start" font-weight="700">external-provisioner</text>
+<text x="334.0" y="190.0" font-size="11" fill="#64748b" text-anchor="start">从 dataSource 恢复卷</text>
+<path d="M314.0,177.0 L262.0,177.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="320.0" y="220.0" width="268.0" height="62.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="334.0" y="244.0" font-size="12.5" fill="#059669" text-anchor="start" font-weight="700">external-attacher</text>
+<text x="334.0" y="264.0" font-size="11" fill="#64748b" text-anchor="start">Attach / Detach</text>
+<path d="M314.0,251.0 L262.0,251.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="320.0" y="294.0" width="268.0" height="62.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="334.0" y="318.0" font-size="12.5" fill="#7c3aed" text-anchor="start" font-weight="700">external-snapshotter</text>
+<text x="334.0" y="338.0" font-size="11" fill="#64748b" text-anchor="start">Create / DeleteSnapshot</text>
+<path d="M314.0,325.0 L262.0,325.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="292.0" y="130.0" font-size="11" fill="#64748b" text-anchor="middle">gRPC（unix socket）</text>
+<rect x="742.0" y="182.0" width="168.0" height="82.0" rx="8" fill="#f1f5f9" stroke="#475569" stroke-width="1.2"/>
+<text x="826.0" y="210.0" font-size="13" fill="#475569" text-anchor="middle" font-weight="700">kube-apiserver</text>
+<text x="826.0" y="232.0" font-size="10.5" fill="#64748b" text-anchor="middle">PV / PVC / VolumeSnapshot</text>
+<path d="M744.0,206.0 L592.0,206.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<path d="M592.0,240.0 L744.0,240.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="668.0" y="196.0" font-size="11" fill="#64748b" text-anchor="middle">watch / 更新 status</text>
+</svg>

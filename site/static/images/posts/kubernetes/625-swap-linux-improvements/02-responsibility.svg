@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 870 318" width="870" height="318" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="870" height="318" fill="#ffffff"/>
+<text x="435.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">谁决定 swap 的行为</text>
+<text x="435.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">节点级配置由管理员掌握，Pod 只能通过 QoS 与 request/limit 间接影响结果</text>
+<rect x="40.0" y="110.0" width="360.0" height="158.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="60.0" y="138.0" font-size="14" fill="#2563eb" text-anchor="start" font-weight="700">Cluster Admin</text>
+<text x="60.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· 设置 memorySwap.swapBehavior</text>
+<text x="60.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· 决定节点是否 failSwapOn: false</text>
+<text x="60.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· 负责加密 swap、独立磁盘</text>
+<text x="60.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· 可关闭 system slice 的 swap</text>
+<rect x="470.0" y="110.0" width="360.0" height="158.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="490.0" y="138.0" font-size="14" fill="#2563eb" text-anchor="start" font-weight="700">Workload Author</text>
+<text x="490.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· 只有 Burstable QoS 才可能拿到 swap</text>
+<text x="490.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· request == limit 即主动放弃 swap</text>
+<text x="490.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· 高优先级 Pod 一律不给 swap</text>
+<text x="490.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· swap 不影响调度器打分</text>
+<text x="435.0" y="193.0" font-size="13" fill="#94a3b8" text-anchor="middle" font-weight="700">vs</text>
+</svg>

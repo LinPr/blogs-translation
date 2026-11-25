@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 486" width="980" height="486" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="980" height="486" fill="#ffffff"/>
+<text x="490.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">OpenChoreo 的面（plane）划分</text>
+<text x="490.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">可观测性是独立的一层，不是事后加的插件</text>
+<rect x="45.0" y="96.0" width="890.0" height="74.0" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.2"/>
+<text x="65.0" y="122.0" font-size="13" fill="#ea580c" text-anchor="start" font-weight="700">体验层  experience plane</text>
+<text x="65.0" y="144.0" font-size="11.5" fill="#64748b" text-anchor="start">Backstage 门户 / CLI / IDE 集成 / MCP server —— 人和 AI agent 的共用入口</text>
+<rect x="45.0" y="202.0" width="370.0" height="96.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="65.0" y="228.0" font-size="13" fill="#2563eb" text-anchor="start" font-weight="700">控制面  control plane</text>
+<text x="65.0" y="250.0" font-size="11.5" fill="#64748b" text-anchor="start">管理平台状态：项目、组件、环境等平台对象</text>
+<rect x="45.0" y="326.0" width="370.0" height="104.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="65.0" y="352.0" font-size="13" fill="#0d9488" text-anchor="start" font-weight="700">数据面  data plane（可多个）</text>
+<text x="65.0" y="374.0" font-size="11.5" fill="#64748b" text-anchor="start">运行工作负载；本地 Collector 先接 OTLP</text>
+<text x="65.0" y="408.0" font-size="10.8" fill="#64748b" text-anchor="start">otlp → k8sattributes → tail_sampling</text>
+<rect x="470.0" y="202.0" width="465.0" height="232.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="490.0" y="228.0" font-size="13" fill="#059669" text-anchor="start" font-weight="700">可观测性面  observability plane</text>
+<text x="490.0" y="252.0" font-size="11" fill="#64748b" text-anchor="start">Observer：六边形（ports &amp; adapters）</text>
+<text x="490.0" y="274.0" font-size="11" fill="#64748b" text-anchor="start">  入站：logs / metrics / tracing API</text>
+<text x="490.0" y="296.0" font-size="11" fill="#64748b" text-anchor="start">  出站：adapter API（带公开规范）</text>
+<text x="490.0" y="318.0" font-size="11" fill="#64748b" text-anchor="start">中央 Collector + 生态模块：</text>
+<text x="490.0" y="340.0" font-size="11" fill="#64748b" text-anchor="start">  OpenSearch / OpenObserve / AWS X-Ray</text>
+<text x="490.0" y="362.0" font-size="11" fill="#64748b" text-anchor="start">  Azure App Insights / GCP Trace</text>
+<text x="490.0" y="384.0" font-size="11" fill="#64748b" text-anchor="start">事件 Collector：k8s_events + k8seventenrich</text>
+<path d="M230.0,174.0 L230.0,198.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<path d="M230.0,302.0 L230.0,322.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<path d="M419.0,366.0 L456.0,330.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="422.0" y="390.0" font-size="10.5" fill="#64748b" text-anchor="start">OTLP</text>
+<path d="M700.0,198.0 L700.0,174.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="708.0" y="192.0" font-size="10.5" fill="#64748b" text-anchor="start">门户查询</text>
+<text x="490.0" y="468.0" font-size="11.5" fill="#64748b" text-anchor="middle">换后端 = 换一个生态模块的 Helm chart，平台核心不需要知道存储是谁</text>
+</svg>

@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 870 342" width="870" height="342" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="870" height="342" fill="#ffffff"/>
+<text x="435.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">耦合授权 vs 解耦授权</text>
+<text x="435.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">分界线：授权判定发生在进程内还是跨网络</text>
+<rect x="40.0" y="110.0" width="360.0" height="182.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="60.0" y="138.0" font-size="14" fill="#2563eb" text-anchor="start" font-weight="700">耦合授权（in-process）</text>
+<text x="60.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· 策略与业务代码同仓、同进程</text>
+<text x="60.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· 调用是本地函数：无网络、无超时</text>
+<text x="60.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· 每套服务各自实现一份，易漂移</text>
+<text x="60.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· 从外部不可见，攻击面小</text>
+<text x="60.0" y="260.0" font-size="12" fill="#64748b" text-anchor="start">· 扩展性受应用本身限制</text>
+<rect x="470.0" y="110.0" width="360.0" height="182.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="490.0" y="138.0" font-size="14" fill="#2563eb" text-anchor="start" font-weight="700">解耦授权（out-of-process）</text>
+<text x="490.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· 策略集中为独立服务，跨服务一致</text>
+<text x="490.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· 调用变网络请求：可能超时/未知响应</text>
+<text x="490.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· 新服务可复用，不必复制逻辑</text>
+<text x="490.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· 网络日志暴露请求与响应</text>
+<text x="490.0" y="260.0" font-size="12" fill="#64748b" text-anchor="start">· 需多副本部署，独立伸缩</text>
+<text x="435.0" y="205.0" font-size="13" fill="#94a3b8" text-anchor="middle" font-weight="700">vs</text>
+</svg>

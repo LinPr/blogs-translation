@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 870 318" width="870" height="318" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="870" height="318" fill="#ffffff"/>
+<text x="435.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">状态字段的替换：HandlePairList → InfoList</text>
+<text x="435.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">v1beta1 对象由 conversion webhook 自动转换到 v1beta2</text>
+<rect x="40.0" y="110.0" width="360.0" height="158.0" rx="8" fill="#f1f5f9" stroke="#475569" stroke-width="1.2"/>
+<text x="60.0" y="138.0" font-size="14" fill="#475569" text-anchor="start" font-weight="700">v1beta1 的字段</text>
+<text x="60.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· VolumeGroupSnapshotContentStatus 内</text>
+<text x="60.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· VolumeSnapshotHandlePairList</text>
+<text x="60.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· 只带 snapshotHandle / volumeHandle</text>
+<text x="60.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· 驱动不实现 ListSnapshots 时 restoreSize 缺失</text>
+<rect x="470.0" y="110.0" width="360.0" height="158.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="490.0" y="138.0" font-size="14" fill="#059669" text-anchor="start" font-weight="700">v1beta2 的字段</text>
+<text x="490.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· VolumeSnapshotInfoList</text>
+<text x="490.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· 每个成员的 VolumeSnapshotInfo 结构体</text>
+<text x="490.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· 由 csi-snapshotter 依据响应填充</text>
+<text x="490.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· 新增 snapshotHandle / volumeHandle / restoreSize</text>
+<text x="435.0" y="193.0" font-size="13" fill="#94a3b8" text-anchor="middle" font-weight="700">vs</text>
+</svg>

@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 342" width="1000" height="342" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="1000" height="342" fill="#ffffff"/>
+<text x="500.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">Kubernetes 上运行 Wasm 容器的两条路径</text>
+<text x="500.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">两者都能让 Linux 容器与 Wasm 容器在同一集群并排运行，区别在替换的层次</text>
+<rect x="35.0" y="110.0" width="430.0" height="182.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="55.0" y="138.0" font-size="14" fill="#0d9488" text-anchor="start" font-weight="700">路径一：OCI runtime（crun / youki）</text>
+<text x="55.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· 在容器管理栈底部换 runtime</text>
+<text x="55.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· 按镜像 target OS/CPU 判断 wasm</text>
+<text x="55.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· wasi/wasm → 跳过 Linux 容器初始化</text>
+<text x="55.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· 直接交给 WasmEdge 执行</text>
+<text x="55.0" y="260.0" font-size="12" fill="#64748b" text-anchor="start">· CRI-O / containerd / Podman / K8s</text>
+<rect x="535.0" y="110.0" width="430.0" height="182.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="555.0" y="138.0" font-size="14" fill="#2563eb" text-anchor="start" font-weight="700">路径二：containerd-shim（runwasi）</text>
+<text x="555.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· 作为 shim 挂在 containerd 之下</text>
+<text x="555.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· 收到镜像后检查 target platform</text>
+<text x="555.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· wasi/wasm → 路由到 runwasi</text>
+<text x="555.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· x86 / arm → 照旧路由到 runc</text>
+<text x="555.0" y="260.0" font-size="12" fill="#64748b" text-anchor="start">· 同一集群里两类容器并存</text>
+<text x="500.0" y="205.0" font-size="13" fill="#94a3b8" text-anchor="middle" font-weight="700">vs</text>
+</svg>

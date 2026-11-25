@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 480" width="960" height="480" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="960" height="480" fill="#ffffff"/>
+<text x="480.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">静态段与动态段如何切分 ClusterIP 地址池</text>
+<text x="480.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">偏移量 = min(max(16, cidrSize / 16), 256)，静态段永远从段首开始</text>
+<text x="210.0" y="108.0" font-size="11.5" fill="#2563eb" text-anchor="start" font-weight="700">静态段（低位，可预留给 DNS 等固定服务）</text>
+<text x="480.0" y="108.0" font-size="11.5" fill="#0d9488" text-anchor="start" font-weight="700">动态段（自动分配优先使用）</text>
+<text x="132.0" y="167.0" font-size="13" fill="#1e293b" text-anchor="end" font-weight="700">10.96.0.0/24</text>
+<rect x="210.0" y="150.0" width="84.0" height="26.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="252.0" y="167.0" font-size="11.5" fill="#2563eb" text-anchor="middle" font-weight="700">16</text>
+<rect x="294.0" y="150.0" width="386.0" height="26.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="487.0" y="167.0" font-size="11.5" fill="#0d9488" text-anchor="middle">238 个动态地址</text>
+<text x="696.0" y="167.0" font-size="11" fill="#64748b" text-anchor="start">静态 10.96.0.1 – 10.96.0.16  ·  末位 10.96.0.254</text>
+<text x="132.0" y="247.0" font-size="13" fill="#1e293b" text-anchor="end" font-weight="700">10.96.0.0/20</text>
+<rect x="210.0" y="230.0" width="84.0" height="26.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="252.0" y="247.0" font-size="11.5" fill="#2563eb" text-anchor="middle" font-weight="700">256</text>
+<rect x="294.0" y="230.0" width="386.0" height="26.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="487.0" y="247.0" font-size="11.5" fill="#0d9488" text-anchor="middle">3838 个动态地址</text>
+<text x="696.0" y="247.0" font-size="11" fill="#64748b" text-anchor="start">静态 10.96.0.1 – 10.96.1.0  ·  末位 10.96.15.254</text>
+<text x="132.0" y="327.0" font-size="13" fill="#1e293b" text-anchor="end" font-weight="700">10.96.0.0/16</text>
+<rect x="210.0" y="310.0" width="84.0" height="26.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="252.0" y="327.0" font-size="11.5" fill="#2563eb" text-anchor="middle" font-weight="700">256</text>
+<rect x="294.0" y="310.0" width="386.0" height="26.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="487.0" y="327.0" font-size="11.5" fill="#0d9488" text-anchor="middle">65278 个动态地址</text>
+<text x="696.0" y="327.0" font-size="11" fill="#64748b" text-anchor="start">静态 10.96.0.1 – 10.96.1.0  ·  末位 10.96.255.254</text>
+<text x="210.0" y="450.0" font-size="11" fill="#64748b" text-anchor="start">注：条形宽度为示意，不按地址数量等比缩放。</text>
+</svg>

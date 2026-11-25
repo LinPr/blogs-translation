@@ -1,0 +1,69 @@
+{{ define "main" }}
+{{ $content := .Content }}
+<div class="article-wrap">
+    <nav class="breadcrumb">
+        <a href="{{ "/" | relURL }}">首页</a>
+        <span class="sep">/</span>
+        <a href="{{ .CurrentSection.RelPermalink }}">{{ .CurrentSection.Title }}</a>
+        <span class="sep">/</span>
+        {{ if ne .CurrentSection.Title "专题" }}
+        <a href="{{ .CurrentSection.RelPermalink }}#y{{ .Date.Format "2006" }}">{{ .Date.Format "2006" }}</a>
+        <span class="sep">/</span>
+        {{ end }}
+        <span class="cur">{{ .Title }}</span>
+    </nav>
+
+    <article>
+        <header class="post-head">
+            <h1>{{ .Title }}</h1>
+            <div class="post-meta">
+                {{ with .Params.original_title }}<div><span class="k">原文标题：</span>{{ . }}</div>{{ end }}
+                {{ with .Params.original_url }}<div><span class="k">原文链接：</span><a href="{{ . }}" target="_blank"
+                        rel="noopener">{{ . }}</a></div>{{ end }}
+                {{ if not .Date.IsZero }}<div><span class="k">发布日期：</span>{{ .Date.Format "2006-01-02" }}</div>{{ end }}
+                {{ with .Params.original_author }}<div><span class="k">原文作者：</span>{{ . }}</div>{{ end }}
+                {{ with .Params.no }}<div><span class="k">编号：</span>{{ . }}</div>{{ end }}
+            </div>
+        </header>
+
+        {{ with .Params.summary_points }}
+        <div class="quick-summary">
+            <div class="qs-label">核心要点</div>
+            <ul>{{ range . }}<li>{{ . | markdownify }}</li>{{ end }}</ul>
+        </div>
+        {{ end }}
+
+        {{ with .Params.intro }}
+        <div class="intro-block">
+            <div class="intro-label">导读</div>
+            <p>{{ . | markdownify }}</p>
+        </div>
+        {{ end }}
+
+        {{ if and .Site.Params.showTOC (gt (len .TableOfContents) 200) }}
+        <details class="toc">
+            <summary>目录</summary>
+            {{ .TableOfContents }}
+        </details>
+        {{ end }}
+
+        <div class="content">{{ $content }}</div>
+    </article>
+
+    {{/* 站内默认「最新在前」，所以上/下一篇用日期明确标注，避免歧义 */}}
+    {{ $pages := .CurrentSection.RegularPages.ByDate.Reverse }}
+    {{ $idx := -1 }}
+    {{ range $i, $p := $pages }}{{ if eq $p.RelPermalink $.RelPermalink }}{{ $idx = $i }}{{ end }}{{ end }}
+    {{ $newer := false }}
+    {{ $older := false }}
+    {{ if gt $idx 0 }}{{ $newer = index $pages (sub $idx 1) }}{{ end }}
+    {{ if and (ge $idx 0) (lt (add $idx 1) (len $pages)) }}{{ $older = index $pages (add $idx 1) }}{{ end }}
+
+    <nav class="pager">
+        {{ with $newer }}<a href="{{ .RelPermalink }}"><span class="dir">← 更新的一篇</span>{{ .Title }}</a>{{ else
+        }}<span></span>{{ end }}
+        {{ with $older }}<a href="{{ .RelPermalink }}" style="text-align:right"><span class="dir">更早的一篇 →</span>{{
+            .Title }}</a>{{ end }}
+    </nav>
+</div>
+{{ end }}

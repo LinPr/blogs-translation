@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 400" width="940" height="400" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="940" height="400" fill="#ffffff"/>
+<text x="470.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">Grafana 2.6 的四处改动落点</text>
+<text x="470.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">面板 / query editor / 数据源各补一块，查询仍由后端代理转发</text>
+<rect x="25.0" y="100.0" width="275.0" height="97.4" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="39.0" y="125.0" font-size="14" fill="#2563eb" text-anchor="start" font-weight="700">浏览器 · Dashboard</text>
+<text x="39.0" y="145.0" font-size="12.5" fill="#64748b" text-anchor="start">面板层新增 Table panel：</text>
+<text x="39.0" y="163.1" font-size="12.5" fill="#64748b" text-anchor="start">把 time series 与 logs 按表格渲染，</text>
+<text x="39.0" y="181.2" font-size="12.5" fill="#64748b" text-anchor="start">可与 Graph 混排在同一 dashboard</text>
+<rect x="25.0" y="223.4" width="275.0" height="79.2" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="39.0" y="248.4" font-size="14" fill="#2563eb" text-anchor="start" font-weight="700">Query editor</text>
+<text x="39.0" y="268.4" font-size="12.5" fill="#64748b" text-anchor="start">InfluxDB 的查询编辑器在 2.6 重写，</text>
+<text x="39.0" y="286.5" font-size="12.5" fill="#64748b" text-anchor="start">生成的查询交给后端执行</text>
+<rect x="350.0" y="100.0" width="250.0" height="192.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="364.0" y="125.0" font-size="14" fill="#0d9488" text-anchor="start" font-weight="700">Grafana 后端 (Go)</text>
+<text x="364.0" y="145.0" font-size="12.5" fill="#64748b" text-anchor="start">只做代理：收前端查询、带凭据</text>
+<text x="364.0" y="163.1" font-size="12.5" fill="#64748b" text-anchor="start">转发到数据源、把结果回传。</text>
+<text x="364.0" y="181.2" font-size="12.5" fill="#64748b" text-anchor="start">2.6 不改这一层</text>
+<rect x="655.0" y="85.0" width="265.0" height="61.1" rx="8" fill="#f1f5f9" stroke="#475569" stroke-width="1.2"/>
+<text x="669.0" y="110.0" font-size="14" fill="#475569" text-anchor="start" font-weight="700">InfluxDB</text>
+<text x="669.0" y="130.0" font-size="12.5" fill="#64748b" text-anchor="start">新 query editor 生成的查询</text>
+<rect x="655.0" y="164.1" width="265.0" height="79.2" rx="8" fill="#f1f5f9" stroke="#475569" stroke-width="1.2"/>
+<text x="669.0" y="189.1" font-size="14" fill="#475569" text-anchor="start" font-weight="700">Elasticsearch</text>
+<text x="669.0" y="209.1" font-size="12.5" fill="#64748b" text-anchor="start">2.6 新增 pipeline aggregation，</text>
+<text x="669.0" y="227.2" font-size="12.5" fill="#64748b" text-anchor="start">在 ES 侧算完再返回</text>
+<rect x="655.0" y="261.4" width="265.0" height="79.2" rx="8" fill="#f1f5f9" stroke="#475569" stroke-width="1.2"/>
+<text x="669.0" y="286.4" font-size="14" fill="#475569" text-anchor="start" font-weight="700">CloudWatch</text>
+<text x="669.0" y="306.4" font-size="12.5" fill="#64748b" text-anchor="start">支持多套凭据：同一数据源内</text>
+<text x="669.0" y="324.5" font-size="12.5" fill="#64748b" text-anchor="start">切换不同 AWS 账号 / 区域</text>
+<path d="M300.0,148.7 L350.0,148.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<path d="M300.0,263.0 L350.0,262.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<path d="M600.0,130.0 L655.0,115.6" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<path d="M600.0,200.0 L655.0,203.8" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<path d="M600.0,265.0 L655.0,301.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="470.0" y="380.0" font-size="12" fill="#64748b" text-anchor="middle">蓝 = 前端 ｜ 青 = 后端 ｜ 灰 = 数据源；箭头方向即查询请求流向</text>
+</svg>

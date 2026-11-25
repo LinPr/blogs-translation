@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 930 342" width="930" height="342" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="930" height="342" fill="#ffffff"/>
+<text x="465.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">高负载下的准入延迟</text>
+<text x="465.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">同等 k6 压测（17 条 Pod Security 策略、故意不合规的 Pod），avg 与 p95 均改善约 8 倍</text>
+<rect x="40.0" y="110.0" width="390.0" height="182.0" rx="8" fill="#fef2f2" stroke="#dc2626" stroke-width="1.2"/>
+<text x="60.0" y="138.0" font-size="14" fill="#dc2626" text-anchor="start" font-weight="700">优化前（Kyverno 1.10）</text>
+<text x="60.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· 100 vus / 1000 iter: avg 430.43ms</text>
+<text x="60.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· p(95) 782.91ms，max 达 2.07s</text>
+<text x="60.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· goroutine 涨到 4000，每秒只回落 20</text>
+<text x="60.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· 内存尖峰导致 controller 被 OOMKill</text>
+<text x="60.0" y="260.0" font-size="12" fill="#64748b" text-anchor="start">· 25 vus 即到 avg 127.95ms / p(95) 190.64ms</text>
+<rect x="500.0" y="110.0" width="390.0" height="182.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="520.0" y="138.0" font-size="14" fill="#059669" text-anchor="start" font-weight="700">优化后（v1.12）</text>
+<text x="520.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· 100 vus / 1000 iter: avg 64.34ms</text>
+<text x="520.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· p(95) 160.19ms，max 236.42ms</text>
+<text x="520.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· EventBroadcaster 改为定制 Watcher</text>
+<text x="520.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· OOMKill 消失，高迭代下结果稳定</text>
+<text x="520.0" y="260.0" font-size="12" fill="#64748b" text-anchor="start">· 25 vus 降到 avg 15.52ms / p(95) 25ms</text>
+<text x="465.0" y="205.0" font-size="13" fill="#94a3b8" text-anchor="middle" font-weight="700">vs</text>
+</svg>

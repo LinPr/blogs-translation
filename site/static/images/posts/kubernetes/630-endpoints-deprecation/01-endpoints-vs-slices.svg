@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 870 342" width="870" height="342" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="870" height="342" fill="#ffffff"/>
+<text x="435.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">一对一 vs 一对多</text>
+<text x="435.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">名字里带 Endpoint 的不止 Endpoints 一个，但只有 EndpointSlice 是未来</text>
+<rect x="40.0" y="110.0" width="360.0" height="182.0" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.2"/>
+<text x="60.0" y="138.0" font-size="14" fill="#ea580c" text-anchor="start" font-weight="700">Endpoints（v1，已弃用）</text>
+<text x="60.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· 每个带 selector 的 Service 恰好 1 个同名对象</text>
+<text x="60.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· 所有地址聚合在同一个对象的 subsets 里</text>
+<text x="60.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· 不支持双栈，只暴露主地址族的 IP</text>
+<text x="60.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· 按端口分组，但仍在单对象内</text>
+<text x="60.0" y="260.0" font-size="12" fill="#64748b" text-anchor="start">· endpoint 再多也只是一个巨型对象</text>
+<rect x="470.0" y="110.0" width="360.0" height="182.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="490.0" y="138.0" font-size="14" fill="#059669" text-anchor="start" font-weight="700">EndpointSlice（discovery.k8s.io/v1）</text>
+<text x="490.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· 同一个 Service 可关联任意多个 slice</text>
+<text x="490.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· 按 IP 族拆分：IPv4、IPv6 各一份</text>
+<text x="490.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· 按端口拆分：滚动更新期间 80 与 8080 并存</text>
+<text x="490.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· 超过 100 个 endpoint 自动切成多片</text>
+<text x="490.0" y="260.0" font-size="12" fill="#64748b" text-anchor="start">· 用 kubernetes.io/service-name 标签反查</text>
+<text x="435.0" y="205.0" font-size="13" fill="#94a3b8" text-anchor="middle" font-weight="700">vs</text>
+</svg>

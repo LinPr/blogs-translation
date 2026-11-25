@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 550" width="760" height="550" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="760" height="550" fill="#ffffff"/>
+<text x="380.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">从 Cortex 到 Mimir 的时间线</text>
+<text x="380.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">五年演进，一次协议切换，一次分叉</text>
+<line x1="156.0" y1="100.0" x2="156.0" y2="520.0" stroke="#94a3b8" stroke-width="1.6"/>
+<text x="138.0" y="120.0" font-size="12" fill="#64748b" text-anchor="end" font-weight="700">2016</text>
+<rect x="151.0" y="113.0" width="10.0" height="10.0" rx="5" fill="#eff6ff" stroke="#2563eb" stroke-width="1.4"/>
+<text x="176.0" y="120.0" font-size="13" fill="#2563eb" text-anchor="start" font-weight="700">Cortex 立项</text>
+<text x="176.0" y="140.0" font-size="11.5" fill="#64748b" text-anchor="start">在 Weaveworks 期间，与 Prometheus 联合创始人 Julius Volz 一起启动，目标是做一个可扩展的</text>
+<text x="176.0" y="156.0" font-size="11.5" fill="#64748b" text-anchor="start"> Prometheus 兼容方案，按 SaaS 形态运行。</text>
+<text x="138.0" y="204.0" font-size="12" fill="#64748b" text-anchor="end" font-weight="700">2018-09-20</text>
+<rect x="151.0" y="197.0" width="10.0" height="10.0" rx="5" fill="#eff6ff" stroke="#2563eb" stroke-width="1.4"/>
+<text x="176.0" y="204.0" font-size="13" fill="#2563eb" text-anchor="start" font-weight="700">进入 CNCF Sandbox</text>
+<text x="176.0" y="224.0" font-size="11.5" fill="#64748b" text-anchor="start">Grafana Labs 与 Weaveworks 共同推动 Cortex 迁到中立基金会，为多方协作提供对等的基础。</text>
+<text x="138.0" y="288.0" font-size="12" fill="#64748b" text-anchor="end" font-weight="700">2020-08</text>
+<rect x="151.0" y="281.0" width="10.0" height="10.0" rx="5" fill="#eff6ff" stroke="#2563eb" stroke-width="1.4"/>
+<text x="176.0" y="288.0" font-size="13" fill="#2563eb" text-anchor="start" font-weight="700">晋升 CNCF 孵化项目</text>
+<text x="176.0" y="308.0" font-size="11.5" fill="#64748b" text-anchor="start">两年后从 sandbox 毕业进入 incubating；同期基于 Cortex 衍生出 Loki、Tempo、GEM。</text>
+<text x="138.0" y="372.0" font-size="12" fill="#64748b" text-anchor="end" font-weight="700">2021-04</text>
+<rect x="151.0" y="365.0" width="10.0" height="10.0" rx="5" fill="#eff6ff" stroke="#2563eb" stroke-width="1.4"/>
+<text x="176.0" y="372.0" font-size="13" fill="#2563eb" text-anchor="start" font-weight="700">Grafana 系项目改协议</text>
+<text x="176.0" y="392.0" font-size="11.5" fill="#64748b" text-anchor="start">Grafana、Loki、Tempo 从 Apache 2.0 改为 AGPLv3，用 copyleft 换取商业公司的持续回馈。</text>
+<text x="138.0" y="456.0" font-size="12" fill="#64748b" text-anchor="end" font-weight="700">2022-03-31</text>
+<rect x="151.0" y="449.0" width="10.0" height="10.0" rx="5" fill="#eff6ff" stroke="#2563eb" stroke-width="1.4"/>
+<text x="176.0" y="456.0" font-size="13" fill="#2563eb" text-anchor="start" font-weight="700">Grafana Mimir 发布</text>
+<text x="176.0" y="476.0" font-size="11.5" fill="#64748b" text-anchor="start">把 Cortex 与只存在于商业产品中的能力合并，以 AGPLv3 开源，2.0 版本号接续 Cortex 1.x。</text>
+</svg>

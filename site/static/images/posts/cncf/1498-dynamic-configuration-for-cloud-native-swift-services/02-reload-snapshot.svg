@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 420" width="940" height="420" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="940" height="420" fill="#ffffff"/>
+<text x="470.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">重载路径：文件 → 快照 → 读者</text>
+<text x="470.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">Kubernetes 负责让新文件可见，provider 负责原子地换掉整份快照</text>
+<rect x="490.0" y="100.0" width="196.0" height="74.5" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="504.0" y="127.0" font-size="13" fill="#7c3aed" text-anchor="start" font-weight="700">ReloadingFileProvider</text>
+<text x="504.0" y="148.0" font-size="11.5" fill="#64748b" text-anchor="start">每 15 秒轮询</text>
+<text x="504.0" y="165.2" font-size="11.5" fill="#64748b" text-anchor="start">重新解析 YAML</text>
+<rect x="26.0" y="100.0" width="196.0" height="74.5" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="40.0" y="127.0" font-size="13" fill="#2563eb" text-anchor="start" font-weight="700">ConfigMap</text>
+<text x="40.0" y="148.0" font-size="11.5" fill="#64748b" text-anchor="start">kubectl apply</text>
+<text x="40.0" y="165.2" font-size="11.5" fill="#64748b" text-anchor="start">更新 data 字段</text>
+<rect x="258.0" y="100.0" width="196.0" height="74.5" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="272.0" y="127.0" font-size="13" fill="#0d9488" text-anchor="start" font-weight="700">挂载卷内文件</text>
+<text x="272.0" y="148.0" font-size="11.5" fill="#64748b" text-anchor="start">kubelet 同步 + cache TTL</text>
+<text x="272.0" y="165.2" font-size="11.5" fill="#64748b" text-anchor="start">约 1–2 分钟</text>
+<rect x="722.0" y="100.0" width="192.0" height="74.5" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="736.0" y="127.0" font-size="13" fill="#059669" text-anchor="start" font-weight="700">新快照</text>
+<text x="736.0" y="148.0" font-size="11.5" fill="#64748b" text-anchor="start">整张 key map</text>
+<text x="736.0" y="165.2" font-size="11.5" fill="#64748b" text-anchor="start">一次性原子替换</text>
+<path d="M226.0,130.0 L252.0,130.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<path d="M458.0,130.0 L484.0,130.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<path d="M690.0,130.0 L716.0,130.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<path d="M588.0,178.5 L588.0,296.0" stroke="#ea580c" stroke-width="1.6" fill="none" marker-end="url(#a)" stroke-dasharray="5 4"/>
+<rect x="258.0" y="296.0" width="620.0" height="62.0" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.2" stroke-dasharray="5 4"/>
+<text x="278.0" y="320.0" font-size="13" fill="#ea580c" text-anchor="start" font-weight="700">解析失败 / 文件被截断</text>
+<text x="278.0" y="342.0" font-size="12" fill="#64748b" text-anchor="start">保留上一个可用的好快照，服务继续用旧配置跑，失败只进日志</text>
+<text x="470.0" y="392.0" font-size="12" fill="#64748b" text-anchor="middle">读者看到的只有「替换前」或「替换后」，不存在半个更新</text>
+</svg>

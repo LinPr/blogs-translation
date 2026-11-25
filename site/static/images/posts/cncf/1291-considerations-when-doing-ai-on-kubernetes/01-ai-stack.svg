@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 612" width="760" height="612" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="760" height="612" fill="#ffffff"/>
+<text x="380.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">AI on Kubernetes 的五层工具栈</text>
+<text x="380.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">每层解决一类问题，真正的难点是层与层之间的接口</text>
+<rect x="80.0" y="100.0" width="600.0" height="80.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="100.0" y="126.0" font-size="13.5" fill="#2563eb" text-anchor="start" font-weight="700">请求入口与伸缩</text>
+<text x="100.0" y="148.0" font-size="12" fill="#64748b" text-anchor="start">Knative Serving 按 HTTP 流量伸缩、空闲缩到零；KEDA 按 Kafka / 队列长度 / 自定义指标（</text>
+<text x="100.0" y="165.0" font-size="12" fill="#64748b" text-anchor="start">如 token 用量）触发扩容</text>
+<path d="M380.0,182.0 L380.0,196.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="80.0" y="198.0" width="600.0" height="80.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="100.0" y="224.0" font-size="13.5" fill="#0d9488" text-anchor="start" font-weight="700">模型服务</text>
+<text x="100.0" y="246.0" font-size="12" fill="#64748b" text-anchor="start">KServe 在 Knative 之上补上模型生命周期与推理管理，可按推理吞吐或请求数伸缩；VPA 负责调 C</text>
+<text x="100.0" y="263.0" font-size="12" fill="#64748b" text-anchor="start">PU/内存 request</text>
+<path d="M380.0,280.0 L380.0,294.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="80.0" y="296.0" width="600.0" height="80.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="100.0" y="322.0" font-size="13.5" fill="#7c3aed" text-anchor="start" font-weight="700">算力调度</text>
+<text x="100.0" y="344.0" font-size="12" fill="#64748b" text-anchor="start">Karpenter / Cluster Autoscaler 按需拉起 GPU 节点；Kueue 为批任务排队，凑齐 4 张 GPU</text>
+<text x="100.0" y="361.0" font-size="12" fill="#64748b" text-anchor="start"> 才启动；Device Plugin 负责卡级放置</text>
+<path d="M380.0,378.0 L380.0,392.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="80.0" y="394.0" width="600.0" height="80.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="100.0" y="420.0" font-size="13.5" fill="#059669" text-anchor="start" font-weight="700">可观测与评估</text>
+<text x="100.0" y="442.0" font-size="12" fill="#64748b" text-anchor="start">OpenTelemetry 收 logs/metrics/traces；Prometheus 做监控告警；Evidently / Langfus</text>
+<text x="100.0" y="459.0" font-size="12" fill="#64748b" text-anchor="start">e / LLMGuard 盯 prompt 漂移与输出安全</text>
+<path d="M380.0,476.0 L380.0,490.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="80.0" y="492.0" width="600.0" height="80.0" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.2"/>
+<text x="100.0" y="518.0" font-size="13.5" fill="#ea580c" text-anchor="start" font-weight="700">交付与发布</text>
+<text x="100.0" y="540.0" font-size="12" fill="#64748b" text-anchor="start">Argo CD 管 prompt 模板，Argo Workflows 跑 CI/CD，Istio + Knative 做流量切分与 sha</text>
+<text x="100.0" y="557.0" font-size="12" fill="#64748b" text-anchor="start">dow 部署</text>
+</svg>

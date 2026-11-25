@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 998 244" width="998" height="244" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="998" height="244" fill="#ffffff"/>
+<text x="499.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">Draft 内循环：改一次文件，自动走完构建到部署</text>
+<text x="499.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">前两段在开发者笔记本上，后两段全部发生在 Kubernetes 集群内</text>
+<rect x="40.0" y="100.0" width="168.0" height="74.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="124.0" y="126.0" font-size="13.5" fill="#2563eb" text-anchor="middle" font-weight="700">app.py</text>
+<text x="124.0" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">本地源码目录</text>
+<path d="M214.0,137.0 L284.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="249.0" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">文件变更</text>
+<rect x="290.0" y="100.0" width="168.0" height="74.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="374.0" y="126.0" font-size="13.5" fill="#2563eb" text-anchor="middle" font-weight="700">draft daemon</text>
+<text x="374.0" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">watch 变更并打包</text>
+<path d="M464.0,137.0 L534.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="499.0" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">tarball</text>
+<rect x="540.0" y="100.0" width="168.0" height="74.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="624.0" y="126.0" font-size="13.5" fill="#0d9488" text-anchor="middle" font-weight="700">draftd</text>
+<text x="624.0" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">集群内 build + push</text>
+<path d="M714.0,137.0 L784.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="749.0" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">release</text>
+<rect x="790.0" y="100.0" width="168.0" height="74.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="874.0" y="126.0" font-size="13.5" fill="#059669" text-anchor="middle" font-weight="700">helm</text>
+<text x="874.0" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">install / upgrade</text>
+</svg>

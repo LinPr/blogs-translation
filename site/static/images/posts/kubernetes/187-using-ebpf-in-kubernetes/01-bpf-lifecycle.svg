@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 244" width="1000" height="244" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="1000" height="244" fill="#ffffff"/>
+<text x="500.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">eBPF 程序的加载与执行</text>
+<text x="500.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">加载时静态校验，挂载后由事件触发</text>
+<rect x="1.5" y="100.0" width="136.0" height="74.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="69.5" y="126.0" font-size="13.5" fill="#2563eb" text-anchor="middle" font-weight="700">用户态工具</text>
+<text x="69.5" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">编译并加载</text>
+<path d="M143.5,137.0 L282.5,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="213.0" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">BPF 字节码</text>
+<rect x="288.5" y="100.0" width="136.0" height="74.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="356.5" y="126.0" font-size="13.5" fill="#0d9488" text-anchor="middle" font-weight="700">bpf() 系统调用</text>
+<text x="356.5" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">进入内核</text>
+<path d="M430.5,137.0 L569.5,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="500.0" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">安全校验</text>
+<rect x="575.5" y="100.0" width="136.0" height="74.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="643.5" y="126.0" font-size="13.5" fill="#7c3aed" text-anchor="middle" font-weight="700">verifier</text>
+<text x="643.5" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">查循环与长度</text>
+<path d="M717.5,137.0 L856.5,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="787.0" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">kprobe / tc / XDP</text>
+<rect x="862.5" y="100.0" width="136.0" height="74.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="930.5" y="126.0" font-size="13.5" fill="#059669" text-anchor="middle" font-weight="700">挂载并执行</text>
+<text x="930.5" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">事件驱动</text>
+</svg>

@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 870 342" width="870" height="342" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="870" height="342" fill="#ffffff"/>
+<text x="435.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">同一个崩溃事件，两种打点方式</text>
+<text x="435.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">移动端数据常常迟到数小时到数天，时间戳的选择决定了结论对错</text>
+<rect x="40.0" y="110.0" width="360.0" height="182.0" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.2"/>
+<text x="60.0" y="138.0" font-size="14" fill="#ea580c" text-anchor="start" font-weight="700">按接收时间打点（ingest time）</text>
+<text x="60.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· 写入简单，不需要按事件时间分区</text>
+<text x="60.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· 旧版本崩溃被算进「现在」</text>
+<text x="60.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· 修复上线后崩溃曲线仍然很高</text>
+<text x="60.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· 版本归因错误，误判问题仍在发生</text>
+<text x="60.0" y="260.0" font-size="12" fill="#64748b" text-anchor="start">· 查询窗口小，成本看起来更低</text>
+<rect x="470.0" y="110.0" width="360.0" height="182.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="490.0" y="138.0" font-size="14" fill="#2563eb" text-anchor="start" font-weight="700">按事件时间打点（event time）</text>
+<text x="490.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· 崩溃归到设备上真正发生的时刻</text>
+<text x="490.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· 修复上线后曲线才反映真实状况</text>
+<text x="490.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· 必须接受长达数天的迟到数据</text>
+<text x="490.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· 查询要扫更长的时间窗口</text>
+<text x="490.0" y="260.0" font-size="12" fill="#64748b" text-anchor="start">· 需按事件时间建索引 / 分区以控成本</text>
+<text x="435.0" y="205.0" font-size="13" fill="#94a3b8" text-anchor="middle" font-weight="700">vs</text>
+</svg>

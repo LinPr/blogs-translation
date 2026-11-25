@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 342" width="900" height="342" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="900" height="342" fill="#ffffff"/>
+<text x="450.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">重启控制粒度：Pod 级 vs 容器级</text>
+<text x="450.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">新特性把“要不要重试”从 Pod 下沉到了容器与退出码</text>
+<rect x="40.0" y="110.0" width="380.0" height="182.0" rx="8" fill="#f1f5f9" stroke="#64748b" stroke-width="1.2"/>
+<text x="60.0" y="138.0" font-size="14" fill="#64748b" text-anchor="start" font-weight="700">Pod 级 restartPolicy（旧）</text>
+<text x="60.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· 一个 Pod 只有一种策略</text>
+<text x="60.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· Always / OnFailure / Never 三选一</text>
+<text x="60.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· init 容器只能跟着主容器重试</text>
+<text x="60.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· 无法按退出码决定是否重试</text>
+<text x="60.0" y="260.0" font-size="12" fill="#64748b" text-anchor="start">· 失败重启要重建整个 Pod</text>
+<rect x="480.0" y="110.0" width="380.0" height="182.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="500.0" y="138.0" font-size="14" fill="#2563eb" text-anchor="start" font-weight="700">容器级 restartPolicy + rules</text>
+<text x="500.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· 每个容器可单独设 restartPolicy</text>
+<text x="500.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· restartPolicyRules 按退出码匹配</text>
+<text x="500.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· init 容器可以只跑一次</text>
+<text x="500.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· 可重试错误原地重启、保留上下文</text>
+<text x="500.0" y="260.0" font-size="12" fill="#64748b" text-anchor="start">· 需开启 ContainerRestartRules 门控</text>
+<text x="450.0" y="205.0" font-size="13" fill="#94a3b8" text-anchor="middle" font-weight="700">vs</text>
+</svg>

@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 380" width="900" height="380" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="900" height="380" fill="#ffffff"/>
+<text x="450.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">dashboard 的可移植化</text>
+<text x="450.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">3.1 让一份 dashboard 脱离「本地数据源名字」和「本地指标前缀」</text>
+<rect x="36.0" y="110.0" width="216.0" height="79.2" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="50.0" y="135.0" font-size="14" fill="#2563eb" text-anchor="start" font-weight="700">导出 dashboard</text>
+<text x="50.0" y="155.0" font-size="12.5" fill="#64748b" text-anchor="start">数据源名与指标前缀不再写死，变</text>
+<text x="50.0" y="173.1" font-size="12.5" fill="#64748b" text-anchor="start">成待填的 input</text>
+<path d="M252.0,149.6 L300.0,149.6" stroke="#2563eb" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="300.0" y="110.0" width="216.0" height="79.2" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="314.0" y="135.0" font-size="14" fill="#7c3aed" text-anchor="start" font-weight="700">Grafana.net 仓库</text>
+<text x="314.0" y="155.0" font-size="12.5" fill="#64748b" text-anchor="start">按数据源 / collector 过滤发</text>
+<text x="314.0" y="173.1" font-size="12.5" fill="#64748b" text-anchor="start">现，登录后上传</text>
+<path d="M516.0,149.6 L564.0,149.6" stroke="#7c3aed" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="564.0" y="110.0" width="216.0" height="79.2" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="578.0" y="135.0" font-size="14" fill="#059669" text-anchor="start" font-weight="700">导入到另一套 Grafana</text>
+<text x="578.0" y="155.0" font-size="12.5" fill="#64748b" text-anchor="start">导入时指定数据源、填回前缀，查</text>
+<text x="578.0" y="173.1" font-size="12.5" fill="#64748b" text-anchor="start">询随之重写</text>
+<text x="36.0" y="233.2" font-size="12.5" fill="#64748b" text-anchor="start" font-weight="700">导出文件里被参数化的两类东西</text>
+<rect x="36.0" y="247.2" width="122.5" height="26.0" rx="13" fill="#eff6ff" stroke="#2563eb" stroke-width="1"/>
+<text x="97.2" y="264.8" font-size="12.5" fill="#2563eb" text-anchor="middle">data source 名</text>
+<rect x="154.0" y="247.2" width="97.5" height="26.0" rx="13" fill="#f0fdfa" stroke="#0d9488" stroke-width="1"/>
+<text x="202.8" y="264.8" font-size="12.5" fill="#0d9488" text-anchor="middle">metric 前缀</text>
+<text x="272.0" y="264.2" font-size="12" fill="#64748b" text-anchor="start">两者的取值在导入那一刻才确定，因此同一份 JSON 可跨实例复用。</text>
+</svg>

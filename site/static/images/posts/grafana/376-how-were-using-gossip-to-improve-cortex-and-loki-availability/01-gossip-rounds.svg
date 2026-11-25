@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 382" width="760" height="382" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="760" height="382" fill="#ffffff"/>
+<text x="380.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">gossip 一轮一轮怎么扩散</text>
+<text x="380.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">25 个节点，每轮每个节点随机挑 3 个目标推送</text>
+<line x1="156.0" y1="100.0" x2="156.0" y2="352.0" stroke="#94a3b8" stroke-width="1.6"/>
+<text x="138.0" y="120.0" font-size="12" fill="#64748b" text-anchor="end" font-weight="700">Round 1</text>
+<rect x="151.0" y="113.0" width="10.0" height="10.0" rx="5" fill="#eff6ff" stroke="#2563eb" stroke-width="1.4"/>
+<text x="176.0" y="120.0" font-size="13" fill="#2563eb" text-anchor="start" font-weight="700">原始节点随机挑 3 个目标</text>
+<text x="176.0" y="140.0" font-size="11.5" fill="#64748b" text-anchor="start">信息覆盖从 1 个节点变成 4 个节点（原始节点 + 3 个邻居）</text>
+<text x="138.0" y="204.0" font-size="12" fill="#64748b" text-anchor="end" font-weight="700">Round 2</text>
+<rect x="151.0" y="197.0" width="10.0" height="10.0" rx="5" fill="#eff6ff" stroke="#2563eb" stroke-width="1.4"/>
+<text x="176.0" y="204.0" font-size="13" fill="#2563eb" text-anchor="start" font-weight="700">这 4 个节点各自再挑 3 个</text>
+<text x="176.0" y="224.0" font-size="11.5" fill="#64748b" text-anchor="start">重复收到、重复发送都允许，覆盖范围继续扩大</text>
+<text x="138.0" y="288.0" font-size="12" fill="#64748b" text-anchor="end" font-weight="700">Round 3+</text>
+<rect x="151.0" y="281.0" width="10.0" height="10.0" rx="5" fill="#eff6ff" stroke="#2563eb" stroke-width="1.4"/>
+<text x="176.0" y="288.0" font-size="13" fill="#2563eb" text-anchor="start" font-weight="700">收敛到整个集群</text>
+<text x="176.0" y="308.0" font-size="11.5" fill="#64748b" text-anchor="start">所需轮数取决于节点总数与每轮 fanout（这里是 3）</text>
+</svg>

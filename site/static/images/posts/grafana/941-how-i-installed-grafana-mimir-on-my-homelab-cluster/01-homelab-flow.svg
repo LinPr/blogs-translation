@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 244" width="1000" height="244" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="1000" height="244" fill="#ffffff"/>
+<text x="500.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">homelab「beehive」的数据链路</text>
+<text x="500.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">四台迷你主机组成 k3s 集群，Prometheus 通过 remote write 把指标推给 Mimir，TSDB 块最终落到 TrueNAS 的 S3</text>
+<rect x="13.0" y="100.0" width="146.0" height="74.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="86.0" y="126.0" font-size="13.5" fill="#2563eb" text-anchor="middle" font-weight="700">Beelink ×4</text>
+<text x="86.0" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">Ubuntu 节点</text>
+<path d="M165.0,137.0 L283.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="224.0" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">Ansible 装机</text>
+<rect x="289.0" y="100.0" width="146.0" height="74.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="362.0" y="126.0" font-size="13.5" fill="#0d9488" text-anchor="middle" font-weight="700">k3s 集群</text>
+<text x="362.0" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">kube-vip/MetalLB</text>
+<path d="M441.0,137.0 L559.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="500.0" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">ServiceMonitor</text>
+<rect x="565.0" y="100.0" width="146.0" height="74.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="638.0" y="126.0" font-size="13.5" fill="#7c3aed" text-anchor="middle" font-weight="700">Prometheus</text>
+<text x="638.0" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">operator</text>
+<path d="M717.0,137.0 L835.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="776.0" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">remote_write</text>
+<rect x="841.0" y="100.0" width="146.0" height="74.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="914.0" y="126.0" font-size="13.5" fill="#059669" text-anchor="middle" font-weight="700">Grafana Mimir</text>
+<text x="914.0" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">TSDB 块写入 S3</text>
+</svg>

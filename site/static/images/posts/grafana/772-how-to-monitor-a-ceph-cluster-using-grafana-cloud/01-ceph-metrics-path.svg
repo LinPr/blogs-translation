@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 988 272" width="988" height="272" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="988" height="272" fill="#ffffff"/>
+<text x="494.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">Ceph 指标到看板的链路</text>
+<text x="494.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">启用内置插件后，Agent 抓取并写入云端</text>
+<rect x="40.0" y="100.0" width="140.0" height="74.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="110.0" y="126.0" font-size="13.5" fill="#2563eb" text-anchor="middle" font-weight="700">Ceph</text>
+<text x="110.0" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">OSD / MDS / MON</text>
+<text x="110.0" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">数据与元数据</text>
+<path d="M186.0,137.0 L290.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="238.0" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">enable</text>
+<rect x="296.0" y="100.0" width="140.0" height="74.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="366.0" y="126.0" font-size="13.5" fill="#0d9488" text-anchor="middle" font-weight="700">mgr module</text>
+<text x="366.0" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">prometheus</text>
+<text x="366.0" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">暴露 /metrics</text>
+<path d="M442.0,137.0 L546.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="494.0" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">抓取</text>
+<rect x="552.0" y="100.0" width="140.0" height="74.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="622.0" y="126.0" font-size="13.5" fill="#7c3aed" text-anchor="middle" font-weight="700">Grafana Agent</text>
+<text x="622.0" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">scrape</text>
+<text x="622.0" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">Grafana 代理</text>
+<path d="M698.0,137.0 L802.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="750.0" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">remote_write</text>
+<rect x="808.0" y="100.0" width="140.0" height="74.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="878.0" y="126.0" font-size="13.5" fill="#059669" text-anchor="middle" font-weight="700">Grafana Cloud</text>
+<text x="878.0" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">看板 + 告警</text>
+<text x="878.0" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">存储与求值</text>
+</svg>

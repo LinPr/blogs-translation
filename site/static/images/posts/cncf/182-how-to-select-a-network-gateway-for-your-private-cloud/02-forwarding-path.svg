@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 870 342" width="870" height="342" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="870" height="342" fill="#ffffff"/>
+<text x="435.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">同一台 Linux 服务器的两条转发路径</text>
+<text x="435.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">差别不在 CPU 快不快，而在包要不要经过内核</text>
+<rect x="40.0" y="110.0" width="360.0" height="182.0" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.2"/>
+<text x="60.0" y="138.0" font-size="14" fill="#ea580c" text-anchor="start" font-weight="700">内核转发路径（默认）</text>
+<text x="60.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· 每包触发一次 CPU 中断</text>
+<text x="60.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· 进入内核协议栈处理</text>
+<text x="60.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· 百万 pps → 百万次中断</text>
+<text x="60.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· 内核成为瓶颈</text>
+<text x="60.0" y="260.0" font-size="12" fill="#64748b" text-anchor="start">· 单机上限受中断开销约束</text>
+<rect x="470.0" y="110.0" width="360.0" height="182.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="490.0" y="138.0" font-size="14" fill="#059669" text-anchor="start" font-weight="700">SmartNIC + DPDK 路径</text>
+<text x="490.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· ASIC 卸载部分网络功能</text>
+<text x="490.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· 绕过标准中断与内核处理</text>
+<text x="490.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· 用户态预分配 CPU 核轮询</text>
+<text x="490.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· 可转发 100Gbps+ / 20M+ pps</text>
+<text x="490.0" y="260.0" font-size="12" fill="#64748b" text-anchor="start">· 约 $1,000 网卡 + $5,000 服务器</text>
+<text x="435.0" y="205.0" font-size="13" fill="#94a3b8" text-anchor="middle" font-weight="700">vs</text>
+</svg>

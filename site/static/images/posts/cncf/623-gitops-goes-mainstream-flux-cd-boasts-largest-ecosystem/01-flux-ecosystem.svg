@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 500" width="960" height="500" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="960" height="500" fill="#ffffff"/>
+<text x="480.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">Flux 生态的三种计入方式</text>
+<text x="480.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">口径不同，GitOps 工具排名会变；「最大生态」需要说明含了哪些层</text>
+<rect x="60.0" y="118.0" width="840.0" height="76.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="82.0" y="146.0" font-size="14.5" fill="#2563eb" text-anchor="start" font-weight="700">① 直接使用 Flux CD</text>
+<text x="82.0" y="172.0" font-size="12" fill="#64748b" text-anchor="start">微调查里自报「我用 Flux」的受访者 —— 这是最容易统计的一层</text>
+<text x="872.0" y="160.0" font-size="12" fill="#2563eb" text-anchor="end" font-weight="700">可度量</text>
+<rect x="60.0" y="212.0" width="840.0" height="76.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="82.0" y="240.0" font-size="14.5" fill="#7c3aed" text-anchor="start" font-weight="700">② 被其他平台嵌入（用户并不自知）</text>
+<text x="82.0" y="266.0" font-size="12" fill="#64748b" text-anchor="start">GitLab 内置 GitOps · AKS / Azure Arc · Tanzu · EKS Anywhere</text>
+<text x="872.0" y="254.0" font-size="12" fill="#7c3aed" text-anchor="end" font-weight="700">随平台增长</text>
+<rect x="60.0" y="306.0" width="840.0" height="76.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="82.0" y="334.0" font-size="14.5" fill="#0d9488" text-anchor="start" font-weight="700">③ 生态 operator 与集成</text>
+<text x="82.0" y="360.0" font-size="12" fill="#64748b" text-anchor="start">Helm Operator · Terraform-Flux · Terraform / OCI / cosign / OPA / Kyverno / Pulumi / Crossplane / Argo CD</text>
+<text x="872.0" y="348.0" font-size="12" fill="#0d9488" text-anchor="end" font-weight="700">口径争议最大</text>
+<path d="M480.0,400.0 L480.0,424.0" stroke="#94a3b8" stroke-width="1.4" fill="none" marker-end="url(#a)"/>
+<text x="480.0" y="452.0" font-size="13" fill="#dc2626" text-anchor="middle" font-weight="700">三层相加 = 作者所说的「GitOps 最大生态」</text>
+<text x="480.0" y="474.0" font-size="11.5" fill="#64748b" text-anchor="middle">单看 ① 时，前三名是 Argo CD、Terraform、Flux CD</text>
+</svg>

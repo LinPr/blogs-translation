@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 272" width="1000" height="272" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="1000" height="272" fill="#ffffff"/>
+<text x="500.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">AppFormix 的四个子系统</text>
+<text x="500.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">Kubernetes Adapter 负责发现节点/pod/service，控制动作最终落回 Kubernetes REST API</text>
+<rect x="-50.0" y="100.0" width="200.0" height="74.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="50.0" y="126.0" font-size="13.5" fill="#2563eb" text-anchor="middle" font-weight="700">AppFormix Agent</text>
+<text x="50.0" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">每台主机一份，采集硬件/虚拟化</text>
+<text x="50.0" y="161.0" font-size="11.5" fill="#64748b" text-anchor="middle">层/应用到容器的多层指标</text>
+<text x="50.0" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">亚秒级响应</text>
+<path d="M156.0,137.0 L244.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="200.0" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">指标 + 事件</text>
+<rect x="250.0" y="100.0" width="200.0" height="74.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="350.0" y="126.0" font-size="13.5" fill="#0d9488" text-anchor="middle" font-weight="700">Data Manager</text>
+<text x="350.0" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">存储并转发指标与事件</text>
+<text x="350.0" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">原始数据带元素归属</text>
+<path d="M456.0,137.0 L544.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="500.0" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">相关性分析</text>
+<rect x="550.0" y="100.0" width="200.0" height="74.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="650.0" y="126.0" font-size="13.5" fill="#7c3aed" text-anchor="middle" font-weight="700">Analytics</text>
+<text x="650.0" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">跨元素关联，产出更高层信息</text>
+<text x="650.0" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">Health Analytics</text>
+<path d="M756.0,137.0 L844.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="800.0" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">策略触发</text>
+<rect x="850.0" y="100.0" width="200.0" height="74.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="950.0" y="126.0" font-size="13.5" fill="#059669" text-anchor="middle" font-weight="700">Policy Controller</text>
+<text x="950.0" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">政策与 RBAC，回写动作</text>
+<text x="950.0" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">例如把节点移出调度池</text>
+</svg>

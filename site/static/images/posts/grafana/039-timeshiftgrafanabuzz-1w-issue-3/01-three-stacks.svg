@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 440" width="960" height="440" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="960" height="440" fill="#ffffff"/>
+<text x="480.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">本期推荐的三条采集栈</text>
+<text x="480.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">采集器 → 时序库 → 预置仪表盘；换掉中间一层，面板写法随之改变</text>
+<rect x="55.0" y="100.0" width="210.0" height="79.2" rx="8" fill="#f1f5f9" stroke="#475569" stroke-width="1.2"/>
+<text x="69.0" y="125.0" font-size="14" fill="#475569" text-anchor="start" font-weight="700">Collectd</text>
+<text x="69.0" y="145.0" font-size="12.5" fill="#64748b" text-anchor="start">主机指标：load、CPU、内存、</text>
+<text x="69.0" y="163.1" font-size="12.5" fill="#64748b" text-anchor="start">温度</text>
+<path d="M265.0,139.6 L361.0,139.6" stroke="#64748b" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="365.0" y="100.0" width="210.0" height="61.1" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.2"/>
+<text x="379.0" y="125.0" font-size="14" fill="#ea580c" text-anchor="start" font-weight="700">Graphite</text>
+<text x="379.0" y="145.0" font-size="12.5" fill="#64748b" text-anchor="start">TSDB · render API</text>
+<path d="M575.0,130.6 L671.0,130.6" stroke="#64748b" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="675.0" y="100.0" width="210.0" height="61.1" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="689.0" y="125.0" font-size="14" fill="#2563eb" text-anchor="start" font-weight="700">Server Metrics</text>
+<text x="689.0" y="145.0" font-size="12.5" fill="#64748b" text-anchor="start">Collectd / Graphite 面板</text>
+<rect x="55.0" y="209.2" width="210.0" height="61.1" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="69.0" y="234.2" font-size="14" fill="#0d9488" text-anchor="start" font-weight="700">Telegraf</text>
+<text x="69.0" y="254.2" font-size="12.5" fill="#64748b" text-anchor="start">主机指标 + Apache 状态</text>
+<path d="M265.0,239.8 L361.0,239.8" stroke="#64748b" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="365.0" y="209.2" width="210.0" height="61.1" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="379.0" y="234.2" font-size="14" fill="#2563eb" text-anchor="start" font-weight="700">InfluxDB</text>
+<text x="379.0" y="254.2" font-size="12.5" fill="#64748b" text-anchor="start">TSDB · InfluxQL</text>
+<path d="M575.0,239.8 L671.0,239.8" stroke="#64748b" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="675.0" y="209.2" width="210.0" height="61.1" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="689.0" y="234.2" font-size="14" fill="#2563eb" text-anchor="start" font-weight="700">Apache Overview</text>
+<text x="689.0" y="254.2" font-size="12.5" fill="#64748b" text-anchor="start">Apache 进程与流量面板</text>
+<rect x="55.0" y="300.4" width="210.0" height="61.1" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="69.0" y="325.4" font-size="14" fill="#059669" text-anchor="start" font-weight="700">node_exporter</text>
+<text x="69.0" y="345.4" font-size="12.5" fill="#64748b" text-anchor="start">主机指标</text>
+<path d="M265.0,330.9 L361.0,330.9" stroke="#64748b" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="365.0" y="300.4" width="210.0" height="61.1" rx="8" fill="#fef2f2" stroke="#dc2626" stroke-width="1.2"/>
+<text x="379.0" y="325.4" font-size="14" fill="#dc2626" text-anchor="start" font-weight="700">Prometheus</text>
+<text x="379.0" y="345.4" font-size="12.5" fill="#64748b" text-anchor="start">TSDB · PromQL</text>
+<path d="M575.0,330.9 L671.0,330.9" stroke="#64748b" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="675.0" y="300.4" width="210.0" height="61.1" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="689.0" y="325.4" font-size="14" fill="#2563eb" text-anchor="start" font-weight="700">Node Exporter</text>
+<text x="689.0" y="345.4" font-size="12.5" fill="#64748b" text-anchor="start">多机并排对比面板</text>
+<rect x="55.0" y="393.5" width="57.5" height="26.0" rx="13" fill="#f1f5f9" stroke="#475569" stroke-width="1"/>
+<text x="83.8" y="411.0" font-size="12.5" fill="#475569" text-anchor="middle">采集侧</text>
+<rect x="417.0" y="393.5" width="57.5" height="26.0" rx="13" fill="#f1f5f9" stroke="#475569" stroke-width="1"/>
+<text x="445.8" y="411.0" font-size="12.5" fill="#475569" text-anchor="middle">存储侧</text>
+<rect x="727.0" y="393.5" width="57.5" height="26.0" rx="13" fill="#f1f5f9" stroke="#475569" stroke-width="1"/>
+<text x="755.8" y="411.0" font-size="12.5" fill="#475569" text-anchor="middle">展示侧</text>
+<text x="480.0" y="459.5" font-size="12.5" fill="#64748b" text-anchor="middle">三条栈的共同点：采集器只负责吐指标，Grafana 只负责查询与画图，中间换库则面板写法随之改变。</text>
+</svg>

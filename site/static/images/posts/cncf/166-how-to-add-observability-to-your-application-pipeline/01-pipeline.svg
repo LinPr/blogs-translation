@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 280" width="1000" height="280" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="1000" height="280" fill="#ffffff"/>
+<text x="500.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">从四类遥测到可观测性</text>
+<text x="500.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">采集只是起点，归一与「按受众呈现」才决定可观测性是否成立</text>
+<rect x="39.0" y="100.0" width="270.0" height="82.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="174.0" y="126.0" font-size="13.5" fill="#2563eb" text-anchor="middle" font-weight="700">四类遥测</text>
+<text x="174.0" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">Metrics / Events / Logs / Traces</text>
+<text x="174.0" y="204.0" font-size="11.5" fill="#64748b" text-anchor="middle">来自主机、VM、容器、负载均衡</text>
+<path d="M315.0,141.0 L359.0,141.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="365.0" y="100.0" width="270.0" height="82.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="500.0" y="126.0" font-size="13.5" fill="#0d9488" text-anchor="middle" font-weight="700">统一仓库</text>
+<text x="500.0" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">跨位置、云、平台归一化，抹平格式差异</text>
+<text x="500.0" y="204.0" font-size="11.5" fill="#64748b" text-anchor="middle">一个仓库、一套结构</text>
+<path d="M641.0,141.0 L685.0,141.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="691.0" y="100.0" width="270.0" height="82.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="826.0" y="126.0" font-size="13.5" fill="#7c3aed" text-anchor="middle" font-weight="700">单一 UI</text>
+<text x="826.0" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">按受众呈现：技术看延迟，商业看流失</text>
+<text x="826.0" y="204.0" font-size="11.5" fill="#64748b" text-anchor="middle">同一个真相，不同视角</text>
+</svg>

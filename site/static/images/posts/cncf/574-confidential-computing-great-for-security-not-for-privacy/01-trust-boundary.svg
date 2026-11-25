@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 450" width="760" height="450" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="760" height="450" fill="#ffffff"/>
+<text x="380.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">机密计算的信任边界</text>
+<text x="380.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">硬件把「云厂商」挡在 enclave 外面，但挡不住硬件厂商所在国的法律</text>
+<rect x="100.0" y="100.0" width="560.0" height="64.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="120.0" y="126.0" font-size="13.5" fill="#059669" text-anchor="start" font-weight="700">应用代码与数据（enclave 内）</text>
+<text x="120.0" y="148.0" font-size="12" fill="#64748b" text-anchor="start">容器 / VM 跑在 enclave 里，CPU 保证 hypervisor 读不到这里的内存</text>
+<path d="M380.0,166.0 L380.0,180.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="100.0" y="182.0" width="560.0" height="64.0" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.2"/>
+<text x="120.0" y="208.0" font-size="13.5" fill="#ea580c" text-anchor="start" font-weight="700">云厂商 hypervisor（不可信）</text>
+<text x="120.0" y="230.0" font-size="12" fill="#64748b" text-anchor="start">能调度、能快照磁盘，但不能解密 enclave 内存；这是 CC 划出的边界</text>
+<path d="M380.0,248.0 L380.0,262.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="100.0" y="264.0" width="560.0" height="64.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="120.0" y="290.0" font-size="13.5" fill="#2563eb" text-anchor="start" font-weight="700">硬件根信任（Nitro / AMD SEV-SNP）</text>
+<text x="120.0" y="312.0" font-size="12" fill="#64748b" text-anchor="start">持有内存加密密钥与证明密钥，负责远程证明与密钥下发</text>
+<path d="M380.0,330.0 L380.0,344.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="100.0" y="346.0" width="560.0" height="64.0" rx="8" fill="#fef2f2" stroke="#dc2626" stroke-width="1.2"/>
+<text x="120.0" y="372.0" font-size="13.5" fill="#dc2626" text-anchor="start" font-weight="700">硬件厂商（root of trust 的真正终点）</text>
+<text x="120.0" y="394.0" font-size="12" fill="#64748b" text-anchor="start">AWS 是美国公司，AMD 在加州圣克拉拉——信任链最终落到司法管辖区</text>
+</svg>

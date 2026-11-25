@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 440" width="940" height="440" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="940" height="440" fill="#ffffff"/>
+<text x="470.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">frontend 调用 checkout 时的四项安全要求</text>
+<text x="470.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">身份由 CA 签发；机密性与完整性由会话密钥保证；策略建立在两端身份之上</text>
+<rect x="360.0" y="92.0" width="220.0" height="74.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="376.0" y="118.0" font-size="13.5" fill="#0d9488" text-anchor="start" font-weight="700">CA / 根证书</text>
+<text x="376.0" y="140.0" font-size="11.5" fill="#64748b" text-anchor="start">签发并签名身份证书</text>
+<rect x="60.0" y="232.0" width="220.0" height="84.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="76.0" y="258.0" font-size="13.5" fill="#2563eb" text-anchor="start" font-weight="700">frontend</text>
+<text x="76.0" y="280.0" font-size="11.5" fill="#64748b" text-anchor="start">客户端身份证书 ID</text>
+<rect x="660.0" y="232.0" width="220.0" height="84.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="676.0" y="258.0" font-size="13.5" fill="#059669" text-anchor="start" font-weight="700">checkout</text>
+<text x="676.0" y="280.0" font-size="11.5" fill="#64748b" text-anchor="start">服务端身份证书 ID</text>
+<path d="M430.0,168.0 L200.0,228.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)" stroke-dasharray="5 4"/>
+<text x="250.0" y="196.0" font-size="11.5" fill="#64748b" text-anchor="start">签发</text>
+<path d="M510.0,168.0 L740.0,228.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)" stroke-dasharray="5 4"/>
+<text x="660.0" y="196.0" font-size="11.5" fill="#64748b" text-anchor="start">签发</text>
+<path d="M282.0,274.0 L658.0,274.0" stroke="#2563eb" stroke-width="2.0" fill="none" marker-end="url(#a)"/>
+<path d="M658.0,292.0 L282.0,292.0" stroke="#059669" stroke-width="2.0" fill="none" marker-end="url(#a)"/>
+<text x="470.0" y="268.0" font-size="11.5" fill="#2563eb" text-anchor="middle">会话密钥加密（机密性）</text>
+<text x="470.0" y="310.0" font-size="11.5" fill="#059669" text-anchor="middle">HMAC 校验（完整性）</text>
+<rect x="60.0" y="370.0" width="232.5" height="26.0" rx="13" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1"/>
+<text x="176.2" y="387.5" font-size="12.5" fill="#7c3aed" text-anchor="middle">访问策略：谁能对 checkout 做什么</text>
+<rect x="380.0" y="370.0" width="212.5" height="26.0" rx="13" fill="#fff7ed" stroke="#ea580c" stroke-width="1"/>
+<text x="486.2" y="387.5" font-size="12.5" fill="#ea580c" text-anchor="middle">FIPS 140-2 / 140-3 密码模块</text>
+</svg>

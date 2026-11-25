@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 368" width="760" height="368" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="760" height="368" fill="#ffffff"/>
+<text x="380.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">一次容器退出，按什么顺序决定重不重启</text>
+<text x="380.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">规则优先、容器级策略兜底、Pod 级策略作默认</text>
+<rect x="70.0" y="100.0" width="620.0" height="64.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="90.0" y="126.0" font-size="13.5" fill="#2563eb" text-anchor="start" font-weight="700">第 1 步：restartPolicyRules 按退出码匹配</text>
+<text x="90.0" y="148.0" font-size="12" fill="#64748b" text-anchor="start">容器退出后先看 restartPolicyRules：命中 action: Restart 且退出码匹配，就在原地重启。</text>
+<path d="M380.0,166.0 L380.0,180.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="70.0" y="182.0" width="620.0" height="64.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="90.0" y="208.0" font-size="13.5" fill="#0d9488" text-anchor="start" font-weight="700">第 2 步：未命中，回落到容器级 restartPolicy</text>
+<text x="90.0" y="230.0" font-size="12" fill="#64748b" text-anchor="start">容器声明的 Always / OnFailure / Never 决定是否重启。一旦写了 rules，就必填这个字段。</text>
+<path d="M380.0,248.0 L380.0,262.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="70.0" y="264.0" width="620.0" height="64.0" rx="8" fill="#f1f5f9" stroke="#475569" stroke-width="1.2"/>
+<text x="90.0" y="290.0" font-size="13.5" fill="#475569" text-anchor="start" font-weight="700">第 3 步：容器没设，才用 Pod 级 restartPolicy</text>
+<text x="90.0" y="312.0" font-size="12" fill="#64748b" text-anchor="start">Pod 的 .spec.restartPolicy 仍是全局默认值，容器级设置只为覆盖它。</text>
+</svg>

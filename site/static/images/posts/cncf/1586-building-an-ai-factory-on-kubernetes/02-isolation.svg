@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 890 318" width="890" height="318" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="890" height="318" fill="#ffffff"/>
+<text x="445.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">租户隔离的两半：控制面靠租户集群，数据面靠硬件与网络</text>
+<text x="445.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">只做控制面隔离，等于把「看不见」当成「进不去」</text>
+<rect x="40.0" y="110.0" width="370.0" height="158.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="60.0" y="138.0" font-size="14" fill="#7c3aed" text-anchor="start" font-weight="700">控制面：租户集群</text>
+<text x="60.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· 每个团队一个虚拟 control plane</text>
+<text x="60.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· 独立 CRD、admission webhook、版本、RBAC</text>
+<text x="60.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· 跑在同一个底层集群上，互相看不见</text>
+<text x="60.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· 标准 kubectl / Helm / Argo CD，可平滑退出</text>
+<rect x="480.0" y="110.0" width="370.0" height="158.0" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.2"/>
+<text x="500.0" y="138.0" font-size="14" fill="#ea580c" text-anchor="start" font-weight="700">数据面：集群解决不了</text>
+<text x="500.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· 网络隔离：VPC / VXLAN-EVPN，InfiniBand 分区键</text>
+<text x="500.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· DPU（BlueField、Pensando）把隔离与加密下推</text>
+<text x="500.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· 存储隔离：每租户 StorageClass 与配额</text>
+<text x="500.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· 运行时边界：专用节点或沙箱运行时</text>
+<text x="445.0" y="193.0" font-size="13" fill="#94a3b8" text-anchor="middle" font-weight="700">vs</text>
+</svg>

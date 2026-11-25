@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 870 342" width="870" height="342" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="870" height="342" fill="#ffffff"/>
+<text x="435.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">两种接入自有 PKI 的方式</text>
+<text x="435.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">Bring Your Own PKI：同一份 attestation，两种密钥信任路径</text>
+<rect x="40.0" y="110.0" width="360.0" height="182.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="60.0" y="138.0" font-size="14" fill="#2563eb" text-anchor="start" font-weight="700">远程签名（SignServer）</text>
+<text x="60.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· 私钥留在 SignServer / HSM 内</text>
+<text x="60.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· 客户端需能访问 PKI 基础设施</text>
+<text x="60.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· 同一 worker 可签二进制、文档等</text>
+<text x="60.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· 签名由 worker 完成，CLI 只发载荷</text>
+<text x="60.0" y="260.0" font-size="12" fill="#64748b" text-anchor="start">· 验签用 SignServer worker 公钥 + CA 链</text>
+<rect x="470.0" y="110.0" width="360.0" height="182.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="490.0" y="138.0" font-size="14" fill="#2563eb" text-anchor="start" font-weight="700">本地签名（EJBCA 短期证书）</text>
+<text x="490.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· CLI 身份换取短生命周期证书</text>
+<text x="490.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· 客户端不需要访问 PKI</text>
+<text x="490.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· 签名在本地完成</text>
+<text x="490.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· 无需提供任何签名材料</text>
+<text x="490.0" y="260.0" font-size="12" fill="#64748b" text-anchor="start">· 可选导出 Sigstore Bundle 离线验签</text>
+<text x="435.0" y="205.0" font-size="13" fill="#94a3b8" text-anchor="middle" font-weight="700">vs</text>
+</svg>

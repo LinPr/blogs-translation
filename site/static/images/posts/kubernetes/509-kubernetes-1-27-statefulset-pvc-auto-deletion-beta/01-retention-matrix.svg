@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 520" width="920" height="520" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="920" height="520" fill="#ffffff"/>
+<text x="460.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">whenDeleted × whenScaled 的四种组合</text>
+<text x="460.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">两个策略各自独立取值，组合出四种 PVC 生命周期</text>
+<text x="293.0" y="112.0" font-size="12.5" fill="#1e293b" text-anchor="middle" font-weight="700">whenScaled: Retain</text>
+<text x="693.0" y="112.0" font-size="12.5" fill="#1e293b" text-anchor="middle" font-weight="700">whenScaled: Delete</text>
+<text x="96.0" y="199.0" font-size="12" fill="#1e293b" text-anchor="end" font-weight="700">whenDeleted</text>
+<text x="96.0" y="217.0" font-size="12" fill="#64748b" text-anchor="end">Retain</text>
+<text x="96.0" y="377.0" font-size="12" fill="#1e293b" text-anchor="end" font-weight="700">whenDeleted</text>
+<text x="96.0" y="395.0" font-size="12" fill="#64748b" text-anchor="end">Delete</text>
+<rect x="108.0" y="128.0" width="370.0" height="150.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="126.0" y="156.0" font-size="13" fill="#059669" text-anchor="start" font-weight="700">默认：两个都 Retain，无自动删除</text>
+<text x="126.0" y="184.0" font-size="11.5" fill="#64748b" text-anchor="start">· 缩容保留 PVC，删除 StatefulSet 也保留</text>
+<text x="126.0" y="206.0" font-size="11.5" fill="#64748b" text-anchor="start">· 数据不可重建时用，删除只能手工做</text>
+<text x="126.0" y="262.0" font-size="10.5" fill="#94a3b8" text-anchor="start">删除走正常的对象删除，尊重底层 PV 的回收策略</text>
+<rect x="508.0" y="128.0" width="370.0" height="150.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="526.0" y="156.0" font-size="13" fill="#7c3aed" text-anchor="start" font-weight="700">缩容即删，整体删除时保留</text>
+<text x="526.0" y="184.0" font-size="11.5" fill="#64748b" text-anchor="start">· 缩容不留 PVC；整套下线靠删 STS 再重建</text>
+<text x="526.0" y="206.0" font-size="11.5" fill="#64748b" text-anchor="start">· Elasticsearch 这类按负载弹性伸缩的集群</text>
+<text x="526.0" y="262.0" font-size="10.5" fill="#94a3b8" text-anchor="start">删除走正常的对象删除，尊重底层 PV 的回收策略</text>
+<rect x="108.0" y="306.0" width="370.0" height="150.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="126.0" y="334.0" font-size="13" fill="#2563eb" text-anchor="start" font-weight="700">只在整体删除时清 PVC</text>
+<text x="126.0" y="362.0" font-size="11.5" fill="#64748b" text-anchor="start">· 缩容后 PVC 留着，扩容能接回旧数据</text>
+<text x="126.0" y="384.0" font-size="11.5" fill="#64748b" text-anchor="start">· CI / ETL 这类临时但任务内不可重建的负载</text>
+<text x="126.0" y="440.0" font-size="10.5" fill="#94a3b8" text-anchor="start">删除走正常的对象删除，尊重底层 PV 的回收策略</text>
+<rect x="508.0" y="306.0" width="370.0" height="150.0" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.2"/>
+<text x="526.0" y="334.0" font-size="13" fill="#ea580c" text-anchor="start" font-weight="700">最激进：副本不再需要就删</text>
+<text x="526.0" y="362.0" font-size="11.5" fill="#64748b" text-anchor="start">· 缩容 / 删除 STS 时立刻删 PVC</text>
+<text x="526.0" y="384.0" font-size="11.5" fill="#64748b" text-anchor="start">· 数据易重建，省存储成本优先于快速扩容</text>
+<text x="526.0" y="440.0" font-size="10.5" fill="#94a3b8" text-anchor="start">删除走正常的对象删除，尊重底层 PV 的回收策略</text>
+<text x="460.0" y="496.0" font-size="12.5" fill="#1e293b" text-anchor="middle">node drain 导致 Pod 被重建不算「副本不再需要」，PVC 不会因此被删除</text>
+</svg>

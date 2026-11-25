@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 500" width="980" height="500" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="980" height="500" fill="#ffffff"/>
+<text x="490.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">签名 OCI Artifact 的来源校验链路</text>
+<text x="490.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">集群校验的不是「谁签了名」，而是「哪个 workflow、哪个分支签的名」</text>
+<rect x="40.0" y="106.0" width="230.0" height="79.2" rx="8" fill="#f1f5f9" stroke="#475569" stroke-width="1.2"/>
+<text x="54.0" y="131.0" font-size="14" fill="#475569" text-anchor="start" font-weight="700">fleet / infra / apps</text>
+<text x="54.0" y="151.0" font-size="12.5" fill="#64748b" text-anchor="start">期望状态拆成三个仓库，由 fleet</text>
+<text x="54.0" y="169.1" font-size="12.5" fill="#64748b" text-anchor="start"> 引用</text>
+<rect x="320.0" y="106.0" width="220.0" height="79.2" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="334.0" y="131.0" font-size="14" fill="#7c3aed" text-anchor="start" font-weight="700">GitHub Actions</text>
+<text x="334.0" y="151.0" font-size="12.5" fill="#64748b" text-anchor="start">构建并签名，workflow 与分支</text>
+<text x="334.0" y="169.1" font-size="12.5" fill="#64748b" text-anchor="start">写入签名</text>
+<rect x="590.0" y="106.0" width="350.0" height="61.1" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="604.0" y="131.0" font-size="14" fill="#0d9488" text-anchor="start" font-weight="700">签名的 OCI Artifact（registry）</text>
+<text x="604.0" y="151.0" font-size="12.5" fill="#64748b" text-anchor="start">cosign 签名携带 OIDC 身份 claim</text>
+<path d="M270.0,150.0 L316.0,150.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<path d="M540.0,150.0 L586.0,150.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="590.0" y="290.0" width="350.0" height="61.1" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="604.0" y="315.0" font-size="14" fill="#059669" text-anchor="start" font-weight="700">OCIRepository</text>
+<text x="604.0" y="335.0" font-size="12.5" fill="#64748b" text-anchor="start">spec.verify.matchOIDCIdentity 校验来源</text>
+<rect x="320.0" y="290.0" width="220.0" height="79.2" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="334.0" y="315.0" font-size="14" fill="#2563eb" text-anchor="start" font-weight="700">ResourceSet</text>
+<text x="334.0" y="335.0" font-size="12.5" fill="#64748b" text-anchor="start">按 apps / infra / policy </text>
+<text x="334.0" y="353.1" font-size="12.5" fill="#64748b" text-anchor="start">租户下发</text>
+<rect x="40.0" y="290.0" width="230.0" height="61.1" rx="8" fill="#f1f5f9" stroke="#475569" stroke-width="1.2"/>
+<text x="54.0" y="315.0" font-size="14" fill="#475569" text-anchor="start" font-weight="700">目标集群</text>
+<text x="54.0" y="335.0" font-size="12.5" fill="#64748b" text-anchor="start">只接受来源正确的构建</text>
+<path d="M765.0,184.0 L765.0,286.0" stroke="#0d9488" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="776.0" y="240.0" font-size="11" fill="#0d9488" text-anchor="start">拉取 artifact 与签名</text>
+<path d="M586.0,330.0 L544.0,330.0" stroke="#059669" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="565.0" y="320.0" font-size="11" fill="#64748b" text-anchor="middle">绑定</text>
+<path d="M316.0,330.0 L274.0,330.0" stroke="#2563eb" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="295.0" y="320.0" font-size="11" fill="#64748b" text-anchor="middle">下发</text>
+<path d="M700.0,356.0 L700.0,386.0" stroke="#ea580c" stroke-width="1.6" fill="none" marker-end="url(#a)" stroke-dasharray="5 4"/>
+<rect x="700.0" y="388.0" width="120.0" height="26.0" rx="13" fill="#fff7ed" stroke="#ea580c" stroke-width="1" stroke-dasharray="5 4"/>
+<text x="760.0" y="405.5" font-size="12.5" fill="#ea580c" text-anchor="middle">来源不匹配则拒绝</text>
+<text x="40.0" y="442.0" font-size="11.5" fill="#64748b" text-anchor="start">身份 claim 包含 repository、workflow_ref、ref，这些字段随签名一起进集群；matchOIDCIdentity 逐一比对。</text>
+<text x="40.0" y="466.0" font-size="11.5" fill="#64748b" text-anchor="start">即使有人拿到仓库写权限、往 main 推了提交，只要不是被允许的 workflow，签名身份就对不上。</text>
+</svg>

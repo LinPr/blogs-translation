@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 482" width="760" height="482" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="760" height="482" fill="#ffffff"/>
+<text x="380.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">三层叠加，而不是三选一</text>
+<text x="380.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">同一条演化链上的文化 → 度量 → 界面</text>
+<rect x="60.0" y="100.0" width="640.0" height="80.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="80.0" y="126.0" font-size="13.5" fill="#2563eb" text-anchor="start" font-weight="700">DevOps（2006 起）</text>
+<text x="80.0" y="148.0" font-size="12" fill="#64748b" text-anchor="start">文化层：you build it, you run it；度量层落地为 Accelerate 四指标——前置时间、部署频率、变更失</text>
+<text x="80.0" y="165.0" font-size="12" fill="#64748b" text-anchor="start">败率、MTTR。</text>
+<path d="M380.0,182.0 L380.0,196.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="60.0" y="198.0" width="640.0" height="64.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="80.0" y="224.0" font-size="13.5" fill="#0d9488" text-anchor="start" font-weight="700">SRE（Google 推广）</text>
+<text x="80.0" y="246.0" font-size="12" fill="#64748b" text-anchor="start">契约层：用 SLO 与错误预算，把「稳定性 vs 交付速度」变成可量化、可谈判的取舍。</text>
+<path d="M380.0,264.0 L380.0,278.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="60.0" y="280.0" width="640.0" height="80.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="80.0" y="306.0" font-size="13.5" fill="#7c3aed" text-anchor="start" font-weight="700">平台工程（2021 起）</text>
+<text x="80.0" y="328.0" font-size="12" fill="#64748b" text-anchor="start">界面层：内部平台团队把基础设施收敛成 IDP（Internal Developer Platform），把认知负荷从开发者身</text>
+<text x="80.0" y="345.0" font-size="12" fill="#64748b" text-anchor="start">上移走。</text>
+<path d="M380.0,362.0 L380.0,376.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="60.0" y="378.0" width="640.0" height="64.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="80.0" y="404.0" font-size="13.5" fill="#059669" text-anchor="start" font-weight="700">失败模式</text>
+<text x="80.0" y="426.0" font-size="12" fill="#64748b" text-anchor="start">上游两层的机制被抽掉一半就会变形：只有「左移」的口号会产生影子运维，只有「叫停权」则会产生假 SRE。</text>
+</svg>

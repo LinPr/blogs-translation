@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 870 318" width="870" height="318" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="870" height="318" fill="#ffffff"/>
+<text x="435.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">cgroup driver 的配置方式变化</text>
+<text x="435.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">从"两侧手工保持一致"变为"kubelet 直接问 CRI 实现"</text>
+<rect x="40.0" y="110.0" width="360.0" height="158.0" rx="8" fill="#fef2f2" stroke="#dc2626" stroke-width="1.2"/>
+<text x="60.0" y="138.0" font-size="14" fill="#dc2626" text-anchor="start" font-weight="700">1.28 之前：两侧手动对齐</text>
+<text x="60.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· kubelet --cgroup-driver 与运行时各自配置</text>
+<text x="60.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· 两边不一致时 kubelet 静默异常</text>
+<text x="60.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· 没有明确的报错信息可查</text>
+<text x="60.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· 升级节点后经常忘记同步</text>
+<rect x="470.0" y="110.0" width="360.0" height="158.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="490.0" y="138.0" font-size="14" fill="#059669" text-anchor="start" font-weight="700">1.34：kubelet 向 CRI 询问</text>
+<text x="490.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· kubelet 发 CRI 请求拿 cgroup driver</text>
+<text x="490.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· 以 CRI 返回值为准统一配置</text>
+<text x="490.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· CRI-O ≥ 1.28 / containerd ≥ 2.0 支持</text>
+<text x="490.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· 不再需要人工对齐一处配置</text>
+<text x="435.0" y="193.0" font-size="13" fill="#94a3b8" text-anchor="middle" font-weight="700">vs</text>
+</svg>

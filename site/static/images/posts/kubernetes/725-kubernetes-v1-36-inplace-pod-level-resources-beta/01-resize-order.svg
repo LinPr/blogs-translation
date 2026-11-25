@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 430" width="960" height="430" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="960" height="430" fill="#ffffff"/>
+<text x="480.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">扩缩容时 cgroup 更新的顺序</text>
+<text x="480.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">扩容自上而下、缩容自下而上，任何反向顺序都会让子 cgroup 之和短暂超过父级</text>
+<text x="240.0" y="96.0" font-size="13.5" fill="#059669" text-anchor="middle" font-weight="700">扩容（增 CPU）：先父后子</text>
+<rect x="40.0" y="120.0" width="400.0" height="72.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="240.0" y="148.0" font-size="12.5" fill="#059669" text-anchor="middle" font-weight="700">① Pod 级 cgroup</text>
+<text x="240.0" y="168.0" font-size="11.5" fill="#64748b" text-anchor="middle">memory/cpu 上限放大到 4 CPU</text>
+<path d="M240.0,194.0 L240.0,210.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="40.0" y="216.0" width="400.0" height="72.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="240.0" y="244.0" font-size="12.5" fill="#059669" text-anchor="middle" font-weight="700">② 各容器 cgroup</text>
+<text x="240.0" y="264.0" font-size="11.5" fill="#64748b" text-anchor="middle">仍按原值，此时有余量可扩</text>
+<path d="M240.0,290.0 L240.0,306.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="40.0" y="312.0" width="400.0" height="72.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="240.0" y="340.0" font-size="12.5" fill="#059669" text-anchor="middle" font-weight="700">③ 容器 limits 上调</text>
+<text x="240.0" y="360.0" font-size="11.5" fill="#64748b" text-anchor="middle">不会出现超额瞬间</text>
+<text x="720.0" y="96.0" font-size="13.5" fill="#ea580c" text-anchor="middle" font-weight="700">缩容（减 CPU）：先子后父</text>
+<rect x="520.0" y="120.0" width="400.0" height="72.0" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.2"/>
+<text x="720.0" y="148.0" font-size="12.5" fill="#ea580c" text-anchor="middle" font-weight="700">① 各容器 cgroup</text>
+<text x="720.0" y="168.0" font-size="11.5" fill="#64748b" text-anchor="middle">先收紧到新的较小值</text>
+<path d="M720.0,194.0 L720.0,210.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="520.0" y="216.0" width="400.0" height="72.0" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.2"/>
+<text x="720.0" y="244.0" font-size="12.5" fill="#ea580c" text-anchor="middle" font-weight="700">② Pod 级 cgroup</text>
+<text x="720.0" y="264.0" font-size="11.5" fill="#64748b" text-anchor="middle">容器都收好后再缩池</text>
+<path d="M720.0,290.0 L720.0,306.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="520.0" y="312.0" width="400.0" height="72.0" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.2"/>
+<text x="720.0" y="340.0" font-size="12.5" fill="#ea580c" text-anchor="middle" font-weight="700">③ 无超额瞬间</text>
+<text x="720.0" y="360.0" font-size="11.5" fill="#64748b" text-anchor="middle">内核不会拒绝写入</text>
+<text x="480.0" y="402.0" font-size="11.5" fill="#dc2626" text-anchor="middle">若反过来：扩容先扩容器（父级不够 → 写入失败），缩容先缩池（子级之和 &gt; 父级 → 内核回收或 OOM）</text>
+</svg>

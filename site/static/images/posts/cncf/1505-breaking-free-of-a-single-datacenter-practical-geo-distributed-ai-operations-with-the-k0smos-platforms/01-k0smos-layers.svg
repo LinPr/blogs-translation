@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 416" width="760" height="416" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="760" height="416" fill="#ffffff"/>
+<text x="380.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">k0smos 栈的三层分工</text>
+<text x="380.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">自下而上：执行载体 → 控制平面 → 生命周期管理</text>
+<rect x="100.0" y="100.0" width="560.0" height="80.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="120.0" y="126.0" font-size="13.5" fill="#2563eb" text-anchor="start" font-weight="700">k0rdent</text>
+<text x="120.0" y="148.0" font-size="12" fill="#64748b" text-anchor="start">多集群生命周期管理面：把集群的供给、配置、模板抽象成 Kubernetes 原生 API，GitOps </text>
+<text x="120.0" y="165.0" font-size="12" fill="#64748b" text-anchor="start">声明式管理整个集群舰队，屏蔽底层是裸金属 / OpenStack / AWS / vSphere。</text>
+<path d="M380.0,182.0 L380.0,196.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="100.0" y="198.0" width="560.0" height="80.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="120.0" y="224.0" font-size="13.5" fill="#0d9488" text-anchor="start" font-weight="700">k0smotron</text>
+<text x="120.0" y="246.0" font-size="12" fill="#64748b" text-anchor="start">托管控制平面（HCP）引擎：把 k0s 控制平面作为带版本的普通 Pod 跑在中心管理集群里，控</text>
+<text x="120.0" y="263.0" font-size="12" fill="#64748b" text-anchor="start">制面与工作节点彻底解耦，工作节点可以在任意地理位置接入。</text>
+<path d="M380.0,280.0 L380.0,294.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="100.0" y="296.0" width="560.0" height="80.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="120.0" y="322.0" font-size="13.5" fill="#7c3aed" text-anchor="start" font-weight="700">k0s</text>
+<text x="120.0" y="344.0" font-size="12" fill="#64748b" text-anchor="start">单二进制、零依赖、完全符合 CNCF 规范的 Kubernetes 发行版；不对 CNI / 运行时 / 包</text>
+<text x="120.0" y="361.0" font-size="12" fill="#64748b" text-anchor="start">管理器做内置假设，因此能直接跑在碎片化的边缘节点和裸金属上。</text>
+</svg>

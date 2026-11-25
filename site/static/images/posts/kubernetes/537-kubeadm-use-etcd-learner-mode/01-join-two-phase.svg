@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 272" width="1000" height="272" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="1000" height="272" fill="#ffffff"/>
+<text x="500.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">启用 EtcdLearnerMode 后，控制平面节点加入变成两段式</text>
+<text x="500.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">learner 不投票、不计入 quorum，所以它追数据的过程不会影响现网读写</text>
+<rect x="11.5" y="100.0" width="176.0" height="74.0" rx="8" fill="#f1f5f9" stroke="#475569" stroke-width="1.2"/>
+<text x="99.5" y="126.0" font-size="13.5" fill="#475569" text-anchor="middle" font-weight="700">kubeadm join</text>
+<text x="99.5" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">命令与普通 join 相同</text>
+<path d="M193.5,137.0 L272.5,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="233.0" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">加入</text>
+<rect x="278.5" y="100.0" width="176.0" height="74.0" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.2"/>
+<text x="366.5" y="126.0" font-size="13.5" fill="#ea580c" text-anchor="middle" font-weight="700">learner 成员</text>
+<text x="366.5" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">多一条非 voting 记录</text>
+<path d="M460.5,137.0 L539.5,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="500.0" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">只接收</text>
+<rect x="545.5" y="100.0" width="176.0" height="74.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="633.5" y="126.0" font-size="13.5" fill="#7c3aed" text-anchor="middle" font-weight="700">追平日志</text>
+<text x="633.5" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">慢网络也不拖垮 quorum</text>
+<path d="M727.5,137.0 L806.5,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="767.0" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">对齐后提升</text>
+<rect x="812.5" y="100.0" width="176.0" height="74.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="900.5" y="126.0" font-size="13.5" fill="#059669" text-anchor="middle" font-weight="700">升级为投票</text>
+<text x="900.5" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">失败可安全移除</text>
+</svg>

@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 430" width="940" height="430" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="940" height="430" fill="#ffffff"/>
+<text x="470.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">双分片、每分片三副本的部署</text>
+<text x="470.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">客户端按哈希选择分片；每个分片内部再用三副本维持严格多数</text>
+<rect x="250.0" y="72.0" width="640.0" height="130.0" rx="10" fill="#ffffff" stroke="#0d9488" stroke-width="1.4"/>
+<text x="268.0" y="98.0" font-size="12.5" fill="#0d9488" text-anchor="start" font-weight="700">Shard A（hash 0–127）</text>
+<rect x="268.0" y="114.0" width="180.0" height="72.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="358.0" y="140.0" font-size="12.5" fill="#0d9488" text-anchor="middle" font-weight="700">Replica A1</text>
+<text x="358.0" y="162.0" font-size="11.5" fill="#64748b" text-anchor="middle">独立持久卷</text>
+<text x="358.0" y="177.0" font-size="11" fill="#64748b" text-anchor="middle">zone-1</text>
+<rect x="468.0" y="114.0" width="180.0" height="72.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="558.0" y="140.0" font-size="12.5" fill="#0d9488" text-anchor="middle" font-weight="700">Replica A2</text>
+<text x="558.0" y="162.0" font-size="11.5" fill="#64748b" text-anchor="middle">独立持久卷</text>
+<text x="558.0" y="177.0" font-size="11" fill="#64748b" text-anchor="middle">zone-2</text>
+<rect x="668.0" y="114.0" width="180.0" height="72.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="758.0" y="140.0" font-size="12.5" fill="#0d9488" text-anchor="middle" font-weight="700">Replica A3</text>
+<text x="758.0" y="162.0" font-size="11.5" fill="#64748b" text-anchor="middle">独立持久卷</text>
+<text x="758.0" y="177.0" font-size="11" fill="#64748b" text-anchor="middle">zone-3</text>
+<rect x="250.0" y="248.0" width="640.0" height="130.0" rx="10" fill="#ffffff" stroke="#7c3aed" stroke-width="1.4"/>
+<text x="268.0" y="274.0" font-size="12.5" fill="#7c3aed" text-anchor="start" font-weight="700">Shard B（hash 128–255）</text>
+<rect x="268.0" y="290.0" width="180.0" height="72.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="358.0" y="316.0" font-size="12.5" fill="#7c3aed" text-anchor="middle" font-weight="700">Replica B1</text>
+<text x="358.0" y="338.0" font-size="11.5" fill="#64748b" text-anchor="middle">独立持久卷</text>
+<text x="358.0" y="353.0" font-size="11" fill="#64748b" text-anchor="middle">zone-1</text>
+<rect x="468.0" y="290.0" width="180.0" height="72.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="558.0" y="316.0" font-size="12.5" fill="#7c3aed" text-anchor="middle" font-weight="700">Replica B2</text>
+<text x="558.0" y="338.0" font-size="11.5" fill="#64748b" text-anchor="middle">独立持久卷</text>
+<text x="558.0" y="353.0" font-size="11" fill="#64748b" text-anchor="middle">zone-2</text>
+<rect x="668.0" y="290.0" width="180.0" height="72.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="758.0" y="316.0" font-size="12.5" fill="#7c3aed" text-anchor="middle" font-weight="700">Replica B3</text>
+<text x="758.0" y="338.0" font-size="11.5" fill="#64748b" text-anchor="middle">独立持久卷</text>
+<text x="758.0" y="353.0" font-size="11" fill="#64748b" text-anchor="middle">zone-3</text>
+<rect x="40.0" y="150.0" width="170.0" height="110.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="125.0" y="178.0" font-size="13" fill="#2563eb" text-anchor="middle" font-weight="700">Client / Proxy</text>
+<text x="125.0" y="202.0" font-size="11.5" fill="#64748b" text-anchor="middle">hash(key) 决定</text>
+<text x="125.0" y="220.0" font-size="11.5" fill="#64748b" text-anchor="middle">请求落到分片</text>
+<text x="125.0" y="244.0" font-size="11" fill="#64748b" text-anchor="middle">不跨分片</text>
+<path d="M212.0,180.0 L244.0,145.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<path d="M212.0,230.0 L244.0,306.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+</svg>

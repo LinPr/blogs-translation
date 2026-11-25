@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 955 244" width="955" height="244" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="955" height="244" fill="#ffffff"/>
+<text x="477.5" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">Observability 2.0 如何定位一次 API 延迟抖动</text>
+<text x="477.5" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">四类信号进入同一平台并互相串联，而不是四个系统各说各话</text>
+<rect x="40.0" y="100.0" width="152.0" height="74.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="116.0" y="126.0" font-size="13.5" fill="#2563eb" text-anchor="middle" font-weight="700">Metrics</text>
+<text x="116.0" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">延迟、错误率</text>
+<path d="M198.0,137.0 L275.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="236.5" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">同窗口</text>
+<rect x="281.0" y="100.0" width="152.0" height="74.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="357.0" y="126.0" font-size="13.5" fill="#0d9488" text-anchor="middle" font-weight="700">Logs</text>
+<text x="357.0" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">慢查询、异常栈</text>
+<path d="M439.0,137.0 L516.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="477.5" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">trace_id</text>
+<rect x="522.0" y="100.0" width="152.0" height="74.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="598.0" y="126.0" font-size="13.5" fill="#7c3aed" text-anchor="middle" font-weight="700">Traces</text>
+<text x="598.0" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">定位具体微服务</text>
+<path d="M680.0,137.0 L757.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="718.5" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">时间对齐</text>
+<rect x="763.0" y="100.0" width="152.0" height="74.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="839.0" y="126.0" font-size="13.5" fill="#059669" text-anchor="middle" font-weight="700">Events</text>
+<text x="839.0" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">最近一次发布</text>
+</svg>

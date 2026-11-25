@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 870 318" width="870" height="318" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="870" height="318" fill="#ffffff"/>
+<text x="435.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">数据在哪里计算</text>
+<text x="435.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">边缘配置决定每个属性算在厂内还是算在云上</text>
+<rect x="40.0" y="110.0" width="360.0" height="158.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="60.0" y="138.0" font-size="14" fill="#2563eb" text-anchor="start" font-weight="700">云侧处理（默认）</text>
+<text x="60.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· Asset Model 的 Transform 与 Metric 在 AWS 云内计算</text>
+<text x="60.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· 网关只负责采集并上传原始数据</text>
+<text x="60.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· 断网时本地只能看原始读数</text>
+<text x="60.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· 算力成本落在云上</text>
+<rect x="470.0" y="110.0" width="360.0" height="158.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="490.0" y="138.0" font-size="14" fill="#2563eb" text-anchor="start" font-weight="700">边缘处理（可逐属性选择）</text>
+<text x="490.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· Transform 与 Metric 在网关上计算</text>
+<text x="490.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· 断网仍可看指标与看板</text>
+<text x="490.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· 原始数据是否上传可按属性指定</text>
+<text x="490.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· 三种模式：全云 / 全边缘 / 混合</text>
+<text x="435.0" y="193.0" font-size="13" fill="#94a3b8" text-anchor="middle" font-weight="700">vs</text>
+</svg>

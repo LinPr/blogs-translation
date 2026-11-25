@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 600" width="940" height="600" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="940" height="600" fill="#ffffff"/>
+<text x="470.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">Litmus 在 Kubernetes 中执行一次混沌实验的路径</text>
+<text x="470.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">控制面下发 CRD，实验 runner Pod 在目标命名空间内注入故障，结果写回 ChaosResult</text>
+<rect x="36.0" y="96.0" width="240.0" height="76.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="50.0" y="121.0" font-size="14" fill="#7c3aed" text-anchor="start" font-weight="700">Litmus Portal</text>
+<text x="50.0" y="141.0" font-size="12.5" fill="#64748b" text-anchor="start">选实验、填参数、排期</text>
+<rect x="346.0" y="96.0" width="250.0" height="76.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="360.0" y="121.0" font-size="14" fill="#2563eb" text-anchor="start" font-weight="700">ChaosScenario / ChaosEngine</text>
+<text x="360.0" y="141.0" font-size="12.5" fill="#64748b" text-anchor="start">以 CRD 形式提交给集群</text>
+<rect x="666.0" y="96.0" width="240.0" height="76.0" rx="8" fill="#f1f5f9" stroke="#475569" stroke-width="1.2"/>
+<text x="680.0" y="121.0" font-size="14" fill="#475569" text-anchor="start" font-weight="700">workflow-controller</text>
+<text x="680.0" y="141.0" font-size="12.5" fill="#64748b" text-anchor="start">按步骤编排、创建实验 Pod</text>
+<path d="M280.0,134.0 L342.0,134.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<path d="M600.0,134.0 L662.0,134.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="666.0" y="240.0" width="240.0" height="76.0" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.2"/>
+<text x="680.0" y="265.0" font-size="14" fill="#ea580c" text-anchor="start" font-weight="700">chaos-operator</text>
+<text x="680.0" y="285.0" font-size="12.5" fill="#64748b" text-anchor="start">监听 ChaosEngine，派生实验 Pod</text>
+<path d="M786.0,176.0 L786.0,234.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="346.0" y="372.0" width="250.0" height="80.0" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.2"/>
+<text x="360.0" y="397.0" font-size="14" fill="#ea580c" text-anchor="start" font-weight="700">实验 runner Pod</text>
+<text x="360.0" y="417.0" font-size="12.5" fill="#64748b" text-anchor="start">执行 pod-delete、AWS SSM 等注入</text>
+<path d="M786.0,320.0 L786.0,412.0 L600.0,412.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="36.0" y="372.0" width="250.0" height="80.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="50.0" y="397.0" font-size="14" fill="#059669" text-anchor="start" font-weight="700">AUT（被测系统）</text>
+<text x="50.0" y="417.0" font-size="12.5" fill="#64748b" text-anchor="start">Nginx Pod / EC2 实例</text>
+<path d="M342.0,412.0 L292.0,412.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="317.0" y="402.0" font-size="11" fill="#64748b" text-anchor="middle">故障</text>
+<rect x="346.0" y="502.0" width="125.0" height="26.0" rx="13" fill="#f1f5f9" stroke="#475569" stroke-width="1"/>
+<text x="408.5" y="519.5" font-size="12.5" fill="#475569" text-anchor="middle">chaos-exporter</text>
+<rect x="512.0" y="502.0" width="117.5" height="26.0" rx="13" fill="#f1f5f9" stroke="#475569" stroke-width="1"/>
+<text x="570.8" y="519.5" font-size="12.5" fill="#475569" text-anchor="middle">event-tracker</text>
+<rect x="664.0" y="502.0" width="102.5" height="26.0" rx="13" fill="#ecfdf5" stroke="#059669" stroke-width="1"/>
+<text x="715.2" y="519.5" font-size="12.5" fill="#059669" text-anchor="middle">ChaosResult</text>
+<text x="36.0" y="566.0" font-size="11.5" fill="#64748b" text-anchor="start">每一步的结果写入 ChaosResult；Portal 与外部告警工具都可消费这些事件</text>
+</svg>

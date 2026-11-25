@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 470" width="940" height="470" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="940" height="470" fill="#ffffff"/>
+<text x="470.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">XListenerSet 与 Gateway 的 listener 合并</text>
+<text x="470.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">三个来源汇成一份列表，冲突时按固定优先级裁决</text>
+<rect x="50.0" y="70.0" width="260.0" height="92.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="68.0" y="96.0" font-size="13" fill="#2563eb" text-anchor="start" font-weight="700">Gateway prod-external</text>
+<text x="68.0" y="118.0" font-size="11.5" fill="#64748b" text-anchor="start">listener: foo（HTTP/80）</text>
+<text x="68.0" y="136.0" font-size="11.5" fill="#64748b" text-anchor="start">ns: infra · allowedListeners: All</text>
+<rect x="50.0" y="195.0" width="260.0" height="92.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="68.0" y="221.0" font-size="13" fill="#7c3aed" text-anchor="start" font-weight="700">XListenerSet store</text>
+<text x="68.0" y="243.0" font-size="11.5" fill="#64748b" text-anchor="start">listener: first（HTTPS/443）</text>
+<text x="68.0" y="261.0" font-size="11.5" fill="#64748b" text-anchor="start">ns: store · 委托 store 的证书</text>
+<rect x="50.0" y="320.0" width="260.0" height="92.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="68.0" y="346.0" font-size="13" fill="#0d9488" text-anchor="start" font-weight="700">XListenerSet app</text>
+<text x="68.0" y="368.0" font-size="11.5" fill="#64748b" text-anchor="start">listener: second（HTTPS/443）</text>
+<text x="68.0" y="386.0" font-size="11.5" fill="#64748b" text-anchor="start">ns: app · 委托 app 的证书</text>
+<rect x="440.0" y="70.0" width="250.0" height="342.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="565.0" y="100.0" font-size="13.5" fill="#059669" text-anchor="middle" font-weight="700">合并后的 listener 列表</text>
+<text x="460.0" y="130.0" font-size="12.5" fill="#059669" text-anchor="start" font-weight="700">1. foo</text>
+<text x="460.0" y="148.0" font-size="11.5" fill="#64748b" text-anchor="start">单条 listener，排最前</text>
+<text x="460.0" y="212.0" font-size="12.5" fill="#475569" text-anchor="start" font-weight="700">2. store/first</text>
+<text x="460.0" y="230.0" font-size="11.5" fill="#64748b" text-anchor="start">按对象创建时间（最早优先）</text>
+<text x="460.0" y="294.0" font-size="12.5" fill="#475569" text-anchor="start" font-weight="700">3. app/second</text>
+<text x="460.0" y="312.0" font-size="11.5" fill="#64748b" text-anchor="start">时间相同则按 {ns}/{name} 字母序</text>
+<text x="460.0" y="384.0" font-size="11" fill="#64748b" text-anchor="start">校验规则与单个 Gateway</text>
+<text x="460.0" y="401.0" font-size="11" fill="#64748b" text-anchor="start">内的 listener 列表完全一致</text>
+<path d="M312.0,116.0 L436.0,116.0" stroke="#2563eb" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<path d="M312.0,241.0 L436.0,241.0" stroke="#7c3aed" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<path d="M312.0,366.0 L436.0,366.0" stroke="#0d9488" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="374.0" y="168.0" font-size="10.5" fill="#64748b" text-anchor="middle">attach</text>
+<text x="374.0" y="293.0" font-size="10.5" fill="#64748b" text-anchor="middle">attach</text>
+<text x="374.0" y="418.0" font-size="10.5" fill="#64748b" text-anchor="middle">attach</text>
+<rect x="730.0" y="150.0" width="160.0" height="150.0" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.2"/>
+<text x="810.0" y="178.0" font-size="13" fill="#ea580c" text-anchor="middle" font-weight="700">冲突裁决</text>
+<text x="745.0" y="204.0" font-size="11.5" fill="#64748b" text-anchor="start">同 port + protocol</text>
+<text x="745.0" y="222.0" font-size="11.5" fill="#64748b" text-anchor="start">+ hostname 重叠时</text>
+<text x="745.0" y="246.0" font-size="11.5" fill="#64748b" text-anchor="start">按左侧顺序，</text>
+<text x="745.0" y="264.0" font-size="11.5" fill="#64748b" text-anchor="start">靠后的判定为冲突</text>
+<path d="M694.0,225.0 L726.0,225.0" stroke="#ea580c" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="50.0" y="448.0" font-size="11.5" fill="#64748b" text-anchor="start">注：allowedListeners 取 None 时，任何 XListenerSet 都无法挂到这个 Gateway 上——这条是平台团队的控制闸门。</text>
+</svg>

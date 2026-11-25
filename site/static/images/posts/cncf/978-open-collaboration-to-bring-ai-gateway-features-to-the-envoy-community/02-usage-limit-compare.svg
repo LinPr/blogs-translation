@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 870 318" width="870" height="318" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="870" height="318" fill="#ffffff"/>
+<text x="435.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">为什么按请求数限流不够用</text>
+<text x="435.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">LLM 是计算复杂度差异极大的服务，请求数不等于消耗</text>
+<rect x="40.0" y="110.0" width="360.0" height="158.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="60.0" y="138.0" font-size="14" fill="#2563eb" text-anchor="start" font-weight="700">传统 API 网关</text>
+<text x="60.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· 按请求数限流（RPS / QPS）</text>
+<text x="60.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· 请求之间成本近似相等</text>
+<text x="60.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· 鉴权只针对调用方</text>
+<text x="60.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· 错误码与延迟即可衡量</text>
+<rect x="470.0" y="110.0" width="360.0" height="158.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="490.0" y="138.0" font-size="14" fill="#2563eb" text-anchor="start" font-weight="700">AI Gateway</text>
+<text x="490.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· 按 token 数计量与限额</text>
+<text x="490.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· 同一请求成本可能差两个数量级</text>
+<text x="490.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· 需同时管调用方与上游 Provider</text>
+<text x="490.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· 还要看模型、上下文长度与成本</text>
+<text x="435.0" y="193.0" font-size="13" fill="#94a3b8" text-anchor="middle" font-weight="700">vs</text>
+</svg>

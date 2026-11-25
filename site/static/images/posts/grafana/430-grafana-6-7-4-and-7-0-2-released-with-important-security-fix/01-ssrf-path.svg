@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 272" width="1000" height="272" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="1000" height="272" fill="#ffffff"/>
+<text x="500.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">CVE-2020-13379：avatar 的 SSRF 利用链路</text>
+<text x="500.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">未认证即可让 Grafana 以自身网络身份请求任意 URL，并把响应体回显</text>
+<rect x="38.0" y="100.0" width="168.0" height="74.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="122.0" y="126.0" font-size="13.5" fill="#2563eb" text-anchor="middle" font-weight="700">未认证用户</text>
+<text x="122.0" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">无需登录</text>
+<path d="M212.0,137.0 L284.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="248.0" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">任意 URL</text>
+<rect x="290.0" y="100.0" width="168.0" height="74.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="374.0" y="126.0" font-size="13.5" fill="#0d9488" text-anchor="middle" font-weight="700">/avatar/* 接口</text>
+<text x="374.0" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">URL 不做白名单</text>
+<path d="M464.0,137.0 L536.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="500.0" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">代发请求</text>
+<rect x="542.0" y="100.0" width="168.0" height="74.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="626.0" y="126.0" font-size="13.5" fill="#7c3aed" text-anchor="middle" font-weight="700">Grafana 服务端</text>
+<text x="626.0" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">按 URL 直连</text>
+<path d="M716.0,137.0 L788.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="752.0" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">响应回传</text>
+<rect x="794.0" y="100.0" width="168.0" height="74.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="878.0" y="126.0" font-size="13.5" fill="#059669" text-anchor="middle" font-weight="700">内网目标</text>
+<text x="878.0" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">元数据/管理接口</text>
+</svg>

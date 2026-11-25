@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 795 272" width="795" height="272" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="795" height="272" fill="#ffffff"/>
+<text x="397.5" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">团队规模决定 ROI 度量组合</text>
+<text x="397.5" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">规模越大，决策越不可逆、决策者可见度越低，需要的定量信号越多</text>
+<rect x="40.0" y="100.0" width="175.0" height="74.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="127.5" y="126.0" font-size="13.5" fill="#2563eb" text-anchor="middle" font-weight="700">~50 人</text>
+<text x="127.5" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">问卷 + 直接观察</text>
+<text x="127.5" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">不必上重流程</text>
+<path d="M221.0,137.0 L304.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="262.5" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">决策变贵</text>
+<rect x="310.0" y="100.0" width="175.0" height="74.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="397.5" y="126.0" font-size="13.5" fill="#0d9488" text-anchor="middle" font-weight="700">50–200 人</text>
+<text x="397.5" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">小范围试点 + 定性反馈</text>
+<text x="397.5" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">先试再规模化</text>
+<path d="M491.0,137.0 L574.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="532.5" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">需要证据</text>
+<rect x="580.0" y="100.0" width="175.0" height="74.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="667.5" y="126.0" font-size="13.5" fill="#7c3aed" text-anchor="middle" font-weight="700">200+ 人</text>
+<text x="667.5" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">标准化 DORA + 成本分析</text>
+<text x="667.5" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">先投入再度量</text>
+</svg>

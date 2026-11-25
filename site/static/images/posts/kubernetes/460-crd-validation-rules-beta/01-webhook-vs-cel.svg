@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 870 318" width="870" height="318" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="870" height="318" fill="#ffffff"/>
+<text x="435.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">CRD 校验：admission webhook vs CEL 规则</text>
+<text x="435.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">v1.25 中 Validation Rules 进入 Beta</text>
+<rect x="40.0" y="110.0" width="360.0" height="158.0" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.2"/>
+<text x="60.0" y="138.0" font-size="14" fill="#ea580c" text-anchor="start" font-weight="700">Validation Webhook</text>
+<text x="60.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· 需开发、部署、升级一个独立服务</text>
+<text x="60.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· 每次请求都要远程调用，新增故障点</text>
+<text x="60.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· 可用性随 CRD 数量增加而下降</text>
+<text x="60.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· 作者与集群管理员都要维护</text>
+<rect x="470.0" y="110.0" width="360.0" height="158.0" rx="8" fill="#fdf4ff" stroke="#a21caf" stroke-width="1.2"/>
+<text x="490.0" y="138.0" font-size="14" fill="#a21caf" text-anchor="start" font-weight="700">CEL Validation Rules</text>
+<text x="490.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· 规则内联在 CRD schema 中，零代码</text>
+<text x="490.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· 创建/更新 CRD 时预编译、类型检查</text>
+<text x="490.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· 请求路径上本地求值，无远程调用</text>
+<text x="490.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· 用成本预算限制表达式开销</text>
+<text x="435.0" y="193.0" font-size="13" fill="#94a3b8" text-anchor="middle" font-weight="700">vs</text>
+</svg>

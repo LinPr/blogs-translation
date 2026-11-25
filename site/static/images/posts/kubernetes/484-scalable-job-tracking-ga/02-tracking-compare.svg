@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 870 318" width="870" height="318" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="870" height="318" fill="#ffffff"/>
+<text x="435.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">Job 状态跟踪的两种实现</text>
+<text x="435.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">从「Pod 在不在」到「账记没记」，把副作用挪进可控的 API 调用序列</text>
+<rect x="40.0" y="110.0" width="360.0" height="158.0" rx="8" fill="#f1f5f9" stroke="#475569" stroke-width="1.2"/>
+<text x="60.0" y="138.0" font-size="14" fill="#475569" text-anchor="start" font-weight="700">旧实现：依赖 Pod 对象存活</text>
+<text x="60.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· 以 API 中是否存在 Pod 判断状态</text>
+<text x="60.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· 已终止 Pod 必须留在 API 里</text>
+<text x="60.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· Pod 被 GC / 抢占 / 驱逐即丢账</text>
+<text x="60.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· 大规模 Job 下状态不可靠</text>
+<rect x="470.0" y="110.0" width="360.0" height="158.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="490.0" y="138.0" font-size="14" fill="#059669" text-anchor="start" font-weight="700">新实现：finalizer + 计数器</text>
+<text x="490.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· 创建 Pod 时打上 finalizer</text>
+<text x="490.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· Pod 终止后先在 Job.status 记账</text>
+<text x="490.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· 账记完再摘掉 finalizer</text>
+<text x="490.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· 扛得住 10 万并发 Pod</text>
+<text x="435.0" y="193.0" font-size="13" fill="#94a3b8" text-anchor="middle" font-weight="700">vs</text>
+</svg>

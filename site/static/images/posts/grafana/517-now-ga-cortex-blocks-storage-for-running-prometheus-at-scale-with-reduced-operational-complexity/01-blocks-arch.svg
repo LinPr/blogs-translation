@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 470" width="940" height="470" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="940" height="470" fill="#ffffff"/>
+<text x="470.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">Cortex blocks 存储模式</text>
+<text x="470.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">去掉 NoSQL 索引库，只保留对象存储；新增 store-gateway 与 compactor</text>
+<rect x="38.0" y="96.0" width="168.0" height="62.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="122.0" y="122.0" font-size="13" fill="#0d9488" text-anchor="middle" font-weight="700">Prometheus</text>
+<text x="122.0" y="142.0" font-size="11.5" fill="#64748b" text-anchor="middle">remote_write</text>
+<rect x="256.0" y="96.0" width="168.0" height="62.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="340.0" y="122.0" font-size="13" fill="#2563eb" text-anchor="middle" font-weight="700">distributor</text>
+<text x="340.0" y="142.0" font-size="11.5" fill="#64748b" text-anchor="middle">按租户分片、复制</text>
+<rect x="474.0" y="96.0" width="168.0" height="62.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="558.0" y="122.0" font-size="13" fill="#2563eb" text-anchor="middle" font-weight="700">ingester</text>
+<text x="558.0" y="142.0" font-size="11.5" fill="#64748b" text-anchor="middle">写 WAL 并切 block</text>
+<rect x="38.0" y="216.0" width="168.0" height="62.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="122.0" y="242.0" font-size="13" fill="#0d9488" text-anchor="middle" font-weight="700">Grafana</text>
+<text x="122.0" y="262.0" font-size="11.5" fill="#64748b" text-anchor="middle">PromQL / series</text>
+<rect x="256.0" y="216.0" width="168.0" height="62.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="340.0" y="242.0" font-size="13" fill="#2563eb" text-anchor="middle" font-weight="700">querier</text>
+<text x="340.0" y="262.0" font-size="11.5" fill="#64748b" text-anchor="middle">合并多副本结果</text>
+<rect x="474.0" y="216.0" width="168.0" height="62.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="558.0" y="242.0" font-size="13" fill="#7c3aed" text-anchor="middle" font-weight="700">store-gateway</text>
+<text x="558.0" y="262.0" font-size="11.5" fill="#64748b" text-anchor="middle">block 索引缓存</text>
+<rect x="706.0" y="118.0" width="196.0" height="152.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="804.0" y="152.0" font-size="13.5" fill="#059669" text-anchor="middle" font-weight="700">对象存储</text>
+<text x="804.0" y="172.0" font-size="11.5" fill="#64748b" text-anchor="middle">S3 / GCS / Azure Blob</text>
+<text x="804.0" y="190.0" font-size="11.5" fill="#64748b" text-anchor="middle">所有已摄入的序列</text>
+<text x="804.0" y="208.0" font-size="11.5" fill="#64748b" text-anchor="middle">（series 索引 + chunks）</text>
+<rect x="474.0" y="336.0" width="168.0" height="62.0" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.2"/>
+<text x="558.0" y="362.0" font-size="13" fill="#ea580c" text-anchor="middle" font-weight="700">compactor</text>
+<text x="558.0" y="382.0" font-size="11.5" fill="#64748b" text-anchor="middle">合并 block、执行保留期</text>
+<text x="804.0" y="300.0" font-size="11.5" fill="#64748b" text-anchor="middle">按租户周期扫描 bucket</text>
+<path d="M206.0,127.0 L250.0,127.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="228.0" y="119.0" font-size="10.5" fill="#64748b" text-anchor="middle">push</text>
+<path d="M424.0,127.0 L468.0,127.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="446.0" y="119.0" font-size="10.5" fill="#64748b" text-anchor="middle">append</text>
+<path d="M642.0,127.0 L700.0,150.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<path d="M206.0,247.0 L250.0,247.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="228.0" y="239.0" font-size="10.5" fill="#64748b" text-anchor="middle">query</text>
+<path d="M424.0,247.0 L468.0,247.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="446.0" y="239.0" font-size="10.5" fill="#64748b" text-anchor="middle">series</text>
+<path d="M642.0,247.0 L700.0,240.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<path d="M642.0,367.0 L760.0,367.0 L760.0,276.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="700.0" y="359.0" font-size="10.5" fill="#64748b" text-anchor="middle">compact</text>
+<text x="38.0" y="340.0" font-size="12" fill="#ea580c" text-anchor="start" font-weight="700">★ 不再需要 Cassandra / Bigtable 等 NoSQL 索引库</text>
+</svg>

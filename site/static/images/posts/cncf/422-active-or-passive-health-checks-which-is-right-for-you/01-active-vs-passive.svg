@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 990 366" width="990" height="366" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="990" height="366" fill="#ffffff"/>
+<text x="495.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">被动 vs 主动：故障发现的时机差</text>
+<text x="495.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">两者可叠加使用，主动检查不替代被动检查</text>
+<rect x="40.0" y="110.0" width="420.0" height="206.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="60.0" y="138.0" font-size="14" fill="#2563eb" text-anchor="start" font-weight="700">被动健康检查（Open Source + Plus）</text>
+<text x="60.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· 触发源：真实请求的失败</text>
+<text x="60.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· 默认 1 次错误/超时就判不健康</text>
+<text x="60.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· 默认等待 10s 后重试</text>
+<text x="60.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· max_fails / fail_timeout 可调</text>
+<text x="60.0" y="260.0" font-size="12" fill="#64748b" text-anchor="start">· 不给上游增加负载</text>
+<text x="60.0" y="284.0" font-size="12" fill="#64748b" text-anchor="start">· 单上游组内无效</text>
+<rect x="530.0" y="110.0" width="420.0" height="206.0" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.2"/>
+<text x="550.0" y="138.0" font-size="14" fill="#ea580c" text-anchor="start" font-weight="700">主动健康检查（仅 NGINX Plus）</text>
+<text x="550.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· 触发源：定期主动发出的探测</text>
+<text x="550.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· 故障处理请求前即可发现</text>
+<text x="550.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· 可校验响应码与响应内容</text>
+<text x="550.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· 可在非业务端口上探测</text>
+<text x="550.0" y="260.0" font-size="12" fill="#64748b" text-anchor="start">· keepalive 复用探测连接</text>
+<text x="550.0" y="284.0" font-size="12" fill="#64748b" text-anchor="start">· slow start：恢复后逐步放量</text>
+<text x="495.0" y="217.0" font-size="13" fill="#94a3b8" text-anchor="middle" font-weight="700">vs</text>
+</svg>

@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 470" width="1000" height="470" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="1000" height="470" fill="#ffffff"/>
+<text x="500.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">双管线对照：同一份输入，两条路径</text>
+<text x="500.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">raw 只做 batch 当基准；optimized 串联处理器做削减，两者落进同一个 Grafana</text>
+<rect x="40.0" y="185.0" width="150.0" height="100.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="115.0" y="213.0" font-size="13.5" fill="#2563eb" text-anchor="middle" font-weight="700">Claude Code</text>
+<text x="115.0" y="236.0" font-size="11.5" fill="#64748b" text-anchor="middle">四个内容开关全开</text>
+<rect x="235.0" y="185.0" width="155.0" height="100.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="312.0" y="213.0" font-size="13.5" fill="#0d9488" text-anchor="middle" font-weight="700">otlp receiver</text>
+<text x="312.0" y="236.0" font-size="11.5" fill="#64748b" text-anchor="middle">gRPC :4317</text>
+<text x="312.0" y="252.0" font-size="11.5" fill="#64748b" text-anchor="middle">HTTP :4318</text>
+<rect x="450.0" y="84.0" width="200.0" height="112.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="468.0" y="110.0" font-size="13.5" fill="#7c3aed" text-anchor="start" font-weight="700">raw 管线</text>
+<text x="468.0" y="132.0" font-size="11.5" fill="#64748b" text-anchor="start">logs / metrics / traces</text>
+<text x="468.0" y="156.0" font-size="11.5" fill="#64748b" text-anchor="start">仅有 service.name + batch</text>
+<rect x="450.0" y="288.0" width="200.0" height="112.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="468.0" y="314.0" font-size="13.5" fill="#059669" text-anchor="start" font-weight="700">optimized 管线</text>
+<text x="468.0" y="336.0" font-size="11.5" fill="#64748b" text-anchor="start">filter → transform → 聚合</text>
+<text x="468.0" y="360.0" font-size="11.5" fill="#64748b" text-anchor="start">删 6 个会话维度属性</text>
+<rect x="680.0" y="100.0" width="160.0" height="80.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="760.0" y="126.0" font-size="13" fill="#7c3aed" text-anchor="middle" font-weight="700">raw exporters</text>
+<text x="760.0" y="148.0" font-size="11.5" fill="#64748b" text-anchor="middle">otlp/lgtm_raw_*</text>
+<rect x="680.0" y="304.0" width="160.0" height="80.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="760.0" y="330.0" font-size="13" fill="#059669" text-anchor="middle" font-weight="700">optimized exporters</text>
+<text x="760.0" y="352.0" font-size="11.5" fill="#64748b" text-anchor="middle">otlp/lgtm_opt_*</text>
+<rect x="878.0" y="140.0" width="92.0" height="210.0" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.2"/>
+<text x="924.0" y="172.0" font-size="13.5" fill="#ea580c" text-anchor="middle" font-weight="700">Grafana</text>
+<text x="924.0" y="190.0" font-size="13.5" fill="#ea580c" text-anchor="middle" font-weight="700">LGTM</text>
+<text x="924.0" y="218.0" font-size="10.5" fill="#64748b" text-anchor="middle">一个看板读两份</text>
+<text x="924.0" y="232.0" font-size="10.5" fill="#64748b" text-anchor="middle">数据并排画</text>
+<text x="924.0" y="292.0" font-size="10.5" fill="#dc2626" text-anchor="middle">红 = raw</text>
+<text x="924.0" y="310.0" font-size="10.5" fill="#059669" text-anchor="middle">绿 = optimized</text>
+<path d="M192.0,235.0 L231.0,235.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="211.0" y="226.0" font-size="11" fill="#64748b" text-anchor="middle">OTLP</text>
+<path d="M392.0,235.0 L418.0,235.0 L418.0,140.0 L446.0,140.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<path d="M392.0,235.0 L418.0,235.0 L418.0,344.0 L446.0,344.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="420.0" y="228.0" font-size="11" fill="#64748b" text-anchor="start">fan-out</text>
+<path d="M647.0,140.0 L676.0,140.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<path d="M647.0,344.0 L676.0,344.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<path d="M842.0,140.0 L874.0,200.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<path d="M842.0,344.0 L874.0,290.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+</svg>

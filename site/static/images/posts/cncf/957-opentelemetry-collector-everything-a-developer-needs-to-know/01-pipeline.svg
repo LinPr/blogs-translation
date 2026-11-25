@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 244" width="1000" height="244" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="1000" height="244" fill="#ffffff"/>
+<text x="500.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">Collector pipeline 的组件顺序</text>
+<text x="500.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">receiver → processor → exporter，connector 桥接两条 pipeline</text>
+<rect x="8.0" y="100.0" width="148.0" height="74.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="82.0" y="126.0" font-size="13.5" fill="#2563eb" text-anchor="middle" font-weight="700">SDK</text>
+<text x="82.0" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">产出 OTLP</text>
+<path d="M162.0,137.0 L211.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="186.5" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">OTLP</text>
+<rect x="217.0" y="100.0" width="148.0" height="74.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="291.0" y="126.0" font-size="13.5" fill="#0d9488" text-anchor="middle" font-weight="700">Receiver</text>
+<text x="291.0" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">摄入+解格式</text>
+<path d="M371.0,137.0 L420.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="395.5" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">链式</text>
+<rect x="426.0" y="100.0" width="148.0" height="74.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="500.0" y="126.0" font-size="13.5" fill="#7c3aed" text-anchor="middle" font-weight="700">Processor</text>
+<text x="500.0" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">批处理/富化</text>
+<path d="M580.0,137.0 L629.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="604.5" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">OTLP</text>
+<rect x="635.0" y="100.0" width="148.0" height="74.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="709.0" y="126.0" font-size="13.5" fill="#059669" text-anchor="middle" font-weight="700">Exporter</text>
+<text x="709.0" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">转后端格式</text>
+<path d="M789.0,137.0 L838.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="813.5" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">push</text>
+<rect x="844.0" y="100.0" width="148.0" height="74.0" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.2"/>
+<text x="918.0" y="126.0" font-size="13.5" fill="#ea580c" text-anchor="middle" font-weight="700">后端</text>
+<text x="918.0" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">Jaeger/Tempo</text>
+</svg>

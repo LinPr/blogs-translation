@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 870 318" width="870" height="318" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="870" height="318" fill="#ffffff"/>
+<text x="435.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">多卷一致性：拆开快照就撕开数据</text>
+<text x="435.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">VolumeGroupSnapshot 在 Kubernetes 1.36 GA，但取决于 CSI 驱动是否实现组 RPC</text>
+<rect x="40.0" y="110.0" width="360.0" height="158.0" rx="8" fill="#fef2f2" stroke="#dc2626" stroke-width="1.2"/>
+<text x="60.0" y="138.0" font-size="14" fill="#dc2626" text-anchor="start" font-weight="700">逐卷快照（相隔 5 秒）</text>
+<text x="60.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· 两个快照各自 ReadyToUse</text>
+<text x="60.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· 恢复点相差 5 秒</text>
+<text x="60.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· 25 笔 payment 找不到 order</text>
+<text x="60.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· 每个操作都成功，结果却错了</text>
+<rect x="470.0" y="110.0" width="360.0" height="158.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="490.0" y="138.0" font-size="14" fill="#059669" text-anchor="start" font-weight="700">VolumeGroupSnapshot</text>
+<text x="490.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· 一个对象按 label 选中全部 PVC</text>
+<text x="490.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· CSI 驱动收到一次协调请求</text>
+<text x="490.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· 跨卷同一时间点（crash consistent）</text>
+<text x="490.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· order 与 payment 序列号一致</text>
+<text x="435.0" y="193.0" font-size="13" fill="#94a3b8" text-anchor="middle" font-weight="700">vs</text>
+</svg>

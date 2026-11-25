@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 870 318" width="870" height="318" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="870" height="318" fill="#ffffff"/>
+<text x="435.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">三条运行时安全路线的侧重点</text>
+<text x="435.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">不是替代关系：可以并跑，差别在取证留存与策略执行的位置</text>
+<rect x="40.0" y="110.0" width="360.0" height="158.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="60.0" y="138.0" font-size="14" fill="#2563eb" text-anchor="start" font-weight="700">Falco / Stratoshark</text>
+<text x="60.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· 插件架构接入 syscall 之外的云审计日志</text>
+<text x="60.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· SCAP 文件可留档，事后取证</text>
+<text x="60.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· Stratoshark 把 PCAP 式分析体验搬到内核层</text>
+<text x="60.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· 同一套 .scap 在 Falco 与 Sysdig CLI 间通用</text>
+<rect x="470.0" y="110.0" width="360.0" height="158.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="490.0" y="138.0" font-size="14" fill="#2563eb" text-anchor="start" font-weight="700">Tracee / Tetragon</text>
+<text x="490.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· 纯 eBPF，强调实时可见性</text>
+<text x="490.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· Tracee 侧重侦测可疑运行时行为</text>
+<text x="490.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· Tetragon 把策略直接下推到 eBPF 做实时阻断</text>
+<text x="490.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· Kubernetes 语义感知更强</text>
+<text x="435.0" y="193.0" font-size="13" fill="#94a3b8" text-anchor="middle" font-weight="700">vs</text>
+</svg>

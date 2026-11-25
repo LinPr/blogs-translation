@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 500" width="920" height="500" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="920" height="500" fill="#ffffff"/>
+<text x="460.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">同一个 Pod 的两种利用率口径</text>
+<text x="460.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">Resource type 把整 Pod 加总平均，ContainerResource type 只看指定容器</text>
+<rect x="96.0" y="92.0" width="320.0" height="250.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="112.0" y="118.0" font-size="13.5" fill="#2563eb" text-anchor="start" font-weight="700">Resource type</text>
+<text x="112.0" y="138.0" font-size="11.5" fill="#64748b" text-anchor="start">sum(usage) / sum(request) —— 整个 Pod</text>
+<rect x="504.0" y="92.0" width="320.0" height="250.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="520.0" y="118.0" font-size="13.5" fill="#059669" text-anchor="start" font-weight="700">ContainerResource type</text>
+<text x="520.0" y="138.0" font-size="11.5" fill="#64748b" text-anchor="start">只看 container: application</text>
+<rect x="118.0" y="168.0" width="276.0" height="52.0" rx="8" fill="#f1f5f9" stroke="#475569" stroke-width="1.2" stroke-dasharray="5 4"/>
+<text x="134.0" y="190.0" font-size="12.5" fill="#1e293b" text-anchor="start" font-weight="700">application</text>
+<text x="134.0" y="208.0" font-size="11.5" fill="#64748b" text-anchor="start">request 500m / usage 450m</text>
+<rect x="118.0" y="232.0" width="276.0" height="52.0" rx="8" fill="#f1f5f9" stroke="#475569" stroke-width="1.2" stroke-dasharray="5 4"/>
+<text x="134.0" y="254.0" font-size="12.5" fill="#1e293b" text-anchor="start" font-weight="700">log-shipper</text>
+<text x="134.0" y="272.0" font-size="11.5" fill="#64748b" text-anchor="start">request 2000m / usage 20m</text>
+<text x="256.0" y="320.0" font-size="13" fill="#2563eb" text-anchor="middle" font-weight="700">混合后 ≈ 19%</text>
+<text x="256.0" y="338.0" font-size="11.5" fill="#64748b" text-anchor="middle">sidecar 的大 request 摊薄了整体水位</text>
+<rect x="526.0" y="168.0" width="276.0" height="52.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="542.0" y="190.0" font-size="12.5" fill="#1e293b" text-anchor="start" font-weight="700">application</text>
+<text x="542.0" y="208.0" font-size="11.5" fill="#059669" text-anchor="start">usage 450m / request 500m = 90%</text>
+<rect x="526.0" y="232.0" width="276.0" height="52.0" rx="8" fill="#f1f5f9" stroke="#475569" stroke-width="1.2" stroke-dasharray="5 4"/>
+<text x="542.0" y="254.0" font-size="12.5" fill="#64748b" text-anchor="start">log-shipper</text>
+<text x="542.0" y="272.0" font-size="11.5" fill="#64748b" text-anchor="start">usage 20m / request 2000m = 1%</text>
+<text x="664.0" y="320.0" font-size="13" fill="#059669" text-anchor="middle" font-weight="700">只看 application → 90%</text>
+<text x="664.0" y="338.0" font-size="11.5" fill="#64748b" text-anchor="middle">超过 60% 目标，HPA 正常扩容</text>
+<path d="M256.0,346.0 L256.0,386.0" stroke="#" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<path d="M664.0,346.0 L664.0,386.0" stroke="#059669" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="96.0" y="392.0" width="320.0" height="62.0" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.2"/>
+<text x="256.0" y="418.0" font-size="11.5" fill="#ea580c" text-anchor="middle">application 已到 90%，但整体口径只有 19%</text>
+<text x="256.0" y="438.0" font-size="11.5" fill="#ea580c" text-anchor="middle">低于 60% 目标，控制器判定无需扩容</text>
+<rect x="504.0" y="392.0" width="320.0" height="62.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="664.0" y="418.0" font-size="11.5" fill="#059669" text-anchor="middle">能对「哪一个容器在扛压」做出反应</text>
+<text x="664.0" y="438.0" font-size="11.5" fill="#059669" text-anchor="middle">代价：每个容器要各自设 request</text>
+</svg>

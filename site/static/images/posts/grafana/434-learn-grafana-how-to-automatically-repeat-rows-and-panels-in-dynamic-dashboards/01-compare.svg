@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 870 342" width="870" height="342" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="870" height="342" fill="#ffffff"/>
+<text x="435.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">重复面板 vs 重复行</text>
+<text x="435.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">两者的查询开销都随选中值数量线性增长</text>
+<rect x="40.0" y="110.0" width="360.0" height="182.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="60.0" y="138.0" font-size="14" fill="#2563eb" text-anchor="start" font-weight="700">面板级：Repeat by variable</text>
+<text x="60.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· 单张面板按每个选中值复制</text>
+<text x="60.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· Repeat direction 控制横/纵排列</text>
+<text x="60.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· 标题写 $instance 自动带出实例名</text>
+<text x="60.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· 适合：同一指标横向平铺</text>
+<text x="60.0" y="260.0" font-size="12" fill="#64748b" text-anchor="start">· 查询数 = 选中值个数</text>
+<rect x="470.0" y="110.0" width="360.0" height="182.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="490.0" y="138.0" font-size="14" fill="#2563eb" text-anchor="start" font-weight="700">行级：Repeat for（Row）</text>
+<text x="490.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· 整行连同行内面板一起复制</text>
+<text x="490.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· 行标题写 $service 标识分组</text>
+<text x="490.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· 行内面板仍可按实例再重复</text>
+<text x="490.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· 适合：每个服务一组 RED 面板</text>
+<text x="490.0" y="260.0" font-size="12" fill="#64748b" text-anchor="start">· 查询数 = 服务数 × 实例数</text>
+<text x="435.0" y="205.0" font-size="13" fill="#94a3b8" text-anchor="middle" font-weight="700">vs</text>
+</svg>

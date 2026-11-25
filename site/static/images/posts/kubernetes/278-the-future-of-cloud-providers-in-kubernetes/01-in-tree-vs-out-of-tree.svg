@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 870 342" width="870" height="342" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="870" height="342" fill="#ffffff"/>
+<text x="435.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">云厂商集成的两种形态</text>
+<text x="435.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">差别在于云专属控制器跑在哪里、依赖由谁承担</text>
+<rect x="40.0" y="110.0" width="360.0" height="182.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="60.0" y="138.0" font-size="14" fill="#2563eb" text-anchor="start" font-weight="700">In-Tree</text>
+<text x="60.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· 代码在 k8s.io/kubernetes 主仓库</text>
+<text x="60.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· 厂商知识嵌入各核心组件</text>
+<text x="60.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· 依赖膨胀、二进制变大</text>
+<text x="60.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· 发版节奏被 Kubernetes 绑定</text>
+<text x="60.0" y="260.0" font-size="12" fill="#64748b" text-anchor="start">· 发布说明被厂商改动占据</text>
+<rect x="470.0" y="110.0" width="360.0" height="182.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="490.0" y="138.0" font-size="14" fill="#2563eb" text-anchor="start" font-weight="700">Out-of-Tree</text>
+<text x="490.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· 独立开发、构建、发布</text>
+<text x="490.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· cloud-controller-manager 承载</text>
+<text x="490.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· 依赖隔离，安全面收窄</text>
+<text x="490.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· 厂商按自己的节奏发版</text>
+<text x="490.0" y="260.0" font-size="12" fill="#64748b" text-anchor="start">· Kubernetes 内核保持云中立</text>
+<text x="435.0" y="205.0" font-size="13" fill="#94a3b8" text-anchor="middle" font-weight="700">vs</text>
+</svg>

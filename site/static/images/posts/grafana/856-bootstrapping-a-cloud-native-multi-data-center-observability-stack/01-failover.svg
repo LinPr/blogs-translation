@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 340" width="900" height="340" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="900" height="340" fill="#ffffff"/>
+<text x="450.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">DNS 查询的故障转移路径</text>
+<text x="450.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">prepared query 让同一个域名在 DC1 挂掉后自动落到 DC2</text>
+<rect x="40.0" y="100.0" width="210.0" height="62.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="145.0" y="126.0" font-size="12" fill="#7c3aed" text-anchor="middle" font-weight="700">客户端 / Grafana 数据源</text>
+<text x="145.0" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">grafana.service.consul</text>
+<path d="M252.0,131.0 L318.0,131.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="320.0" y="100.0" width="200.0" height="62.0" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.2"/>
+<text x="420.0" y="126.0" font-size="12" fill="#ea580c" text-anchor="middle" font-weight="700">Consul prepared query</text>
+<text x="420.0" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">本地 DC 优先，失败则转发</text>
+<path d="M522.0,120.0 L600.0,78.0 L664.0,78.0" stroke="#059669" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<path d="M522.0,142.0 L600.0,186.0 L664.0,186.0" stroke="#dc2626" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="666.0" y="46.0" width="200.0" height="64.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="766.0" y="72.0" font-size="12" fill="#059669" text-anchor="middle" font-weight="700">DC1 的 Grafana 实例</text>
+<text x="766.0" y="92.0" font-size="11.5" fill="#64748b" text-anchor="middle">健康 → 直接返回</text>
+<rect x="666.0" y="154.0" width="200.0" height="64.0" rx="8" fill="#fef2f2" stroke="#dc2626" stroke-width="1.2"/>
+<text x="766.0" y="180.0" font-size="12" fill="#dc2626" text-anchor="middle" font-weight="700">DC2 的 Grafana 实例</text>
+<text x="766.0" y="200.0" font-size="11.5" fill="#64748b" text-anchor="middle">DC1 故障 → 自动接管</text>
+<text x="40.0" y="296.0" font-size="12" fill="#64748b" text-anchor="start">代价：Consul 判定本地服务失联的那几秒里，请求会失败或变慢。</text>
+</svg>

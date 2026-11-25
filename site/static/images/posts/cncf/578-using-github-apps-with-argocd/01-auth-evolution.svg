@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 400" width="940" height="400" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="940" height="400" fill="#ffffff"/>
+<text x="470.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">GitHub 上「自动化程序怎么证明自己是自己」的三代做法</text>
+<text x="470.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">演进方向始终是同一件事：把「凭据能做什么」和「凭据能活多久」一起收窄</text>
+<rect x="13.0" y="105.0" width="274.0" height="200.0" rx="8" fill="#f1f5f9" stroke="#475569" stroke-width="1.2"/>
+<text x="31.0" y="135.0" font-size="13.5" fill="#475569" text-anchor="start" font-weight="700">Personal Access Token</text>
+<text x="31.0" y="167.0" font-size="12" fill="#64748b" text-anchor="start">· 以用户身份完全顶替</text>
+<text x="31.0" y="193.0" font-size="12" fill="#64748b" text-anchor="start">· 权限 = 该用户全部可见范围</text>
+<text x="31.0" y="219.0" font-size="12" fill="#64748b" text-anchor="start">· 泄漏后等同账号失守</text>
+<text x="31.0" y="245.0" font-size="12" fill="#64748b" text-anchor="start">· 只能手工吊销</text>
+<path d="M293.0,205.0 L327.0,205.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="333.0" y="105.0" width="274.0" height="200.0" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.2"/>
+<text x="351.0" y="135.0" font-size="13.5" fill="#ea580c" text-anchor="start" font-weight="700">Fine-grained token</text>
+<text x="351.0" y="167.0" font-size="12" fill="#64748b" text-anchor="start">· 可按仓库/权限收窄</text>
+<text x="351.0" y="193.0" font-size="12" fill="#64748b" text-anchor="start">· 仍需定期手工轮换</text>
+<text x="351.0" y="219.0" font-size="12" fill="#64748b" text-anchor="start">· 没有短时凭证概念</text>
+<text x="351.0" y="245.0" font-size="12" fill="#64748b" text-anchor="start">· 审计只能落到人头上</text>
+<path d="M613.0,205.0 L647.0,205.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="653.0" y="105.0" width="274.0" height="200.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="671.0" y="135.0" font-size="13.5" fill="#059669" text-anchor="start" font-weight="700">GitHub App</text>
+<text x="671.0" y="167.0" font-size="12" fill="#64748b" text-anchor="start">· 独立于任何人的身份</text>
+<text x="671.0" y="193.0" font-size="12" fill="#64748b" text-anchor="start">· 短期 installation token</text>
+<text x="671.0" y="219.0" font-size="12" fill="#64748b" text-anchor="start">· 凭据可自动轮换</text>
+<text x="671.0" y="245.0" font-size="12" fill="#64748b" text-anchor="start">· 权限按安装范围授予</text>
+<text x="470.0" y="352.0" font-size="12" fill="#64748b" text-anchor="middle">这张图回答的是「为什么值得折腾」：ArgoCD 只需要读一个私有仓库，却不必再持有一把永久钥匙</text>
+</svg>

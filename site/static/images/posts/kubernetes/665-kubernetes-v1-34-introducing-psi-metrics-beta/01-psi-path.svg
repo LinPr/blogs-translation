@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 284" width="1000" height="284" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="1000" height="284" fill="#ffffff"/>
+<text x="500.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">PSI 指标从内核到告警的路径</text>
+<text x="500.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">some / full 两种口径 × 10s、1min、5min 三个滚动窗口，以累积秒数计数器暴露</text>
+<rect x="20.0" y="104.0" width="186.0" height="100.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="113.0" y="134.0" font-size="13" fill="#2563eb" text-anchor="middle" font-weight="700">Linux 内核</text>
+<text x="113.0" y="164.0" font-size="11" fill="#64748b" text-anchor="middle">cgroup v2 内的</text>
+<text x="113.0" y="181.0" font-size="11" fill="#64748b" text-anchor="middle">PSI 计数器</text>
+<path d="M211.0,138.0 L273.0,138.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="242.0" y="129.0" font-size="10.5" fill="#64748b" text-anchor="middle">读取</text>
+<rect x="278.0" y="104.0" width="186.0" height="100.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="371.0" y="134.0" font-size="13" fill="#0d9488" text-anchor="middle" font-weight="700">kubelet</text>
+<text x="371.0" y="164.0" font-size="11" fill="#64748b" text-anchor="middle">KubeletPSI</text>
+<text x="371.0" y="181.0" font-size="11" fill="#64748b" text-anchor="middle">feature gate</text>
+<path d="M469.0,138.0 L531.0,138.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="500.0" y="129.0" font-size="10.5" fill="#64748b" text-anchor="middle">聚合暴露</text>
+<rect x="536.0" y="104.0" width="186.0" height="100.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="629.0" y="134.0" font-size="13" fill="#7c3aed" text-anchor="middle" font-weight="700">metrics 端点</text>
+<text x="629.0" y="164.0" font-size="11" fill="#64748b" text-anchor="middle">/metrics/cadvisor</text>
+<text x="629.0" y="181.0" font-size="11" fill="#64748b" text-anchor="middle">与 Summary API</text>
+<path d="M727.0,138.0 L789.0,138.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="758.0" y="129.0" font-size="10.5" fill="#64748b" text-anchor="middle">scrape</text>
+<rect x="794.0" y="104.0" width="186.0" height="100.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="887.0" y="134.0" font-size="13" fill="#059669" text-anchor="middle" font-weight="700">Prometheus</text>
+<text x="887.0" y="164.0" font-size="11" fill="#64748b" text-anchor="middle">抓取、告警</text>
+<text x="887.0" y="181.0" font-size="11" fill="#64748b" text-anchor="middle">或触发扩缩容</text>
+<text x="500.0" y="250.0" font-size="11.5" fill="#64748b" text-anchor="middle">PSI 统计的是「任务因资源不足被卡住的时间占比」，不是利用率；kubelet 把它换算成单调递增的秒数计数器，便于直接用 rate() 求导。</text>
+</svg>

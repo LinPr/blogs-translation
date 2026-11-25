@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 460" width="940" height="460" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="940" height="460" fill="#ffffff"/>
+<text x="470.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">HPA 一个同步周期中的容差判定</text>
+<text x="470.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">容差决定「算出来的期望副本数」是否真的被执行</text>
+<rect x="90.0" y="96.0" width="220.0" height="80.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="200.0" y="122.0" font-size="13" fill="#2563eb" text-anchor="middle" font-weight="700">1. 取指标</text>
+<text x="200.0" y="144.0" font-size="10.5" fill="#64748b" text-anchor="middle">metrics-server / 外部指标</text>
+<text x="200.0" y="160.0" font-size="10.5" fill="#64748b" text-anchor="middle">currentMetricValue</text>
+<path d="M316.0,136.0 L354.0,136.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="360.0" y="96.0" width="220.0" height="80.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="470.0" y="122.0" font-size="13" fill="#0d9488" text-anchor="middle" font-weight="700">2. 算期望副本数</text>
+<text x="470.0" y="144.0" font-size="10.5" fill="#64748b" text-anchor="middle">ceil(current × cur / des)</text>
+<text x="470.0" y="160.0" font-size="10.5" fill="#64748b" text-anchor="middle">例如 50 × 90/75 = 60</text>
+<path d="M586.0,136.0 L624.0,136.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="630.0" y="96.0" width="220.0" height="80.0" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.2"/>
+<text x="740.0" y="122.0" font-size="13" fill="#ea580c" text-anchor="middle" font-weight="700">3. 容差判定</text>
+<text x="740.0" y="144.0" font-size="10.5" fill="#64748b" text-anchor="middle">|cur/des − 1| ≤ tolerance ?</text>
+<text x="740.0" y="160.0" font-size="10.5" fill="#64748b" text-anchor="middle">v1.33：tolerance 可配</text>
+<rect x="95.0" y="250.0" width="340.0" height="100.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="265.0" y="282.0" font-size="13.5" fill="#059669" text-anchor="middle" font-weight="700">在容差内 → 不动作</text>
+<text x="265.0" y="306.0" font-size="11" fill="#64748b" text-anchor="middle">保留当前副本数</text>
+<text x="265.0" y="324.0" font-size="11" fill="#64748b" text-anchor="middle">等下一个同步周期（默认 15s）</text>
+<rect x="505.0" y="250.0" width="340.0" height="100.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="675.0" y="282.0" font-size="13.5" fill="#2563eb" text-anchor="middle" font-weight="700">超出容差 → 执行扩缩容</text>
+<text x="675.0" y="306.0" font-size="11" fill="#64748b" text-anchor="middle">scaleUp / scaleDown 各自</text>
+<text x="675.0" y="324.0" font-size="11" fill="#64748b" text-anchor="middle">按本方向的 tolerance 判定</text>
+<line x1="740.0" y1="178.0" x2="740.0" y2="214.0" stroke="#94a3b8" stroke-width="1.6"/>
+<line x1="265.0" y1="214.0" x2="740.0" y2="214.0" stroke="#94a3b8" stroke-width="1.6"/>
+<path d="M265.0,214.0 L265.0,246.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<path d="M675.0,214.0 L675.0,246.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="243.0" y="204.0" font-size="11.5" fill="#059669" text-anchor="middle" font-weight="700">是</text>
+<text x="697.0" y="204.0" font-size="11.5" fill="#2563eb" text-anchor="middle" font-weight="700">否</text>
+<text x="470.0" y="390.0" font-size="11.5" fill="#64748b" text-anchor="middle">不动作的周期也会重新取值：指标持续变化时，判定在每个周期重复一次</text>
+<text x="470.0" y="436.0" font-size="11.5" fill="#1e293b" text-anchor="middle">tolerance 的语义是「相对偏离幅度」，因此 10% 在 50 副本上是 5 个 Pod，在 5000 副本上是 500 个</text>
+</svg>

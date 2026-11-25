@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 512" width="960" height="512" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="960" height="512" fill="#ffffff"/>
+<text x="480.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">三种 sidecar 形态：启动顺序与生命周期</text>
+<text x="480.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">横向是时间轴；紫色 = sidecar，蓝色 = 主容器</text>
+<line x1="664.0" y1="118.0" x2="664.0" y2="478.0" stroke="#94a3b8" stroke-width="1" stroke-dasharray="5 4"/>
+<text x="664.0" y="110.0" font-size="11.5" fill="#64748b" text-anchor="middle" font-weight="700">Pod 终止时刻</text>
+<text x="40.0" y="144.0" font-size="13.5" fill="#1e293b" text-anchor="start" font-weight="700">1.27 及以前：init 容器</text>
+<text x="40.0" y="164.0" font-size="11.5" fill="#64748b" text-anchor="start">sidecar 必须退出，</text>
+<text x="40.0" y="180.0" font-size="11.5" fill="#64748b" text-anchor="start">主容器才能启动</text>
+<rect x="250.0" y="136.0" width="160.0" height="46.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="330.0" y="156.0" font-size="13" fill="#7c3aed" text-anchor="middle" font-weight="700">sidecar</text>
+<text x="330.0" y="173.0" font-size="11.5" fill="#64748b" text-anchor="middle">init 容器</text>
+<path d="M415.0,159.0 L455.0,159.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="460.0" y="136.0" width="170.0" height="46.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="545.0" y="156.0" font-size="13" fill="#2563eb" text-anchor="middle" font-weight="700">主容器</text>
+<text x="545.0" y="173.0" font-size="11.5" fill="#64748b" text-anchor="middle">启动于 sidecar 退出之后</text>
+<text x="40.0" y="262.0" font-size="13.5" fill="#1e293b" text-anchor="start" font-weight="700">1.27 及以前：普通容器</text>
+<text x="40.0" y="282.0" font-size="11.5" fill="#64748b" text-anchor="start">顺序不可控，</text>
+<text x="40.0" y="298.0" font-size="11.5" fill="#64748b" text-anchor="start">还可能拖住 Pod 终止</text>
+<rect x="250.0" y="252.0" width="380.0" height="40.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="440.0" y="276.0" font-size="12.5" fill="#2563eb" text-anchor="middle" font-weight="700">主容器（与 sidecar 并行）</text>
+<rect x="250.0" y="302.0" width="556.0" height="38.0" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.2" stroke-dasharray="5 4"/>
+<text x="528.0" y="325.0" font-size="12" fill="#ea580c" text-anchor="middle">sidecar 作为普通容器，无启动顺序保证</text>
+<path d="M636.0,321.0 L798.0,321.0" stroke="#ea580c" stroke-width="1.6" fill="none" marker-end="url(#a)" stroke-dasharray="5 4"/>
+<text x="814.0" y="315.0" font-size="11" fill="#ea580c" text-anchor="start">已过终止时刻</text>
+<text x="814.0" y="330.0" font-size="11" fill="#ea580c" text-anchor="start">仍未退出</text>
+<text x="40.0" y="380.0" font-size="13.5" fill="#1e293b" text-anchor="start" font-weight="700">1.28：原生 sidecar</text>
+<text x="40.0" y="400.0" font-size="11.5" fill="#64748b" text-anchor="start">restartPolicy: Always</text>
+<text x="40.0" y="416.0" font-size="11.5" fill="#64748b" text-anchor="start">的 init 容器</text>
+<rect x="250.0" y="386.0" width="380.0" height="38.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="440.0" y="410.0" font-size="12.5" fill="#7c3aed" text-anchor="middle" font-weight="700">sidecar（先启动，退出即重启）</text>
+<rect x="310.0" y="430.0" width="320.0" height="38.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="470.0" y="454.0" font-size="12.5" fill="#2563eb" text-anchor="middle" font-weight="700">主容器（startupProbe 通过后立即启动）</text>
+<path d="M370.0,382.0 L370.0,370.0 L310.0,370.0 L310.0,382.0" stroke="#7c3aed" stroke-width="1.6" fill="none" marker-end="url(#a)" stroke-dasharray="5 4"/>
+<text x="380.0" y="378.0" font-size="11" fill="#7c3aed" text-anchor="start">退出后自动重启</text>
+<path d="M638.0,449.0 L658.0,449.0" stroke="#059669" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="672.0" y="444.0" font-size="11" fill="#059669" text-anchor="start">主容器</text>
+<text x="672.0" y="458.0" font-size="11" fill="#059669" text-anchor="start">退出即终止</text>
+<text x="40.0" y="490.0" font-size="12" fill="#64748b" text-anchor="start">只有第三种形态同时满足：sidecar 一定先于主容器启动，且 sidecar 不会延长 Pod 生命周期。</text>
+</svg>

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 936 294" width="936" height="294" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="936" height="294" fill="#ffffff"/>
+<text x="468.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">数据面路径：sidecar 与 eBPF</text>
+<text x="468.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">IstioCon China 2023 上 Huawei / Intel / DaoCloud 三条 eBPF 路线共同的动机</text>
+<rect x="40.0" y="110.0" width="400.0" height="134.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="60.0" y="138.0" font-size="14" fill="#2563eb" text-anchor="start" font-weight="700">Sidecar 模式</text>
+<text x="60.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· Envoy 跑在 Pod 内的用户态</text>
+<text x="60.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· 每个请求都要穿越内核/用户态边界</text>
+<text x="60.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· L4 与 L7 都在用户态处理</text>
+<rect x="496.0" y="110.0" width="400.0" height="134.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="516.0" y="138.0" font-size="14" fill="#0d9488" text-anchor="start" font-weight="700">eBPF 数据面（演进方向）</text>
+<text x="516.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· L4 处理下沉进内核</text>
+<text x="516.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· 目标是不再为每个请求做边界切换</text>
+<text x="516.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· 省掉切换即降低数据面延迟</text>
+<text x="468.0" y="181.0" font-size="13" fill="#94a3b8" text-anchor="middle" font-weight="700">vs</text>
+</svg>

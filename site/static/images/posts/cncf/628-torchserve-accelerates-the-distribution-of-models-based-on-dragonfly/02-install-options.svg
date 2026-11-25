@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 888 366" width="888" height="366" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="888" height="366" fill="#ffffff"/>
+<text x="444.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">两种把插件装进 TorchServe 的方式</text>
+<text x="444.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">同一份 config.json，一条自己编 jar，一条直接用官方镜像</text>
+<rect x="40.0" y="110.0" width="372.0" height="206.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="60.0" y="138.0" font-size="14" fill="#2563eb" text-anchor="start" font-weight="700">二进制安装</text>
+<text x="60.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· Python 3.8+ / Java 11 / TorchServe 0.4+</text>
+<text x="60.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· git clone serve 与 dragonfly-endpoint</text>
+<text x="60.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· gradle shadowJar 产出 *-all.jar</text>
+<text x="60.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· 把 jar 放进 plugins-path</text>
+<text x="60.0" y="260.0" font-size="12" fill="#64748b" text-anchor="start">· torchserve --start --plugins-path=…</text>
+<text x="60.0" y="284.0" font-size="12" fill="#64748b" text-anchor="start">· Gradle 必须用 11，更高 JDK 会导致插件解析失败</text>
+<rect x="476.0" y="110.0" width="372.0" height="206.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="496.0" y="138.0" font-size="14" fill="#0d9488" text-anchor="start" font-weight="700">容器安装</text>
+<text x="496.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· docker pull dragonflyoss/dragonfly-endpoint</text>
+<text x="496.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· 准备 model-store 并挂载进容器</text>
+<text x="496.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· 挂载 DRAGONFLY_ENDPOINT_CONFIG 指向的 config.json</text>
+<text x="496.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· --network host 直接访问 65001 代理</text>
+<text x="496.0" y="260.0" font-size="12" fill="#64748b" text-anchor="start">· 镜像已打包插件，免去 JVM 版本对齐</text>
+<text x="444.0" y="217.0" font-size="13" fill="#94a3b8" text-anchor="middle" font-weight="700">vs</text>
+</svg>

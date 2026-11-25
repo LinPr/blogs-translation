@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 532" width="760" height="532" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="760" height="532" fill="#ffffff"/>
+<text x="380.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">Flow 内部的分层与职责</text>
+<text x="380.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">配置即表达式；任何 export 变化都会就地推给依赖方</text>
+<rect x="80.0" y="100.0" width="600.0" height="64.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="100.0" y="126.0" font-size="13.5" fill="#2563eb" text-anchor="start" font-weight="700">River 配置文件（*.river）</text>
+<text x="100.0" y="148.0" font-size="12" fill="#64748b" text-anchor="start">每个 block 是一个组件：类型 + 标签，内部是 argument 表达式</text>
+<path d="M380.0,166.0 L380.0,180.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="80.0" y="182.0" width="600.0" height="64.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="100.0" y="208.0" font-size="13.5" fill="#7c3aed" text-anchor="start" font-weight="700">表达式求值 + DAG 拓扑</text>
+<text x="100.0" y="230.0" font-size="12" fill="#64748b" text-anchor="start">组件按依赖关系排成有向无环图，export 被引用即建立依赖边</text>
+<path d="M380.0,248.0 L380.0,262.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="80.0" y="264.0" width="600.0" height="64.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="100.0" y="290.0" font-size="13.5" fill="#0d9488" text-anchor="start" font-weight="700">component controller</text>
+<text x="100.0" y="312.0" font-size="12" fill="#64748b" text-anchor="start">调度每个组件、上报健康状态与 debug 信息、事件驱动地重算 arguments / exports</text>
+<path d="M380.0,330.0 L380.0,344.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="80.0" y="346.0" width="600.0" height="64.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="100.0" y="372.0" font-size="13.5" fill="#059669" text-anchor="start" font-weight="700">各组件子系统</text>
+<text x="100.0" y="394.0" font-size="12" fill="#64748b" text-anchor="start">实际的 scrape / remote_write / local.file 等运行时逻辑</text>
+<path d="M380.0,412.0 L380.0,426.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="80.0" y="428.0" width="600.0" height="64.0" rx="8" fill="#f1f5f9" stroke="#475569" stroke-width="1.2"/>
+<text x="100.0" y="454.0" font-size="13.5" fill="#475569" text-anchor="start" font-weight="700">Web UI :12345</text>
+<text x="100.0" y="476.0" font-size="12" fill="#64748b" text-anchor="start">每个组件的健康与 debug 详情，替代静态模式下「改完不知道生效没」</text>
+</svg>

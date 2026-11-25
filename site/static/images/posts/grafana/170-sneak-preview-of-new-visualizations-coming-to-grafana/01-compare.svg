@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 870 342" width="870" height="342" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="870" height="342" fill="#ffffff"/>
+<text x="435.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">为什么再造一个单值可视化</text>
+<text x="435.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">同一个面板容器，两种形态对空间的利用方式不同</text>
+<rect x="40.0" y="110.0" width="360.0" height="182.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="60.0" y="138.0" font-size="14" fill="#2563eb" text-anchor="start" font-weight="700">圆形 Gauge</text>
+<text x="60.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· 适合一小块正方形区域</text>
+<text x="60.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· 拉伸后圆周仍受限于最短边</text>
+<text x="60.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· 多实例只能并排成许多小表盘</text>
+<text x="60.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· 从远处不易分辨档位</text>
+<text x="60.0" y="260.0" font-size="12" fill="#64748b" text-anchor="start">· 阈值边界靠指针位置判断</text>
+<rect x="470.0" y="110.0" width="360.0" height="182.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="490.0" y="138.0" font-size="14" fill="#2563eb" text-anchor="start" font-weight="700">Bar Gauge</text>
+<text x="490.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· 直条沿长边方向铺满</text>
+<text x="490.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· 可按 series 横向堆叠成多行</text>
+<text x="490.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· 一屏容纳更多实例</text>
+<text x="490.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· 未点亮的格子暴露阈值边界</text>
+<text x="490.0" y="260.0" font-size="12" fill="#64748b" text-anchor="start">· 三种模式：基础 / LED / 渐变</text>
+<text x="435.0" y="205.0" font-size="13" fill="#94a3b8" text-anchor="middle" font-weight="700">vs</text>
+</svg>

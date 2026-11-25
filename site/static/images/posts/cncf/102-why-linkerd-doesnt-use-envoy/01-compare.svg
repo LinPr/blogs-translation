@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 870 342" width="870" height="342" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="870" height="342" fill="#ffffff"/>
+<text x="435.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">同样 4000 RPS 入口流量下的两种选择</text>
+<text x="435.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">数字来自 Linkerd 用 Kinvolk 开源基准工具做的内部对比，不是同构环境的公平横评</text>
+<rect x="40.0" y="110.0" width="360.0" height="182.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="60.0" y="138.0" font-size="14" fill="#2563eb" text-anchor="start" font-weight="700">Envoy</text>
+<text x="60.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· 通用代理：ingress / egress / sidecar 都能干</text>
+<text x="60.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· 172 KLOC C++，复杂度评分 19k（2020-11）</text>
+<text x="60.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· 基准测试内存在 135–175 MB 之间</text>
+<text x="60.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· 配置面大，需要专职运维知识</text>
+<text x="60.0" y="260.0" font-size="12" fill="#64748b" text-anchor="start">· 安全靠「人多用、早暴露、修 CVE」</text>
+<rect x="470.0" y="110.0" width="360.0" height="182.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="490.0" y="138.0" font-size="14" fill="#2563eb" text-anchor="start" font-weight="700">Linkerd2-proxy</text>
+<text x="490.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· 只做一件事：单个 Pod 的 sidecar 转发</text>
+<text x="490.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· 30 KLOC Rust，复杂度评分 1.5k</text>
+<text x="490.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· 同一基准下内存稳定在 14–15 MB</text>
+<text x="490.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· 无用户可见 YAML，注入时由环境变量配置</text>
+<text x="490.0" y="260.0" font-size="12" fill="#64748b" text-anchor="start">· 内存安全由 Rust 编译器兜底</text>
+<text x="435.0" y="205.0" font-size="13" fill="#94a3b8" text-anchor="middle" font-weight="700">vs</text>
+</svg>

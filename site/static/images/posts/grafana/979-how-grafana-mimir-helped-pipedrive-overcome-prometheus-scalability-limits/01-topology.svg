@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 560" width="980" height="560" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="980" height="560" fill="#ffffff"/>
+<text x="490.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">Pipedrive 迁移前后的指标拓扑</text>
+<text x="490.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">瓶颈在「所有数据汇到一个 Prometheus」，Mimir 把聚合职责拆成可独立扩展的三段</text>
+<text x="42.0" y="94.0" font-size="13.5" fill="#475569" text-anchor="start" font-weight="700">迁移前：联邦式 Prometheus</text>
+<text x="42.0" y="112.0" font-size="11.5" fill="#64748b" text-anchor="start">每个数据中心一个 federator，聚合到单实例</text>
+<text x="538.0" y="94.0" font-size="13.5" fill="#0d9488" text-anchor="start" font-weight="700">迁移后：Mimir 微服务模式</text>
+<text x="538.0" y="112.0" font-size="11.5" fill="#64748b" text-anchor="start">写入、读取、存储各自独立扩展</text>
+<rect x="42.0" y="118.0" width="400.0" height="64.0" rx="8" fill="#f1f5f9" stroke="#475569" stroke-width="1.2"/>
+<text x="58.0" y="143.0" font-size="12.5" fill="#475569" text-anchor="start" font-weight="700">数据中心 ×3 + AWS ×10 区域</text>
+<text x="58.0" y="161.0" font-size="11" fill="#64748b" text-anchor="start">federator 从所有服务 / VM / 主机抓指标</text>
+<path d="M242.0,184.0 L242.0,222.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="250.0" y="207.0" font-size="10.5" fill="#64748b" text-anchor="start">federation</text>
+<rect x="42.0" y="224.0" width="400.0" height="64.0" rx="8" fill="#f1f5f9" stroke="#475569" stroke-width="1.2"/>
+<text x="58.0" y="249.0" font-size="12.5" fill="#475569" text-anchor="start" font-weight="700">测试 / 生产 Prometheus ×2</text>
+<text x="58.0" y="267.0" font-size="11" fill="#64748b" text-anchor="start">从各 federator 抓取，汇聚到集中位置</text>
+<path d="M242.0,290.0 L242.0,328.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="250.0" y="313.0" font-size="10.5" fill="#64748b" text-anchor="start">remote 聚合</text>
+<rect x="42.0" y="330.0" width="400.0" height="64.0" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.2"/>
+<text x="58.0" y="355.0" font-size="12.5" fill="#ea580c" text-anchor="start" font-weight="700">聚合 Prometheus（瓶颈）</text>
+<text x="58.0" y="373.0" font-size="11" fill="#64748b" text-anchor="start">8M 活跃序列 / 20M chunk / 200K label 对即崩溃</text>
+<text x="42.0" y="416.0" font-size="11.5" fill="#ea580c" text-anchor="start">单进程 = 单故障域：重启回放 WAL 最长 15 分钟，全站无数据</text>
+<rect x="538.0" y="118.0" width="400.0" height="64.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="554.0" y="143.0" font-size="12.5" fill="#2563eb" text-anchor="start" font-weight="700">distributor ×30（1.2C / 1.5GB）</text>
+<text x="554.0" y="161.0" font-size="11" fill="#64748b" text-anchor="start">写入入口：校验、分片、复制</text>
+<path d="M738.0,184.0 L738.0,222.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="746.0" y="207.0" font-size="10.5" fill="#64748b" text-anchor="start">400K samples/sec</text>
+<rect x="538.0" y="224.0" width="400.0" height="64.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="554.0" y="249.0" font-size="12.5" fill="#7c3aed" text-anchor="start" font-weight="700">ingester ×52（1.5C / 9GB）</text>
+<text x="554.0" y="267.0" font-size="11" fill="#64748b" text-anchor="start">近期数据在内存，定期刷成 block</text>
+<path d="M738.0,290.0 L738.0,328.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="746.0" y="313.0" font-size="10.5" fill="#64748b" text-anchor="start">刷盘</text>
+<rect x="538.0" y="330.0" width="400.0" height="64.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="554.0" y="355.0" font-size="12.5" fill="#059669" text-anchor="start" font-weight="700">对象存储（长期数据）</text>
+<text x="554.0" y="373.0" font-size="11" fill="#64748b" text-anchor="start">block 落对象存储，索引独立存储</text>
+<rect x="538.0" y="428.0" width="400.0" height="62.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="554.0" y="453.0" font-size="12.5" fill="#0d9488" text-anchor="start" font-weight="700">query-frontend ×18 → querier ×18</text>
+<text x="554.0" y="471.0" font-size="11" fill="#64748b" text-anchor="start">store-gateway ×10 从对象存储取 block；600 queries/sec</text>
+<path d="M532.0,458.0 L532.0,286.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="526.0" y="474.0" font-size="10.5" fill="#64748b" text-anchor="end">读路径</text>
+<text x="42.0" y="534.0" font-size="12" fill="#64748b" text-anchor="start">迁移的关键是双跑：federator 持续 remote write 到 Mimir，数据同步后再把查询切过去，对用户完全透明。</text>
+</svg>

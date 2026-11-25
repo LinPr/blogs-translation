@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 532" width="760" height="532" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="760" height="532" fill="#ffffff"/>
+<text x="380.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">容器运行时视角的组件栈与 tracing 覆盖</text>
+<text x="380.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">自下而上：OCI 运行时这一层没有任何 span，可观测性在 runc/crun 处断掉</text>
+<rect x="50.0" y="100.0" width="660.0" height="64.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="70.0" y="126.0" font-size="13.5" fill="#2563eb" text-anchor="start" font-weight="700">kube-apiserver</text>
+<text x="70.0" y="148.0" font-size="12" fill="#64748b" text-anchor="start">API Server Tracing（KEP 647）：v1.22 起 Alpha，beta 晋升未赶上 v1.26</text>
+<path d="M380.0,166.0 L380.0,180.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="50.0" y="182.0" width="660.0" height="64.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="70.0" y="208.0" font-size="13.5" fill="#2563eb" text-anchor="start" font-weight="700">kubelet</text>
+<text x="70.0" y="230.0" font-size="12" fill="#64748b" text-anchor="start">KubeletTracing（KEP 2831）：v1.25 起 Alpha，撰写时无 beta 计划</text>
+<path d="M380.0,248.0 L380.0,262.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="50.0" y="264.0" width="660.0" height="64.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="70.0" y="290.0" font-size="13.5" fill="#0d9488" text-anchor="start" font-weight="700">CRI 运行时（CRI-O / containerd）</text>
+<text x="70.0" y="312.0" font-size="12" fill="#64748b" text-anchor="start">CRI-O 自 v1.23.0 支持；containerd 自 v1.6.0 起通过插件开启</text>
+<path d="M380.0,330.0 L380.0,344.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="50.0" y="346.0" width="660.0" height="64.0" rx="8" fill="#f1f5f9" stroke="#475569" stroke-width="1.2"/>
+<text x="70.0" y="372.0" font-size="13.5" fill="#475569" text-anchor="start" font-weight="700">OCI 运行时（runc / crun）</text>
+<text x="70.0" y="394.0" font-size="12" fill="#64748b" text-anchor="start">完全没有 OpenTelemetry 支持，也没有相关计划</text>
+<path d="M380.0,412.0 L380.0,426.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="50.0" y="428.0" width="660.0" height="64.0" rx="8" fill="#f1f5f9" stroke="#475569" stroke-width="1.2"/>
+<text x="70.0" y="454.0" font-size="13.5" fill="#475569" text-anchor="start" font-weight="700">Linux / Windows 内核</text>
+<text x="70.0" y="476.0" font-size="12" fill="#64748b" text-anchor="start">整条链路的终点，本身不产生 span</text>
+</svg>

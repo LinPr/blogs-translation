@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 842 244" width="842" height="244" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="842" height="244" fill="#ffffff"/>
+<text x="421.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">Dynatrace 插件的数据通路</text>
+<text x="421.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">插件只做查询翻译，数据不落 Grafana</text>
+<rect x="40.0" y="100.0" width="170.0" height="74.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="125.0" y="126.0" font-size="13.5" fill="#2563eb" text-anchor="middle" font-weight="700">Dynatrace API v2</text>
+<text x="125.0" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">Metrics API 与自定义指</text>
+<text x="125.0" y="161.0" font-size="11.5" fill="#64748b" text-anchor="middle">标</text>
+<path d="M216.0,137.0 L330.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="273.0" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">API token 认证</text>
+<rect x="336.0" y="100.0" width="170.0" height="74.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="421.0" y="126.0" font-size="13.5" fill="#0d9488" text-anchor="middle" font-weight="700">Data source plugin</text>
+<text x="421.0" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">查询编辑器 / alias / ad</text>
+<text x="421.0" y="161.0" font-size="11.5" fill="#64748b" text-anchor="middle"> hoc filters</text>
+<path d="M512.0,137.0 L626.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="569.0" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">DataFrame</text>
+<rect x="632.0" y="100.0" width="170.0" height="74.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="717.0" y="126.0" font-size="13.5" fill="#7c3aed" text-anchor="middle" font-weight="700">Grafana panel</text>
+<text x="717.0" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">stat / gauge / transf</text>
+<text x="717.0" y="161.0" font-size="11.5" fill="#64748b" text-anchor="middle">ormations</text>
+</svg>

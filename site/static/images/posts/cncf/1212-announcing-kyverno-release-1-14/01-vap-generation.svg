@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 500" width="960" height="500" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="960" height="500" fill="#ffffff"/>
+<text x="480.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">Kyverno 1.14 的两条校验路径</text>
+<text x="480.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">同一份 ValidatingPolicy，可交给 Kyverno webhook 执行，也可编译成 VAP 由 API server 内联执行</text>
+<rect x="370.0" y="90.0" width="250.0" height="61.1" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="384.0" y="115.0" font-size="14" fill="#0d9488" text-anchor="start" font-weight="700">Kyverno admission webhook</text>
+<text x="384.0" y="135.0" font-size="12.5" fill="#64748b" text-anchor="start">控制器进程内求值，可用扩展 CEL 库</text>
+<rect x="370.0" y="330.0" width="250.0" height="79.2" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="384.0" y="355.0" font-size="14" fill="#059669" text-anchor="start" font-weight="700">ValidatingAdmissionPolicy</text>
+<text x="384.0" y="375.0" font-size="12.5" fill="#64748b" text-anchor="start">自动生成，连同 Binding；CEL 在 A</text>
+<text x="384.0" y="393.1" font-size="12.5" fill="#64748b" text-anchor="start">PI server 内联求值</text>
+<rect x="700.0" y="90.0" width="210.0" height="61.1" rx="8" fill="#f1f5f9" stroke="#475569" stroke-width="1.2"/>
+<text x="714.0" y="115.0" font-size="14" fill="#475569" text-anchor="start" font-weight="700">API server 准入链</text>
+<text x="714.0" y="135.0" font-size="12.5" fill="#64748b" text-anchor="start">由 webhook 裁决准入结果</text>
+<rect x="700.0" y="330.0" width="225.0" height="79.2" rx="8" fill="#f1f5f9" stroke="#475569" stroke-width="1.2"/>
+<text x="714.0" y="355.0" font-size="14" fill="#475569" text-anchor="start" font-weight="700">kube-apiserver 内联</text>
+<text x="714.0" y="375.0" font-size="12.5" fill="#64748b" text-anchor="start">无额外网络跳数，不依赖外部进程</text>
+<text x="714.0" y="393.1" font-size="12.5" fill="#64748b" text-anchor="start">存活</text>
+<rect x="40.0" y="203.1" width="220.0" height="79.2" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="54.0" y="228.1" font-size="14" fill="#2563eb" text-anchor="start" font-weight="700">ValidatingPolicy</text>
+<text x="54.0" y="248.1" font-size="12.5" fill="#64748b" text-anchor="start">校验规则用 CEL 表达，一个意图</text>
+<text x="54.0" y="266.2" font-size="12.5" fill="#64748b" text-anchor="start">一个 CRD</text>
+<path d="M262.0,245.1 L318.0,245.1 L318.0,120.6 L366.0,120.6" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="314.0" y="182.8" font-size="11.5" fill="#64748b" text-anchor="end">① webhook</text>
+<path d="M622.0,120.6 L696.0,120.6" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<path d="M262.0,245.1 L318.0,245.1 L318.0,369.6 L366.0,369.6" stroke="#059669" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="314.0" y="323.4" font-size="11.5" fill="#059669" text-anchor="end">② autogen</text>
+<path d="M622.0,369.6 L696.0,369.6" stroke="#059669" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="40.0" y="430.0" font-size="11.5" fill="#64748b" text-anchor="start">① 能力最全：外部数据、HTTP 调用、后台扫描、PolicyReport 都走这条路径；代价是 webhook 是否存活直接决定集群能否写入。</text>
+<text x="40.0" y="454.0" font-size="11.5" fill="#64748b" text-anchor="start">② 韧性最好：CEL 在 API server 进程内求值，不影响写入可用性；代价是只能用内置 CEL 与参数，拿不到外部数据。</text>
+<text x="40.0" y="480.0" font-size="11.5" fill="#ea580c" text-anchor="start">两条路径并存 —— 1.14 并不是用 VAP 取代 webhook。</text>
+</svg>

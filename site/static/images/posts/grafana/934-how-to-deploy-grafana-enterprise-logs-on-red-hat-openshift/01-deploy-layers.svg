@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 514" width="760" height="514" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="760" height="514" fill="#ffffff"/>
+<text x="380.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">GEL 在 OpenShift 上的部署结构</text>
+<text x="380.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">从 project 到存储分四层：安全模型选 SCC，组件来自同一个 Helm Chart</text>
+<rect x="100.0" y="100.0" width="560.0" height="80.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="120.0" y="126.0" font-size="13.5" fill="#2563eb" text-anchor="start" font-weight="700">OpenShift 4.x 项目（project）</text>
+<text x="120.0" y="148.0" font-size="12" fill="#64748b" text-anchor="start">project 等同 namespace；集群用 Security Context Constraints（SCC）取代 Pod </text>
+<text x="120.0" y="165.0" font-size="12" fill="#64748b" text-anchor="start">Security Policy（PSP）</text>
+<path d="M380.0,182.0 L380.0,196.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="100.0" y="198.0" width="560.0" height="80.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="120.0" y="224.0" font-size="13.5" fill="#0d9488" text-anchor="start" font-weight="700">GEL Helm Chart（≥ 2.0.4）</text>
+<text x="120.0" y="246.0" font-size="12" fill="#64748b" text-anchor="start">loki-distributed 子 chart 渲染出 GEL 各组件的 Deployment，rbac.sccEnabled=t</text>
+<text x="120.0" y="263.0" font-size="12" fill="#64748b" text-anchor="start">rue 走 SCC 安全模型</text>
+<path d="M380.0,280.0 L380.0,294.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="100.0" y="296.0" width="560.0" height="80.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="120.0" y="322.0" font-size="13.5" fill="#7c3aed" text-anchor="start" font-weight="700">GEL 微服务</text>
+<text x="120.0" y="344.0" font-size="12" fill="#64748b" text-anchor="start">distributor 接收写入 · ingester 持有 chunk · querier + query-frontend 处理</text>
+<text x="120.0" y="361.0" font-size="12" fill="#64748b" text-anchor="start"> LogQL · store-gateway 回源索引</text>
+<path d="M380.0,378.0 L380.0,392.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="100.0" y="394.0" width="560.0" height="80.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="120.0" y="420.0" font-size="13.5" fill="#059669" text-anchor="start" font-weight="700">块存储与缓存</text>
+<text x="120.0" y="442.0" font-size="12" fill="#64748b" text-anchor="start">默认用 Minio 存 chunk 与索引（仅适合测试）；生产建议改用对象存储并开启 memcached </text>
+<text x="120.0" y="459.0" font-size="12" fill="#64748b" text-anchor="start">缓存组</text>
+</svg>

@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 272" width="980" height="272" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="980" height="272" fill="#ffffff"/>
+<text x="490.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">可分区设备的分配回路</text>
+<text x="490.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">逻辑视图与物理切分解耦，硬件约束由驱动兜住</text>
+<rect x="40.0" y="100.0" width="165.0" height="74.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="122.5" y="126.0" font-size="13.5" fill="#2563eb" text-anchor="middle" font-weight="700">驱动公布分区</text>
+<text x="122.5" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">Vendor driver</text>
+<path d="M211.0,137.0 L279.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="245.0" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">重叠分区</text>
+<rect x="285.0" y="100.0" width="165.0" height="74.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="367.5" y="126.0" font-size="13.5" fill="#0d9488" text-anchor="middle" font-weight="700">ResourceSlice</text>
+<text x="367.5" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">API 对象</text>
+<path d="M456.0,137.0 L524.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="490.0" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">分配</text>
+<rect x="530.0" y="100.0" width="165.0" height="74.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="612.5" y="126.0" font-size="13.5" fill="#7c3aed" text-anchor="middle" font-weight="700">调度器选逻辑设备</text>
+<text x="612.5" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">kube-scheduler</text>
+<path d="M701.0,137.0 L769.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="735.0" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">重配硬件</text>
+<rect x="775.0" y="100.0" width="165.0" height="74.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="857.5" y="126.0" font-size="13.5" fill="#059669" text-anchor="middle" font-weight="700">驱动重配物理设备</text>
+<text x="857.5" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">Vendor driver</text>
+</svg>

@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="960" height="540" fill="#ffffff"/>
+<text x="480.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">三条采集路径：指标在哪里产生、在哪里被读取</text>
+<text x="480.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">关键差别是取数位置：进程内 / 同 Pod 旁路 / 节点层级</text>
+<rect x="36.0" y="96.0" width="264.0" height="300.0" rx="8" fill="#f1f5f9" stroke="#475569" stroke-width="1.1" stroke-dasharray="5 4"/>
+<rect x="348.0" y="96.0" width="264.0" height="300.0" rx="8" fill="#f1f5f9" stroke="#475569" stroke-width="1.1" stroke-dasharray="5 4"/>
+<rect x="660.0" y="96.0" width="264.0" height="300.0" rx="8" fill="#f1f5f9" stroke="#475569" stroke-width="1.1" stroke-dasharray="5 4"/>
+<text x="52.0" y="122.0" font-size="13.5" fill="#1e293b" text-anchor="start" font-weight="700">① 代码埋点</text>
+<text x="364.0" y="122.0" font-size="13.5" fill="#1e293b" text-anchor="start" font-weight="700">② Sidecar 容器</text>
+<text x="676.0" y="122.0" font-size="13.5" fill="#1e293b" text-anchor="start" font-weight="700">③ Grafana Agent</text>
+<rect x="54.0" y="140.0" width="228.0" height="76.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="68.0" y="162.0" font-size="12.5" fill="#2563eb" text-anchor="start" font-weight="700">应用进程</text>
+<text x="68.0" y="182.0" font-size="11" fill="#64748b" text-anchor="start">Prometheus client library</text>
+<text x="68.0" y="199.0" font-size="11" fill="#64748b" text-anchor="start">在 /metrics 暴露指标</text>
+<path d="M168.0,216.0 L168.0,248.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="176.0" y="238.0" font-size="11" fill="#64748b" text-anchor="start">GET /metrics</text>
+<rect x="54.0" y="250.0" width="228.0" height="56.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="68.0" y="272.0" font-size="12" fill="#059669" text-anchor="start" font-weight="700">Prometheus / Agent</text>
+<text x="68.0" y="292.0" font-size="11" fill="#64748b" text-anchor="start">主动拉取该端点</text>
+<text x="54.0" y="342.0" font-size="11.5" fill="#ea580c" text-anchor="start">代价：必须改应用代码，</text>
+<text x="54.0" y="360.0" font-size="11.5" fill="#ea580c" text-anchor="start">且要理解现有代码库</text>
+<rect x="366.0" y="140.0" width="228.0" height="166.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.1" stroke-dasharray="5 4"/>
+<text x="378.0" y="158.0" font-size="11.5" fill="#0d9488" text-anchor="start" font-weight="700">Pod</text>
+<rect x="378.0" y="166.0" width="204.0" height="44.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="390.0" y="186.0" font-size="12" fill="#2563eb" text-anchor="start" font-weight="700">main-app</text>
+<text x="390.0" y="202.0" font-size="11" fill="#64748b" text-anchor="start">写 /var/log/app.txt</text>
+<rect x="378.0" y="218.0" width="204.0" height="44.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="390.0" y="238.0" font-size="12" fill="#7c3aed" text-anchor="start" font-weight="700">sidecar-container</text>
+<text x="390.0" y="254.0" font-size="11" fill="#64748b" text-anchor="start">读同一份文件并导出</text>
+<rect x="378.0" y="272.0" width="114.5" height="26.0" rx="13" fill="#f0fdfa" stroke="#0d9488" stroke-width="1"/>
+<text x="435.2" y="289.5" font-size="10.5" fill="#0d9488" text-anchor="middle">共享 emptyDir 卷</text>
+<text x="366.0" y="342.0" font-size="11.5" fill="#ea580c" text-anchor="start">不改主应用，但每个 Pod</text>
+<text x="366.0" y="360.0" font-size="11.5" fill="#ea580c" text-anchor="start">多一个容器，且受语言限制</text>
+<rect x="678.0" y="140.0" width="228.0" height="166.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.1" stroke-dasharray="5 4"/>
+<text x="690.0" y="158.0" font-size="11.5" fill="#0d9488" text-anchor="start" font-weight="700">Node</text>
+<rect x="690.0" y="168.0" width="80.0" height="30.0" rx="8" fill="#f1f5f9" stroke="#475569" stroke-width="1.2"/>
+<text x="730.0" y="187.0" font-size="10.5" fill="#64748b" text-anchor="middle">Pod 1</text>
+<path d="M772.0,183.0 L784.0,183.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="690.0" y="208.0" width="80.0" height="30.0" rx="8" fill="#f1f5f9" stroke="#475569" stroke-width="1.2"/>
+<text x="730.0" y="227.0" font-size="10.5" fill="#64748b" text-anchor="middle">Pod 2</text>
+<path d="M772.0,223.0 L784.0,223.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="690.0" y="248.0" width="80.0" height="30.0" rx="8" fill="#f1f5f9" stroke="#475569" stroke-width="1.2"/>
+<text x="730.0" y="267.0" font-size="10.5" fill="#64748b" text-anchor="middle">Pod 3</text>
+<path d="M772.0,263.0 L784.0,263.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="786.0" y="156.0" width="96.0" height="138.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="834.0" y="180.0" font-size="11.5" fill="#7c3aed" text-anchor="middle" font-weight="700">Grafana</text>
+<text x="834.0" y="196.0" font-size="11.5" fill="#7c3aed" text-anchor="middle" font-weight="700">Agent</text>
+<text x="834.0" y="220.0" font-size="10.5" fill="#64748b" text-anchor="middle">抓取全部</text>
+<text x="834.0" y="236.0" font-size="10.5" fill="#64748b" text-anchor="middle">Pod 端点</text>
+<text x="834.0" y="252.0" font-size="10.5" fill="#64748b" text-anchor="middle">指标/日志</text>
+<text x="834.0" y="268.0" font-size="10.5" fill="#64748b" text-anchor="middle">/trace</text>
+<text x="678.0" y="342.0" font-size="11.5" fill="#059669" text-anchor="start">一次部署覆盖整节点，</text>
+<text x="678.0" y="360.0" font-size="11.5" fill="#059669" text-anchor="start">无需改应用或加容器</text>
+<rect x="36.0" y="452.0" width="888.0" height="44.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="480.0" y="480.0" font-size="12.5" fill="#059669" text-anchor="middle" font-weight="700">Grafana OSS Stack / Grafana Cloud（或任意兼容 Prometheus 的远端端点）</text>
+<path d="M168.0,398.0 L168.0,448.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<path d="M480.0,398.0 L480.0,448.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<path d="M792.0,398.0 L792.0,448.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+</svg>

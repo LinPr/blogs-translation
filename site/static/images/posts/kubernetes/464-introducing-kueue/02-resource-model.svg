@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 368" width="780" height="368" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="780" height="368" fill="#ffffff"/>
+<text x="390.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">Kueue 的三层资源模型</text>
+<text x="390.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">多数操作发生在 ClusterQueue 上，另外两个更像组织性的包装</text>
+<rect x="40.0" y="100.0" width="700.0" height="64.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="60.0" y="126.0" font-size="13.5" fill="#2563eb" text-anchor="start" font-weight="700">LocalQueue（namespace 级）</text>
+<text x="60.0" y="148.0" font-size="12" fill="#64748b" text-anchor="start">租户视角的入口，只是一个指向 ClusterQueue 的指针；团队用 kubectl get localqueues 找到自己能提交的队列</text>
+<path d="M390.0,166.0 L390.0,180.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="40.0" y="182.0" width="700.0" height="64.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="60.0" y="208.0" font-size="13.5" fill="#0d9488" text-anchor="start" font-weight="700">ClusterQueue（集群级）</text>
+<text x="60.0" y="230.0" font-size="12" fill="#64748b" text-anchor="start">真正的资源池：为一种或多种 ResourceFlavor 设定 min 配额，并决定 flavor 的试算顺序</text>
+<path d="M390.0,248.0 L390.0,262.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="40.0" y="264.0" width="700.0" height="64.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="60.0" y="290.0" font-size="13.5" fill="#7c3aed" text-anchor="start" font-weight="700">ResourceFlavor（集群级）</text>
+<text x="60.0" y="312.0" font-size="12" fill="#64748b" text-anchor="start">一组 label，镜像提供该类资源的节点上的 label（如 instance-type=spot），也可携带 taint</text>
+</svg>

@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 400" width="900" height="400" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="900" height="400" fill="#ffffff"/>
+<text x="450.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">Grafana 3.0 插件安装链路</text>
+<text x="450.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">grafana-cli 从 Grafana.net 取插件，解到本地 plugins/，Grafana 启动时注册</text>
+<rect x="45.0" y="108.0" width="230.0" height="118.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="59.0" y="133.0" font-size="14" fill="#7c3aed" text-anchor="start" font-weight="700">Grafana.net</text>
+<text x="59.0" y="153.0" font-size="12.5" fill="#64748b" text-anchor="start">插件仓库，按 id 检索下载：</text>
+<text x="59.0" y="171.1" font-size="12.5" fill="#64748b" text-anchor="start">grafana-clock-panel、</text>
+<text x="59.0" y="189.2" font-size="12.5" fill="#64748b" text-anchor="start">grafana-worldmap-panel 等</text>
+<rect x="315.0" y="108.0" width="230.0" height="118.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="329.0" y="133.0" font-size="14" fill="#2563eb" text-anchor="start" font-weight="700">grafana-cli</text>
+<text x="329.0" y="153.0" font-size="12.5" fill="#64748b" text-anchor="start">随 Grafana 一起发布的命令行工</text>
+<text x="329.0" y="171.1" font-size="12.5" fill="#64748b" text-anchor="start">具，按插件 id 下载并解压</text>
+<rect x="585.0" y="108.0" width="230.0" height="118.0" rx="8" fill="#f1f5f9" stroke="#475569" stroke-width="1.2"/>
+<text x="599.0" y="133.0" font-size="14" fill="#475569" text-anchor="start" font-weight="700">plugins/ 目录</text>
+<text x="599.0" y="153.0" font-size="12.5" fill="#64748b" text-anchor="start">本地磁盘上的插件目录，一个插件一</text>
+<text x="599.0" y="171.1" font-size="12.5" fill="#64748b" text-anchor="start">个子目录</text>
+<path d="M279.0,167.0 L311.0,167.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<path d="M549.0,167.0 L581.0,167.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="585.0" y="272.0" width="230.0" height="104.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="599.0" y="297.0" font-size="14" fill="#059669" text-anchor="start" font-weight="700">Grafana 进程</text>
+<text x="599.0" y="317.0" font-size="12.5" fill="#64748b" text-anchor="start">启动时扫描 plugins/，读</text>
+<text x="599.0" y="335.1" font-size="12.5" fill="#64748b" text-anchor="start">plugin.json 注册 panel、</text>
+<text x="599.0" y="353.2" font-size="12.5" fill="#64748b" text-anchor="start">datasource、app</text>
+<path d="M700.0,230.0 L700.0,268.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="45.0" y="278.0" width="155.0" height="26.0" rx="13" fill="#f0fdfa" stroke="#0d9488" stroke-width="1"/>
+<text x="122.5" y="295.5" font-size="12.5" fill="#0d9488" text-anchor="middle">无需重新编译 Grafana</text>
+<rect x="45.0" y="316.0" width="155.0" height="26.0" rx="13" fill="#fff7ed" stroke="#ea580c" stroke-width="1"/>
+<text x="122.5" y="333.5" font-size="12.5" fill="#ea580c" text-anchor="middle">升级 = 换目录里的文件</text>
+<text x="45.0" y="372.0" font-size="12.5" fill="#64748b" text-anchor="start">插件生命周期与 Grafana 本体解耦</text>
+</svg>

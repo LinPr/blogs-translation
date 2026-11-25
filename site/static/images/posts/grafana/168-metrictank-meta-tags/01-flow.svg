@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 272" width="1000" height="272" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="1000" height="272" fill="#ffffff"/>
+<text x="500.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">带 meta tag 的查询求值路径</text>
+<text x="500.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">前两段解决「哪些 series 属于这个标签值」，最后一步保证用户看不出差别</text>
+<rect x="26.0" y="100.0" width="150.0" height="74.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="101.0" y="126.0" font-size="13.5" fill="#2563eb" text-anchor="middle" font-weight="700">查询请求</text>
+<text x="101.0" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">按 dc / os / unit </text>
+<text x="101.0" y="161.0" font-size="11.5" fill="#64748b" text-anchor="middle">过滤与 group by</text>
+<text x="101.0" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">Grafana 前端</text>
+<path d="M182.0,137.0 L286.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="234.0" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">dc=us-east-1</text>
+<rect x="292.0" y="100.0" width="150.0" height="74.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="367.0" y="126.0" font-size="13.5" fill="#0d9488" text-anchor="middle" font-weight="700">meta postings</text>
+<text x="367.0" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">key/value → metare</text>
+<text x="367.0" y="161.0" font-size="11.5" fill="#64748b" text-anchor="middle">cord</text>
+<text x="367.0" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">索引第 1 段</text>
+<path d="M448.0,137.0 L552.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="500.0" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">按规则过滤</text>
+<rect x="558.0" y="100.0" width="150.0" height="74.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="633.0" y="126.0" font-size="13.5" fill="#7c3aed" text-anchor="middle" font-weight="700">常规 postings</text>
+<text x="633.0" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">解析出指标元数据</text>
+<text x="633.0" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">索引第 2 段</text>
+<path d="M714.0,137.0 L818.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="766.0" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">补 meta tag</text>
+<rect x="824.0" y="100.0" width="150.0" height="74.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="899.0" y="126.0" font-size="13.5" fill="#059669" text-anchor="middle" font-weight="700">enrichment</text>
+<text x="899.0" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">补标签后返回结果</text>
+<text x="899.0" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">带缓存，完全透明</text>
+</svg>

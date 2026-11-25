@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 874 244" width="874" height="244" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="874" height="244" fill="#ffffff"/>
+<text x="437.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">EvictionRequest API 的协作式驱逐</text>
+<text x="437.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">给应用留出准备时间，而不是直接发 SIGTERM</text>
+<rect x="40.0" y="100.0" width="170.0" height="74.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="125.0" y="126.0" font-size="13.5" fill="#2563eb" text-anchor="middle" font-weight="700">控制器</text>
+<text x="125.0" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">创建 EvictionRequest</text>
+<path d="M216.0,137.0 L346.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="281.0" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">节点 drain / 迁移</text>
+<rect x="352.0" y="100.0" width="170.0" height="74.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="437.0" y="126.0" font-size="13.5" fill="#0d9488" text-anchor="middle" font-weight="700">responder</text>
+<text x="437.0" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">完成工作 / 迁移数据</text>
+<path d="M528.0,137.0 L658.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="593.0" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">回退仍受 PDB 约束</text>
+<rect x="664.0" y="100.0" width="170.0" height="74.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="749.0" y="126.0" font-size="13.5" fill="#7c3aed" text-anchor="middle" font-weight="700">Pod 终止</text>
+<text x="749.0" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">无 responder 则回退</text>
+</svg>

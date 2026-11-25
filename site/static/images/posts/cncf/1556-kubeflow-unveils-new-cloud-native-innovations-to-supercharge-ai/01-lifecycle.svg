@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 430" width="960" height="430" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="960" height="430" fill="#ffffff"/>
+<text x="480.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">Kubeflow 各组件在 ML 生命周期中的位置</text>
+<text x="480.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">按文中提到的更新整理：Notebook 入口、Pipelines 编排、Trainer / Spark 执行、Registry 落库</text>
+<rect x="7.0" y="122.0" width="190.0" height="128.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="102.0" y="150.0" font-size="13" fill="#2563eb" text-anchor="middle" font-weight="700">Notebooks v2 / Kale</text>
+<text x="102.0" y="200.0" font-size="11.5" fill="#64748b" text-anchor="middle">CRD 驱动、模板化环境</text>
+<text x="102.0" y="218.0" font-size="11.5" fill="#64748b" text-anchor="middle">Kale 把注解 notebook</text>
+<text x="102.0" y="236.0" font-size="11.5" fill="#64748b" text-anchor="middle">编译成 KFP 流水线</text>
+<path d="M203.0,186.0 L253.0,186.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="259.0" y="122.0" width="190.0" height="128.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="354.0" y="150.0" font-size="13" fill="#7c3aed" text-anchor="middle" font-weight="700">Kubeflow Pipelines</text>
+<text x="354.0" y="200.0" font-size="11.5" fill="#64748b" text-anchor="middle">v2.16.0（26.03）</text>
+<text x="354.0" y="218.0" font-size="11.5" fill="#64748b" text-anchor="middle">v1 / v2 均满足</text>
+<text x="354.0" y="236.0" font-size="11.5" fill="#64748b" text-anchor="middle">PSS Restricted</text>
+<path d="M455.0,186.0 L505.0,186.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="511.0" y="122.0" width="190.0" height="128.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="606.0" y="150.0" font-size="13" fill="#0d9488" text-anchor="middle" font-weight="700">Trainer / Spark</text>
+<text x="606.0" y="200.0" font-size="11.5" fill="#64748b" text-anchor="middle">MPI 统一 AI 与 HPC</text>
+<text x="606.0" y="218.0" font-size="11.5" fill="#64748b" text-anchor="middle">OptimizationJob</text>
+<text x="606.0" y="236.0" font-size="11.5" fill="#64748b" text-anchor="middle">原生 Spark Connect</text>
+<path d="M707.0,186.0 L757.0,186.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="763.0" y="122.0" width="190.0" height="128.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="858.0" y="150.0" font-size="13" fill="#059669" text-anchor="middle" font-weight="700">Model Registry</text>
+<text x="858.0" y="200.0" font-size="11.5" fill="#64748b" text-anchor="middle">v0.3.5（26.03）</text>
+<text x="858.0" y="218.0" font-size="11.5" fill="#64748b" text-anchor="middle">训练产物登记</text>
+<text x="858.0" y="236.0" font-size="11.5" fill="#64748b" text-anchor="middle">下游部署取用</text>
+<rect x="7.0" y="96.0" width="946.0" height="0.1" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="0"/>
+<text x="480.0" y="88.0" font-size="12" fill="#2563eb" text-anchor="middle">Kubeflow SDK：数据处理、流水线、分布式训练、超参调优共用同一套 Python 接口</text>
+<text x="480.0" y="304.0" font-size="11.5" fill="#64748b" text-anchor="middle">26.03.1 版本中的组件版本：Pipelines v2.16.0、Spark Operator v2.5.0、Model Registry v0.3.5、Trainer v2.2.0</text>
+<text x="480.0" y="334.0" font-size="11.5" fill="#64748b" text-anchor="middle">图中箭头表示「产物 / 声明向下游传递」，不是数据面调用链</text>
+</svg>

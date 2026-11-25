@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 440" width="940" height="440" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="940" height="440" fill="#ffffff"/>
+<text x="470.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">直接关系与信任链：两种建立信任的方式</text>
+<text x="470.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">OP A 与 RP A-1/A-2 是预先注册的直接关系；RP B 从未注册，靠 Trust Anchor 与 Intermediate Authority 的签名链获得信任</text>
+<rect x="55.0" y="82.0" width="240.0" height="77.3" rx="8" fill="#f1f5f9" stroke="#475569" stroke-width="1.2"/>
+<text x="68.0" y="105.5" font-size="13.5" fill="#475569" text-anchor="start" font-weight="700">Relying Party A-1 / A-2</text>
+<text x="68.0" y="126.5" font-size="12.0" fill="#64748b" text-anchor="start">事先在 OP A 注册过，</text>
+<text x="68.0" y="143.9" font-size="12.0" fill="#64748b" text-anchor="start">双方存在直接关系</text>
+<rect x="55.0" y="220.0" width="240.0" height="77.3" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.2"/>
+<text x="68.0" y="243.5" font-size="13.5" fill="#ea580c" text-anchor="start" font-weight="700">OpenID Provider A</text>
+<text x="68.0" y="264.5" font-size="12.0" fill="#64748b" text-anchor="start">只认识注册过的 RP；</text>
+<text x="68.0" y="281.9" font-size="12.0" fill="#64748b" text-anchor="start">对陌生请求方一律拒绝</text>
+<path d="M175.0,162.3 L175.0,216.0" stroke="#059669" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="185.0" y="201.7" font-size="11" fill="#059669" text-anchor="start">直接注册</text>
+<rect x="470.0" y="74.0" width="400.0" height="77.3" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="483.0" y="97.5" font-size="13.5" fill="#7c3aed" text-anchor="start" font-weight="700">Trust Anchor</text>
+<text x="483.0" y="118.5" font-size="12.0" fill="#64748b" text-anchor="start">链的起点：不引用任何上级，</text>
+<text x="483.0" y="135.9" font-size="12.0" fill="#64748b" text-anchor="start">Entity Configuration 里没有 authority_hints</text>
+<rect x="470.0" y="191.3" width="400.0" height="77.3" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="483.0" y="214.8" font-size="13.5" fill="#0d9488" text-anchor="start" font-weight="700">Intermediate Authority</text>
+<text x="483.0" y="235.8" font-size="12.0" fill="#64748b" text-anchor="start">被 Trust Anchor 授权，</text>
+<text x="483.0" y="253.2" font-size="12.0" fill="#64748b" text-anchor="start">为下级实体签发 Subordinate Statement</text>
+<rect x="470.0" y="308.6" width="400.0" height="77.3" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="483.0" y="332.1" font-size="13.5" fill="#2563eb" text-anchor="start" font-weight="700">Relying Party B</text>
+<text x="483.0" y="353.1" font-size="12.0" fill="#64748b" text-anchor="start">与 OP A 毫无关系，</text>
+<text x="483.0" y="370.5" font-size="12.0" fill="#64748b" text-anchor="start">但 authority_hints 指向 Intermediate Authority</text>
+<path d="M670.0,154.3 L670.0,187.3" stroke="#059669" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="682.0" y="183.3" font-size="11" fill="#059669" text-anchor="start">授权（签名背书）</text>
+<path d="M670.0,271.6 L670.0,304.6" stroke="#059669" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="682.0" y="300.6" font-size="11" fill="#059669" text-anchor="start">授权（签名背书）</text>
+<path d="M464.0,338.6 L301.0,273.3" stroke="#2563eb" stroke-width="1.6" fill="none" marker-end="url(#a)" stroke-dasharray="5 4"/>
+<text x="458.0" y="374.6" font-size="11" fill="#2563eb" text-anchor="end">凭信任链接受其 OIDC/OAuth 请求</text>
+<text x="55.0" y="400.0" font-size="11.5" fill="#64748b" text-anchor="start">校验时 OP A 不需要认识 RP B，只需要认识 Trust Anchor：顺着 authority_hints 逐跳验签，能验到锚点即视为可信。</text>
+</svg>

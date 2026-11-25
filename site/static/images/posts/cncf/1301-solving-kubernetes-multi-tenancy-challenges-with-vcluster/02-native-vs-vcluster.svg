@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 364" width="960" height="364" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="960" height="364" fill="#ffffff"/>
+<text x="480.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">控制面隔离：原生能力 vs vCluster</text>
+<text x="480.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">同样的宿主集群，隔离边界从「namespace」变成「namespace + 虚拟 API server」</text>
+<rect x="50.0" y="110.0" width="400.0" height="214.0" rx="8" fill="#f1f5f9" stroke="#475569" stroke-width="1.2"/>
+<text x="70.0" y="140.0" font-size="14" fill="#475569" text-anchor="start" font-weight="700">原生特性：隔离止步于 namespace</text>
+<text x="70.0" y="168.0" font-size="12" fill="#64748b" text-anchor="start">· Namespace：逻辑分组，不提供隔离</text>
+<text x="70.0" y="192.0" font-size="12" fill="#64748b" text-anchor="start">· RBAC：限定 API 访问范围</text>
+<text x="70.0" y="216.0" font-size="12" fill="#64748b" text-anchor="start">· ResourceQuota：限制用量（CPU / 存储 / 对象数）</text>
+<text x="70.0" y="240.0" font-size="12" fill="#64748b" text-anchor="start">· NetworkPolicy：限制出入向流量</text>
+<text x="70.0" y="264.0" font-size="12" fill="#64748b" text-anchor="start">· CRD 是 cluster-scoped，租户装不了</text>
+<text x="70.0" y="288.0" font-size="12" fill="#64748b" text-anchor="start">· 所有租户共享同一个 API server 与 etcd</text>
+<rect x="510.0" y="110.0" width="400.0" height="214.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="530.0" y="140.0" font-size="14" fill="#2563eb" text-anchor="start" font-weight="700">vCluster：多一层虚拟控制面</text>
+<text x="530.0" y="168.0" font-size="12" fill="#64748b" text-anchor="start">· 租户拿到独立的 API server 端点</text>
+<text x="530.0" y="192.0" font-size="12" fill="#64748b" text-anchor="start">· 可自行创建 namespace、安装 CRD</text>
+<text x="530.0" y="216.0" font-size="12" fill="#64748b" text-anchor="start">· 虚拟侧 data store 独立（SQLite / etcd）</text>
+<text x="530.0" y="240.0" font-size="12" fill="#64748b" text-anchor="start">· 工作负载经 syncer 落到宿主 namespace</text>
+<text x="530.0" y="264.0" font-size="12" fill="#64748b" text-anchor="start">· 宿主视角仍受 namespace 边界约束</text>
+<text x="530.0" y="288.0" font-size="12" fill="#64748b" text-anchor="start">· 代价：多一个 Pod 与一份运维面</text>
+<text x="480.0" y="217.0" font-size="13" fill="#94a3b8" text-anchor="middle" font-weight="700">vs</text>
+</svg>

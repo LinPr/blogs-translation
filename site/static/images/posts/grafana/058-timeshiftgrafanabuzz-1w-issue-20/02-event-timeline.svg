@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 400" width="940" height="400" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="940" height="400" fill="#ffffff"/>
+<text x="470.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">本期提到的时间线：11 月四场活动，隔年 3 月 GrafanaCon EU</text>
+<text x="470.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">周报里的事件密度本身就是生态状态——同一批人要在两周内跑两个大洲</text>
+<line x1="60.0" y1="200.0" x2="880.0" y2="200.0" stroke="#64748b" stroke-width="1.4"/>
+<path d="M850.0,200.0 L886.0,200.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<line x1="75.6" y1="193.0" x2="75.6" y2="207.0" stroke="#64748b" stroke-width="1.6"/>
+<text x="75.6" y="228.0" font-size="11.5" fill="#2563eb" text-anchor="middle" font-weight="700">11.07–11.10</text>
+<text x="75.6" y="256.0" font-size="13" fill="#2563eb" text-anchor="middle" font-weight="700">Øredev</text>
+<text x="75.6" y="276.0" font-size="11" fill="#64748b" text-anchor="middle">Malmö，Carl Bergquist</text>
+<text x="75.6" y="293.0" font-size="11" fill="#64748b" text-anchor="middle">「Monitoring for Everyone」</text>
+<line x1="294.0" y1="193.0" x2="294.0" y2="207.0" stroke="#64748b" stroke-width="1.6"/>
+<text x="294.0" y="184.0" font-size="11.5" fill="#0d9488" text-anchor="middle" font-weight="700">11.14</text>
+<text x="294.0" y="104.0" font-size="13" fill="#0d9488" text-anchor="middle" font-weight="700">InfluxDays</text>
+<text x="294.0" y="124.0" font-size="11" fill="#64748b" text-anchor="middle">旧金山，Dan Cech</text>
+<text x="294.0" y="141.0" font-size="11" fill="#64748b" text-anchor="middle">Grafana + InfluxDB 可视化与告警</text>
+<line x1="489.0" y1="193.0" x2="489.0" y2="207.0" stroke="#64748b" stroke-width="1.6"/>
+<text x="489.0" y="228.0" font-size="11.5" fill="#7c3aed" text-anchor="middle" font-weight="700">11.15</text>
+<text x="489.0" y="256.0" font-size="13" fill="#7c3aed" text-anchor="middle" font-weight="700">Webinar</text>
+<text x="489.0" y="276.0" font-size="11" fill="#64748b" text-anchor="middle">Carl Bergquist × Weaveworks</text>
+<text x="489.0" y="293.0" font-size="11" fill="#64748b" text-anchor="middle">Kubernetes 上的可观测性</text>
+<line x1="668.4" y1="193.0" x2="668.4" y2="207.0" stroke="#64748b" stroke-width="1.6"/>
+<text x="668.4" y="184.0" font-size="11.5" fill="#ea580c" text-anchor="middle" font-weight="700">11.26</text>
+<text x="668.4" y="104.0" font-size="13" fill="#ea580c" text-anchor="middle" font-weight="700">FOSDEM CFP</text>
+<text x="668.4" y="124.0" font-size="11" fill="#64748b" text-anchor="middle">布鲁塞尔，Monitoring &amp;</text>
+<text x="668.4" y="141.0" font-size="11" fill="#64748b" text-anchor="middle">Cloud Devroom 截稿</text>
+<line x1="816.6" y1="193.0" x2="816.6" y2="207.0" stroke="#64748b" stroke-width="1.6"/>
+<text x="816.6" y="228.0" font-size="11.5" fill="#059669" text-anchor="middle" font-weight="700">2018.03.01–02</text>
+<text x="816.6" y="256.0" font-size="13" fill="#059669" text-anchor="middle" font-weight="700">GrafanaCon EU</text>
+<text x="816.6" y="276.0" font-size="11" fill="#64748b" text-anchor="middle">阿姆斯特丹，早鸟票已售罄</text>
+<text x="816.6" y="293.0" font-size="11" fill="#64748b" text-anchor="middle">转为普通票</text>
+</svg>

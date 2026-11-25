@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 450" width="760" height="450" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="760" height="450" fill="#ffffff"/>
+<text x="380.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">降采样算法从论文到组件</text>
+<text x="380.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">Sveinn Steinarsson（冰岛大学）的 LTTB → 无界流 → wasmCloud</text>
+<rect x="60.0" y="100.0" width="640.0" height="64.0" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.2"/>
+<text x="80.0" y="126.0" font-size="13.5" fill="#ea580c" text-anchor="start" font-weight="700">LTTB 分桶（Largest-Triangle-Three-Buckets）</text>
+<text x="80.0" y="148.0" font-size="12" fill="#64748b" text-anchor="start">把时间序列切成等宽桶，每桶保留与相邻点构成最大三角形的那一点</text>
+<path d="M380.0,166.0 L380.0,180.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="60.0" y="182.0" width="640.0" height="64.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="80.0" y="208.0" font-size="13.5" fill="#7c3aed" text-anchor="start" font-weight="700">改造成无界流式处理</text>
+<text x="80.0" y="230.0" font-size="12" fill="#64748b" text-anchor="start">原算法假定有完整数据集；这里加上有状态处理，让它在无界流上逐桶决策并保留必要状态</text>
+<path d="M380.0,248.0 L380.0,262.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="60.0" y="264.0" width="640.0" height="64.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="80.0" y="290.0" font-size="13.5" fill="#2563eb" text-anchor="start" font-weight="700">Wasm component + Wadm 部署</text>
+<text x="80.0" y="312.0" font-size="12" fill="#64748b" text-anchor="start">Rust 实现，编译成 WASI 0.2 component，由 Wadm 负责与 provider 链接和版本对账</text>
+<path d="M380.0,330.0 L380.0,344.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="60.0" y="346.0" width="640.0" height="64.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="80.0" y="372.0" font-size="13.5" fill="#059669" text-anchor="start" font-weight="700">输出：5000 点与 50 点形状一致</text>
+<text x="80.0" y="394.0" font-size="12" fill="#64748b" text-anchor="start">降采样后曲线仍保持原始形状，因此边缘侧就能出图，不必把原始数据全量上云</text>
+</svg>

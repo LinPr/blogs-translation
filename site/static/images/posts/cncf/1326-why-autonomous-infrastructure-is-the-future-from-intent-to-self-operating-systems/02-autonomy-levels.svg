@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 520" width="880" height="520" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="880" height="520" fill="#ffffff"/>
+<text x="440.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">基础设施自治的五个层级</text>
+<text x="440.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">从人工干预到 AI 自定目标，企业与团队的迁移路径</text>
+<rect x="185.0" y="100.0" width="430.0" height="58.0" rx="8" fill="#f1f5f9" stroke="#475569" stroke-width="1.2"/>
+<text x="203.0" y="125.0" font-size="13" fill="#475569" text-anchor="True">L1 人工</text>
+<text x="203.0" y="145.0" font-size="11.5" fill="#64748b" text-anchor="start">人直接操作，依赖部落知识</text>
+<rect x="185.0" y="172.0" width="430.0" height="58.0" rx="8" fill="#f1f5f9" stroke="#475569" stroke-width="1.2"/>
+<text x="203.0" y="197.0" font-size="13" fill="#475569" text-anchor="True">L2 自动化</text>
+<text x="203.0" y="217.0" font-size="11.5" fill="#64748b" text-anchor="start">Terraform、Ansible、CI/CD，无 AI 参与</text>
+<rect x="185.0" y="244.0" width="430.0" height="58.0" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.2"/>
+<text x="203.0" y="269.0" font-size="13" fill="#ea580c" text-anchor="True">L3 副驾</text>
+<text x="203.0" y="289.0" font-size="11.5" fill="#64748b" text-anchor="start">AI 给出建议，人来批准与执行</text>
+<rect x="185.0" y="316.0" width="430.0" height="58.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="203.0" y="341.0" font-size="13" fill="#0d9488" text-anchor="True">L4 自驾（人类定目标）</text>
+<text x="203.0" y="361.0" font-size="11.5" fill="#64748b" text-anchor="start">AI 在人类给定目标内自主运行</text>
+<rect x="185.0" y="388.0" width="430.0" height="58.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="203.0" y="413.0" font-size="13" fill="#7c3aed" text-anchor="True">L5 自驾（AI 定目标）</text>
+<text x="203.0" y="433.0" font-size="11.5" fill="#64748b" text-anchor="start">AI 依据业务上下文自行设定优化目标</text>
+<path d="M649.0,446.0 L649.0,96.0" stroke="#2563eb" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="665.0" y="220.0" font-size="12" fill="#2563eb" text-anchor="True" transform="rotate(0 665.0 220.0)">自治程度递增</text>
+<text x="665.0" y="240.0" font-size="11.5" fill="#64748b" text-anchor="start">人类介入递减</text>
+<text x="185.0" y="478.0" font-size="12" fill="#64748b" text-anchor="start">多数企业目前在 L1–L2，领先者刚开始试 L3；未来 24 个月向 L4 迁移。</text>
+</svg>

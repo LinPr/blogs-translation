@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 272" width="1000" height="272" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="1000" height="272" fill="#ffffff"/>
+<text x="500.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">SAP HANA 插件取数链路</text>
+<text x="500.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">变量、时间范围与 annotation 查询一起被翻译成 SQL 下发</text>
+<rect x="35.0" y="100.0" width="200.0" height="74.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="135.0" y="126.0" font-size="13.5" fill="#2563eb" text-anchor="middle" font-weight="700">Dashboard</text>
+<text x="135.0" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">选国家/城市/工厂</text>
+<path d="M241.0,137.0 L394.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="317.5" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">SQL + $__timeFilter</text>
+<rect x="400.0" y="100.0" width="200.0" height="74.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="500.0" y="126.0" font-size="13.5" fill="#0d9488" text-anchor="middle" font-weight="700">SAP HANA plugin</text>
+<text x="500.0" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">拼接变量与宏</text>
+<path d="M606.0,137.0 L759.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="682.5" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">结果集</text>
+<rect x="765.0" y="100.0" width="200.0" height="74.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="865.0" y="126.0" font-size="13.5" fill="#7c3aed" text-anchor="middle" font-weight="700">SAP HANA</text>
+<text x="865.0" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">库内裁时间片</text>
+</svg>

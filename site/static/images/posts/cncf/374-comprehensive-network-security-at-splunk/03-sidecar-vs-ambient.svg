@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 910 342" width="910" height="342" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="910" height="342" fill="#ffffff"/>
+<text x="455.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">Sidecar 与 Ambient：两种数据面形态</text>
+<text x="455.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">Splunk 列出的痛点，正是 ambient 模式要解决的</text>
+<rect x="40.0" y="110.0" width="380.0" height="182.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="60.0" y="138.0" font-size="14" fill="#2563eb" text-anchor="start" font-weight="700">Sidecar 模式（当前）</text>
+<text x="60.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· 每个应用 Pod 注入一个 Envoy 容器</text>
+<text x="60.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· L4 身份与 L7 策略都在 sidecar 内</text>
+<text x="60.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· 注入靠 mutating webhook，属“魔法”</text>
+<text x="60.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· 改 sidecar 参数需重启全部 Pod</text>
+<text x="60.0" y="260.0" font-size="12" fill="#64748b" text-anchor="start">· 无法给单个应用单独调 CPU/内存</text>
+<rect x="490.0" y="110.0" width="380.0" height="182.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="510.0" y="138.0" font-size="14" fill="#2563eb" text-anchor="start" font-weight="700">Ambient 模式（Istio 1.18 Alpha）</text>
+<text x="510.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· L4 由节点上的 Daemon 处理</text>
+<text x="510.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· L7 仍由 Envoy 负责，但不注入应用 Pod</text>
+<text x="510.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· 应用 Pod 完全不被改写</text>
+<text x="510.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· 行为可预测，运维不确定性下降</text>
+<text x="510.0" y="260.0" font-size="12" fill="#64748b" text-anchor="start">· 预计 Istio 1.18 进入 Alpha</text>
+<text x="455.0" y="205.0" font-size="13" fill="#94a3b8" text-anchor="middle" font-weight="700">vs</text>
+</svg>

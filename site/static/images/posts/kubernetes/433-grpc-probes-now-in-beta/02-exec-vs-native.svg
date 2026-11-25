@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 870 342" width="870" height="342" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="870" height="342" fill="#ffffff"/>
+<text x="435.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">两种 gRPC 健康检查实现方式的取舍</text>
+<text x="435.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">原生探针换掉了镜像体积与进程开销，代价是少了几项细粒度控制</text>
+<rect x="40.0" y="110.0" width="360.0" height="182.0" rx="8" fill="#f1f5f9" stroke="#475569" stroke-width="1.2"/>
+<text x="60.0" y="138.0" font-size="14" fill="#475569" text-anchor="start" font-weight="700">exec + grpc_health_probe</text>
+<text x="60.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· 镜像里要塞 10MB 的额外可执行文件</text>
+<text x="60.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· 每次探测都要新起一个进程</text>
+<text x="60.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· 高负载时进程起不来，探测失真</text>
+<text x="60.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· 不同错误有不同退出码，可区分</text>
+<text x="60.0" y="260.0" font-size="12" fill="#64748b" text-anchor="start">· 可在一次探测里链式检查多个服务</text>
+<rect x="470.0" y="110.0" width="360.0" height="182.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="490.0" y="138.0" font-size="14" fill="#059669" text-anchor="start" font-weight="700">原生 gRPC 探针（1.24 beta）</text>
+<text x="490.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· 无需额外二进制或 HTTP 端点</text>
+<text x="490.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· 直接 gRPC 调用，比起进程快</text>
+<text x="490.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· 不支持客户端证书认证</text>
+<text x="490.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· 不校验服务端证书</text>
+<text x="490.0" y="260.0" font-size="12" fill="#64748b" text-anchor="start">· 无法忽略特定错误类型、无法链式探测</text>
+<text x="435.0" y="205.0" font-size="13" fill="#94a3b8" text-anchor="middle" font-weight="700">vs</text>
+</svg>

@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 425" width="960" height="425" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="960" height="425" fill="#ffffff"/>
+<text x="480.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">Operator 把「人肉运维」编码进集群</text>
+<text x="480.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">CRD 声明期望状态，Controller 在调谐循环里把实际状态推过去</text>
+<rect x="48.0" y="108.0" width="216.0" height="94.7" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="62.0" y="132.5" font-size="13.5" fill="#2563eb" text-anchor="start" font-weight="700">提交 CR</text>
+<text x="62.0" y="152.5" font-size="12.0" fill="#64748b" text-anchor="start">kubectl apply -f cr.yaml，</text>
+<text x="62.0" y="169.9" font-size="12.0" fill="#64748b" text-anchor="start">声明 spec.size=3、spec.vers</text>
+<text x="62.0" y="187.3" font-size="12.0" fill="#64748b" text-anchor="start">ion="1.0.0"</text>
+<rect x="340.0" y="108.0" width="216.0" height="77.3" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="354.0" y="132.5" font-size="13.5" fill="#7c3aed" text-anchor="start" font-weight="700">kube-apiserver</text>
+<text x="354.0" y="152.5" font-size="12.0" fill="#64748b" text-anchor="start">持久化 CR 对象，并把变更作为 w</text>
+<text x="354.0" y="169.9" font-size="12.0" fill="#64748b" text-anchor="start">atch 事件推给订阅方</text>
+<rect x="632.0" y="108.0" width="280.0" height="77.3" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="646.0" y="132.5" font-size="13.5" fill="#059669" text-anchor="start" font-weight="700">Operator（Controller）</text>
+<text x="646.0" y="152.5" font-size="12.0" fill="#64748b" text-anchor="start">watch CR → 读期望状态 → 比对实际状态 →</text>
+<text x="646.0" y="169.9" font-size="12.0" fill="#64748b" text-anchor="start"> 执行动作</text>
+<path d="M270.0,155.3 L332.0,146.7" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="302.0" y="145.3" font-size="11.5" fill="#64748b" text-anchor="middle">写入</text>
+<path d="M562.0,146.7 L624.0,146.7" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="594.0" y="136.7" font-size="11.5" fill="#64748b" text-anchor="middle">watch</text>
+<path d="M772.0,189.3 L772.0,282.7" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="782.0" y="237.0" font-size="11.5" fill="#64748b" text-anchor="start">创建 / 更新 / 删除</text>
+<rect x="640.0" y="288.7" width="264.0" height="59.9" rx="8" fill="#f1f5f9" stroke="#475569" stroke-width="1.2"/>
+<text x="654.0" y="313.2" font-size="13.5" fill="#475569" text-anchor="start" font-weight="700">业务 Pod</text>
+<text x="654.0" y="333.2" font-size="12.0" fill="#64748b" text-anchor="start">数据库、消息队列等有状态负载</text>
+<rect x="48.0" y="288.7" width="330.0" height="59.9" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="62.0" y="313.2" font-size="13.5" fill="#0d9488" text-anchor="start" font-weight="700">实际状态（集群里真实存在的对象）</text>
+<text x="62.0" y="333.2" font-size="12.0" fill="#64748b" text-anchor="start">Deployment / StatefulSet / Service / PVC</text>
+<path d="M156.0,284.7 L156.0,232.7 L628.0,232.7 L628.0,175.3" stroke="#ea580c" stroke-width="1.6" fill="none" marker-end="url(#a)" stroke-dasharray="5 4"/>
+<text x="168.0" y="224.7" font-size="11.5" fill="#ea580c" text-anchor="start">调谐循环：读回实际状态，有差异就再修一次</text>
+<text x="480.0" y="405.0" font-size="12" fill="#64748b" text-anchor="middle">内建控制器只认识 Pod / Service 这类通用资源；Operator 补的是「这个应用该怎么运维」的领域知识</text>
+</svg>

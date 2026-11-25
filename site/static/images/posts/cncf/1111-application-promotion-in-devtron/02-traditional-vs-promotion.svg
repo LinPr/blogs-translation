@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 870 342" width="870" height="342" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="870" height="342" fill="#ffffff"/>
+<text x="435.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">两种交付模型的差别</text>
+<text x="435.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">GitOps 解决「集群状态对齐」，晋升解决「跨环境推进的治理」</text>
+<rect x="40.0" y="110.0" width="360.0" height="182.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="60.0" y="138.0" font-size="14" fill="#2563eb" text-anchor="start" font-weight="700">传统 CI/CD</text>
+<text x="60.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· 线性：构建 → 测试 → 直接上生产</text>
+<text x="60.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· 多环境靠 CI 里写自定义脚本</text>
+<text x="60.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· 回滚依赖外部工具与人工介入</text>
+<text x="60.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· 无审批门、无统一审计日志</text>
+<text x="60.0" y="260.0" font-size="12" fill="#64748b" text-anchor="start">· 各环境配置散落，易用错</text>
+<rect x="470.0" y="110.0" width="360.0" height="182.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="490.0" y="138.0" font-size="14" fill="#2563eb" text-anchor="start" font-weight="700">GitOps + 应用晋升</text>
+<text x="490.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· 分阶段：dev → QA → staging → prod</text>
+<text x="490.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· 状态由 Git 声明，集群对齐 Git</text>
+<text x="490.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· 原生一键回滚到任一历史版本</text>
+<text x="490.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· 审批策略 + RBAC 约束每次晋升</text>
+<text x="490.0" y="260.0" font-size="12" fill="#64748b" text-anchor="start">· 环境配置集中管理并可加锁</text>
+<text x="435.0" y="205.0" font-size="13" fill="#94a3b8" text-anchor="middle" font-weight="700">vs</text>
+</svg>

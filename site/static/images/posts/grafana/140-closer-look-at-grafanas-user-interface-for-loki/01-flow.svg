@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 244" width="1000" height="244" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="1000" height="244" fill="#ffffff"/>
+<text x="500.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">Loki 在 Grafana 里的查询与渲染链路</text>
+<text x="500.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">无分页：一次取回足够多的行，把搜索权交还给浏览器</text>
+<rect x="-79.0" y="100.0" width="170.0" height="74.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="6.0" y="126.0" font-size="13.5" fill="#2563eb" text-anchor="middle" font-weight="700">Loki 后端</text>
+<text x="6.0" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">按时间范围 + 标签定位 st</text>
+<text x="6.0" y="161.0" font-size="11.5" fill="#64748b" text-anchor="middle">ream</text>
+<path d="M97.0,137.0 L162.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="129.5" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">LogQL</text>
+<rect x="168.0" y="100.0" width="170.0" height="74.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="253.0" y="126.0" font-size="13.5" fill="#0d9488" text-anchor="middle" font-weight="700">行过滤</text>
+<text x="253.0" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">正则表达式进一步筛选</text>
+<path d="M344.0,137.0 L409.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="376.5" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">limit</text>
+<rect x="415.0" y="100.0" width="170.0" height="74.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="500.0" y="126.0" font-size="13.5" fill="#7c3aed" text-anchor="middle" font-weight="700">返回 ~1000 行</text>
+<text x="500.0" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">默认上限，可配置</text>
+<path d="M591.0,137.0 L656.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="623.5" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">render</text>
+<rect x="662.0" y="100.0" width="170.0" height="74.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="747.0" y="126.0" font-size="13.5" fill="#059669" text-anchor="middle" font-weight="700">分阶段渲染</text>
+<text x="747.0" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">直方图 → 前 100 行 → 剩</text>
+<text x="747.0" y="161.0" font-size="11.5" fill="#64748b" text-anchor="middle">余行</text>
+<path d="M838.0,137.0 L903.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="870.5" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">JS 本地</text>
+<rect x="909.0" y="100.0" width="170.0" height="74.0" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.2"/>
+<text x="994.0" y="126.0" font-size="13.5" fill="#ea580c" text-anchor="middle" font-weight="700">浏览器内操作</text>
+<text x="994.0" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">搜索 / ad-hoc 统计 / 缩</text>
+<text x="994.0" y="161.0" font-size="11.5" fill="#64748b" text-anchor="middle">放</text>
+</svg>

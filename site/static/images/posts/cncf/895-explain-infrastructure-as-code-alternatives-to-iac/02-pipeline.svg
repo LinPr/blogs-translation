@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 244" width="1000" height="244" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="1000" height="244" fill="#ffffff"/>
+<text x="500.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">Infrastructure from Code 的工作链路</text>
+<text x="500.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">开发者只写业务代码，基础设施作为副产物被推导出来</text>
+<rect x="31.0" y="100.0" width="170.0" height="74.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="116.0" y="126.0" font-size="13.5" fill="#2563eb" text-anchor="middle" font-weight="700">应用源码</text>
+<text x="116.0" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">路由、数据库等声明</text>
+<path d="M207.0,137.0 L281.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="244.0" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">扫描</text>
+<rect x="287.0" y="100.0" width="170.0" height="74.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="372.0" y="126.0" font-size="13.5" fill="#0d9488" text-anchor="middle" font-weight="700">静态分析</text>
+<text x="372.0" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">提取资源需求</text>
+<path d="M463.0,137.0 L537.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="500.0" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">套标准</text>
+<rect x="543.0" y="100.0" width="170.0" height="74.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="628.0" y="126.0" font-size="13.5" fill="#7c3aed" text-anchor="middle" font-weight="700">自动生成的 IaC</text>
+<text x="628.0" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">应用为中心</text>
+<path d="M719.0,137.0 L793.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="756.0" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">apply</text>
+<rect x="799.0" y="100.0" width="170.0" height="74.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="884.0" y="126.0" font-size="13.5" fill="#059669" text-anchor="middle" font-weight="700">云资源</text>
+<text x="884.0" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">按标准完成供给</text>
+</svg>

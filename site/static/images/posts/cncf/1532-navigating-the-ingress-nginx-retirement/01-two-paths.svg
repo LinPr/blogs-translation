@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 870 366" width="870" height="366" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="870" height="366" fill="#ffffff"/>
+<text x="435.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">ingress-nginx 退役后的两条迁移路径</text>
+<text x="435.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">同一批 Ingress 资源与流量，换底座 vs 换模型</text>
+<rect x="40.0" y="110.0" width="360.0" height="206.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="60.0" y="138.0" font-size="14" fill="#2563eb" text-anchor="start" font-weight="700">路径 A：换 Ingress 控制器（Contour）</text>
+<text x="60.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· 保留现有 Ingress YAML 资源</text>
+<text x="60.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· 只需把 ingressClass 换成 Envoy 系控制器</text>
+<text x="60.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· 迁移工作量：低到中，主要是翻译注解</text>
+<text x="60.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· nginx.ingress.kubernetes.io/* 全部失效</text>
+<text x="60.0" y="260.0" font-size="12" fill="#64748b" text-anchor="start">· 注解需手工映射到 Contour 注解或 CRD</text>
+<text x="60.0" y="284.0" font-size="12" fill="#64748b" text-anchor="start">· Ingress API 已冻结，长期能力不再增长</text>
+<rect x="470.0" y="110.0" width="360.0" height="206.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="490.0" y="138.0" font-size="14" fill="#2563eb" text-anchor="start" font-weight="700">路径 B：迁移到 Gateway API</text>
+<text x="490.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· 面向角色的设计：基础设施与路由分离</text>
+<text x="490.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· Ops 管 Gateway，开发管 HTTPRoute</text>
+<text x="490.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· 迁移工作量：高，路由清单要整体重写</text>
+<text x="490.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· 流量切分、头部匹配、跨命名空间路由内建</text>
+<text x="490.0" y="260.0" font-size="12" fill="#64748b" text-anchor="start">· 上游持续活跃开发，能力仍在演进</text>
+<text x="490.0" y="284.0" font-size="12" fill="#64748b" text-anchor="start">· 需要团队投入一轮平台现代化</text>
+<text x="435.0" y="217.0" font-size="13" fill="#94a3b8" text-anchor="middle" font-weight="700">vs</text>
+</svg>

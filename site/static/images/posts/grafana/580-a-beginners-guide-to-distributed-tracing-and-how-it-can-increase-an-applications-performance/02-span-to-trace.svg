@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 888 272" width="888" height="272" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="888" height="272" fill="#ffffff"/>
+<text x="444.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">span 独立上报，后端按 trace id 归并</text>
+<text x="444.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">Tempo 唯一依赖对象存储，服务之间不共享状态</text>
+<rect x="40.0" y="100.0" width="170.0" height="74.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="125.0" y="126.0" font-size="13.5" fill="#2563eb" text-anchor="middle" font-weight="700">各服务本地 span</text>
+<text x="125.0" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">服务内是内存 context 对象</text>
+<path d="M216.0,137.0 L353.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="284.5" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">按 trace id 发送</text>
+<rect x="359.0" y="100.0" width="170.0" height="74.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="444.0" y="126.0" font-size="13.5" fill="#0d9488" text-anchor="middle" font-weight="700">Tempo 后端</text>
+<text x="444.0" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">对象存储中的 trace 块</text>
+<path d="M535.0,137.0 L672.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="603.5" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">同一 trace id 归并</text>
+<rect x="678.0" y="100.0" width="170.0" height="74.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="763.0" y="126.0" font-size="13.5" fill="#7c3aed" text-anchor="middle" font-weight="700">重建后的完整 trace</text>
+<text x="763.0" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">Grafana 里按 span 树展示</text>
+</svg>

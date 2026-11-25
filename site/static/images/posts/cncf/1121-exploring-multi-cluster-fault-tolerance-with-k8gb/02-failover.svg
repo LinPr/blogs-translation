@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 930 318" width="930" height="318" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="930" height="318" fill="#ffffff"/>
+<text x="465.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">同一个域名，两种 DNS 应答</text>
+<text x="465.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">k8gb 不代理流量，只改记录 —— 切换发生在解析层</text>
+<rect x="40.0" y="110.0" width="390.0" height="158.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="60.0" y="138.0" font-size="14" fill="#2563eb" text-anchor="start" font-weight="700">正常态：active-active</text>
+<text x="60.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· client 就近查询 app.cloud.example.com</text>
+<text x="60.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· us-cluster 与 eu-cluster 都健康</text>
+<text x="60.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· coreDNS 同时返回两个集群地址</text>
+<text x="60.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· 客户端按就近原则访问</text>
+<rect x="500.0" y="110.0" width="390.0" height="158.0" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.2"/>
+<text x="520.0" y="138.0" font-size="14" fill="#ea580c" text-anchor="start" font-weight="700">故障态：自动切走</text>
+<text x="520.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· us-cluster 健康检查失败</text>
+<text x="520.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· 两集群间交换健康状态</text>
+<text x="520.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· coreDNS 记录中剔除 us 地址</text>
+<text x="520.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· 请求全部落到 eu-cluster</text>
+<text x="465.0" y="193.0" font-size="13" fill="#94a3b8" text-anchor="middle" font-weight="700">vs</text>
+</svg>

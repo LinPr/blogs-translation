@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 272" width="1000" height="272" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="1000" height="272" fill="#ffffff"/>
+<text x="500.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">KEDA 扩缩 querier 的链路</text>
+<text x="500.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">KEDA 不改 HPA 算法，只负责把外部指标喂给它</text>
+<rect x="31.5" y="100.0" width="178.0" height="74.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="120.5" y="126.0" font-size="13.5" fill="#2563eb" text-anchor="middle" font-weight="700">query-scheduler</text>
+<text x="120.5" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">暴露 inflight
+指标</text>
+<text x="120.5" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">inflight_requests</text>
+<path d="M215.5,137.0 L278.5,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="247.0" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">scrape</text>
+<rect x="284.5" y="100.0" width="178.0" height="74.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="373.5" y="126.0" font-size="13.5" fill="#0d9488" text-anchor="middle" font-weight="700">Prometheus</text>
+<text x="373.5" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">P75 分位 +
+2 分钟窗口</text>
+<text x="373.5" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">排队 + 运行中</text>
+<path d="M468.5,137.0 L531.5,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="500.0" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">query</text>
+<rect x="537.5" y="100.0" width="178.0" height="74.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="626.5" y="126.0" font-size="13.5" fill="#7c3aed" text-anchor="middle" font-weight="700">KEDA</text>
+<text x="626.5" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">外部指标转成
+HPA 可用</text>
+<text x="626.5" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">metrics server</text>
+<path d="M721.5,137.0 L784.5,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="753.0" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">scale</text>
+<rect x="790.5" y="100.0" width="178.0" height="74.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="879.5" y="126.0" font-size="13.5" fill="#059669" text-anchor="middle" font-weight="700">HPA</text>
+<text x="879.5" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">调节 querier
+副本数</text>
+<text x="879.5" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">Deployment</text>
+</svg>

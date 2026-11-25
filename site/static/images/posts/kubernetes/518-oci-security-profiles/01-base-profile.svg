@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 272" width="1000" height="272" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="1000" height="272" fill="#ffffff"/>
+<text x="500.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">base profile 以 OCI artifact 被引用时的解析过程</text>
+<text x="500.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">引用可以是 tag，也可以是 digest（@sha256:…），后者把 artifact 钉死到具体内容</text>
+<rect x="37.0" y="100.0" width="176.0" height="74.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="125.0" y="126.0" font-size="13.5" fill="#2563eb" text-anchor="middle" font-weight="700">SeccompProfile</text>
+<text x="125.0" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">spec 里写 oci:// 前缀</text>
+<text x="125.0" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">版本即 tag</text>
+<path d="M219.0,137.0 L281.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="250.0" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">pull</text>
+<rect x="287.0" y="100.0" width="176.0" height="74.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="375.0" y="126.0" font-size="13.5" fill="#0d9488" text-anchor="middle" font-weight="700">oras + cosign</text>
+<text x="375.0" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">拉取 artifact 并验签</text>
+<text x="375.0" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">未签名直接拒绝</text>
+<path d="M469.0,137.0 L531.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="500.0" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">verify</text>
+<rect x="537.0" y="100.0" width="176.0" height="74.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="625.0" y="126.0" font-size="13.5" fill="#7c3aed" text-anchor="middle" font-weight="700">递归合并</text>
+<text x="625.0" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">base 可再嵌套 base</text>
+<text x="625.0" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">缓存 24 小时 / 1000 条</text>
+<path d="M719.0,137.0 L781.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="750.0" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">apply</text>
+<rect x="787.0" y="100.0" width="176.0" height="74.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="875.0" y="126.0" font-size="13.5" fill="#059669" text-anchor="middle" font-weight="700">最终 profile</text>
+<text x="875.0" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">合并后的 syscall 集合</text>
+<text x="875.0" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">由 OCI runtime 实际应用</text>
+</svg>

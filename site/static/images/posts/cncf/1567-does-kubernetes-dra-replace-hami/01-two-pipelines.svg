@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 700" width="960" height="700" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="960" height="700" fill="#ffffff"/>
+<text x="480.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">同一份 1/8 显卡请求，两条完全不同的路径</text>
+<text x="480.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">左边是设备插件时代为绕过 API 限制而搭出来的管道，右边是 DRA 接管表达之后的样子</text>
+<text x="233.0" y="108.0" font-size="14" fill="#ea580c" text-anchor="middle" font-weight="700">传统 device plugin 模式</text>
+<text x="727.0" y="108.0" font-size="14" fill="#059669" text-anchor="middle" font-weight="700">DRA 模式（HAMi-DRA + k8s-dra-driver）</text>
+<rect x="40.0" y="128.0" width="386.0" height="76.0" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.2"/>
+<text x="53.0" y="151.0" font-size="13" fill="#ea580c" text-anchor="start" font-weight="700">Pod 里的 3 个 extended resource</text>
+<text x="53.0" y="172.0" font-size="11" fill="#64748b" text-anchor="start">nvidia.com/gpu / gpumem / gpucores</text>
+<text x="53.0" y="189.0" font-size="11" fill="#64748b" text-anchor="start">对调度器只是不透明整数</text>
+<rect x="534.0" y="128.0" width="386.0" height="76.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="547.0" y="151.0" font-size="13" fill="#059669" text-anchor="start" font-weight="700">ResourceClaim + DeviceClass</text>
+<text x="547.0" y="172.0" font-size="11" fill="#64748b" text-anchor="start">claims 模型，CEL 表达式按属性过滤</text>
+<text x="547.0" y="189.0" font-size="11" fill="#64748b" text-anchor="start">capacity 请求：memory 8000Mi / cores 10</text>
+<path d="M233.0,207.0 L233.0,239.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<path d="M727.0,207.0 L727.0,239.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="40.0" y="244.0" width="386.0" height="76.0" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.2"/>
+<text x="53.0" y="267.0" font-size="13" fill="#ea580c" text-anchor="start" font-weight="700">mutating webhook 改道</text>
+<text x="53.0" y="288.0" font-size="11" fill="#64748b" text-anchor="start">把 Pod 转给 HAMi scheduler extender</text>
+<text x="53.0" y="305.0" font-size="11" fill="#64748b" text-anchor="start">过滤节点、按卡打分、选 UUID</text>
+<rect x="534.0" y="244.0" width="386.0" height="76.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="547.0" y="267.0" font-size="13" fill="#059669" text-anchor="start" font-weight="700">默认 kube-scheduler 分配</text>
+<text x="547.0" y="288.0" font-size="11" fill="#64748b" text-anchor="start">按驱动发布的 ResourceSlice 记账</text>
+<text x="547.0" y="305.0" font-size="11" fill="#64748b" text-anchor="start">保证授予总量不超过设备宣称容量</text>
+<path d="M233.0,323.0 L233.0,355.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<path d="M727.0,323.0 L727.0,355.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="40.0" y="360.0" width="386.0" height="76.0" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.2"/>
+<text x="53.0" y="383.0" font-size="13" fill="#ea580c" text-anchor="start" font-weight="700">决策写进 annotation</text>
+<text x="53.0" y="404.0" font-size="11" fill="#64748b" text-anchor="start">hami.io/vgpu-devices-allocated</text>
+<text x="53.0" y="421.0" font-size="11" fill="#64748b" text-anchor="start">只有 HAMi 的组件能读懂这个字符串</text>
+<rect x="534.0" y="360.0" width="386.0" height="59.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="547.0" y="383.0" font-size="13" fill="#059669" text-anchor="start" font-weight="700">结果落在 claim.status</text>
+<text x="547.0" y="404.0" font-size="11" fill="#64748b" text-anchor="start">typed API 对象，kubectl 可读、RBAC 可管</text>
+<path d="M233.0,439.0 L233.0,471.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<path d="M727.0,422.0 L727.0,471.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="40.0" y="476.0" width="386.0" height="59.0" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.2"/>
+<text x="53.0" y="499.0" font-size="13" fill="#ea580c" text-anchor="start" font-weight="700">device plugin 的 Allocate()</text>
+<text x="53.0" y="520.0" font-size="11" fill="#64748b" text-anchor="start">注入 CUDA_DEVICE_MEMORY_LIMIT_0 等环境变量</text>
+<rect x="534.0" y="476.0" width="386.0" height="76.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="547.0" y="499.0" font-size="13" fill="#059669" text-anchor="start" font-weight="700">CDI 交付给运行时</text>
+<text x="547.0" y="520.0" font-size="11" fill="#64748b" text-anchor="start">挂载设备节点 + 设置环境</text>
+<text x="547.0" y="537.0" font-size="11" fill="#64748b" text-anchor="start">到此 DRA 的职责结束</text>
+<text x="480.0" y="112.0" font-size="12" fill="#94a3b8" text-anchor="middle" font-weight="700">vs</text>
+<rect x="170.0" y="598.0" width="620.0" height="59.9" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="184.0" y="622.5" font-size="13.5" fill="#7c3aed" text-anchor="start" font-weight="700">两边都落到同一个强制层：HAMi-core（libvgpu.so）</text>
+<text x="184.0" y="642.5" font-size="12.0" fill="#64748b" text-anchor="start">容器内预载，拦截 CUDA / NVML 调用，把授予的配额变成真实上限——这一层 DRA 设计上不负责</text>
+<path d="M233.0,564.0 L233.0,594.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)" stroke-dasharray="5 4"/>
+<path d="M727.0,564.0 L727.0,594.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)" stroke-dasharray="5 4"/>
+</svg>

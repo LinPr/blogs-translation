@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 870 318" width="870" height="318" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="870" height="318" fill="#ffffff"/>
+<text x="435.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">为什么 gang scheduling 是训练场景的入场券</text>
+<text x="435.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">多机训练不能部分启动：all-or-nothing 是硬约束，不是优化项</text>
+<rect x="40.0" y="110.0" width="360.0" height="158.0" rx="8" fill="#fef2f2" stroke="#dc2626" stroke-width="1.2"/>
+<text x="60.0" y="138.0" font-size="14" fill="#dc2626" text-anchor="start" font-weight="700">没有 gang scheduling</text>
+<text x="60.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· 请求 120 张 GPU，实际只有 100 张空闲</text>
+<text x="60.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· 这 100 张先被占住、开始跑</text>
+<text x="60.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· 剩下的 20 张永远等不到，任务卡死</text>
+<text x="60.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· 100 张 GPU 空转烧钱，同时占住队列</text>
+<rect x="470.0" y="110.0" width="360.0" height="158.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="490.0" y="138.0" font-size="14" fill="#059669" text-anchor="start" font-weight="700">有 gang scheduling</text>
+<text x="490.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· 任务整体进入队列等待</text>
+<text x="490.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· Kueue 按配额与公平份额排队</text>
+<text x="490.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· 凑齐 120 张才一起启动</text>
+<text x="490.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· 资源不被半途占用，别的队也能拿到 100 张</text>
+<text x="435.0" y="193.0" font-size="13" fill="#94a3b8" text-anchor="middle" font-weight="700">vs</text>
+</svg>

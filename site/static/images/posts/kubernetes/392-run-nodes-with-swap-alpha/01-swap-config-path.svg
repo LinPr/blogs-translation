@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 430" width="920" height="430" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="920" height="430" fill="#ffffff"/>
+<text x="460.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">swap 配置从 kubelet 落到容器 cgroup</text>
+<text x="460.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">1.22 alpha：按节点配置，默认对工作负载限流</text>
+<rect x="40.0" y="108.0" width="250.0" height="88.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="54.0" y="132.0" font-size="14" fill="#2563eb" text-anchor="start" font-weight="700">KubeletConfiguration</text>
+<text x="54.0" y="154.0" font-size="12" fill="#64748b" text-anchor="start">memorySwap.swapBehavior</text>
+<text x="54.0" y="171.4" font-size="12" fill="#64748b" text-anchor="start">取值为 LimitedSwap</text>
+<text x="54.0" y="188.8" font-size="12" fill="#64748b" text-anchor="start">或 UnlimitedSwap</text>
+<rect x="350.0" y="108.0" width="220.0" height="88.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="364.0" y="133.0" font-size="14" fill="#2563eb" text-anchor="start" font-weight="700">kubelet</text>
+<text x="364.0" y="153.0" font-size="12.5" fill="#64748b" text-anchor="start">NodeSwap 特性门控开启后换算</text>
+<text x="364.0" y="171.1" font-size="12.5" fill="#64748b" text-anchor="start">每个容器的 swap 额度</text>
+<rect x="660.0" y="108.0" width="220.0" height="88.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="674.0" y="133.0" font-size="14" fill="#7c3aed" text-anchor="start" font-weight="700">容器运行时</text>
+<text x="674.0" y="153.0" font-size="12.5" fill="#64748b" text-anchor="start">containerd / CRI-O 写入容</text>
+<text x="674.0" y="171.1" font-size="12.5" fill="#64748b" text-anchor="start">器级 cgroup</text>
+<path d="M296.0,152.0 L344.0,152.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="320.0" y="142.0" font-size="11" fill="#64748b" text-anchor="middle">读配置</text>
+<path d="M576.0,152.0 L654.0,152.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="615.0" y="142.0" font-size="11" fill="#64748b" text-anchor="middle">CRI</text>
+<text x="460.0" y="98.0" font-size="11.5" fill="#7c3aed" text-anchor="middle" font-weight="700">memory_swap_limit_in_bytes</text>
+<path d="M770.0,212.0 L770.0,278.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<line x1="770.0" y1="278.0" x2="240.0" y2="278.0" stroke="#94a3b8" stroke-width="1.4"/>
+<path d="M240.0,278.0 L240.0,294.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<path d="M690.0,278.0 L690.0,294.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="40.0" y="296.0" width="400.0" height="84.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="54.0" y="320.0" font-size="14" fill="#059669" text-anchor="start" font-weight="700">cgroups v1：可以使用 swap</text>
+<text x="54.0" y="342.0" font-size="12" fill="#64748b" text-anchor="start">memsw.limit 与 limit 之差即 swap 额度，</text>
+<text x="54.0" y="359.4" font-size="12" fill="#64748b" text-anchor="start">工作负载可在 pod 内存限制内自由搭配</text>
+<rect x="490.0" y="296.0" width="400.0" height="84.0" rx="8" fill="#fef2f2" stroke="#dc2626" stroke-width="1.2"/>
+<text x="504.0" y="320.0" font-size="14" fill="#dc2626" text-anchor="start" font-weight="700">cgroups v2：暂不支持 swap</text>
+<text x="504.0" y="342.0" font-size="12" fill="#64748b" text-anchor="start">1.22 未把额度映射到 memory.swap.max，</text>
+<text x="504.0" y="359.4" font-size="12" fill="#64748b" text-anchor="start">行为退化为不使用 swap</text>
+<text x="460.0" y="416.0" font-size="11.5" fill="#ea580c" text-anchor="middle">同一份配置在两种 cgroup 版本上语义不同 —— 升级节点前必须先确认 cgroup 版本</text>
+</svg>

@@ -1,0 +1,24 @@
+tech-sharing/
+
+# Hugo 生成物
+site/content/
+site/public/
+site/resources/
+site/.hugo_build.lock
+
+# 本地工具链（hugo 二进制，21MB，不进版本库）
+# 用 tools/get_hugo.sh 或手工下载到 .bin/
+.bin/
+
+# 临时脚本 / 中间文件
+.tmp_*.py
+.tmp_*.json
+.staging/
+__pycache__/
+*.pyc
+
+# 系统文件
+.DS_Store
+
+# agent 工作目录
+.work/

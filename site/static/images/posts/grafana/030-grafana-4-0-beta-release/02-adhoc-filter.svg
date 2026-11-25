@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 400" width="920" height="400" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="920" height="400" fill="#ffffff"/>
+<text x="460.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">两种变量，两种作用方式</text>
+<text x="460.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">普通模板变量改的是查询文本；ad-hoc filter 由 Grafana 在发请求前注入</text>
+<rect x="32.0" y="104.0" width="398.0" height="236.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="50.0" y="134.0" font-size="14" fill="#2563eb" text-anchor="start" font-weight="700">普通模板变量：进入查询文本</text>
+<text x="50.0" y="164.0" font-size="12.4" fill="#64748b" text-anchor="start">· 下拉框选 $host = web-03</text>
+<text x="50.0" y="183.8" font-size="12.4" fill="#64748b" text-anchor="start">· 查询文本被替换成 host="web-03"</text>
+<text x="50.0" y="203.7" font-size="12.4" fill="#64748b" text-anchor="start">· 每条查询要自己写 $host 才生效</text>
+<text x="50.0" y="223.5" font-size="12.4" fill="#64748b" text-anchor="start">· 改的是「查询长什么样」</text>
+<rect x="50.0" y="262.0" width="146.5" height="26.0" rx="13" fill="#f1f5f9" stroke="#475569" stroke-width="1"/>
+<text x="123.2" y="279.5" font-size="11.5" fill="#475569" text-anchor="middle">适合：少量、固定的维度</text>
+<text x="50.0" y="312.0" font-size="12.2" fill="#2563eb" text-anchor="start">查询 → 拼 URL / DSL → 数据源</text>
+<rect x="490.0" y="104.0" width="398.0" height="236.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="508.0" y="134.0" font-size="14" fill="#059669" text-anchor="start" font-weight="700">ad-hoc filter：运行时注入过滤</text>
+<text x="508.0" y="164.0" font-size="12.4" fill="#64748b" text-anchor="start">· 图上点几下，加 host=web-03</text>
+<text x="508.0" y="183.8" font-size="12.4" fill="#64748b" text-anchor="start">· key / value 都有自动补全</text>
+<text x="508.0" y="203.7" font-size="12.4" fill="#64748b" text-anchor="start">· 自动作用于该数据源的所有查询</text>
+<text x="508.0" y="223.5" font-size="12.4" fill="#64748b" text-anchor="start">· 改的是「查询执行时附带的过滤」</text>
+<rect x="508.0" y="262.0" width="158.0" height="26.0" rx="13" fill="#ecfdf5" stroke="#059669" stroke-width="1"/>
+<text x="587.0" y="279.5" font-size="11.5" fill="#059669" text-anchor="middle">适合：字段很多、随手探索</text>
+<text x="508.0" y="312.0" font-size="12.2" fill="#059669" text-anchor="start">查询 + 注入过滤 → 数据源</text>
+<line x1="40.0" y1="372.0" x2="888.0" y2="372.0" stroke="#cbd5e1" stroke-width="1"/>
+<text x="460.0" y="392.0" font-size="12.3" fill="#1e293b" text-anchor="middle">共同点：都只是在改「发出去的查询」；差别在改的是文本还是执行期的附加条件</text>
+</svg>

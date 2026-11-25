@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 368" width="760" height="368" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="760" height="368" fill="#ffffff"/>
+<text x="380.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">Kubernetes 上跑数据库的三层抽象</text>
+<text x="380.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">每上一层都消掉一类手工操作，但没有一层能消掉全部复杂度</text>
+<rect x="70.0" y="100.0" width="620.0" height="64.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="90.0" y="126.0" font-size="13.5" fill="#2563eb" text-anchor="start" font-weight="700">原生原语：StatefulSet / PV / PVC / Service</text>
+<text x="90.0" y="148.0" font-size="12" fill="#64748b" text-anchor="start">调度、副本、故障切换全靠手工拼装；跑一套 Percona XtraDB Cluster 就要一堆 k8s 对象</text>
+<path d="M380.0,166.0 L380.0,180.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="70.0" y="182.0" width="620.0" height="64.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="90.0" y="208.0" font-size="13.5" fill="#059669" text-anchor="start" font-weight="700">Operator：把 day-2 运维编码进控制器</text>
+<text x="90.0" y="230.0" font-size="12" fill="#64748b" text-anchor="start">备份、扩缩、升级、故障转移变成 CR 字段；但排障仍要 kubectl，跨集群仍靠人</text>
+<path d="M380.0,248.0 L380.0,262.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="70.0" y="264.0" width="620.0" height="64.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="90.0" y="290.0" font-size="13.5" fill="#7c3aed" text-anchor="start" font-weight="700">平台层 / 新 API：更高一层抽象</text>
+<text x="90.0" y="312.0" font-size="12" fill="#64748b" text-anchor="start">图形界面 + 统一 API，跨集群编排多个 Operator，把多云与多库差异收进同一层</text>
+</svg>

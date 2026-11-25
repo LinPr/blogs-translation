@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 318" width="880" height="318" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="880" height="318" fill="#ffffff"/>
+<text x="440.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">两种传统网络高可用思路</text>
+<text x="440.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">Netris 认为两者都不适配高动态的私有云，答案是把命令式配置交给算法</text>
+<rect x="40.0" y="110.0" width="372.0" height="158.0" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.2"/>
+<text x="60.0" y="138.0" font-size="14" fill="#ea580c" text-anchor="start" font-weight="700">单虚拟集群（stacking / VPC / HA cluster）</text>
+<text x="60.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· 多台设备逻辑上合并成一个虚拟实体</text>
+<text x="60.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· 控制面共享：一个组件挂，全体一起挂</text>
+<text x="60.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· 配置全局下发，一个笔误扩散到所有节点</text>
+<text x="60.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· 一次动态路由协议故障即全集群丢转发表</text>
+<rect x="468.0" y="110.0" width="372.0" height="158.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="488.0" y="138.0" font-size="14" fill="#2563eb" text-anchor="start" font-weight="700">冗余节点（redundant nodes）</text>
+<text x="488.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· 每台设备独立转发，互不复制状态</text>
+<text x="488.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· 无共享控制面，因此没有单点故障</text>
+<text x="488.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· 代价：面对的是 N 台设备而非 1 台</text>
+<text x="488.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· 改完配置没人敢在生产上跑一次故障切换测试</text>
+<text x="440.0" y="193.0" font-size="13" fill="#94a3b8" text-anchor="middle" font-weight="700">vs</text>
+</svg>

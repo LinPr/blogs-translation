@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 420" width="900" height="420" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="900" height="420" fill="#ffffff"/>
+<text x="450.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">timeShift Issue 11 的内容结构</text>
+<text x="450.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">2017-09-02：一个仍在准备中的版本 + 四条社区线索</text>
+<rect x="40.0" y="90.0" width="380.0" height="79.2" rx="8" fill="#f1f5f9" stroke="#475569" stroke-width="1.2"/>
+<text x="54.0" y="115.0" font-size="14" fill="#475569" text-anchor="start" font-weight="700">Grafana 4.5 —— 尚未发布</text>
+<text x="54.0" y="135.0" font-size="12.5" fill="#64748b" text-anchor="start">团队正在准备即将到来的 4.5 发布，本期没有版本公告，也没</text>
+<text x="54.0" y="153.1" font-size="12.5" fill="#64748b" text-anchor="start">有 changelog 可看。</text>
+<rect x="480.0" y="90.0" width="380.0" height="79.2" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="494.0" y="115.0" font-size="14" fill="#7c3aed" text-anchor="start" font-weight="700">GrafanaCon EU —— CFP 开放</text>
+<text x="494.0" y="135.0" font-size="12.5" fill="#64748b" text-anchor="start">40 分钟深度演讲 / 20 分钟常规演讲 / 10 分钟 lightni</text>
+<text x="494.0" y="153.1" font-size="12.5" fill="#64748b" text-anchor="start">ng talk，本期唯一的「行动号召」。</text>
+<rect x="40.0" y="240.0" width="250.0" height="79.2" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="54.0" y="265.0" font-size="14" fill="#2563eb" text-anchor="start" font-weight="700">插件：可立刻用</text>
+<text x="54.0" y="285.0" font-size="12.5" fill="#64748b" text-anchor="start">新增 Sidewinder Data Source；C</text>
+<text x="54.0" y="303.1" font-size="12.5" fill="#64748b" text-anchor="start">arpet Plot Panel 更新。</text>
+<rect x="320.0" y="240.0" width="250.0" height="79.2" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="334.0" y="265.0" font-size="14" fill="#0d9488" text-anchor="start" font-weight="700">社区文章：5 篇</text>
+<text x="334.0" y="285.0" font-size="12.5" fill="#64748b" text-anchor="start">Zabbix / CloudWatch / Linux </text>
+<text x="334.0" y="303.1" font-size="12.5" fill="#64748b" text-anchor="start">主机 / Jenkins 构建结果。</text>
+<rect x="600.0" y="240.0" width="260.0" height="79.2" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="614.0" y="265.0" font-size="14" fill="#059669" text-anchor="start" font-weight="700">MVC：一个图例 bug</text>
+<text x="614.0" y="285.0" font-size="12.5" fill="#64748b" text-anchor="start">robinsonjj 初版修复 → pdoan017 </text>
+<text x="614.0" y="303.1" font-size="12.5" fill="#64748b" text-anchor="start">补上键顺序。</text>
+<path d="M230.0,200.0 L230.0,234.0" stroke="#2563eb" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<path d="M450.0,200.0 L445.0,234.0" stroke="#0d9488" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<path d="M670.0,200.0 L730.0,234.0" stroke="#059669" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="40.0" y="360.0" font-size="12.5" fill="#64748b" text-anchor="start">本期没有可升级的版本号；能落地的是两个插件动作与一场征稿。</text>
+</svg>

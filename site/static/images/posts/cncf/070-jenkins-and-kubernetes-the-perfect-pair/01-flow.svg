@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 244" width="1000" height="244" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="1000" height="244" fill="#ffffff"/>
+<text x="500.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">Jenkins on Kubernetes 的请求与构建链路</text>
+<text x="500.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">认证挡在入口，构建负载落在可弹性伸缩的节点池上</text>
+<rect x="-182.0" y="100.0" width="152.0" height="74.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="-106.0" y="126.0" font-size="13.5" fill="#2563eb" text-anchor="middle" font-weight="700">浏览器 / 团队</text>
+<path d="M-24.0,137.0 L115.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="45.5" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">HTTPS</text>
+<rect x="121.0" y="100.0" width="152.0" height="74.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="197.0" y="126.0" font-size="13.5" fill="#0d9488" text-anchor="middle" font-weight="700">HAProxy Ingress</text>
+<path d="M279.0,137.0 L418.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="348.5" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">OAuth2 校验</text>
+<rect x="424.0" y="100.0" width="152.0" height="74.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="500.0" y="126.0" font-size="13.5" fill="#7c3aed" text-anchor="middle" font-weight="700">Jenkins Master</text>
+<path d="M582.0,137.0 L721.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="651.5" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">Kubernetes Plugin</text>
+<rect x="727.0" y="100.0" width="152.0" height="74.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="803.0" y="126.0" font-size="13.5" fill="#059669" text-anchor="middle" font-weight="700">Agent Pod</text>
+<path d="M885.0,137.0 L1024.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="954.5" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">DOCKER_HOST</text>
+<rect x="1030.0" y="100.0" width="152.0" height="74.0" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.2"/>
+<text x="1106.0" y="126.0" font-size="13.5" fill="#ea580c" text-anchor="middle" font-weight="700">docker:dind</text>
+</svg>

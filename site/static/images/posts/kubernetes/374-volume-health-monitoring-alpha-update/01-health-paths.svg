@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 470" width="980" height="470" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="980" height="470" fill="#ffffff"/>
+<text x="490.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">Volume Health Monitoring 的两条上报路径</text>
+<text x="490.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">同一份 VolumeCondition，节点侧记到 Pod 上，控制面侧记到 PVC 上</text>
+<rect x="450.0" y="110.0" width="250.0" height="210.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="472.0" y="142.0" font-size="14" fill="#7c3aed" text-anchor="start" font-weight="700">CSI Driver</text>
+<text x="472.0" y="166.0" font-size="11.5" fill="#64748b" text-anchor="start">声明 VOLUME_CONDITION 能力，</text>
+<text x="472.0" y="184.0" font-size="11.5" fill="#64748b" text-anchor="start">在 RPC 响应里返回 VolumeCondition</text>
+<rect x="20.0" y="110.0" width="250.0" height="84.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="38.0" y="137.0" font-size="13.5" fill="#2563eb" text-anchor="start" font-weight="700">Kubelet（节点侧）</text>
+<text x="38.0" y="158.0" font-size="11.5" fill="#64748b" text-anchor="start">1.21 起内置，由 alpha 门控</text>
+<text x="38.0" y="174.0" font-size="11.5" fill="#64748b" text-anchor="start">CSIVolumeHealth 开启</text>
+<path d="M274.0,152.0 L444.0,152.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="360.0" y="143.0" font-size="11" fill="#64748b" text-anchor="middle">NodeGetVolumeStats</text>
+<path d="M704.0,152.0 L744.0,152.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="750.0" y="118.0" width="210.0" height="68.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="766.0" y="142.0" font-size="13" fill="#059669" text-anchor="start" font-weight="700">Pod 事件</text>
+<text x="766.0" y="162.0" font-size="11" fill="#64748b" text-anchor="start">记在用到该 PVC 的所有 Pod 上</text>
+<rect x="20.0" y="250.0" width="250.0" height="84.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="38.0" y="277.0" font-size="13.5" fill="#0d9488" text-anchor="start" font-weight="700">External Health Monitor</text>
+<text x="38.0" y="298.0" font-size="11.5" fill="#64748b" text-anchor="start">独立部署的 Controller</text>
+<text x="38.0" y="314.0" font-size="11.5" fill="#64748b" text-anchor="start">（控制面侧）</text>
+<path d="M274.0,292.0 L444.0,292.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="360.0" y="268.0" font-size="11" fill="#64748b" text-anchor="middle">ListVolumes /</text>
+<text x="360.0" y="312.0" font-size="11" fill="#64748b" text-anchor="middle">ControllerGetVolume</text>
+<path d="M704.0,292.0 L744.0,292.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="750.0" y="258.0" width="210.0" height="68.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="766.0" y="282.0" font-size="13" fill="#059669" text-anchor="start" font-weight="700">PVC 事件</text>
+<text x="766.0" y="302.0" font-size="11" fill="#64748b" text-anchor="start">记在 PVC 对象上</text>
+<rect x="20.0" y="372.0" width="940.0" height="62.0" rx="8" fill="#f1f5f9" stroke="#475569" stroke-width="1.2"/>
+<text x="38.0" y="398.0" font-size="13" fill="#475569" text-anchor="start" font-weight="700">底层存储系统</text>
+<text x="150.0" y="398.0" font-size="11.5" fill="#64748b" text-anchor="start">容量耗尽 · 磁盘故障 · 磁盘降级 · 卷被 Kubernetes 之外误删 · 文件系统损坏</text>
+<path d="M512.5,368.0 L512.5,324.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<path d="M637.5,368.0 L637.5,324.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+</svg>

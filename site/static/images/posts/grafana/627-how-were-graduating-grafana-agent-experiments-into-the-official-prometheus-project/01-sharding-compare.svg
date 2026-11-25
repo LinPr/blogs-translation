@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 870 318" width="870" height="318" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="870" height="318" fill="#ffffff"/>
+<text x="435.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">scraping service 的分片粒度问题</text>
+<text x="435.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">同样的 Agent 集群，分片单位不同，均衡性差一个数量级</text>
+<rect x="40.0" y="110.0" width="360.0" height="158.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="60.0" y="138.0" font-size="14" fill="#2563eb" text-anchor="start" font-weight="700">按配置文件静态分片</text>
+<text x="60.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· 每个 Agent 领走整份 config</text>
+<text x="60.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· 改配置才触发再分配</text>
+<text x="60.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· 一文件发现 100 万 target → 一台机器</text>
+<text x="60.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· 大集群里负载严重不均</text>
+<rect x="470.0" y="110.0" width="360.0" height="158.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="490.0" y="138.0" font-size="14" fill="#2563eb" text-anchor="start" font-weight="700">按 target 运行时分片</text>
+<text x="490.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· 分片单位是发现到的 target</text>
+<text x="490.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· 按 Agent 数量动态再平衡</text>
+<text x="490.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· 单文件爆炸不再拖垮一台机</text>
+<text x="490.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· 尚在设计文档阶段</text>
+<text x="435.0" y="193.0" font-size="13" fill="#94a3b8" text-anchor="middle" font-weight="700">vs</text>
+</svg>

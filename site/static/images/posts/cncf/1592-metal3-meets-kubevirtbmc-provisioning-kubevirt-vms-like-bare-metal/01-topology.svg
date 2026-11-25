@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 244" width="1000" height="244" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="1000" height="244" fill="#ffffff"/>
+<text x="500.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">Metal3 纳管 KubeVirt 虚拟机的调用链</text>
+<text x="500.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">Metal3 只看到标准 Redfish 接口，不知道对面是虚拟机</text>
+<rect x="25.5" y="100.0" width="145.0" height="74.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="98.0" y="126.0" font-size="13.5" fill="#2563eb" text-anchor="middle" font-weight="700">Metal3</text>
+<text x="98.0" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">BMO + Ironic</text>
+<path d="M176.5,137.0 L287.5,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="232.0" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">Redfish</text>
+<rect x="293.5" y="100.0" width="145.0" height="74.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="366.0" y="126.0" font-size="13.5" fill="#0d9488" text-anchor="middle" font-weight="700">KubeVirtBMC</text>
+<text x="366.0" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">虚拟 BMC Pod</text>
+<path d="M444.5,137.0 L555.5,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="500.0" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">K8s API</text>
+<rect x="561.5" y="100.0" width="145.0" height="74.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="634.0" y="126.0" font-size="13.5" fill="#7c3aed" text-anchor="middle" font-weight="700">Kubernetes API</text>
+<text x="634.0" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">VirtualMachine</text>
+<path d="M712.5,137.0 L823.5,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="768.0" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">virt-launcher</text>
+<rect x="829.5" y="100.0" width="145.0" height="74.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="902.0" y="126.0" font-size="13.5" fill="#059669" text-anchor="middle" font-weight="700">KubeVirt VM</text>
+<text x="902.0" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">真实虚拟机</text>
+</svg>

@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 870 366" width="870" height="366" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="870" height="366" fill="#ffffff"/>
+<text x="435.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">为什么必须分两步：quorum 的算术</text>
+<text x="435.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">集群不可用往往不是「加节点」本身，而是新成员被算进了投票人数</text>
+<rect x="40.0" y="110.0" width="360.0" height="206.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="60.0" y="138.0" font-size="14" fill="#2563eb" text-anchor="start" font-weight="700">直接加入为投票成员</text>
+<text x="60.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· 新成员立即计入 quorum</text>
+<text x="60.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· 3 节点加第 4 个 → 需 3/4 响应</text>
+<text x="60.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· 新成员正忙于追数据，响应不上</text>
+<text x="60.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· 集群可能整体不可用</text>
+<text x="60.0" y="260.0" font-size="12" fill="#64748b" text-anchor="start">· 极端时触发 leader 选举</text>
+<text x="60.0" y="284.0" font-size="12" fill="#64748b" text-anchor="start">· 加错只能移除成员回滚</text>
+<rect x="470.0" y="110.0" width="360.0" height="206.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="490.0" y="138.0" font-size="14" fill="#2563eb" text-anchor="start" font-weight="700">先 learner 后提升</text>
+<text x="490.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· learner 不计入 quorum</text>
+<text x="490.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· 3 节点仍是 2/3 的多数门槛</text>
+<text x="490.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· 追数据期间读写不受影响</text>
+<text x="490.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· 对齐后一次性提升为投票成员</text>
+<text x="490.0" y="260.0" font-size="12" fill="#64748b" text-anchor="start">· 提升前可随时安全移除</text>
+<text x="490.0" y="284.0" font-size="12" fill="#64748b" text-anchor="start">· 网络分区也不会撕裂集群</text>
+<text x="435.0" y="217.0" font-size="13" fill="#94a3b8" text-anchor="middle" font-weight="700">vs</text>
+</svg>

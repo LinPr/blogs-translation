@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 244" width="1000" height="244" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="1000" height="244" fill="#ffffff"/>
+<text x="500.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">故障链路：多一个 label selector 就够了</text>
+<text x="500.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">写流量从均匀分布退化为全压向 16 个已更新 pod，服务自我锁死</text>
+<rect x="37.0" y="100.0" width="185.0" height="74.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="129.5" y="126.0" font-size="13.5" fill="#2563eb" text-anchor="middle" font-weight="700">Gateway</text>
+<text x="129.5" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">鉴权后转发写请求</text>
+<path d="M228.0,137.0 L278.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="253.0" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">写入</text>
+<rect x="284.0" y="100.0" width="185.0" height="74.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="376.5" y="126.0" font-size="13.5" fill="#7c3aed" text-anchor="middle" font-weight="700">distributor Service</text>
+<text x="376.5" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">selector 只匹配新 label</text>
+<path d="M475.0,137.0 L525.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="500.0" y="129.0" font-size="9.5" fill="#64748b" text-anchor="middle">Service 解析</text>
+<rect x="531.0" y="100.0" width="185.0" height="74.0" rx="8" fill="#fef2f2" stroke="#dc2626" stroke-width="1.2"/>
+<text x="623.5" y="126.0" font-size="13.5" fill="#dc2626" text-anchor="middle" font-weight="700">16 / 140 新 pod</text>
+<text x="623.5" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">承接全部写流量</text>
+<path d="M722.0,137.0 L772.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="747.0" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">超限被杀</text>
+<rect x="778.0" y="100.0" width="185.0" height="74.0" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.2"/>
+<text x="870.5" y="126.0" font-size="13.5" fill="#ea580c" text-anchor="middle" font-weight="700">OOM 与 readiness 失败</text>
+<text x="870.5" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">rollout 卡住</text>
+</svg>

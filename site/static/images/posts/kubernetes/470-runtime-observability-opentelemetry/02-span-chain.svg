@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 238" width="1000" height="238" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="1000" height="238" fill="#ffffff"/>
+<text x="500.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">一次 kubectl run 产生的 span 链路</text>
+<text x="500.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">同一个 trace ID 跨进程传播，kubelet、CRI-O、conmon-rs 的 span 连成一条链</text>
+<rect x="16.0" y="96.0" width="160.0" height="86.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="31.0" y="122.0" font-size="14" fill="#2563eb" text-anchor="start" font-weight="700">kubelet</text>
+<text x="31.0" y="146.0" font-size="11.5" fill="#64748b" text-anchor="start">PLEG 周期触发</text>
+<text x="31.0" y="164.0" font-size="11.5" fill="#64748b" text-anchor="start">ListPodSandbox</text>
+<path d="M181.0,139.0 L214.0,139.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="197.5" y="204.0" font-size="10.5" fill="#64748b" text-anchor="middle">CRI gRPC</text>
+<rect x="218.0" y="96.0" width="160.0" height="86.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="233.0" y="122.0" font-size="14" fill="#0d9488" text-anchor="start" font-weight="700">CRI-O</text>
+<text x="233.0" y="146.0" font-size="11.5" fill="#64748b" text-anchor="start">RunPodSandbox</text>
+<text x="233.0" y="164.0" font-size="11.5" fill="#64748b" text-anchor="start">CreateContainer</text>
+<path d="M383.0,139.0 L416.0,139.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="399.5" y="204.0" font-size="10.5" fill="#64748b" text-anchor="middle">monitor</text>
+<rect x="420.0" y="96.0" width="160.0" height="86.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="435.0" y="122.0" font-size="14" fill="#7c3aed" text-anchor="start" font-weight="700">conmon-rs</text>
+<text x="435.0" y="146.0" font-size="11.5" fill="#64748b" text-anchor="start">read_loop</text>
+<text x="435.0" y="164.0" font-size="11.5" fill="#64748b" text-anchor="start">wait_for_exit_code</text>
+<path d="M585.0,139.0 L618.0,139.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="601.5" y="204.0" font-size="10.5" fill="#64748b" text-anchor="middle">OTLP gRPC</text>
+<rect x="622.0" y="96.0" width="160.0" height="86.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="637.0" y="122.0" font-size="14" fill="#059669" text-anchor="start" font-weight="700">Collector</text>
+<text x="637.0" y="146.0" font-size="11.5" fill="#64748b" text-anchor="start">OTLP 接收端口</text>
+<text x="637.0" y="164.0" font-size="11.5" fill="#64748b" text-anchor="start">localhost:4317</text>
+<path d="M787.0,139.0 L820.0,139.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="803.5" y="204.0" font-size="10.5" fill="#64748b" text-anchor="middle">HTTP 查询</text>
+<rect x="824.0" y="96.0" width="160.0" height="86.0" rx="8" fill="#f1f5f9" stroke="#475569" stroke-width="1.2"/>
+<text x="839.0" y="122.0" font-size="14" fill="#475569" text-anchor="start" font-weight="700">Jaeger</text>
+<text x="839.0" y="146.0" font-size="11.5" fill="#64748b" text-anchor="start">trace 查询 UI</text>
+<text x="839.0" y="164.0" font-size="11.5" fill="#64748b" text-anchor="start">localhost:16686</text>
+<text x="500.0" y="226.0" font-size="11" fill="#64748b" text-anchor="middle">span 的父子关系在这里是跨进程的：kubelet 的 RPC span 是 parent，CRI-O 的内部函数是 child。</text>
+</svg>

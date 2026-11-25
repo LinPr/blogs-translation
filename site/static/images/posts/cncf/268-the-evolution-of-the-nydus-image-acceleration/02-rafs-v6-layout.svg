@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 400" width="900" height="400" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="900" height="400" fill="#ffffff"/>
+<text x="450.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">RAFS v6 镜像的组成</text>
+<text x="450.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">bootstrap 一次拉全，blob 按 chunk 索引按需拉取</text>
+<rect x="132.0" y="96.0" width="738.0" height="61.1" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="146.0" y="121.0" font-size="14" fill="#2563eb" text-anchor="start" font-weight="700">bootstrap（元数据，独立且完整）</text>
+<text x="146.0" y="141.0" font-size="12.5" fill="#64748b" text-anchor="start">超级块 · Inode 表 · 目录项 · chunk 索引（chunk 到 blob 的偏移映射）· 预留启动扇区</text>
+<text x="870.0" y="88.0" font-size="11.5" fill="#2563eb" text-anchor="end" font-weight="700">启动时一次拉取</text>
+<rect x="132.0" y="201.1" width="226.0" height="59.9" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="146.0" y="225.6" font-size="13.5" fill="#0d9488" text-anchor="start" font-weight="700">blob 0</text>
+<text x="146.0" y="245.6" font-size="12.0" fill="#64748b" text-anchor="start">chunk 数据，按 4KB 对齐</text>
+<path d="M245.0,159.1 L245.0,197.1" stroke="#ea580c" stroke-width="1.6" fill="none" marker-end="url(#a)" stroke-dasharray="5 4"/>
+<rect x="388.0" y="201.1" width="226.0" height="59.9" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="402.0" y="225.6" font-size="13.5" fill="#059669" text-anchor="start" font-weight="700">blob 1</text>
+<text x="402.0" y="245.6" font-size="12.0" fill="#64748b" text-anchor="start">跨镜像 chunk 去重</text>
+<path d="M501.0,159.1 L501.0,197.1" stroke="#ea580c" stroke-width="1.6" fill="none" marker-end="url(#a)" stroke-dasharray="5 4"/>
+<rect x="644.0" y="201.1" width="226.0" height="59.9" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="658.0" y="225.6" font-size="13.5" fill="#7c3aed" text-anchor="start" font-weight="700">blob 2</text>
+<text x="658.0" y="245.6" font-size="12.0" fill="#64748b" text-anchor="start">命中缓存即跳过</text>
+<path d="M757.0,159.1 L757.0,197.1" stroke="#ea580c" stroke-width="1.6" fill="none" marker-end="url(#a)" stroke-dasharray="5 4"/>
+<text x="70.0" y="231.1" font-size="12.5" fill="#1e293b" text-anchor="middle" font-weight="700" transform="rotate(-90 70.0 231.1)">blob 层</text>
+<text x="92.0" y="231.1" font-size="11" fill="#64748b" text-anchor="middle" transform="rotate(-90 92.0 231.1)">只存数据</text>
+<text x="132.0" y="291.0" font-size="11.5" fill="#ea580c" text-anchor="start">虚线：cache miss 时才拉对应 chunk；命中则直接读本地缓存文件</text>
+</svg>

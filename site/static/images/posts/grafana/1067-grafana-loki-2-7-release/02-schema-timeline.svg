@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 382" width="760" height="382" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="760" height="382" fill="#ffffff"/>
+<text x="380.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">一次配置里同时容纳两套索引</text>
+<text x="380.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">from 日期决定分界，Loki 在后台自动处理跨格式查询</text>
+<line x1="156.0" y1="100.0" x2="156.0" y2="352.0" stroke="#94a3b8" stroke-width="1.6"/>
+<text x="138.0" y="120.0" font-size="12" fill="#64748b" text-anchor="end" font-weight="700">2022-10-24</text>
+<rect x="151.0" y="113.0" width="10.0" height="10.0" rx="5" fill="#eff6ff" stroke="#2563eb" stroke-width="1.4"/>
+<text x="176.0" y="120.0" font-size="13" fill="#2563eb" text-anchor="start" font-weight="700">boltdb-shipper / schema v11</text>
+<text x="176.0" y="140.0" font-size="11.5" fill="#64748b" text-anchor="start">此前写入的索引仍按老格式落盘，查询照旧可读</text>
+<text x="138.0" y="204.0" font-size="12" fill="#64748b" text-anchor="end" font-weight="700">2022-11-30</text>
+<rect x="151.0" y="197.0" width="10.0" height="10.0" rx="5" fill="#eff6ff" stroke="#2563eb" stroke-width="1.4"/>
+<text x="176.0" y="204.0" font-size="13" fill="#2563eb" text-anchor="start" font-weight="700">tsdb / schema v12</text>
+<text x="176.0" y="224.0" font-size="11.5" fill="#64748b" text-anchor="start">从这一天起新写入走 TSDB 索引，前缀 tsdb_index_，周期仍是 24h</text>
+<text x="138.0" y="288.0" font-size="12" fill="#64748b" text-anchor="end" font-weight="700">任意查询</text>
+<rect x="151.0" y="281.0" width="10.0" height="10.0" rx="5" fill="#eff6ff" stroke="#2563eb" stroke-width="1.4"/>
+<text x="176.0" y="288.0" font-size="13" fill="#2563eb" text-anchor="start" font-weight="700">两套索引并存</text>
+<text x="176.0" y="308.0" font-size="11.5" fill="#64748b" text-anchor="start">按时间范围自动选择索引；query_ready_num_days 控制索引多久后转为只读可查</text>
+</svg>

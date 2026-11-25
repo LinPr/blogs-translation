@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 520" width="940" height="520" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="940" height="520" fill="#ffffff"/>
+<text x="470.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">三层应用的 trace 树</text>
+<text x="470.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">根 span 在 lb，app 上是主 API 调用，叶子是数据库访问</text>
+<rect x="40.0" y="150.0" width="200.0" height="59.9" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="54.0" y="174.5" font-size="13.5" fill="#2563eb" text-anchor="start" font-weight="700">lb · HTTP GET</text>
+<text x="54.0" y="194.5" font-size="12.0" fill="#64748b" text-anchor="start">root span</text>
+<rect x="300.0" y="150.0" width="200.0" height="59.9" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="314.0" y="174.5" font-size="13.5" fill="#0d9488" text-anchor="start" font-weight="700">app · HTTP GET</text>
+<text x="314.0" y="194.5" font-size="12.0" fill="#64748b" text-anchor="start">主 API 调用</text>
+<rect x="600.0" y="62.0" width="200.0" height="59.9" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="614.0" y="86.5" font-size="13.5" fill="#7c3aed" text-anchor="start" font-weight="700">db · SELECT</text>
+<text x="614.0" y="106.5" font-size="12.0" fill="#64748b" text-anchor="start">query #1</text>
+<rect x="600.0" y="158.0" width="200.0" height="59.9" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="614.0" y="182.5" font-size="13.5" fill="#7c3aed" text-anchor="start" font-weight="700">db · SELECT</text>
+<text x="614.0" y="202.5" font-size="12.0" fill="#64748b" text-anchor="start">query #2</text>
+<rect x="600.0" y="254.0" width="200.0" height="59.9" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="614.0" y="278.5" font-size="13.5" fill="#7c3aed" text-anchor="start" font-weight="700">db · SELECT</text>
+<text x="614.0" y="298.5" font-size="12.0" fill="#64748b" text-anchor="start">query #3</text>
+<path d="M244.0,179.9 L294.0,179.9" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<path d="M504.0,179.9 L560.0,179.9 L560.0,92.0 L594.0,92.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<path d="M504.0,179.9 L560.0,179.9 L560.0,187.9 L594.0,187.9" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<path d="M504.0,179.9 L560.0,179.9 L560.0,283.9 L594.0,283.9" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="40.0" y="390.0" font-size="13" fill="#94a3b8" text-anchor="start" font-weight="700">每个 span 上的四类数据：</text>
+<rect x="40.0" y="399.0" width="95.9" height="26.0" rx="13" fill="#eff6ff" stroke="#2563eb" stroke-width="1"/>
+<text x="88.0" y="416.5" font-size="11.5" fill="#2563eb" text-anchor="middle">① span name</text>
+<text x="147.9" y="416.0" font-size="11.5" fill="#64748b" text-anchor="start">事件文本，如 HTTP GET</text>
+<rect x="40.0" y="429.0" width="116.6" height="26.0" rx="13" fill="#f0fdfa" stroke="#0d9488" stroke-width="1"/>
+<text x="98.3" y="446.5" font-size="11.5" fill="#0d9488" text-anchor="middle">② service name</text>
+<text x="168.6" y="446.0" font-size="11.5" fill="#64748b" text-anchor="start">哪个组件产出这个 span</text>
+<rect x="40.0" y="459.0" width="89.0" height="26.0" rx="13" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1"/>
+<text x="84.5" y="476.5" font-size="11.5" fill="#7c3aed" text-anchor="middle">③ duration</text>
+<text x="141.0" y="476.0" font-size="11.5" fill="#64748b" text-anchor="start">耗时，这里是 1.72ms</text>
+<rect x="40.0" y="489.0" width="102.8" height="26.0" rx="13" fill="#fff7ed" stroke="#ea580c" stroke-width="1"/>
+<text x="91.4" y="506.5" font-size="11.5" fill="#ea580c" text-anchor="middle">④ attributes</text>
+<text x="154.8" y="506.0" font-size="11.5" fill="#64748b" text-anchor="start">任意键值对，如 .http.status_code</text>
+<text x="600.0" y="350.0" font-size="12" fill="#64748b" text-anchor="start">attributes 挂在 span 上，</text>
+<text x="600.0" y="368.0" font-size="12" fill="#64748b" text-anchor="start">是 TraceQL 用点号寻址的那部分</text>
+</svg>

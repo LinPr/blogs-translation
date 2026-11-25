@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 368" width="760" height="368" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="760" height="368" fill="#ffffff"/>
+<text x="380.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">OpenID Federation 信任链：谁给谁背书</text>
+<text x="380.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">自上而下是授权方向；校验时 OP 自下而上逐跳取 Entity Configuration</text>
+<rect x="80.0" y="100.0" width="600.0" height="64.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="100.0" y="126.0" font-size="13.5" fill="#2563eb" text-anchor="start" font-weight="700">Trust Anchor（信任锚）</text>
+<text x="100.0" y="148.0" font-size="12" fill="#64748b" text-anchor="start">信任链起点；不含 authority_hints，负责签发下级的 Subordinate Statement。</text>
+<path d="M380.0,166.0 L380.0,180.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="80.0" y="182.0" width="600.0" height="64.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="100.0" y="208.0" font-size="13.5" fill="#0d9488" text-anchor="start" font-weight="700">Intermediate Authority（中间机构）</text>
+<text x="100.0" y="230.0" font-size="12" fill="#64748b" text-anchor="start">authority_hints 指回 Trust Anchor，再由它为下级签发 Subordinate Statement。</text>
+<path d="M380.0,248.0 L380.0,262.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="80.0" y="264.0" width="600.0" height="64.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="100.0" y="290.0" font-size="13.5" fill="#7c3aed" text-anchor="start" font-weight="700">Relying Party（依赖方 / Wallet）</text>
+<text x="100.0" y="312.0" font-size="12" fill="#64748b" text-anchor="start">提供自身的 Entity Configuration 与 authority_hints，无需事先在 OP 注册。</text>
+</svg>

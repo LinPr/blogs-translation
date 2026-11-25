@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 870 366" width="870" height="366" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="870" height="366" fill="#ffffff"/>
+<text x="435.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">同一套 OTel 语义，两套完全不同的运行约束</text>
+<text x="435.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">差异不在 API，而在数据产生、持久化与发送的物理条件</text>
+<rect x="40.0" y="110.0" width="360.0" height="206.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="60.0" y="138.0" font-size="14" fill="#2563eb" text-anchor="start" font-weight="700">后端应用</text>
+<text x="60.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· CPU / 内存充裕，性能不够就加机器</text>
+<text x="60.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· 7×24 常驻进程，生命周期可预期</text>
+<text x="60.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· 网络稳定、低延迟、带宽充足</text>
+<text x="60.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· 事务短：一次 HTTP 请求即结束</text>
+<text x="60.0" y="260.0" font-size="12" fill="#64748b" text-anchor="start">· Collector / Exporter 可独立进程部署</text>
+<text x="60.0" y="284.0" font-size="12" fill="#64748b" text-anchor="start">· 语义约定成熟（HTTP、云事件等）</text>
+<rect x="470.0" y="110.0" width="360.0" height="206.0" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.2"/>
+<text x="490.0" y="138.0" font-size="14" fill="#ea580c" text-anchor="start" font-weight="700">移动端应用</text>
+<text x="490.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· 硬件规格低，数千种机型同时在线</text>
+<text x="490.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· 电池与内存是硬约束，系统随时杀进程</text>
+<text x="490.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· 网络时断时续，可能出现长时间离线</text>
+<text x="490.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· 会话可达数小时，交互上千次</text>
+<text x="490.0" y="260.0" font-size="12" fill="#64748b" text-anchor="start">· 单进程：Collector 与 Exporter 同进程</text>
+<text x="490.0" y="284.0" font-size="12" fill="#64748b" text-anchor="start">· 语义约定薄弱（用户会话等概念缺失）</text>
+<text x="435.0" y="217.0" font-size="13" fill="#94a3b8" text-anchor="middle" font-weight="700">vs</text>
+</svg>

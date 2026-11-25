@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 466" width="760" height="466" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="760" height="466" fill="#ffffff"/>
+<text x="380.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">开发环境的三个阶段与两种模式</text>
+<text x="380.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">每一阶段解决上一阶段的成本，同时把成本转移到新位置</text>
+<line x1="156.0" y1="100.0" x2="156.0" y2="436.0" stroke="#94a3b8" stroke-width="1.6"/>
+<text x="138.0" y="120.0" font-size="12" fill="#64748b" text-anchor="end" font-weight="700">阶段一</text>
+<rect x="151.0" y="113.0" width="10.0" height="10.0" rx="5" fill="#eff6ff" stroke="#2563eb" stroke-width="1.4"/>
+<text x="176.0" y="120.0" font-size="13" fill="#2563eb" text-anchor="start" font-weight="700">每个开发者都是一座孤岛</text>
+<text x="176.0" y="140.0" font-size="11.5" fill="#64748b" text-anchor="start">各自配机器与依赖；依赖靠人工同步，漂移要几小时调试才暴露，hook 脚本常因冲突失败。</text>
+<text x="138.0" y="204.0" font-size="12" fill="#64748b" text-anchor="end" font-weight="700">阶段二</text>
+<rect x="151.0" y="197.0" width="10.0" height="10.0" rx="5" fill="#eff6ff" stroke="#2563eb" stroke-width="1.4"/>
+<text x="176.0" y="204.0" font-size="13" fill="#2563eb" text-anchor="start" font-weight="700">Docker Compose 本地编排</text>
+<text x="176.0" y="224.0" font-size="11.5" fill="#64748b" text-anchor="start">依赖被容器化并每日同步，环境一致性提升；代价是笔记本被吃满，且服务超过 15–20 个后难维护。</text>
+<text x="138.0" y="288.0" font-size="12" fill="#64748b" text-anchor="end" font-weight="700">阶段三</text>
+<rect x="151.0" y="281.0" width="10.0" height="10.0" rx="5" fill="#eff6ff" stroke="#2563eb" stroke-width="1.4"/>
+<text x="176.0" y="288.0" font-size="13" fill="#2563eb" text-anchor="start" font-weight="700">Kubernetes 远程环境</text>
+<text x="176.0" y="308.0" font-size="11.5" fill="#64748b" text-anchor="start">依赖由 DX 团队集中管理，笔记本只留薄 CLI；共享集群消灭「在我机器上是好的」。</text>
+<text x="138.0" y="372.0" font-size="12" fill="#64748b" text-anchor="end" font-weight="700">阶段三+</text>
+<rect x="151.0" y="365.0" width="10.0" height="10.0" rx="5" fill="#eff6ff" stroke="#2563eb" stroke-width="1.4"/>
+<text x="176.0" y="372.0" font-size="13" fill="#2563eb" text-anchor="start" font-weight="700">两种交互模式并存</text>
+<text x="176.0" y="392.0" font-size="11.5" fill="#64748b" text-anchor="start">被测服务用 Skaffold 构建并同步，稳定依赖用 Helm/Helmfile 部署预构建镜像。</text>
+</svg>

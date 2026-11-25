@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 532" width="760" height="532" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="760" height="532" fill="#ffffff"/>
+<text x="380.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">GPU 透传的分层</text>
+<text x="380.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">自上而下是请求方向：上层只负责声明，设备注入发生在运行时一层</text>
+<rect x="70.0" y="100.0" width="620.0" height="64.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="90.0" y="126.0" font-size="13.5" fill="#2563eb" text-anchor="start" font-weight="700">Pod（kind: Pod）</text>
+<text x="90.0" y="148.0" font-size="12" fill="#64748b" text-anchor="start">只声明镜像与 command，本身不知道 GPU 怎么进来</text>
+<path d="M380.0,166.0 L380.0,180.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="70.0" y="182.0" width="620.0" height="64.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="90.0" y="208.0" font-size="13.5" fill="#0d9488" text-anchor="start" font-weight="700">K3s / kubelet</text>
+<text x="90.0" y="230.0" font-size="12" fill="#64748b" text-anchor="start">通过 CRI 请求 containerd 创建容器</text>
+<path d="M380.0,248.0 L380.0,262.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="70.0" y="264.0" width="620.0" height="64.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="90.0" y="290.0" font-size="13.5" fill="#7c3aed" text-anchor="start" font-weight="700">containerd config.toml.tmpl</text>
+<text x="90.0" y="312.0" font-size="12" fill="#64748b" text-anchor="start">决定 runtime 是否被换成 nvidia-container-runtime；不写模板则每次启动被覆盖</text>
+<path d="M380.0,330.0 L380.0,344.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="70.0" y="346.0" width="620.0" height="64.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="90.0" y="372.0" font-size="13.5" fill="#059669" text-anchor="start" font-weight="700">nvidia-container-runtime</text>
+<text x="90.0" y="394.0" font-size="12" fill="#64748b" text-anchor="start">在容器启动瞬间注入 /dev/nvidia* 设备节点与 CUDA 用户态库</text>
+<path d="M380.0,412.0 L380.0,426.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="70.0" y="428.0" width="620.0" height="64.0" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.2"/>
+<text x="90.0" y="454.0" font-size="13.5" fill="#ea580c" text-anchor="start" font-weight="700">L4T 32.5 / GPU 驱动</text>
+<text x="90.0" y="476.0" font-size="12" fill="#64748b" text-anchor="start">JetPack 4.5 自带，提供驱动、CUDA 与 deviceQuery</text>
+</svg>

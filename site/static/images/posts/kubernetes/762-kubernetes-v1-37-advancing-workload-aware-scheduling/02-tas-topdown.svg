@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 452" width="960" height="452" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="960" height="452" fill="#ffffff"/>
+<text x="480.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">多级拓扑约束的自顶向下求解</text>
+<text x="480.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">根组先定可用区，子组的机架约束只在该区内展开</text>
+<rect x="270.0" y="84.0" width="420.0" height="64.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="284.0" y="106.0" font-size="13.5" fill="#7c3aed" text-anchor="start" font-weight="700">CompositePodGroup / tas-workload-root</text>
+<text x="284.0" y="128.0" font-size="11.5" fill="#64748b" text-anchor="start">topology.kubernetes.io/zone   gang.minGroupCount: 2</text>
+<rect x="43.0" y="216.0" width="262.0" height="200.0" rx="8" fill="#f1f5f9" stroke="#475569" stroke-width="1.2" stroke-dasharray="5 4"/>
+<text x="174.0" y="240.0" font-size="13" fill="#475569" text-anchor="middle" font-weight="700">zone-a</text>
+<text x="174.0" y="258.0" font-size="10.5" fill="#64748b" text-anchor="middle">本轮不选</text>
+<rect x="61.0" y="274.0" width="226.0" height="34.0" rx="8" fill="#f1f5f9" stroke="#475569" stroke-width="1.2" stroke-dasharray="5 4"/>
+<text x="73.0" y="296.0" font-size="11.5" fill="#475569" text-anchor="start">rack-1</text>
+<rect x="61.0" y="318.0" width="226.0" height="34.0" rx="8" fill="#f1f5f9" stroke="#475569" stroke-width="1.2" stroke-dasharray="5 4"/>
+<text x="73.0" y="340.0" font-size="11.5" fill="#475569" text-anchor="start">rack-2</text>
+<rect x="61.0" y="362.0" width="226.0" height="34.0" rx="8" fill="#f1f5f9" stroke="#475569" stroke-width="1.2" stroke-dasharray="5 4"/>
+<text x="73.0" y="384.0" font-size="11.5" fill="#475569" text-anchor="start">rack-3</text>
+<path d="M480.0,148.0 L480.0,182.0 L174.0,182.0 L174.0,212.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)" stroke-dasharray="5 4"/>
+<rect x="349.0" y="216.0" width="262.0" height="200.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="480.0" y="240.0" font-size="13" fill="#059669" text-anchor="middle" font-weight="700">zone-b</text>
+<text x="480.0" y="258.0" font-size="10.5" fill="#64748b" text-anchor="middle">已选中</text>
+<rect x="367.0" y="274.0" width="226.0" height="34.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="379.0" y="296.0" font-size="11.5" fill="#2563eb" text-anchor="start">rack-1</text>
+<text x="581.0" y="296.0" font-size="11" fill="#64748b" text-anchor="end">workers ×8</text>
+<rect x="367.0" y="318.0" width="226.0" height="34.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="379.0" y="340.0" font-size="11.5" fill="#0d9488" text-anchor="start">rack-2</text>
+<text x="581.0" y="340.0" font-size="11" fill="#64748b" text-anchor="end">driver ×1</text>
+<rect x="367.0" y="362.0" width="226.0" height="34.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="379.0" y="384.0" font-size="11.5" fill="#0d9488" text-anchor="start">rack-3</text>
+<text x="581.0" y="384.0" font-size="11" fill="#64748b" text-anchor="end">空</text>
+<path d="M480.0,148.0 L480.0,182.0 L480.0,182.0 L480.0,212.0" stroke="#059669" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="655.0" y="216.0" width="262.0" height="200.0" rx="8" fill="#f1f5f9" stroke="#475569" stroke-width="1.2" stroke-dasharray="5 4"/>
+<text x="786.0" y="240.0" font-size="13" fill="#475569" text-anchor="middle" font-weight="700">zone-c</text>
+<text x="786.0" y="258.0" font-size="10.5" fill="#64748b" text-anchor="middle">本轮不选</text>
+<rect x="673.0" y="274.0" width="226.0" height="34.0" rx="8" fill="#f1f5f9" stroke="#475569" stroke-width="1.2" stroke-dasharray="5 4"/>
+<text x="685.0" y="296.0" font-size="11.5" fill="#475569" text-anchor="start">rack-1</text>
+<rect x="673.0" y="318.0" width="226.0" height="34.0" rx="8" fill="#f1f5f9" stroke="#475569" stroke-width="1.2" stroke-dasharray="5 4"/>
+<text x="685.0" y="340.0" font-size="11.5" fill="#475569" text-anchor="start">rack-2</text>
+<rect x="673.0" y="362.0" width="226.0" height="34.0" rx="8" fill="#f1f5f9" stroke="#475569" stroke-width="1.2" stroke-dasharray="5 4"/>
+<text x="685.0" y="384.0" font-size="11.5" fill="#475569" text-anchor="start">rack-3</text>
+<path d="M480.0,148.0 L480.0,182.0 L786.0,182.0 L786.0,212.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)" stroke-dasharray="5 4"/>
+</svg>

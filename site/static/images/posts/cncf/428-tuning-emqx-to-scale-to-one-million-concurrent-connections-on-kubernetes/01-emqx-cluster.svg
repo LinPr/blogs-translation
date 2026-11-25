@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 460" width="920" height="460" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="920" height="460" fill="#ffffff"/>
+<text x="460.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">EMQX 集群里的两张表与一棵树</text>
+<text x="460.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">连接落在哪个 Pod 不可控，所以订阅表留本地、路由表全局复制</text>
+<rect x="292.0" y="104.0" width="224.0" height="92.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="308.0" y="130.0" font-size="13.5" fill="#2563eb" text-anchor="start" font-weight="700">broker Pod 1</text>
+<text x="308.0" y="154.0" font-size="11.5" fill="#64748b" text-anchor="start">订阅表：仅本节点的订阅者</text>
+<text x="308.0" y="172.0" font-size="11.5" fill="#64748b" text-anchor="start">路由表：主题 → 节点（每节点一份）</text>
+<text x="308.0" y="190.0" font-size="11.5" fill="#64748b" text-anchor="start">主题树：主题 / 订阅者 / 节点关系</text>
+<rect x="292.0" y="210.0" width="224.0" height="92.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="308.0" y="236.0" font-size="13.5" fill="#2563eb" text-anchor="start" font-weight="700">broker Pod 2</text>
+<text x="308.0" y="260.0" font-size="11.5" fill="#64748b" text-anchor="start">订阅表：仅本节点的订阅者</text>
+<text x="308.0" y="278.0" font-size="11.5" fill="#64748b" text-anchor="start">路由表：主题 → 节点（每节点一份）</text>
+<text x="308.0" y="296.0" font-size="11.5" fill="#64748b" text-anchor="start">主题树：主题 / 订阅者 / 节点关系</text>
+<rect x="292.0" y="316.0" width="224.0" height="92.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="308.0" y="342.0" font-size="13.5" fill="#2563eb" text-anchor="start" font-weight="700">broker Pod 3</text>
+<text x="308.0" y="366.0" font-size="11.5" fill="#64748b" text-anchor="start">订阅表：仅本节点的订阅者</text>
+<text x="308.0" y="384.0" font-size="11.5" fill="#64748b" text-anchor="start">路由表：主题 → 节点（每节点一份）</text>
+<text x="308.0" y="402.0" font-size="11.5" fill="#64748b" text-anchor="start">主题树：主题 / 订阅者 / 节点关系</text>
+<rect x="46.0" y="124.0" width="140.0" height="52.0" rx="8" fill="#f1f5f9" stroke="#475569" stroke-width="1.2"/>
+<text x="116.0" y="155.0" font-size="12.5" fill="#475569" text-anchor="middle" font-weight="700">客户端组 A</text>
+<path d="M190.0,150.0 L284.0,150.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="46.0" y="230.0" width="140.0" height="52.0" rx="8" fill="#f1f5f9" stroke="#475569" stroke-width="1.2"/>
+<text x="116.0" y="261.0" font-size="12.5" fill="#475569" text-anchor="middle" font-weight="700">客户端组 B</text>
+<path d="M190.0,256.0 L284.0,256.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="46.0" y="336.0" width="140.0" height="52.0" rx="8" fill="#f1f5f9" stroke="#475569" stroke-width="1.2"/>
+<text x="116.0" y="367.0" font-size="12.5" fill="#475569" text-anchor="middle" font-weight="700">客户端组 C</text>
+<path d="M190.0,362.0 L284.0,362.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<path d="M520.0,150.0 L536.0,150.0 L536.0,362.0 L522.0,362.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="546.0" y="192.0" font-size="11" fill="#64748b" text-anchor="start">订阅者</text>
+<text x="546.0" y="208.0" font-size="11" fill="#64748b" text-anchor="start">在 Pod 3，</text>
+<text x="546.0" y="224.0" font-size="11" fill="#64748b" text-anchor="start">按路由表</text>
+<text x="546.0" y="240.0" font-size="11" fill="#64748b" text-anchor="start">转发过去</text>
+<rect x="636.0" y="120.0" width="264.0" height="196.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="652.0" y="148.0" font-size="13" fill="#0d9488" text-anchor="start" font-weight="700">为什么要这样分表</text>
+<text x="652.0" y="176.0" font-size="11.5" fill="#64748b" text-anchor="start">· 订阅表只在订阅者所连节点，省掉全局同</text>
+<text x="652.0" y="193.0" font-size="11.5" fill="#64748b" text-anchor="start">步开销</text>
+<text x="652.0" y="220.0" font-size="11.5" fill="#64748b" text-anchor="start">· 路由表每节点一份副本，发布者才知道该</text>
+<text x="652.0" y="237.0" font-size="11.5" fill="#64748b" text-anchor="start">投给谁</text>
+<text x="652.0" y="264.0" font-size="11.5" fill="#64748b" text-anchor="start">· 代价：主题越多，路由表的内存与同步开</text>
+<text x="652.0" y="281.0" font-size="11.5" fill="#64748b" text-anchor="start">销越大</text>
+</svg>

@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 870 318" width="870" height="318" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="870" height="318" fill="#ffffff"/>
+<text x="435.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">同一批数据，两种追问成本</text>
+<text x="435.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">NOS 网络分析团队的排障方式对比</text>
+<rect x="40.0" y="110.0" width="360.0" height="158.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="60.0" y="138.0" font-size="14" fill="#2563eb" text-anchor="start" font-weight="700">Business Objects（迁移前）</text>
+<text x="60.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· 只产出静态报表</text>
+<text x="60.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· 筛选条件无法跨面板生效</text>
+<text x="60.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· 每个新问题都要重新取数</text>
+<text x="60.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· 获取数据的时间成为痛点</text>
+<rect x="470.0" y="110.0" width="360.0" height="158.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="490.0" y="138.0" font-size="14" fill="#2563eb" text-anchor="start" font-weight="700">Grafana（2017 年起）</text>
+<text x="490.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· 多面板同步联动下钻</text>
+<text x="490.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· 同一时间窗内交叉核对</text>
+<text x="490.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· 单次分析进入 1 分钟量级</text>
+<text x="490.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· 团队自建仪表盘、场景自生长</text>
+<text x="435.0" y="193.0" font-size="13" fill="#94a3b8" text-anchor="middle" font-weight="700">vs</text>
+</svg>

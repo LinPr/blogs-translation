@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 470" width="900" height="470" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="900" height="470" fill="#ffffff"/>
+<text x="450.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">Panel、DataSource 与 App 的关系</text>
+<text x="450.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">单一能力的零件 vs 把零件与页面打包起来的容器</text>
+<rect x="45.0" y="108.0" width="215.0" height="96.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="59.0" y="133.0" font-size="14" fill="#2563eb" text-anchor="start" font-weight="700">Panel 插件</text>
+<text x="59.0" y="153.0" font-size="12.5" fill="#64748b" text-anchor="start">一种可视化方式：Clock、</text>
+<text x="59.0" y="171.1" font-size="12.5" fill="#64748b" text-anchor="start">Worldmap、Pie Chart</text>
+<rect x="45.0" y="236.0" width="215.0" height="96.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="59.0" y="261.0" font-size="14" fill="#2563eb" text-anchor="start" font-weight="700">DataSource 插件</text>
+<text x="59.0" y="281.0" font-size="12.5" fill="#64748b" text-anchor="start">一种查询后端：Zabbix、</text>
+<text x="59.0" y="299.1" font-size="12.5" fill="#64748b" text-anchor="start">Elasticsearch 等</text>
+<rect x="355.0" y="118.0" width="235.0" height="214.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="369.0" y="143.0" font-size="14" fill="#0d9488" text-anchor="start" font-weight="700">App 插件</text>
+<text x="369.0" y="163.0" font-size="12.5" fill="#64748b" text-anchor="start">可同时带来 panels、</text>
+<text x="369.0" y="181.1" font-size="12.5" fill="#64748b" text-anchor="start">datasources 与 pages，装一个</text>
+<text x="369.0" y="199.2" font-size="12.5" fill="#64748b" text-anchor="start">就全部就位</text>
+<rect x="675.0" y="118.0" width="190.0" height="96.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="689.0" y="143.0" font-size="14" fill="#7c3aed" text-anchor="start" font-weight="700">WorldPing</text>
+<text x="689.0" y="163.0" font-size="12.5" fill="#64748b" text-anchor="start">全球性能监控 App</text>
+<rect x="675.0" y="248.0" width="190.0" height="97.4" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="689.0" y="273.0" font-size="14" fill="#7c3aed" text-anchor="start" font-weight="700">Zabbix App</text>
+<text x="689.0" y="293.0" font-size="12.5" fill="#64748b" text-anchor="start">Zabbix 数据源 + 2 个</text>
+<text x="689.0" y="311.1" font-size="12.5" fill="#64748b" text-anchor="start">dashboard + triggers</text>
+<text x="689.0" y="329.2" font-size="12.5" fill="#64748b" text-anchor="start">面板</text>
+<path d="M260.0,156.0 L355.0,190.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<path d="M260.0,284.0 L355.0,250.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="300.0" y="212.0" font-size="12.5" fill="#64748b" text-anchor="middle">打包</text>
+<path d="M590.0,176.0 L675.0,160.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<path d="M590.0,264.0 L675.0,286.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="45.0" y="400.0" font-size="13" fill="#64748b" text-anchor="start">装一个 App，等价于一次性装齐它声明的所有零件与页面；Panel 与 DataSource 只提供单一能力。</text>
+</svg>

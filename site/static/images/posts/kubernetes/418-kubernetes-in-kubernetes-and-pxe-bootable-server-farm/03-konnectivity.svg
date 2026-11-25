@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 500" width="900" height="500" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="900" height="500" fill="#ffffff"/>
+<text x="450.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">Konnectivity 打通跨集群的反向通道</text>
+<text x="450.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">apiserver 在父集群，webhook 与 kubelet 在子集群</text>
+<rect x="34.0" y="106.0" width="346.0" height="250.0" rx="8" fill="#f1f5f9" stroke="#475569" stroke-width="1.2"/>
+<text x="52.0" y="132.0" font-size="13" fill="#475569" text-anchor="start" font-weight="700">父集群</text>
+<rect x="54.0" y="150.0" width="306.0" height="62.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="68.0" y="174.0" font-size="12.5" fill="#2563eb" text-anchor="start" font-weight="700">kube-apiserver</text>
+<text x="68.0" y="195.0" font-size="10.5" fill="#64748b" text-anchor="start">想访问子集群的 webhook / kubelet</text>
+<rect x="54.0" y="234.0" width="306.0" height="56.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="68.0" y="258.0" font-size="12.5" fill="#7c3aed" text-anchor="start" font-weight="700">Konnectivity-server</text>
+<text x="68.0" y="278.0" font-size="10.5" fill="#64748b" text-anchor="start">与 apiserver 并列部署</text>
+<path d="M207.0,212.0 L207.0,234.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="520.0" y="106.0" width="346.0" height="250.0" rx="8" fill="#f1f5f9" stroke="#475569" stroke-width="1.2"/>
+<text x="538.0" y="132.0" font-size="13" fill="#475569" text-anchor="start" font-weight="700">子集群（kink release）</text>
+<rect x="540.0" y="150.0" width="306.0" height="56.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="554.0" y="174.0" font-size="12.5" fill="#0d9488" text-anchor="start" font-weight="700">Konnectivity-agent ×N</text>
+<text x="554.0" y="194.0" font-size="10.5" fill="#64748b" text-anchor="start">主动外连，建立稳定隧道</text>
+<rect x="540.0" y="222.0" width="148.0" height="62.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="554.0" y="246.0" font-size="12.5" fill="#059669" text-anchor="start" font-weight="700">webhook Pod</text>
+<text x="554.0" y="267.0" font-size="10.5" fill="#64748b" text-anchor="start">webhook.ns.svc</text>
+<rect x="698.0" y="222.0" width="148.0" height="62.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="712.0" y="246.0" font-size="12.5" fill="#059669" text-anchor="start" font-weight="700">kubelet</text>
+<text x="712.0" y="267.0" font-size="10.5" fill="#64748b" text-anchor="start">日志 / exec</text>
+<path d="M614.0,206.0 L614.0,222.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<path d="M772.0,206.0 L772.0,222.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<path d="M360.0,250.0 L540.0,168.0" stroke="#7c3aed" stroke-width="2" fill="none" marker-end="url(#a)"/>
+<text x="452.0" y="186.0" font-size="10.5" fill="#7c3aed" text-anchor="middle">agent 主动外连</text>
+<path d="M540.0,190.0 L360.0,270.0" stroke="#0d9488" stroke-width="2" fill="none" marker-end="url(#a)" stroke-dasharray="5 4"/>
+<text x="452.0" y="268.0" font-size="10.5" fill="#0d9488" text-anchor="middle">代理 webhook / exec</text>
+<rect x="34.0" y="386.0" width="832.0" height="66.0" rx="8" fill="#fef2f2" stroke="#dc2626" stroke-width="1.2"/>
+<text x="52.0" y="412.0" font-size="12" fill="#dc2626" text-anchor="start" font-weight="700">不做这一步会怎样</text>
+<text x="52.0" y="434.0" font-size="10.5" fill="#64748b" text-anchor="start">apiserver 直接解析 webhook.namespace.svc：该名字只在子集群的 DNS 与 ClusterIP 空间里存在，父集群的 apiserver 解析不到，webhook 调用直接失败。</text>
+</svg>

@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 870 318" width="870" height="318" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="870" height="318" fill="#ffffff"/>
+<text x="435.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">matchLabelKeys 如何把版本纳入亲和性</text>
+<text x="435.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">同一个 podAffinity 声明，是否加 matchLabelKeys 决定了跨版本 Pod 会不会互相影响</text>
+<rect x="40.0" y="110.0" width="360.0" height="158.0" rx="8" fill="#fef2f2" stroke="#dc2626" stroke-width="1.2"/>
+<text x="60.0" y="138.0" font-size="14" fill="#dc2626" text-anchor="start" font-weight="700">不用 matchLabelKeys</text>
+<text x="60.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· labelSelector 只认 app=database</text>
+<text x="60.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· 调度器无法区分新旧版本</text>
+<text x="60.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· 新 Pod 与旧 Pod 挤在同一 zone</text>
+<text x="60.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· 旧 Pod 按 antiAffinity 铺满拓扑</text>
+<rect x="470.0" y="110.0" width="360.0" height="158.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="490.0" y="138.0" font-size="14" fill="#059669" text-anchor="start" font-weight="700">matchLabelKeys: [pod-template-hash]</text>
+<text x="490.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· 从新 Pod 自身标签取 hash 值</text>
+<text x="490.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· 并入 labelSelector 变成等值条件</text>
+<text x="490.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· 只与同 ReplicaSet 的 Pod 比较</text>
+<text x="490.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· 滚动更新期间互不干扰</text>
+<text x="435.0" y="193.0" font-size="13" fill="#94a3b8" text-anchor="middle" font-weight="700">vs</text>
+</svg>

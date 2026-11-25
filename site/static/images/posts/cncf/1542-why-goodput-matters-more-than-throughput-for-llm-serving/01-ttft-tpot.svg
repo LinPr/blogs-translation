@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 943 272" width="943" height="272" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="943" height="272" fill="#ffffff"/>
+<text x="471.5" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">一次 LLM 请求的两个延迟阶段</text>
+<text x="471.5" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">TTFT 由 prefill 决定，TPOT 由每步 decode 的批量规模决定</text>
+<rect x="40.0" y="100.0" width="170.0" height="74.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="125.0" y="126.0" font-size="13.5" fill="#2563eb" text-anchor="middle" font-weight="700">请求</text>
+<text x="125.0" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">prompt 进入调度队列</text>
+<text x="125.0" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">请求到达，等待调度</text>
+<path d="M216.0,137.0 L265.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="240.5" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">排队</text>
+<rect x="271.0" y="100.0" width="170.0" height="74.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="356.0" y="126.0" font-size="13.5" fill="#0d9488" text-anchor="middle" font-weight="700">prefill</text>
+<text x="356.0" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">模型一次读完整个 prompt</text>
+<text x="356.0" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">算力密集，决定首 token 何时出现</text>
+<path d="M447.0,137.0 L496.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="471.5" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">TTFT</text>
+<rect x="502.0" y="100.0" width="170.0" height="74.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="587.0" y="126.0" font-size="13.5" fill="#7c3aed" text-anchor="middle" font-weight="700">首 token</text>
+<text x="587.0" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">TTFT 在这里兑现</text>
+<text x="587.0" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">用户看到打字开始之前的等待</text>
+<path d="M678.0,137.0 L727.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="702.5" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">TPOT</text>
+<rect x="733.0" y="100.0" width="170.0" height="74.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="818.0" y="126.0" font-size="13.5" fill="#059669" text-anchor="middle" font-weight="700">decode</text>
+<text x="818.0" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">每步向所有请求各推 token</text>
+<text x="818.0" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">每步装得越满，单步耗时越长</text>
+</svg>

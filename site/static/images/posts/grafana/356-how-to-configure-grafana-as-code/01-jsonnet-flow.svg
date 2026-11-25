@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 971 244" width="971" height="244" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="971" height="244" fill="#ffffff"/>
+<text x="485.5" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">仪表盘即代码：从 Jsonnet 到 Grafana</text>
+<rect x="40.0" y="100.0" width="180.0" height="74.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="130.0" y="126.0" font-size="13.5" fill="#2563eb" text-anchor="middle" font-weight="700">dashboard.libsonnet</text>
+<text x="130.0" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">Grafonnet 构件 + new()</text>
+<path d="M226.0,137.0 L271.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="248.5" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">求值</text>
+<rect x="277.0" y="100.0" width="180.0" height="74.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="367.0" y="126.0" font-size="13.5" fill="#0d9488" text-anchor="middle" font-weight="700">main.jsonnet</text>
+<text x="367.0" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">import + patch 覆盖</text>
+<path d="M463.0,137.0 L508.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="485.5" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">写入</text>
+<rect x="514.0" y="100.0" width="180.0" height="74.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="604.0" y="126.0" font-size="13.5" fill="#7c3aed" text-anchor="middle" font-weight="700">dashboard JSON</text>
+<text x="604.0" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">jsonnet 求值产物</text>
+<path d="M700.0,137.0 L745.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="722.5" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">加载</text>
+<rect x="751.0" y="100.0" width="180.0" height="74.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="841.0" y="126.0" font-size="13.5" fill="#059669" text-anchor="middle" font-weight="700">Grafana</text>
+<text x="841.0" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">监视目录，自动加载</text>
+</svg>

@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 272" width="1000" height="272" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="1000" height="272" fill="#ffffff"/>
+<text x="500.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">卷组快照创建链路</text>
+<text x="500.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">动态 provisioning：label selector 决定成员，group controller 保证同一时间点</text>
+<rect x="16.5" y="100.0" width="185.0" height="74.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="109.0" y="126.0" font-size="13.5" fill="#2563eb" text-anchor="middle" font-weight="700">VolumeGroupSnapshot</text>
+<text x="109.0" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">selector: group=myGroup</text>
+<text x="109.0" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">用户或自动化创建</text>
+<path d="M207.5,137.0 L401.5,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="304.5" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">选出 PVC 组</text>
+<rect x="407.5" y="100.0" width="185.0" height="74.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="500.0" y="126.0" font-size="13.5" fill="#0d9488" text-anchor="middle" font-weight="700">snapshot controller</text>
+<text x="500.0" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">解析成员并调用驱动</text>
+<text x="500.0" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">external-snapshotter</text>
+<path d="M598.5,137.0 L792.5,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="695.5" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">CreateVolumeGroupSnapshot</text>
+<rect x="798.5" y="100.0" width="185.0" height="74.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="891.0" y="126.0" font-size="13.5" fill="#7c3aed" text-anchor="middle" font-weight="700">CSI group controller</text>
+<text x="891.0" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">整组同一时刻拍照</text>
+<text x="891.0" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">存储侧 CSI 实现</text>
+</svg>

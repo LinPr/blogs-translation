@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 466" width="760" height="466" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="760" height="466" fill="#ffffff"/>
+<text x="380.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">Promtail pipeline 的阶段顺序</text>
+<text x="380.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">单调向前，后面的阶段只能看到前面的产物</text>
+<rect x="100.0" y="100.0" width="560.0" height="80.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="120.0" y="126.0" font-size="13.5" fill="#2563eb" text-anchor="start" font-weight="700">1. json</text>
+<text x="120.0" y="148.0" font-size="12" fill="#64748b" text-anchor="start">按 JSON 表达式抽出 name / namespace / type / verb / notes / timestamp 六个</text>
+<text x="120.0" y="165.0" font-size="12" fill="#64748b" text-anchor="start">字段，只进 pipeline 上下文，还不进索引</text>
+<path d="M380.0,182.0 L380.0,196.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="100.0" y="198.0" width="560.0" height="64.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="120.0" y="224.0" font-size="13.5" fill="#0d9488" text-anchor="start" font-weight="700">2. timestamp</text>
+<text x="120.0" y="246.0" font-size="12" fill="#64748b" text-anchor="start">用日志内 timestamp 覆盖接收时间，保证延迟送达的行被标注到正确位置</text>
+<path d="M380.0,264.0 L380.0,278.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="100.0" y="280.0" width="560.0" height="64.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="120.0" y="306.0" font-size="13.5" fill="#7c3aed" text-anchor="start" font-weight="700">3. labels</text>
+<text x="120.0" y="328.0" font-size="12" fill="#64748b" text-anchor="start">把四个字段提升为 Loki 标签，标签订定 annotation query 能用的流选择器</text>
+<path d="M380.0,346.0 L380.0,360.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="100.0" y="362.0" width="560.0" height="64.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="120.0" y="388.0" font-size="13.5" fill="#059669" text-anchor="start" font-weight="700">4. output</text>
+<text x="120.0" y="410.0" font-size="12" fill="#64748b" text-anchor="start">把整行日志重写为 notes 字段的值，决定 annotation 悬停时显示的文字</text>
+</svg>

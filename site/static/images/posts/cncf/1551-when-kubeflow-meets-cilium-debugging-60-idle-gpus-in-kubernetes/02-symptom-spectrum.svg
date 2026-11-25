@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 382" width="760" height="382" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="760" height="382" fill="#ffffff"/>
+<text x="380.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">同一个根因，三种症状，三种发现时间</text>
+<text x="380.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">演示复现的是第一种（失败得干脆），真正持续烧钱的是后两种</text>
+<line x1="156.0" y1="100.0" x2="156.0" y2="352.0" stroke="#94a3b8" stroke-width="1.6"/>
+<text x="138.0" y="120.0" font-size="12" fill="#64748b" text-anchor="end" font-weight="700">秒级</text>
+<rect x="151.0" y="113.0" width="10.0" height="10.0" rx="5" fill="#eff6ff" stroke="#2563eb" stroke-width="1.4"/>
+<text x="176.0" y="120.0" font-size="13" fill="#2563eb" text-anchor="start" font-weight="700">硬阻断（hard block）</text>
+<text x="176.0" y="140.0" font-size="11.5" fill="#64748b" text-anchor="start">区边界策略直接拒绝连接，worker 连不上协调进程，训练根本起不来。</text>
+<text x="138.0" y="204.0" font-size="12" fill="#64748b" text-anchor="end" font-weight="700">小时级</text>
+<rect x="151.0" y="197.0" width="10.0" height="10.0" rx="5" fill="#eff6ff" stroke="#2563eb" stroke-width="1.4"/>
+<text x="176.0" y="204.0" font-size="13" fill="#2563eb" text-anchor="start" font-weight="700">跨区延迟（cross-zone latency）</text>
+<text x="176.0" y="224.0" font-size="11.5" fill="#64748b" text-anchor="start">没有硬阻断，只有距离：每步 AllReduce 都付跨区 RTT，吞吐静默下降 30–60%，没有任何报错。</text>
+<text x="138.0" y="288.0" font-size="12" fill="#64748b" text-anchor="end" font-weight="700">天级</text>
+<rect x="151.0" y="281.0" width="10.0" height="10.0" rx="5" fill="#eff6ff" stroke="#2563eb" stroke-width="1.4"/>
+<text x="176.0" y="288.0" font-size="13" fill="#2563eb" text-anchor="start" font-weight="700">跨 AZ egress 成本</text>
+<text x="176.0" y="308.0" font-size="11.5" fill="#64748b" text-anchor="start">流量跨可用区，只在云账单上以 inter-AZ data transfer 的形式出现，你是在发票上发现的。</text>
+</svg>

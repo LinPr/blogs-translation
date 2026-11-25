@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 560" width="940" height="560" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="940" height="560" fill="#ffffff"/>
+<text x="470.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">企业级 IDP 的五个平面</text>
+<text x="470.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">Platform Orchestrator 居中充当编排胶水，把五个平面串成一个平台</text>
+<rect x="640.0" y="104.0" width="260.0" height="416.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="658.0" y="134.0" font-size="13.5" fill="#7c3aed" text-anchor="start" font-weight="700">Platform Orchestrator</text>
+<text x="658.0" y="156.0" font-size="11.5" fill="#64748b" text-anchor="start">唯一的编排层，把五个平面粘在一起，而不</text>
+<text x="658.0" y="172.0" font-size="11.5" fill="#64748b" text-anchor="start">是让它们各自孤立。</text>
+<text x="658.0" y="208.0" font-size="12" fill="#7c3aed" text-anchor="start" font-weight="700">动态配置资源</text>
+<text x="658.0" y="225.0" font-size="11" fill="#64748b" text-anchor="start">每次部署都重新生成基础设施</text>
+<text x="658.0" y="260.0" font-size="12" fill="#7c3aed" text-anchor="start" font-weight="700">注入密钥</text>
+<text x="658.0" y="277.0" font-size="11" fill="#64748b" text-anchor="start">把运行时密钥写进工作负载</text>
+<text x="658.0" y="312.0" font-size="12" fill="#7c3aed" text-anchor="start" font-weight="700">RBAC 与治理</text>
+<text x="658.0" y="329.0" font-size="11" fill="#64748b" text-anchor="start">跨所有工作流与服务的统一权限</text>
+<text x="658.0" y="364.0" font-size="12" fill="#7c3aed" text-anchor="start" font-weight="700">生成配置</text>
+<text x="658.0" y="381.0" font-size="11" fill="#64748b" text-anchor="start">按 workload spec 产出配置</text>
+<rect x="40.0" y="104.0" width="500.0" height="72.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="56.0" y="130.0" font-size="13" fill="#2563eb" text-anchor="start" font-weight="700">Developer Control Plane</text>
+<text x="56.0" y="150.0" font-size="11.5" fill="#64748b" text-anchor="start">VCS（应用源码 / 平台源码）+ 工作负载规范（Score）+ 门户（Backstage）</text>
+<path d="M546.0,140.0 L634.0,140.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="590.0" y="131.0" font-size="11" fill="#64748b" text-anchor="middle">开发者接口</text>
+<rect x="40.0" y="190.0" width="500.0" height="72.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="56.0" y="216.0" font-size="13" fill="#0d9488" text-anchor="start" font-weight="700">Integration &amp; Delivery Plane</text>
+<text x="56.0" y="236.0" font-size="11.5" fill="#64748b" text-anchor="start">CI（GitHub Actions）+ 镜像仓库（JFrog）+ 编排器 + CD（ArgoCD）</text>
+<path d="M546.0,226.0 L634.0,226.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="590.0" y="217.0" font-size="11" fill="#64748b" text-anchor="middle">构建 / 生成配置</text>
+<rect x="40.0" y="276.0" width="500.0" height="72.0" rx="8" fill="#f1f5f9" stroke="#475569" stroke-width="1.2"/>
+<text x="56.0" y="302.0" font-size="13" fill="#475569" text-anchor="start" font-weight="700">Monitoring &amp; Logging Plane</text>
+<text x="56.0" y="322.0" font-size="11.5" fill="#64748b" text-anchor="start">随组织需求差异极大，非本参考架构的重点</text>
+<path d="M546.0,312.0 L634.0,312.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)" stroke-dasharray="5 4"/>
+<text x="590.0" y="303.0" font-size="11" fill="#64748b" text-anchor="middle">弱相关</text>
+<rect x="40.0" y="362.0" width="500.0" height="72.0" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.2"/>
+<text x="56.0" y="388.0" font-size="13" fill="#ea580c" text-anchor="start" font-weight="700">Security Plane</text>
+<text x="56.0" y="408.0" font-size="11.5" fill="#64748b" text-anchor="start">密钥管理系统：密码 / API key / TLS 证书，运行时动态注入</text>
+<path d="M546.0,398.0 L634.0,398.0" stroke="#ea580c" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="590.0" y="389.0" font-size="11" fill="#ea580c" text-anchor="middle">提供密钥</text>
+<rect x="40.0" y="448.0" width="500.0" height="72.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="56.0" y="474.0" font-size="13" fill="#059669" text-anchor="start" font-weight="700">Resource Plane</text>
+<text x="56.0" y="494.0" font-size="11.5" fill="#64748b" text-anchor="start">集群、数据库、存储、DNS —— 每次部署动态创建、更新、删除</text>
+<path d="M546.0,484.0 L634.0,484.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="590.0" y="475.0" font-size="11" fill="#64748b" text-anchor="middle">动态配置</text>
+</svg>

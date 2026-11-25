@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 440" width="940" height="440" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="940" height="440" fill="#ffffff"/>
+<text x="470.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">security context 与镜像拉取凭据的走向</text>
+<text x="470.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">策略由 apiserver 一侧裁决，凭据由 kubelet 按 Pod 换取</text>
+<rect x="30.0" y="96.0" width="205.0" height="96.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="44.0" y="121.0" font-size="14" fill="#0d9488" text-anchor="start" font-weight="700">管理员</text>
+<text x="44.0" y="141.0" font-size="12.5" fill="#64748b" text-anchor="start">限制谁能跑 privileged 容</text>
+<text x="44.0" y="159.1" font-size="12.5" fill="#64748b" text-anchor="start">器、必须用哪个 unix uid</text>
+<rect x="345.0" y="96.0" width="240.0" height="96.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="359.0" y="121.0" font-size="14" fill="#2563eb" text-anchor="start" font-weight="700">kube-apiserver + admission</text>
+<text x="359.0" y="141.0" font-size="12.5" fill="#64748b" text-anchor="start">在校验/准入阶段裁决策略，不满足的</text>
+<text x="359.0" y="159.1" font-size="12.5" fill="#64748b" text-anchor="start"> Pod 直接拒绝</text>
+<rect x="700.0" y="96.0" width="210.0" height="96.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="714.0" y="121.0" font-size="14" fill="#059669" text-anchor="start" font-weight="700">image registry</text>
+<text x="714.0" y="141.0" font-size="12.5" fill="#64748b" text-anchor="start">按凭据校验后返回镜像层</text>
+<rect x="345.0" y="300.0" width="240.0" height="80.0" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.2"/>
+<text x="359.0" y="325.0" font-size="14" fill="#ea580c" text-anchor="start" font-weight="700">kubelet</text>
+<text x="359.0" y="345.0" font-size="12.5" fill="#64748b" text-anchor="start">按 Pod 决定用哪份拉取凭据</text>
+<path d="M237.0,138.0 L343.0,138.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="290.0" y="128.0" font-size="10.5" fill="#64748b" text-anchor="middle">提交策略</text>
+<path d="M430.0,296.0 L430.0,196.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="442.0" y="250.0" font-size="10.5" fill="#64748b" text-anchor="start">换取拉取凭据</text>
+<path d="M588.0,340.0 L780.0,340.0 L780.0,196.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="600.0" y="362.0" font-size="10.5" fill="#64748b" text-anchor="start">持凭据拉镜像</text>
+</svg>

@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 420" width="940" height="420" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="940" height="420" fill="#ffffff"/>
+<text x="470.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">参考表物化：把查找表复制进每个分片</text>
+<text x="470.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">Materialize 工作流把非分片 keyspace 的 lookup 表复制到分片 keyspace 的所有分片，join 随后在各分片内并行执行</text>
+<rect x="44.0" y="130.0" width="210.0" height="150.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="58.0" y="156.0" font-size="13" fill="#2563eb" text-anchor="start" font-weight="700">unsharded keyspace</text>
+<text x="58.0" y="180.0" font-size="12" fill="#64748b" text-anchor="start">lookup 表</text>
+<text x="58.0" y="200.0" font-size="12" fill="#64748b" text-anchor="start">country / zipcode</text>
+<text x="58.0" y="220.0" font-size="11.5" fill="#64748b" text-anchor="start">单实例，全量数据</text>
+<text x="58.0" y="250.0" font-size="11.5" fill="#94a3b8" text-anchor="start">常见于 join 的查找维度</text>
+<rect x="340.0" y="150.0" width="170.0" height="110.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="425.0" y="178.0" font-size="13.5" fill="#7c3aed" text-anchor="middle" font-weight="700">Materialize</text>
+<text x="425.0" y="202.0" font-size="11.5" fill="#64748b" text-anchor="middle">v21 显式支持一次复制一组</text>
+<text x="425.0" y="217.0" font-size="11.5" fill="#64748b" text-anchor="middle">参考表</text>
+<text x="425.0" y="248.0" font-size="11" fill="#94a3b8" text-anchor="middle">VReplication workflow</text>
+<path d="M260.0,200.0 L334.0,205.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="297.0" y="192.0" font-size="11" fill="#64748b" text-anchor="middle">读取</text>
+<rect x="620.0" y="118.0" width="280.0" height="62.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="634.0" y="142.0" font-size="12.5" fill="#059669" text-anchor="start" font-weight="700">-80（分片 1）</text>
+<text x="634.0" y="162.0" font-size="11.5" fill="#64748b" text-anchor="start">本地分片数据 + 参考表副本</text>
+<path d="M516.0,205.0 L580.0,205.0 L580.0,149.0 L614.0,149.0" stroke="#7c3aed" stroke-width="1.6" fill="none" marker-end="url(#a)" stroke-dasharray="5 4"/>
+<rect x="620.0" y="194.0" width="280.0" height="62.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="634.0" y="218.0" font-size="12.5" fill="#059669" text-anchor="start" font-weight="700">80-c0（分片 2）</text>
+<text x="634.0" y="238.0" font-size="11.5" fill="#64748b" text-anchor="start">本地分片数据 + 参考表副本</text>
+<path d="M516.0,205.0 L580.0,205.0 L580.0,225.0 L614.0,225.0" stroke="#7c3aed" stroke-width="1.6" fill="none" marker-end="url(#a)" stroke-dasharray="5 4"/>
+<rect x="620.0" y="270.0" width="280.0" height="62.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="634.0" y="294.0" font-size="12.5" fill="#059669" text-anchor="start" font-weight="700">c0-（分片 3）</text>
+<text x="634.0" y="314.0" font-size="11.5" fill="#64748b" text-anchor="start">本地分片数据 + 参考表副本</text>
+<path d="M516.0,205.0 L580.0,205.0 L580.0,301.0 L614.0,301.0" stroke="#7c3aed" stroke-width="1.6" fill="none" marker-end="url(#a)" stroke-dasharray="5 4"/>
+<text x="760.0" y="368.0" font-size="11.5" fill="#64748b" text-anchor="middle">join 在各分片内并行执行，不再跨分片</text>
+</svg>

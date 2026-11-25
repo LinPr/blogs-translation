@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 520" width="900" height="520" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="900" height="520" fill="#ffffff"/>
+<text x="450.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">同一个 Pod 语义，两套实现：Linux 与 Windows 的对照</text>
+<text x="450.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">v1.9 的 beta 让 Windows 节点在网络语义上第一次与 Linux 对齐</text>
+<text x="240.0" y="104.0" font-size="15" fill="#2563eb" text-anchor="middle" font-weight="700">Linux</text>
+<text x="660.0" y="104.0" font-size="15" fill="#0d9488" text-anchor="middle" font-weight="700">Windows Server 1709</text>
+<line x1="240.0" y1="114.0" x2="240.0" y2="130.0" stroke="#2563eb" stroke-width="1.4"/>
+<line x1="660.0" y1="114.0" x2="660.0" y2="130.0" stroke="#0d9488" stroke-width="1.4"/>
+<rect x="50.0" y="130.0" width="380.0" height="92.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="68.0" y="156.0" font-size="12.5" fill="#2563eb" text-anchor="start" font-weight="700">Pod = 共享 network namespace</text>
+<text x="68.0" y="178.0" font-size="11" fill="#64748b" text-anchor="start">pause 容器持有 netns，业务容器 join 进去，</text>
+<text x="68.0" y="194.0" font-size="11" fill="#64748b" text-anchor="start">因此共用一个 IP 与端口空间</text>
+<rect x="470.0" y="130.0" width="380.0" height="92.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="488.0" y="156.0" font-size="12.5" fill="#0d9488" text-anchor="start" font-weight="700">Pod = 共享 network compartment</text>
+<text x="488.0" y="178.0" font-size="11" fill="#64748b" text-anchor="start">Windows 1709 才提供该能力；此前一个 Pod</text>
+<text x="488.0" y="194.0" font-size="11" fill="#64748b" text-anchor="start">里的多容器无法共享网络，sidecar 不成立</text>
+<text x="240.0" y="240.0" font-size="16" fill="#94a3b8" text-anchor="middle">↓</text>
+<text x="660.0" y="240.0" font-size="16" fill="#94a3b8" text-anchor="middle">↓</text>
+<rect x="50.0" y="254.0" width="380.0" height="82.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="68.0" y="280.0" font-size="12.5" fill="#7c3aed" text-anchor="start" font-weight="700">Service 负载均衡：iptables</text>
+<text x="68.0" y="302.0" font-size="11" fill="#64748b" text-anchor="start">kube-proxy 写 iptables 规则做 DNAT，</text>
+<text x="68.0" y="318.0" font-size="11" fill="#64748b" text-anchor="start">依赖 netfilter 的 conntrack</text>
+<rect x="470.0" y="254.0" width="380.0" height="82.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="488.0" y="280.0" font-size="12.5" fill="#7c3aed" text-anchor="start" font-weight="700">Service 负载均衡：VFP</text>
+<text x="488.0" y="302.0" font-size="11" fill="#64748b" text-anchor="start">Hyper-V Switch 的 Virtual Filtering</text>
+<text x="488.0" y="318.0" font-size="11" fill="#64748b" text-anchor="start">Platform，定位上等价于 iptables</text>
+<text x="240.0" y="354.0" font-size="16" fill="#94a3b8" text-anchor="middle">↓</text>
+<text x="660.0" y="354.0" font-size="16" fill="#94a3b8" text-anchor="middle">↓</text>
+<rect x="50.0" y="368.0" width="380.0" height="92.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="68.0" y="394.0" font-size="12.5" fill="#059669" text-anchor="start" font-weight="700">CNI：插件百花齐放</text>
+<text x="68.0" y="416.0" font-size="11" fill="#64748b" text-anchor="start">Calico / Flannel / Cilium 等，</text>
+<text x="68.0" y="432.0" font-size="11" fill="#64748b" text-anchor="start">L3 路由、overlay、eBPF 都能选</text>
+<rect x="470.0" y="368.0" width="380.0" height="92.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="488.0" y="394.0" font-size="12.5" fill="#059669" text-anchor="start" font-weight="700">CNI：1.9 只有三种</text>
+<text x="488.0" y="416.0" font-size="11" fill="#64748b" text-anchor="start">Upstream L3 Routing、Host-Gateway，</text>
+<text x="488.0" y="432.0" font-size="11" fill="#64748b" text-anchor="start">以及 OVS/OVN overlay（STT / Geneve）</text>
+<line x1="60.0" y1="494.0" x2="840.0" y2="494.0" stroke="#94a3b8" stroke-width="1" stroke-dasharray="5 4"/>
+<text x="450.0" y="486.0" font-size="11" fill="#64748b" text-anchor="middle">控制面（kube-apiserver / etcd / controller-manager）始终运行在 Linux 上</text>
+</svg>

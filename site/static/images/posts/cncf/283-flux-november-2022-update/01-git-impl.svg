@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 500" width="940" height="500" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="940" height="500" fill="#ffffff"/>
+<text x="470.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">gitImplementation 弃用前后</text>
+<text x="470.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">Flux v0.37：从两条 Git 实现收敛到 go-git 一条</text>
+<rect x="40.0" y="92.0" width="420.0" height="336.0" rx="8" fill="#ffffff" stroke="#475569" stroke-width="1.2"/>
+<text x="60.0" y="120.0" font-size="13.5" fill="#475569" text-anchor="start" font-weight="700">v0.37 之前：两套实现并存</text>
+<text x="60.0" y="154.0" font-size="12" fill="#64748b" text-anchor="start">GitRepository.spec.gitImplementation</text>
+<text x="60.0" y="179.0" font-size="12" fill="#64748b" text-anchor="start">  · go-git（默认）</text>
+<text x="60.0" y="204.0" font-size="12" fill="#64748b" text-anchor="start">  · libgit2（可选，CGO 绑定 C 库）</text>
+<text x="60.0" y="229.0" font-size="12" fill="#64748b" text-anchor="start"></text>
+<text x="60.0" y="254.0" font-size="12" fill="#64748b" text-anchor="start">Azure DevOps / AWS CodeCommit</text>
+<text x="60.0" y="279.0" font-size="12" fill="#64748b" text-anchor="start">  → 必须显式切到 libgit2</text>
+<text x="60.0" y="304.0" font-size="12" fill="#64748b" text-anchor="start"></text>
+<text x="60.0" y="329.0" font-size="12" fill="#64748b" text-anchor="start">同一份 GitRepository 在两套实现下</text>
+<text x="60.0" y="354.0" font-size="12" fill="#64748b" text-anchor="start">行为可能有细微差异</text>
+<text x="60.0" y="406.0" font-size="11.5" fill="#475569" text-anchor="start">代价：测试矩阵被动翻倍</text>
+<rect x="480.0" y="92.0" width="420.0" height="336.0" rx="8" fill="#ffffff" stroke="#059669" stroke-width="1.2"/>
+<text x="500.0" y="120.0" font-size="13.5" fill="#059669" text-anchor="start" font-weight="700">v0.37 起：只用 go-git</text>
+<text x="500.0" y="154.0" font-size="12" fill="#64748b" text-anchor="start">gitImplementation 字段弃用</text>
+<text x="500.0" y="179.0" font-size="12" fill="#64748b" text-anchor="start"></text>
+<text x="500.0" y="204.0" font-size="12" fill="#64748b" text-anchor="start">source-controller / image-automation</text>
+<text x="500.0" y="229.0" font-size="12" fill="#64748b" text-anchor="start">  → 始终 go-git（纯 Go）</text>
+<text x="500.0" y="254.0" font-size="12" fill="#64748b" text-anchor="start"></text>
+<text x="500.0" y="279.0" font-size="12" fill="#64748b" text-anchor="start">Git v2 协议（Azure DevOps、CodeCommit）</text>
+<text x="500.0" y="304.0" font-size="12" fill="#64748b" text-anchor="start">flux bootstrap git 可直接引导</text>
+<text x="500.0" y="329.0" font-size="12" fill="#64748b" text-anchor="start"></text>
+<text x="500.0" y="354.0" font-size="12" fill="#64748b" text-anchor="start">所有 Git 服务器走同一条路径</text>
+<text x="500.0" y="406.0" font-size="11.5" fill="#059669" text-anchor="start">收益：一套实现，一个答案</text>
+<path d="M320.0,456.0 L620.0,456.0" stroke="#ea580c" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="470.0" y="446.0" font-size="11.5" fill="#ea580c" text-anchor="middle">v0.37 升级</text>
+</svg>

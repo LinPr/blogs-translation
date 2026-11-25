@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 470" width="940" height="470" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="940" height="470" fill="#ffffff"/>
+<text x="470.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">两种命名空间切法</text>
+<text x="470.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">同一个集群，按团队切提高利用率；按租户切提高隔离强度</text>
+<rect x="46.0" y="92.0" width="400.0" height="296.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="64.0" y="118.0" font-size="13" fill="#0d9488" text-anchor="start" font-weight="700">按团队切（namespaces for teams）</text>
+<rect x="64.0" y="136.0" width="364.0" height="56.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="80.0" y="159.0" font-size="12.5" fill="#2563eb" text-anchor="start" font-weight="700">namespace: team-a</text>
+<text x="80.0" y="179.0" font-size="11.5" fill="#64748b" text-anchor="start">Team A 的应用与配置</text>
+<rect x="64.0" y="202.0" width="364.0" height="56.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="80.0" y="225.0" font-size="12.5" fill="#2563eb" text-anchor="start" font-weight="700">namespace: team-b</text>
+<text x="80.0" y="245.0" font-size="11.5" fill="#64748b" text-anchor="start">Team B 的应用与配置</text>
+<rect x="64.0" y="268.0" width="364.0" height="56.0" rx="8" fill="#f1f5f9" stroke="#475569" stroke-width="1.2"/>
+<text x="80.0" y="291.0" font-size="12.5" fill="#475569" text-anchor="start" font-weight="700">共享层（非命名空间）</text>
+<text x="80.0" y="311.0" font-size="11.5" fill="#64748b" text-anchor="start">Ingress、监控、集群级组件</text>
+<text x="64.0" y="348.0" font-size="11.5" fill="#64748b" text-anchor="start">共享同一套集群资源，利用率高、管理简单；</text>
+<text x="64.0" y="368.0" font-size="11.5" fill="#64748b" text-anchor="start">但故障与配置错误的影响面覆盖所有团队。</text>
+<rect x="494.0" y="92.0" width="400.0" height="296.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="512.0" y="118.0" font-size="13" fill="#7c3aed" text-anchor="start" font-weight="700">按租户切（namespaces for tenants）</text>
+<rect x="512.0" y="136.0" width="364.0" height="52.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="528.0" y="158.0" font-size="12.5" fill="#059669" text-anchor="start" font-weight="700">namespace: team-c / cust-1</text>
+<text x="528.0" y="177.0" font-size="11" fill="#64748b" text-anchor="start">客户 1 的独立配额与网络策略</text>
+<rect x="512.0" y="196.0" width="364.0" height="52.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="528.0" y="218.0" font-size="12.5" fill="#059669" text-anchor="start" font-weight="700">namespace: team-c / cust-2</text>
+<text x="528.0" y="237.0" font-size="11" fill="#64748b" text-anchor="start">客户 2 的独立配额与网络策略</text>
+<rect x="512.0" y="256.0" width="364.0" height="52.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="528.0" y="278.0" font-size="12.5" fill="#059669" text-anchor="start" font-weight="700">namespace: team-c / cust-3</text>
+<text x="528.0" y="297.0" font-size="11" fill="#64748b" text-anchor="start">客户 3 的独立配额与网络策略</text>
+<text x="512.0" y="324.0" font-size="11.5" fill="#64748b" text-anchor="start">隔离更强、配额更细；但单租户开销与</text>
+<text x="512.0" y="344.0" font-size="11.5" fill="#64748b" text-anchor="start">命名空间数量都会随之增长。</text>
+<text x="470.0" y="424.0" font-size="11" fill="#64748b" text-anchor="middle">多租户模型的划分参考 Kubernetes 文档 Multi-tenancy 章节的示意</text>
+</svg>

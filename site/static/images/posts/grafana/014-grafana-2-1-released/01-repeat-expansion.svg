@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 420" width="900" height="420" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="900" height="420" fill="#ffffff"/>
+<text x="450.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">多值模板变量如何展开成重复的 row 与 panel</text>
+<text x="450.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">repeat 建立在多值变量之上：一份 row 定义按变量取值复制 N 份，panel 查询里的 $host 被逐份代入</text>
+<rect x="44.0" y="112.0" width="250.0" height="71.3" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="56.0" y="134.5" font-size="13.5" fill="#2563eb" text-anchor="start" font-weight="700">模板变量 $host</text>
+<text x="56.0" y="154.5" font-size="12.0" fill="#64748b" text-anchor="start">类型 Query；勾选 Multi-Value 后</text>
+<text x="56.0" y="171.9" font-size="12.0" fill="#64748b" text-anchor="start">一次可选 web-01、web-02、web-03</text>
+<rect x="326.0" y="118.0" width="216.0" height="71.3" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="338.0" y="140.5" font-size="13.5" fill="#7c3aed" text-anchor="start" font-weight="700">Dashboard JSON</text>
+<text x="338.0" y="160.5" font-size="12.0" fill="#64748b" text-anchor="start">row 上配置 repeat 指向 $host，</text>
+<text x="338.0" y="177.9" font-size="12.0" fill="#64748b" text-anchor="start">row 内 panel 的查询写成 $host。</text>
+<path d="M294.0,147.7 L322.0,153.7" stroke="#2563eb" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="718.0" y="92.0" font-size="12.5" fill="#64748b" text-anchor="middle">渲染结果：一份定义 → 三个 row</text>
+<rect x="568.0" y="106.0" width="300.0" height="62.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="580.0" y="128.5" font-size="13.5" fill="#059669" text-anchor="start" font-weight="700">Row: web-01</text>
+<text x="580.0" y="148.5" font-size="12.0" fill="#64748b" text-anchor="start">panel 查询代入 $host = web-01</text>
+<rect x="568.0" y="184.0" width="300.0" height="62.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="580.0" y="206.5" font-size="13.5" fill="#059669" text-anchor="start" font-weight="700">Row: web-02</text>
+<text x="580.0" y="226.5" font-size="12.0" fill="#64748b" text-anchor="start">panel 查询代入 $host = web-02</text>
+<rect x="568.0" y="262.0" width="300.0" height="62.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="580.0" y="284.5" font-size="13.5" fill="#059669" text-anchor="start" font-weight="700">Row: web-03</text>
+<text x="580.0" y="304.5" font-size="12.0" fill="#64748b" text-anchor="start">panel 查询代入 $host = web-03</text>
+<path d="M542.0,153.7 L564.0,137.0" stroke="#059669" stroke-width="1.6" fill="none" marker-end="url(#a)" stroke-dasharray="5 4"/>
+<path d="M542.0,153.7 L564.0,215.0" stroke="#059669" stroke-width="1.6" fill="none" marker-end="url(#a)" stroke-dasharray="5 4"/>
+<path d="M542.0,153.7 L564.0,293.0" stroke="#059669" stroke-width="1.6" fill="none" marker-end="url(#a)" stroke-dasharray="5 4"/>
+<rect x="44.0" y="352.0" width="260.0" height="26.0" rx="13" fill="#f1f5f9" stroke="#475569" stroke-width="1"/>
+<text x="174.0" y="369.5" font-size="12.5" fill="#475569" text-anchor="middle">不勾 Multi-Value → repeat 无从取值</text>
+<rect x="360.0" y="352.0" width="245.0" height="26.0" rx="13" fill="#f1f5f9" stroke="#475569" stroke-width="1"/>
+<text x="482.5" y="369.5" font-size="12.5" fill="#475569" text-anchor="middle">变量取值一变，row/panel 就跟着增删</text>
+<text x="44.0" y="400.0" font-size="12" fill="#64748b" text-anchor="start">虚线 = 按变量取值逐份复制。repeat 只发生在浏览器渲染阶段，磁盘上那份 dashboard JSON 不会变长。</text>
+</svg>

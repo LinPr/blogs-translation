@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 500" width="940" height="500" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="940" height="500" fill="#ffffff"/>
+<text x="470.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">KubeRay 在 PARK 栈中的位置</text>
+<text x="470.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">向上暴露三种生命周期语义，向下复用既有可观测、调度与安全机制</text>
+<rect x="46.0" y="100.0" width="268.0" height="84.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="62.0" y="126.0" font-size="13.5" fill="#2563eb" text-anchor="start" font-weight="700">RayCluster</text>
+<text x="62.0" y="146.0" font-size="11.5" fill="#64748b" text-anchor="start">长期资源池：供给 head/worker</text>
+<text x="62.0" y="162.0" font-size="11.5" fill="#64748b" text-anchor="start">GCS 容错、与 Autoscaler 联动扩缩</text>
+<rect x="336.0" y="100.0" width="268.0" height="84.0" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.2"/>
+<text x="352.0" y="126.0" font-size="13.5" fill="#ea580c" text-anchor="start" font-weight="700">RayJob</text>
+<text x="352.0" y="146.0" font-size="11.5" fill="#64748b" text-anchor="start">一次性：建群 → 提交 → 拆群</text>
+<text x="352.0" y="162.0" font-size="11.5" fill="#64748b" text-anchor="start">让 GPU 只在真正计算时被占用</text>
+<rect x="626.0" y="100.0" width="268.0" height="84.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="642.0" y="126.0" font-size="13.5" fill="#059669" text-anchor="start" font-weight="700">RayService</text>
+<text x="642.0" y="146.0" font-size="11.5" fill="#64748b" text-anchor="start">在线推理：管 Serve graph</text>
+<text x="642.0" y="162.0" font-size="11.5" fill="#64748b" text-anchor="start">滚动升级、故障切换、流量路由</text>
+<rect x="46.0" y="228.0" width="848.0" height="66.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="470.0" y="256.0" font-size="14.5" fill="#7c3aed" text-anchor="middle" font-weight="700">KubeRay Operator</text>
+<text x="470.0" y="278.0" font-size="11.5" fill="#64748b" text-anchor="middle">把 CRD 的声明翻译成 Ray head/worker Pod 的实际动作</text>
+<path d="M180.0,188.0 L180.0,224.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<path d="M470.0,188.0 L470.0,224.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<path d="M760.0,188.0 L760.0,224.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="46.0" y="340.0" width="268.0" height="84.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="62.0" y="366.0" font-size="13" fill="#0d9488" text-anchor="start" font-weight="700">可观测</text>
+<text x="62.0" y="386.0" font-size="11" fill="#64748b" text-anchor="start">OpenTelemetry · Prometheus 格式指标</text>
+<text x="62.0" y="402.0" font-size="11" fill="#64748b" text-anchor="start">Fluent Bit 采集 worker/job 日志</text>
+<path d="M180.0,298.0 L180.0,336.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)" stroke-dasharray="5 4"/>
+<rect x="336.0" y="340.0" width="268.0" height="84.0" rx="8" fill="#f1f5f9" stroke="#475569" stroke-width="1.2"/>
+<text x="352.0" y="366.0" font-size="13" fill="#475569" text-anchor="start" font-weight="700">调度与配额</text>
+<text x="352.0" y="386.0" font-size="11" fill="#64748b" text-anchor="start">Kueue · Volcano · KAI</text>
+<text x="352.0" y="402.0" font-size="11" fill="#64748b" text-anchor="start">gang scheduling · 抢占 · 拓扑感知</text>
+<path d="M470.0,298.0 L470.0,336.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)" stroke-dasharray="5 4"/>
+<rect x="626.0" y="340.0" width="268.0" height="84.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="642.0" y="366.0" font-size="13" fill="#059669" text-anchor="start" font-weight="700">安全与隔离</text>
+<text x="642.0" y="386.0" font-size="11" fill="#64748b" text-anchor="start">自动化 mTLS</text>
+<text x="642.0" y="402.0" font-size="11" fill="#64748b" text-anchor="start">Kubernetes NetworkPolicy</text>
+<path d="M760.0,298.0 L760.0,336.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)" stroke-dasharray="5 4"/>
+<text x="470.0" y="462.0" font-size="12" fill="#64748b" text-anchor="middle">三者都在 Kubernetes API 层集成，不重造基础设施原语</text>
+</svg>

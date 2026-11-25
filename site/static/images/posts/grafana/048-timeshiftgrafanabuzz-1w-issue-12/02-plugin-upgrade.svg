@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 360" width="900" height="360" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="900" height="360" fill="#ffffff"/>
+<text x="450.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">插件升级走哪条路</text>
+<text x="450.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">取决于你的 Grafana 是自建还是托管</text>
+<rect x="40.0" y="120.0" width="190.0" height="116.0" rx="8" fill="#f1f5f9" stroke="#475569" stroke-width="1.2"/>
+<text x="54.0" y="144.0" font-size="14" fill="#475569" text-anchor="start" font-weight="700">本周 6 款插件更新</text>
+<text x="54.0" y="168.0" font-size="12" fill="#64748b" text-anchor="start">Status Panel</text>
+<text x="54.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">Carpet Plot / Trend Box</text>
+<text x="54.0" y="208.0" font-size="12" fill="#64748b" text-anchor="start">Status Dot / Alarm Box</text>
+<text x="54.0" y="228.0" font-size="12" fill="#64748b" text-anchor="start">Peak Report</text>
+<rect x="290.0" y="145.0" width="160.0" height="61.1" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="304.0" y="170.0" font-size="14" fill="#2563eb" text-anchor="start" font-weight="700">部署形态？</text>
+<text x="304.0" y="190.0" font-size="12.5" fill="#64748b" text-anchor="start">自建还是托管</text>
+<rect x="530.0" y="80.0" width="300.0" height="61.1" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="544.0" y="105.0" font-size="14" fill="#059669" text-anchor="start" font-weight="700">on-prem Grafana</text>
+<text x="544.0" y="125.0" font-size="12.5" fill="#64748b" text-anchor="start">用 grafana-cli 完成升级</text>
+<rect x="530.0" y="215.0" width="300.0" height="61.1" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="544.0" y="240.0" font-size="14" fill="#0d9488" text-anchor="start" font-weight="700">Hosted Grafana</text>
+<text x="544.0" y="260.0" font-size="12.5" fill="#64748b" text-anchor="start">点一键 Upgrade 按钮</text>
+<path d="M230.0,178.0 L285.0,178.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<path d="M450.0,168.0 L490.0,168.0 L490.0,130.0 L525.0,130.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<path d="M450.0,190.0 L490.0,190.0 L490.0,265.0 L525.0,265.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="450.0" y="318.0" font-size="12.5" fill="#64748b" text-anchor="middle">无论走哪条路：升级前先导出所有面板的 JSON 备份</text>
+</svg>

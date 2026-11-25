@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 520" width="960" height="520" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="960" height="520" fill="#ffffff"/>
+<text x="480.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">Kanister 的备份链路：ActionSet 触发，Blueprint 定义步骤</text>
+<text x="480.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">Kanister 控制器按 Blueprint 逐步执行，把向量库数据推到对象存储；恢复走反向路径</text>
+<rect x="48.0" y="96.0" width="240.0" height="96.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="62.0" y="122.0" font-size="13.5" fill="#7c3aed" text-anchor="start" font-weight="700">ActionSet</text>
+<text x="62.0" y="144.0" font-size="11.5" fill="#64748b" text-anchor="start">这一次要做什么：backup 到对象存储</text>
+<text x="62.0" y="178.0" font-size="11" fill="#94a3b8" text-anchor="start">一次执行的实例</text>
+<rect x="344.0" y="96.0" width="240.0" height="96.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="358.0" y="122.0" font-size="13.5" fill="#2563eb" text-anchor="start" font-weight="700">Blueprint</text>
+<text x="358.0" y="144.0" font-size="11.5" fill="#64748b" text-anchor="start">某类数据库怎么做：备份 / 恢复的步骤</text>
+<text x="358.0" y="159.0" font-size="11.5" fill="#64748b" text-anchor="start">模板</text>
+<text x="358.0" y="178.0" font-size="11" fill="#94a3b8" text-anchor="start">可复用的模板</text>
+<rect x="664.0" y="96.0" width="250.0" height="96.0" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.2"/>
+<text x="678.0" y="122.0" font-size="13.5" fill="#ea580c" text-anchor="start" font-weight="700">Kanister controller</text>
+<text x="678.0" y="146.0" font-size="11.5" fill="#64748b" text-anchor="start">读取 ActionSet，并按其引用的</text>
+<text x="678.0" y="164.0" font-size="11.5" fill="#64748b" text-anchor="start">Blueprint 逐步执行各个阶段</text>
+<path d="M288.0,144.0 L658.0,144.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="320.0" y="136.0" font-size="11" fill="#64748b" text-anchor="middle">watch</text>
+<path d="M584.0,150.0 L658.0,150.0" stroke="#2563eb" stroke-width="1.6" fill="none" marker-end="url(#a)" stroke-dasharray="5 4"/>
+<text x="600.0" y="140.0" font-size="11" fill="#64748b" text-anchor="middle">引用</text>
+<rect x="70.0" y="260.0" width="190.0" height="62.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="165.0" y="286.0" font-size="12" fill="#059669" text-anchor="middle" font-weight="700">1. 准备（quiesce）</text>
+<path d="M264.0,291.0 L290.0,291.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="294.0" y="260.0" width="190.0" height="62.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="389.0" y="286.0" font-size="12" fill="#059669" text-anchor="middle" font-weight="700">2. 导出数据</text>
+<path d="M488.0,291.0 L514.0,291.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="518.0" y="260.0" width="190.0" height="62.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="613.0" y="286.0" font-size="12" fill="#059669" text-anchor="middle" font-weight="700">3. 上传对象存储</text>
+<path d="M712.0,291.0 L738.0,291.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="742.0" y="260.0" width="190.0" height="62.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="837.0" y="286.0" font-size="12" fill="#059669" text-anchor="middle" font-weight="700">4. 清理（unquiesce）</text>
+<path d="M789.0,198.0 L789.0,230.0 L165.0,230.0 L165.0,256.0" stroke="#ea580c" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="799.0" y="222.0" font-size="11" fill="#64748b" text-anchor="start">按步骤执行</text>
+<rect x="70.0" y="400.0" width="280.0" height="80.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="84.0" y="426.0" font-size="13" fill="#0d9488" text-anchor="start" font-weight="700">向量数据库（StatefulSet）</text>
+<text x="84.0" y="448.0" font-size="11.5" fill="#64748b" text-anchor="start">高维 embedding / 索引</text>
+<text x="84.0" y="466.0" font-size="11" fill="#94a3b8" text-anchor="start">训练迭代的产物，重建成本极高</text>
+<rect x="640.0" y="400.0" width="250.0" height="80.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="654.0" y="426.0" font-size="13" fill="#7c3aed" text-anchor="start" font-weight="700">对象存储</text>
+<text x="654.0" y="448.0" font-size="11.5" fill="#64748b" text-anchor="start">S3 / GCS / Azure Blob</text>
+<text x="654.0" y="466.0" font-size="11" fill="#94a3b8" text-anchor="start">备份的落点，跨集群 / 跨云</text>
+<path d="M294.0,326.0 L294.0,394.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)" stroke-dasharray="5 4"/>
+<text x="306.0" y="384.0" font-size="11" fill="#64748b" text-anchor="start">导出</text>
+<path d="M613.0,326.0 L613.0,366.0 L765.0,366.0 L765.0,396.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)" stroke-dasharray="5 4"/>
+<text x="623.0" y="360.0" font-size="11" fill="#64748b" text-anchor="start">上传</text>
+</svg>

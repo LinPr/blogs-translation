@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 870 318" width="870" height="318" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="870" height="318" fill="#ffffff"/>
+<text x="435.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">两条扩容路径的控制点差异</text>
+<text x="435.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">Karpenter 少了 ASG 这层可观测、可调参的中间环节</text>
+<rect x="40.0" y="110.0" width="360.0" height="158.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="60.0" y="138.0" font-size="14" fill="#2563eb" text-anchor="start" font-weight="700">AWS Karpenter（直连 EC2）</text>
+<text x="60.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· 绕过 ASG，直接调用 EC2 API 建实例</text>
+<text x="60.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· 扩容快，机型切换只加 CR</text>
+<text x="60.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· 无 AZ 再平衡、无 ASG 指标</text>
+<text x="60.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· 目前仅支持 AWS</text>
+<rect x="470.0" y="110.0" width="360.0" height="158.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="490.0" y="138.0" font-size="14" fill="#0d9488" text-anchor="start" font-weight="700">Cluster Autoscaler（经 ASG）</text>
+<text x="490.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· 调整 ASG 期望容量，由 ASG 起实例</text>
+<text x="490.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· 扩容略慢，换机型要改 IaC</text>
+<text x="490.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· AZ / 实例类型 / 回收控制精细</text>
+<text x="490.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· 多云与自建集群通吃</text>
+<text x="435.0" y="193.0" font-size="13" fill="#94a3b8" text-anchor="middle" font-weight="700">vs</text>
+</svg>

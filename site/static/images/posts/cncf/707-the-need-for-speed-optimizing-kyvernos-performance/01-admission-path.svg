@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 244" width="1000" height="244" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="1000" height="244" fill="#ffffff"/>
+<text x="500.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">Kyverno 准入链路上的开销分布</text>
+<text x="500.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">pprof 把时间指向「预条件检查 + JSON 拷贝」与「每请求新建解释器」</text>
+<rect x="20.0" y="100.0" width="168.0" height="74.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="104.0" y="126.0" font-size="13.5" fill="#2563eb" text-anchor="middle" font-weight="700">API Server</text>
+<text x="104.0" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">准入请求
+CREATE/UPDATE</text>
+<path d="M194.0,137.0 L278.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="236.0" y="129.0" font-size="9.5" fill="#64748b" text-anchor="middle">AdmissionReview</text>
+<rect x="284.0" y="100.0" width="168.0" height="74.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="368.0" y="126.0" font-size="13.5" fill="#0d9488" text-anchor="middle" font-weight="700">Webhook 过滤</text>
+<text x="368.0" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">只转发策略
+关心的操作</text>
+<path d="M458.0,137.0 L542.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="500.0" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">规则筛选</text>
+<rect x="548.0" y="100.0" width="168.0" height="74.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="632.0" y="126.0" font-size="13.5" fill="#7c3aed" text-anchor="middle" font-weight="700">策略匹配</text>
+<text x="632.0" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">内存缓存
+简单比较前置</text>
+<path d="M722.0,137.0 L806.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="764.0" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">变量求值</text>
+<rect x="812.0" y="100.0" width="168.0" height="74.0" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.2"/>
+<text x="896.0" y="126.0" font-size="13.5" fill="#ea580c" text-anchor="middle" font-weight="700">规则求值</text>
+<text x="896.0" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">Context 与 JMESPath
+</text>
+<text x="896.0" y="161.0" font-size="11.5" fill="#64748b" text-anchor="middle">是 pprof 热点</text>
+</svg>

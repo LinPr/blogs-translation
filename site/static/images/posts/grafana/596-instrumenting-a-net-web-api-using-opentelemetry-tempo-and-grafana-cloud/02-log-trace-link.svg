@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 906 244" width="906" height="244" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="906" height="244" fill="#ffffff"/>
+<text x="453.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">日志与 trace 的关联靠派生字段</text>
+<text x="453.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">LogQL 查询结果里的 traceID 被渲染成可点击链接</text>
+<rect x="40.0" y="100.0" width="210.0" height="74.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="145.0" y="126.0" font-size="13.5" fill="#2563eb" text-anchor="middle" font-weight="700">日志行</text>
+<text x="145.0" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">traceID=a9164cf6…</text>
+<path d="M256.0,137.0 L342.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="299.0" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">正则提取</text>
+<rect x="348.0" y="100.0" width="210.0" height="74.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="453.0" y="126.0" font-size="13.5" fill="#0d9488" text-anchor="middle" font-weight="700">Loki 派生字段</text>
+<text x="453.0" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">regex traceID=(.+)</text>
+<path d="M564.0,137.0 L650.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="607.0" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">跳转 Tempo</text>
+<rect x="656.0" y="100.0" width="210.0" height="74.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="761.0" y="126.0" font-size="13.5" fill="#7c3aed" text-anchor="middle" font-weight="700">Tempo 同一条 trace</text>
+<text x="761.0" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">Internal Link</text>
+</svg>

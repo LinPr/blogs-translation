@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 342" width="920" height="342" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="920" height="342" fill="#ffffff"/>
+<text x="460.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">命令去重发生在哪一段？</text>
+<text x="460.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">Xline / CURP 选择在 propose 阶段去重，而不是等到状态机</text>
+<rect x="40.0" y="110.0" width="390.0" height="182.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="60.0" y="138.0" font-size="14" fill="#2563eb" text-anchor="start" font-weight="700">在 apply 到状态机时去重</text>
+<text x="60.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· 借用状态机后端检索已执行命令</text>
+<text x="60.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· 写日志即可，无需额外内存结构</text>
+<text x="60.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· log compaction 后记录消失，去重失效</text>
+<text x="60.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· 重复命令仍要走排序与推测执行</text>
+<text x="60.0" y="260.0" font-size="12" fill="#64748b" text-anchor="start">· 访问状态机代价高，吞吐受影响</text>
+<rect x="490.0" y="110.0" width="390.0" height="182.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="510.0" y="138.0" font-size="14" fill="#059669" text-anchor="start" font-weight="700">在接收命令时去重</text>
+<text x="510.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· 额外维护内存结构记录已见命令</text>
+<text x="510.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· O(1) 判断，尽早拒绝重复提交</text>
+<text x="510.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· 需要 GC，防止内存无限增长</text>
+<text x="510.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· CURP 当前采用的做法</text>
+<text x="510.0" y="260.0" font-size="12" fill="#64748b" text-anchor="start">· GC 间隔过长时仍可能漏判</text>
+<text x="460.0" y="205.0" font-size="13" fill="#94a3b8" text-anchor="middle" font-weight="700">vs</text>
+</svg>

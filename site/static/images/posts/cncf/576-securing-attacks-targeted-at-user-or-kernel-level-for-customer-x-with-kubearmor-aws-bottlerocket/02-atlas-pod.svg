@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 430" width="940" height="430" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="940" height="430" fill="#ffffff"/>
+<text x="470.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">Customer X 的 Atlas 检测 Pod：两个容器共享一个卷</text>
+<text x="470.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">被审查的 PR 代码与依赖先落到共享卷，再由 analyzer 读取 —— 风险就发生在下载阶段</text>
+<rect x="52.0" y="150.0" width="170.0" height="90.0" rx="8" fill="#f1f5f9" stroke="#475569" stroke-width="1.2"/>
+<text x="137.0" y="180.0" font-size="14" fill="#475569" text-anchor="middle" font-weight="700">PR 触发</text>
+<text x="137.0" y="202.0" font-size="11.5" fill="#64748b" text-anchor="middle">GitHub Action 拉起</text>
+<text x="137.0" y="219.0" font-size="11.5" fill="#64748b" text-anchor="middle">Atlas 模块</text>
+<rect x="280.0" y="100.0" width="610.0" height="250.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.6" stroke-dasharray="5 4"/>
+<text x="300.0" y="128.0" font-size="14" fill="#0d9488" text-anchor="start" font-weight="700">Atlas Pod</text>
+<rect x="310.0" y="146.0" width="230.0" height="90.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="425.0" y="176.0" font-size="13.5" fill="#2563eb" text-anchor="middle" font-weight="700">init-dependencies</text>
+<text x="425.0" y="198.0" font-size="11.5" fill="#64748b" text-anchor="middle">clone 用户仓库 + 依赖</text>
+<text x="425.0" y="215.0" font-size="11.5" fill="#64748b" text-anchor="middle">下载到卷后退出</text>
+<rect x="596.0" y="146.0" width="130.0" height="90.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="661.0" y="176.0" font-size="13.5" fill="#7c3aed" text-anchor="middle" font-weight="700">共享卷</text>
+<text x="661.0" y="200.0" font-size="11.5" fill="#64748b" text-anchor="middle">仓库 + 依赖</text>
+<text x="661.0" y="217.0" font-size="11.5" fill="#64748b" text-anchor="middle">volume mount</text>
+<rect x="310.0" y="262.0" width="230.0" height="66.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="425.0" y="290.0" font-size="13.5" fill="#0d9488" text-anchor="middle" font-weight="700">analyzer</text>
+<text x="425.0" y="311.0" font-size="11.5" fill="#64748b" text-anchor="middle">读取卷内容做差异分析</text>
+<path d="M224.0,195.0 L306.0,195.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<path d="M542.0,191.0 L592.0,191.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<path d="M620.0,238.0 L620.0,258.0 L546.0,286.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="624.0" y="368.0" width="236.0" height="44.0" rx="8" fill="#fef2f2" stroke="#dc2626" stroke-width="1.2"/>
+<text x="742.0" y="395.0" font-size="12.5" fill="#dc2626" text-anchor="middle" font-weight="700">postscript 被触发 → RCE</text>
+<path d="M700.0,238.0 L700.0,364.0" stroke="#dc2626" stroke-width="1.6" fill="none" marker-end="url(#a)" stroke-dasharray="5 4"/>
+<text x="712.0" y="300.0" font-size="11.5" fill="#dc2626" text-anchor="start">下载阶段即可执行</text>
+</svg>

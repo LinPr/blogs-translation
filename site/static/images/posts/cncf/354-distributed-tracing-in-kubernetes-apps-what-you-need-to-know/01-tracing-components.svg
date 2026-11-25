@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 300" width="980" height="300" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="980" height="300" fill="#ffffff"/>
+<text x="490.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">分布式追踪工具链的四个组件</text>
+<text x="490.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">以 Grafana Tempo 为例：每一段都可以替换</text>
+<rect x="14.0" y="108.0" width="205.0" height="104.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="116.5" y="138.0" font-size="14" fill="#2563eb" text-anchor="middle" font-weight="700">Instrumentation</text>
+<text x="28.0" y="162.0" font-size="11.5" fill="#64748b" text-anchor="start">应用 SDK 埋点，生成 span，</text>
+<text x="28.0" y="178.7" font-size="11.5" fill="#64748b" text-anchor="start">注入 trace context</text>
+<path d="M224.0,160.0 L258.0,160.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="263.0" y="108.0" width="205.0" height="104.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="365.5" y="138.0" font-size="14" fill="#0d9488" text-anchor="middle" font-weight="700">Pipeline</text>
+<text x="277.0" y="162.0" font-size="11.5" fill="#64748b" text-anchor="start">缓冲、按 trace 切批、</text>
+<text x="277.0" y="178.7" font-size="11.5" fill="#64748b" text-anchor="start">路由到后端</text>
+<path d="M473.0,160.0 L507.0,160.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="512.0" y="108.0" width="205.0" height="104.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="614.5" y="138.0" font-size="14" fill="#7c3aed" text-anchor="middle" font-weight="700">Storage backend</text>
+<text x="526.0" y="162.0" font-size="11.5" fill="#64748b" text-anchor="start">对象存储存块，Memcached</text>
+<text x="526.0" y="178.7" font-size="11.5" fill="#64748b" text-anchor="start">或 Redis 加速查询</text>
+<path d="M722.0,160.0 L756.0,160.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="761.0" y="108.0" width="205.0" height="104.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="863.5" y="138.0" font-size="14" fill="#059669" text-anchor="middle" font-weight="700">Visualization</text>
+<text x="775.0" y="162.0" font-size="11.5" fill="#64748b" text-anchor="start">Grafana 把 metrics、logs、</text>
+<text x="775.0" y="178.7" font-size="11.5" fill="#64748b" text-anchor="start">traces 对齐在同一屏</text>
+<text x="490.0" y="256.0" font-size="12" fill="#64748b" text-anchor="middle">OTLP / Zipkin / Jaeger 三种协议进来，TraceQL 出去</text>
+</svg>

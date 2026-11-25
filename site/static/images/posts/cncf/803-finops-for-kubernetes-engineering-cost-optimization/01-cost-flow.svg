@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 514" width="760" height="514" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="760" height="514" fill="#ffffff"/>
+<text x="380.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">Kubernetes 成本治理的四层链路</text>
+<text x="380.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">归属 → 可见 → 洞察 → 行动，缺一层就退化成月底看账单</text>
+<rect x="100.0" y="100.0" width="560.0" height="80.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="120.0" y="126.0" font-size="13.5" fill="#2563eb" text-anchor="start" font-weight="700">① 归属 Attribution</text>
+<text x="120.0" y="148.0" font-size="12" fill="#64748b" text-anchor="start">用 label / namespace / node pool 把每个工作负载映射到产品、团队与业务线；没有这</text>
+<text x="120.0" y="165.0" font-size="12" fill="#64748b" text-anchor="start">层，后面的报表都落不到业务上下文里</text>
+<path d="M380.0,182.0 L380.0,196.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="100.0" y="198.0" width="560.0" height="80.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="120.0" y="224.0" font-size="13.5" fill="#0d9488" text-anchor="start" font-weight="700">② 可见 Visibility</text>
+<text x="120.0" y="246.0" font-size="12" fill="#64748b" text-anchor="start">监控与分布式追踪补齐「谁在用什么」——请求量、集群性能、系统状态，再把成本与这些运行指标</text>
+<text x="120.0" y="263.0" font-size="12" fill="#64748b" text-anchor="start">对齐</text>
+<path d="M380.0,280.0 L380.0,294.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="100.0" y="296.0" width="560.0" height="80.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="120.0" y="322.0" font-size="13.5" fill="#7c3aed" text-anchor="start" font-weight="700">③ 洞察 Insight</text>
+<text x="120.0" y="344.0" font-size="12" fill="#64748b" text-anchor="start">按成本排序找出最贵的组件，识别 over-provisioning、requests 虚高、Spot 使用率低这</text>
+<text x="120.0" y="361.0" font-size="12" fill="#64748b" text-anchor="start">三类主要浪费</text>
+<path d="M380.0,378.0 L380.0,392.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="100.0" y="394.0" width="560.0" height="80.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="120.0" y="420.0" font-size="13.5" fill="#059669" text-anchor="start" font-weight="700">④ 行动 Action</text>
+<text x="120.0" y="442.0" font-size="12" fill="#64748b" text-anchor="start">设预算与实时告警（amber / red 两级），把异常直接开成工程 ticket，进入当前 sprint </text>
+<text x="120.0" y="459.0" font-size="12" fill="#64748b" text-anchor="start">修复</text>
+</svg>

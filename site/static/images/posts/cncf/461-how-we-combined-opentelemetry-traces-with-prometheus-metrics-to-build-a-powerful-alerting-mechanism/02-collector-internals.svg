@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 770 620" width="770" height="620" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="770" height="620" fill="#ffffff"/>
+<text x="385.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">Helios Alerts Collector 内部结构</text>
+<text x="385.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">同一张 Collector 配置里，traces pipeline 经 connector 切换到 metrics pipeline</text>
+<rect x="210.0" y="104.0" width="520.0" height="64.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="228.0" y="129.0" font-size="13" fill="#2563eb" text-anchor="start" font-weight="700">kafka receiver</text>
+<text x="228.0" y="149.0" font-size="11.5" fill="#64748b" text-anchor="start">从 Kafka 读前线 collector 发来的 OTLP span</text>
+<rect x="210.0" y="202.0" width="520.0" height="64.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="228.0" y="227.0" font-size="13" fill="#2563eb" text-anchor="start" font-weight="700">alert matcher processor</text>
+<text x="228.0" y="247.0" font-size="11.5" fill="#64748b" text-anchor="start">加载客户在 Helios UI 配好的过滤器，筛出命中的 span</text>
+<rect x="210.0" y="300.0" width="520.0" height="64.0" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.2"/>
+<text x="228.0" y="325.0" font-size="13" fill="#ea580c" text-anchor="start" font-weight="700">spans-to-metrics connector</text>
+<text x="228.0" y="345.0" font-size="11.5" fill="#64748b" text-anchor="start">每条命中的 span 转成一个 metric：名字含客户 ID 与告警定义 ID，标签含 trace ID </text>
+<text x="228.0" y="360.0" font-size="11.5" fill="#64748b" text-anchor="start">/ span ID</text>
+<rect x="210.0" y="398.0" width="520.0" height="64.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="228.0" y="423.0" font-size="13" fill="#059669" text-anchor="start" font-weight="700">prometheus remote write exporter</text>
+<text x="228.0" y="443.0" font-size="11.5" fill="#64748b" text-anchor="start">按 remote write 协议写入 AWS Managed Prometheus</text>
+<rect x="210.0" y="496.0" width="520.0" height="64.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="228.0" y="521.0" font-size="13" fill="#059669" text-anchor="start" font-weight="700">Prometheus Alert Manager</text>
+<text x="228.0" y="541.0" font-size="11.5" fill="#64748b" text-anchor="start">按 PromQL 评估时序，命中阈值就发告警</text>
+<path d="M470.0,171.0 L470.0,199.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<path d="M470.0,269.0 L470.0,297.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<path d="M470.0,367.0 L470.0,395.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<path d="M470.0,465.0 L470.0,493.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<line x1="150.0" y1="104.0" x2="150.0" y2="266.0" stroke="#2563eb" stroke-width="2"/>
+<text x="140.0" y="189.0" font-size="12" fill="#2563eb" text-anchor="end" font-weight="700">traces pipeline</text>
+<line x1="150.0" y1="300.0" x2="150.0" y2="364.0" stroke="#ea580c" stroke-width="2"/>
+<text x="140.0" y="336.0" font-size="12" fill="#ea580c" text-anchor="end" font-weight="700">connector</text>
+<line x1="150.0" y1="398.0" x2="150.0" y2="560.0" stroke="#059669" stroke-width="2"/>
+<text x="140.0" y="483.0" font-size="12" fill="#059669" text-anchor="end" font-weight="700">metrics pipeline</text>
+<text x="310.0" y="189.0" font-size="11" fill="#64748b" text-anchor="middle"></text>
+</svg>

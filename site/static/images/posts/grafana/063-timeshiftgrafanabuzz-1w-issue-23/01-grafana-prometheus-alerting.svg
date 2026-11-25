@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 520" width="940" height="520" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="940" height="520" fill="#ffffff"/>
+<text x="470.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">两条告警链路：Grafana 告警 vs Prometheus 告警</text>
+<text x="470.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">4.6.2 修的是上面那条：Grafana 自己求值、自己发通知，全程不经过 Alertmanager</text>
+<rect x="28.0" y="108.0" width="105.0" height="26.0" rx="13" fill="#eff6ff" stroke="#2563eb" stroke-width="1"/>
+<text x="80.5" y="125.5" font-size="12.5" fill="#2563eb" text-anchor="middle">Grafana 告警</text>
+<rect x="168.0" y="104.0" width="170.0" height="70.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="182.0" y="128.0" font-size="13" fill="#2563eb" text-anchor="start" font-weight="700">面板规则</text>
+<text x="182.0" y="148.0" font-size="11.5" fill="#64748b" text-anchor="start">阈值与判定条件写在面板里</text>
+<path d="M342.0,138.0 L362.0,138.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="364.0" y="104.0" width="170.0" height="70.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="378.0" y="128.0" font-size="13" fill="#2563eb" text-anchor="start" font-weight="700">Grafana 服务端</text>
+<text x="378.0" y="148.0" font-size="11.5" fill="#64748b" text-anchor="start">按间隔查 PromQL</text>
+<path d="M538.0,138.0 L558.0,138.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="560.0" y="104.0" width="170.0" height="70.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="574.0" y="128.0" font-size="13" fill="#2563eb" text-anchor="start" font-weight="700">通知渠道</text>
+<text x="574.0" y="148.0" font-size="11.5" fill="#64748b" text-anchor="start">邮件 / Slack / 回调</text>
+<text x="28.0" y="208.0" font-size="11.8" fill="#64748b" text-anchor="start">· 4.6.2 修的是「新建 Prometheus 告警」这条路径的 bug（#9777）</text>
+<line x1="28.0" y1="236.0" x2="912.0" y2="236.0" stroke="#cbd5e1" stroke-width="1"/>
+<rect x="28.0" y="262.0" width="127.5" height="26.0" rx="13" fill="#ecfdf5" stroke="#059669" stroke-width="1"/>
+<text x="91.8" y="279.5" font-size="12.5" fill="#059669" text-anchor="middle">Prometheus 告警</text>
+<rect x="168.0" y="258.0" width="170.0" height="70.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="182.0" y="282.0" font-size="13" fill="#059669" text-anchor="start" font-weight="700">告警规则</text>
+<text x="182.0" y="302.0" font-size="11.5" fill="#64748b" text-anchor="start">规则写在 server 侧</text>
+<path d="M342.0,292.0 L362.0,292.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="364.0" y="258.0" width="170.0" height="70.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="378.0" y="282.0" font-size="13" fill="#059669" text-anchor="start" font-weight="700">Prometheus 求值</text>
+<text x="378.0" y="302.0" font-size="11.5" fill="#64748b" text-anchor="start">周期计算 expr</text>
+<path d="M538.0,292.0 L558.0,292.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="560.0" y="258.0" width="170.0" height="70.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="574.0" y="282.0" font-size="13" fill="#059669" text-anchor="start" font-weight="700">Alertmanager</text>
+<text x="574.0" y="302.0" font-size="11.5" fill="#64748b" text-anchor="start">分组 / 抑制 / 静默</text>
+<path d="M734.0,292.0 L754.0,292.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="756.0" y="258.0" width="170.0" height="70.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="770.0" y="282.0" font-size="13" fill="#059669" text-anchor="start" font-weight="700">通知渠道</text>
+<text x="770.0" y="302.0" font-size="11.5" fill="#64748b" text-anchor="start">邮件 / Slack / 回调</text>
+<text x="28.0" y="362.0" font-size="11.8" fill="#64748b" text-anchor="start">· 与 Grafana 无关：Grafana 只负责把结果画出来，不参与判定</text>
+<rect x="28.0" y="410.0" width="428.0" height="82.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="44.0" y="436.0" font-size="13.5" fill="#0d9488" text-anchor="start" font-weight="700">共同点：查询语言都是 PromQL</text>
+<text x="44.0" y="462.0" font-size="12.2" fill="#64748b" text-anchor="start">· 复用同一套指标与查询语义</text>
+<text x="44.0" y="479.7" font-size="12.2" fill="#64748b" text-anchor="start">· 差别在「谁来求值、谁来决定发给谁」</text>
+<rect x="484.0" y="410.0" width="428.0" height="82.0" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.2"/>
+<text x="500.0" y="436.0" font-size="13.5" fill="#ea580c" text-anchor="start" font-weight="700">选型分水岭：要不要分组与抑制</text>
+<text x="500.0" y="462.0" font-size="12.2" fill="#64748b" text-anchor="start">· 要静默、抑制、值班轮转 → Alertmanager</text>
+<text x="500.0" y="479.7" font-size="12.2" fill="#64748b" text-anchor="start">· 要在图上点两下就发一封邮件 → Grafana 告警</text>
+</svg>

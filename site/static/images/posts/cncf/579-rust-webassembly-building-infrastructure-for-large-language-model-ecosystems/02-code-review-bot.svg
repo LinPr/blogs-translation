@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="960" height="540" fill="#ffffff"/>
+<text x="480.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">Code Review Bot：一堆 wasm 模块跑在 WasmEdge 上，外部服务只在边界上</text>
+<text x="480.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">模块之间通过 Web API 连接；只有 GitHub 与 ChatGPT 是运行在沙箱之外的外部资源</text>
+<rect x="272.0" y="100.0" width="664.0" height="300.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.6" stroke-dasharray="5 4"/>
+<text x="292.0" y="128.0" font-size="13" fill="#0d9488" text-anchor="start" font-weight="700">WasmEdge Runtime —— agent 由若干 wasm 模块组成</text>
+<rect x="48.0" y="168.0" width="190.0" height="84.0" rx="8" fill="#f1f5f9" stroke="#475569" stroke-width="1.2"/>
+<text x="143.0" y="198.0" font-size="14" fill="#475569" text-anchor="middle" font-weight="700">GitHub</text>
+<text x="143.0" y="220.0" font-size="11.5" fill="#64748b" text-anchor="middle">PR 事件触发</text>
+<text x="143.0" y="237.0" font-size="11.5" fill="#64748b" text-anchor="middle">评论区承载输出</text>
+<rect x="302.0" y="152.0" width="250.0" height="104.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="427.0" y="182.0" font-size="13" fill="#2563eb" text-anchor="middle" font-weight="700">code-review-function</text>
+<text x="427.0" y="204.0" font-size="11.5" fill="#64748b" text-anchor="middle">核心 agent 逻辑</text>
+<text x="427.0" y="222.0" font-size="11.5" fill="#64748b" text-anchor="middle">把待审查代码抽成 prompt</text>
+<text x="427.0" y="240.0" font-size="11.5" fill="#64748b" text-anchor="middle">汇总风险点与主要改动</text>
+<rect x="636.0" y="152.0" width="250.0" height="104.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="761.0" y="182.0" font-size="13" fill="#7c3aed" text-anchor="middle" font-weight="700">openai-integration</text>
+<text x="761.0" y="204.0" font-size="11.5" fill="#64748b" text-anchor="middle">构造请求、发送、等待响应</text>
+<text x="761.0" y="222.0" font-size="11.5" fill="#64748b" text-anchor="middle">把结果交回 code-review-</text>
+<text x="761.0" y="240.0" font-size="11.5" fill="#64748b" text-anchor="middle">function 模块</text>
+<rect x="636.0" y="436.0" width="250.0" height="74.0" rx="8" fill="#f1f5f9" stroke="#475569" stroke-width="1.2"/>
+<text x="761.0" y="466.0" font-size="14" fill="#475569" text-anchor="middle" font-weight="700">ChatGPT</text>
+<text x="761.0" y="488.0" font-size="11.5" fill="#64748b" text-anchor="middle">外部 LLM 服务，不在沙箱内</text>
+<path d="M242.0,210.0 L298.0,210.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="268.0" y="186.0" font-size="10.5" fill="#64748b" text-anchor="middle">Web API</text>
+<path d="M556.0,204.0 L632.0,204.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<path d="M427.0,260.0 L427.0,440.0 L143.0,440.0 L143.0,256.0" stroke="#ea580c" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="285.0" y="434.0" font-size="11.5" fill="#ea580c" text-anchor="middle">审查结论以 PR 评论形式回写</text>
+<path d="M761.0,260.0 L761.0,432.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+</svg>

@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 470" width="900" height="470" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="900" height="470" fill="#ffffff"/>
+<text x="450.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">SPO 的录制链路与三种产物</text>
+<text x="450.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">入口统一为 ProfileRecording CRD，差别只在信息从哪来</text>
+<rect x="40.0" y="108.0" width="250.0" height="286.0" rx="8" fill="#f1f5f9" stroke="#475569" stroke-width="1.2"/>
+<text x="58.0" y="134.0" font-size="13" fill="#475569" text-anchor="start" font-weight="700">节点（DaemonSet）</text>
+<rect x="60.0" y="152.0" width="210.0" height="58.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="74.0" y="176.0" font-size="12.5" fill="#2563eb" text-anchor="start" font-weight="700">业务容器</text>
+<text x="74.0" y="196.0" font-size="11" fill="#64748b" text-anchor="start">产生系统调用 / AVC</text>
+<rect x="60.0" y="226.0" width="210.0" height="52.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="74.0" y="248.0" font-size="12.5" fill="#0d9488" text-anchor="start" font-weight="700">log enricher</text>
+<text x="74.0" y="267.0" font-size="11" fill="#64748b" text-anchor="start">读 audit.log / journald</text>
+<rect x="60.0" y="294.0" width="210.0" height="52.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="74.0" y="316.0" font-size="12.5" fill="#7c3aed" text-anchor="start" font-weight="700">eBPF recorder</text>
+<text x="74.0" y="335.0" font-size="11" fill="#64748b" text-anchor="start">enableBpfRecorder: true</text>
+<rect x="352.0" y="176.0" width="190.0" height="120.0" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.2"/>
+<text x="447.0" y="205.0" font-size="13.5" fill="#ea580c" text-anchor="middle" font-weight="700">ProfileRecording</text>
+<text x="447.0" y="232.0" font-size="11.5" fill="#64748b" text-anchor="middle">CRD + 标签选择器</text>
+<text x="447.0" y="252.0" font-size="11.5" fill="#64748b" text-anchor="middle">三条路径共用同一入口</text>
+<text x="447.0" y="276.0" font-size="11.5" fill="#64748b" text-anchor="middle">Pod 退出时落盘</text>
+<rect x="634.0" y="116.0" width="226.0" height="62.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="650.0" y="140.0" font-size="12.5" fill="#059669" text-anchor="start" font-weight="700">SeccompProfile (v1beta1)</text>
+<text x="650.0" y="161.0" font-size="11" fill="#64748b" text-anchor="start">含 recording host 的 Arch</text>
+<rect x="634.0" y="206.0" width="226.0" height="62.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="650.0" y="230.0" font-size="12.5" fill="#059669" text-anchor="start" font-weight="700">SelinuxProfile (v1alpha2)</text>
+<text x="650.0" y="251.0" font-size="11" fill="#64748b" text-anchor="start">或 RawSelinuxProfile（不校验）</text>
+<rect x="634.0" y="296.0" width="226.0" height="62.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="650.0" y="320.0" font-size="12.5" fill="#059669" text-anchor="start" font-weight="700">AppArmorProfile</text>
+<text x="650.0" y="341.0" font-size="11" fill="#64748b" text-anchor="start">本版本仅覆盖加载 / 卸载</text>
+<path d="M140.0,210.0 L140.0,224.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<path d="M58.0,188.0 L46.0,188.0 L46.0,320.0 L58.0,320.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<path d="M272.0,252.0 L352.0,236.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<path d="M272.0,320.0 L352.0,268.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="312.0" y="236.0" font-size="10.5" fill="#64748b" text-anchor="middle">AVC</text>
+<text x="312.0" y="316.0" font-size="10.5" fill="#64748b" text-anchor="middle">syscall</text>
+<path d="M542.0,220.0 L634.0,150.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<path d="M542.0,236.0 L634.0,236.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<path d="M542.0,284.0 L634.0,318.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)" stroke-dasharray="5 4"/>
+<text x="450.0" y="446.0" font-size="11.5" fill="#1e293b" text-anchor="middle">selinuxd 另起独立容器执行 semodule，且必须与节点同发行版</text>
+</svg>

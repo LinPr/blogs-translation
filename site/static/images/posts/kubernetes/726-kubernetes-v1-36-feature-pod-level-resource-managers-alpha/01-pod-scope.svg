@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 470" width="940" height="470" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="940" height="470" fill="#ffffff"/>
+<text x="470.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">pod scope：整个 Pod 一次 NUMA 对齐</text>
+<text x="470.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">8 CPU / 16 GiB 的 Pod 预算先在单个 NUMA 节点上对齐，再切出独占切片与共享池</text>
+<rect x="40.0" y="100.0" width="860.0" height="320.0" rx="8" fill="#ffffff" stroke="#475569" stroke-width="1.2"/>
+<text x="60.0" y="124.0" font-size="13" fill="#475569" text-anchor="start" font-weight="700">Pod 预算  requests = limits = 8 CPU / 16 GiB  →  Guaranteed</text>
+<text x="60.0" y="144.0" font-size="11.5" fill="#64748b" text-anchor="start">Topology Manager scope = pod：整块预算落在同一个 NUMA 节点上</text>
+<rect x="70.0" y="170.0" width="420.0" height="210.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="280.0" y="196.0" font-size="13" fill="#059669" text-anchor="middle" font-weight="700">database（Guaranteed 容器）</text>
+<text x="280.0" y="218.0" font-size="12" fill="#059669" text-anchor="middle">独占切片：6 CPU / 12 GiB</text>
+<text x="90.0" y="252.0" font-size="11.5" fill="#64748b" text-anchor="start">· cpuset 指向具体物理核，别的进程不会跑上去</text>
+<text x="90.0" y="274.0" font-size="11.5" fill="#64748b" text-anchor="start">· 容器级 CFS quota 关闭，不会被 throttle</text>
+<text x="90.0" y="296.0" font-size="11.5" fill="#64748b" text-anchor="start">· Memory Manager 从同一 NUMA 节点分配</text>
+<rect x="530.0" y="170.0" width="340.0" height="210.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="700.0" y="196.0" font-size="13" fill="#0d9488" text-anchor="middle" font-weight="700">pod shared pool</text>
+<text x="700.0" y="218.0" font-size="12" fill="#0d9488" text-anchor="middle">剩余 2 CPU / 4 GiB</text>
+<rect x="560.0" y="236.0" width="280.0" height="54.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2" stroke-dasharray="5 4"/>
+<text x="700.0" y="258.0" font-size="12" fill="#0d9488" text-anchor="middle" font-weight="700">metrics-exporter</text>
+<text x="700.0" y="276.0" font-size="10.5" fill="#64748b" text-anchor="middle">不申请独占资源，共用这个池</text>
+<rect x="560.0" y="302.0" width="280.0" height="54.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2" stroke-dasharray="5 4"/>
+<text x="700.0" y="324.0" font-size="12" fill="#0d9488" text-anchor="middle" font-weight="700">backup-agent</text>
+<text x="700.0" y="342.0" font-size="10.5" fill="#64748b" text-anchor="middle">不申请独占资源，共用这个池</text>
+<path d="M492.0,275.0 L526.0,275.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="510.0" y="264.0" font-size="10" fill="#64748b" text-anchor="middle">剩余</text>
+<text x="470.0" y="448.0" font-size="11.5" fill="#64748b" text-anchor="middle">sidecar 与主容器同 NUMA 节点、但不占专用核：既拿到本地内存带宽，又不浪费整数 CPU。</text>
+</svg>

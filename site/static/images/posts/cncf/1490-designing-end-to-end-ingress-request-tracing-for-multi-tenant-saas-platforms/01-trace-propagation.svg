@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 500" width="1000" height="500" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="1000" height="500" fill="#ffffff"/>
+<text x="500.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">端到端 trace ID 与 span ID 传播</text>
+<text x="500.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">Trace ID 全程不变；每个服务自建 span，下游调用时把当前 span 作为父 span</text>
+<rect x="30.0" y="110.0" width="140.0" height="96.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="100.0" y="138.0" font-size="13.5" fill="#2563eb" text-anchor="middle" font-weight="700">Ingress</text>
+<text x="100.0" y="162.0" font-size="11.5" fill="#64748b" text-anchor="middle">生成或保留</text>
+<text x="100.0" y="179.0" font-size="11.5" fill="#64748b" text-anchor="middle">Trace ID</text>
+<path d="M174.0,158.0 L226.0,158.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="200.0" y="150.0" font-size="9.5" fill="#64748b" text-anchor="middle">traceparent</text>
+<rect x="230.0" y="110.0" width="140.0" height="96.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="300.0" y="138.0" font-size="13.5" fill="#0d9488" text-anchor="middle" font-weight="700">auth-svc</text>
+<text x="300.0" y="162.0" font-size="11.5" fill="#64748b" text-anchor="middle">创建 span</text>
+<text x="300.0" y="179.0" font-size="11.5" fill="#64748b" text-anchor="middle">parent = ingress</text>
+<path d="M374.0,158.0 L426.0,158.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="400.0" y="150.0" font-size="9.5" fill="#64748b" text-anchor="middle">traceparent</text>
+<rect x="430.0" y="110.0" width="140.0" height="96.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="500.0" y="138.0" font-size="13.5" fill="#7c3aed" text-anchor="middle" font-weight="700">orchestrator</text>
+<text x="500.0" y="162.0" font-size="11.5" fill="#64748b" text-anchor="middle">创建 span</text>
+<text x="500.0" y="179.0" font-size="11.5" fill="#64748b" text-anchor="middle">parent = auth</text>
+<path d="M574.0,158.0 L626.0,158.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="600.0" y="150.0" font-size="9.5" fill="#64748b" text-anchor="middle">traceparent</text>
+<rect x="630.0" y="110.0" width="140.0" height="96.0" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.2"/>
+<text x="700.0" y="138.0" font-size="13.5" fill="#ea580c" text-anchor="middle" font-weight="700">data-svc</text>
+<text x="700.0" y="162.0" font-size="11.5" fill="#64748b" text-anchor="middle">创建 span</text>
+<text x="700.0" y="179.0" font-size="11.5" fill="#64748b" text-anchor="middle">parent = orchestrator</text>
+<path d="M774.0,158.0 L826.0,158.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="800.0" y="150.0" font-size="9.5" fill="#64748b" text-anchor="middle">traceparent</text>
+<rect x="830.0" y="110.0" width="140.0" height="96.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="900.0" y="138.0" font-size="13.5" fill="#059669" text-anchor="middle" font-weight="700">下游集成</text>
+<text x="900.0" y="162.0" font-size="11.5" fill="#64748b" text-anchor="middle">创建 span</text>
+<text x="900.0" y="179.0" font-size="11.5" fill="#64748b" text-anchor="middle">parent = data</text>
+<rect x="40.0" y="250.0" width="920.0" height="44.0" rx="8" fill="#f1f5f9" stroke="#475569" stroke-width="1.2"/>
+<text x="60.0" y="277.0" font-size="13" fill="#475569" text-anchor="start" font-weight="700">Trace ID = abc123（全程不变，响应头回写）</text>
+<text x="40.0" y="330.0" font-size="13" fill="#2563eb" text-anchor="start" font-weight="700">重建出的 span 层级</text>
+<line x1="56.0" y1="338.0" x2="56.0" y2="376.0" stroke="#94a3b8" stroke-width="1.4"/>
+<line x1="56.0" y1="356.0" x2="74.0" y2="356.0" stroke="#94a3b8" stroke-width="1.4"/>
+<text x="84.0" y="361.0" font-size="12.5" fill="#64748b" text-anchor="start">ingress  span=def001  parent=—</text>
+<line x1="90.0" y1="370.0" x2="90.0" y2="408.0" stroke="#94a3b8" stroke-width="1.4"/>
+<line x1="90.0" y1="388.0" x2="108.0" y2="388.0" stroke="#94a3b8" stroke-width="1.4"/>
+<text x="118.0" y="393.0" font-size="12.5" fill="#64748b" text-anchor="start">auth-svc  span=aaa111  parent=def001</text>
+<line x1="124.0" y1="402.0" x2="124.0" y2="440.0" stroke="#94a3b8" stroke-width="1.4"/>
+<line x1="124.0" y1="420.0" x2="142.0" y2="420.0" stroke="#94a3b8" stroke-width="1.4"/>
+<text x="152.0" y="425.0" font-size="12.5" fill="#64748b" text-anchor="start">orchestrator  span=bbb222  parent=aaa111</text>
+<line x1="158.0" y1="434.0" x2="158.0" y2="472.0" stroke="#94a3b8" stroke-width="1.4"/>
+<line x1="158.0" y1="452.0" x2="176.0" y2="452.0" stroke="#94a3b8" stroke-width="1.4"/>
+<text x="186.0" y="457.0" font-size="12.5" fill="#64748b" text-anchor="start">data-svc  span=ccc333  parent=bbb222</text>
+<line x1="192.0" y1="466.0" x2="192.0" y2="504.0" stroke="#94a3b8" stroke-width="1.4"/>
+<line x1="192.0" y1="484.0" x2="210.0" y2="484.0" stroke="#94a3b8" stroke-width="1.4"/>
+<text x="220.0" y="489.0" font-size="12.5" fill="#64748b" text-anchor="start">下游集成  span=ddd444  parent=ccc333</text>
+</svg>

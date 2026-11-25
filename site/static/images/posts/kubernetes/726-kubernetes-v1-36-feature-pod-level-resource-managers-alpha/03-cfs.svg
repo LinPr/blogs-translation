@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 930 342" width="930" height="342" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="930" height="342" fill="#ffffff"/>
+<text x="465.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">两类容器的隔离机制不同</text>
+<text x="465.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">cpuset 管「能用哪些核」，CFS quota 管「一段时间最多用多少」</text>
+<rect x="40.0" y="110.0" width="390.0" height="182.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="60.0" y="138.0" font-size="14" fill="#059669" text-anchor="start" font-weight="700">独占容器（pod_exclusive / node_exclusive）</text>
+<text x="60.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· cpuset 指向一组具体物理核</text>
+<text x="60.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· 别的进程不会被调度到这些核上</text>
+<text x="60.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· 容器级 cpu.max 不设配额</text>
+<text x="60.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· 不会被 CFS throttle</text>
+<text x="60.0" y="260.0" font-size="12" fill="#64748b" text-anchor="start">· 代价：核被长期占用</text>
+<rect x="500.0" y="110.0" width="390.0" height="182.0" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.2"/>
+<text x="520.0" y="138.0" font-size="14" fill="#ea580c" text-anchor="start" font-weight="700">pod shared pool（pod_shared）</text>
+<text x="520.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· cpuset 只含 Pod 预算剩余的共享核</text>
+<text x="520.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· 与独占切片、节点其余部分严格隔离</text>
+<text x="520.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· 由 Pod 级 cpu.max 共同限额</text>
+<text x="520.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· 超额时池内容器一起被 throttle</text>
+<text x="520.0" y="260.0" font-size="12" fill="#64748b" text-anchor="start">· 收益：按需借力，不霸占整数核</text>
+<text x="465.0" y="205.0" font-size="13" fill="#94a3b8" text-anchor="middle" font-weight="700">vs</text>
+</svg>

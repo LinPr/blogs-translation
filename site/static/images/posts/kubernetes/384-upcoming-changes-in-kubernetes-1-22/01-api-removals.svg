@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 870 438" width="870" height="438" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="870" height="438" fill="#ffffff"/>
+<text x="435.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">Kubernetes v1.22 的 API 移除对照</text>
+<text x="435.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">每一处移除都有对应的 stable API 作为落点</text>
+<rect x="40.0" y="110.0" width="360.0" height="278.0" rx="8" fill="#fef2f2" stroke="#dc2626" stroke-width="1.2"/>
+<text x="60.0" y="138.0" font-size="14" fill="#dc2626" text-anchor="start" font-weight="700">v1.22 起停止服务的 beta API</text>
+<text x="60.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· admissionregistration.k8s.io/v1beta1</text>
+<text x="60.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· apiextensions.k8s.io/v1beta1</text>
+<text x="60.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· apiregistration.k8s.io/v1beta1</text>
+<text x="60.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· authentication.k8s.io/v1beta1</text>
+<text x="60.0" y="260.0" font-size="12" fill="#64748b" text-anchor="start">· authorization.k8s.io/v1beta1</text>
+<text x="60.0" y="284.0" font-size="12" fill="#64748b" text-anchor="start">· certificates.k8s.io/v1beta1</text>
+<text x="60.0" y="308.0" font-size="12" fill="#64748b" text-anchor="start">· coordination.k8s.io/v1beta1</text>
+<text x="60.0" y="332.0" font-size="12" fill="#64748b" text-anchor="start">· extensions/v1beta1 Ingress</text>
+<text x="60.0" y="356.0" font-size="12" fill="#64748b" text-anchor="start">· networking.k8s.io/v1beta1 Ingress</text>
+<rect x="470.0" y="110.0" width="360.0" height="278.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="490.0" y="138.0" font-size="14" fill="#059669" text-anchor="start" font-weight="700">迁移目标（均为已 GA 的 stable）</text>
+<text x="490.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· admissionregistration.k8s.io/v1</text>
+<text x="490.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· apiextensions.k8s.io/v1</text>
+<text x="490.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· apiregistration.k8s.io/v1</text>
+<text x="490.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· authentication.k8s.io/v1</text>
+<text x="490.0" y="260.0" font-size="12" fill="#64748b" text-anchor="start">· authorization.k8s.io/v1</text>
+<text x="490.0" y="284.0" font-size="12" fill="#64748b" text-anchor="start">· certificates.k8s.io/v1</text>
+<text x="490.0" y="308.0" font-size="12" fill="#64748b" text-anchor="start">· coordination.k8s.io/v1</text>
+<text x="490.0" y="332.0" font-size="12" fill="#64748b" text-anchor="start">· networking.k8s.io/v1 Ingress</text>
+<text x="490.0" y="356.0" font-size="12" fill="#64748b" text-anchor="start">· networking.k8s.io/v1 IngressClass</text>
+<text x="435.0" y="253.0" font-size="13" fill="#94a3b8" text-anchor="middle" font-weight="700">vs</text>
+</svg>

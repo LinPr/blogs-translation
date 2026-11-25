@@ -1,0 +1,122 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 470" width="960" height="470" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="960" height="470" fill="#ffffff"/>
+<text x="480.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">默认 static policy 与 prefer-align-cpus-by-uncorecache 的 CPU 分配</text>
+<text x="480.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">同一颗 16 核、2 个 uncore cache 的处理器，两个容器各要 4 个 CPU</text>
+<text x="213.5" y="100.0" font-size="13.5" fill="#ea580c" text-anchor="middle" font-weight="700">默认（未感知 topology）</text>
+<rect x="30.0" y="114.0" width="367.0" height="102.0" rx="8" fill="#ffffff" stroke="#475569" stroke-width="1.2"/>
+<text x="44.0" y="136.0" font-size="12.5" fill="#475569" text-anchor="start" font-weight="700">Uncore Cache 0</text>
+<text x="383.0" y="136.0" font-size="11.5" fill="#64748b" text-anchor="end">8 核</text>
+<rect x="44.0" y="150.0" width="38.0" height="40.0" rx="5" fill="#dbeafe" stroke="#2563eb" stroke-width="1.1"/>
+<text x="63.0" y="167.0" font-size="11" fill="#2563eb" text-anchor="middle" font-weight="700">C1</text>
+<text x="63.0" y="182.0" font-size="10.5" fill="#64748b" text-anchor="middle">0</text>
+<rect x="87.0" y="150.0" width="38.0" height="40.0" rx="5" fill="#dbeafe" stroke="#2563eb" stroke-width="1.1"/>
+<text x="106.0" y="167.0" font-size="11" fill="#2563eb" text-anchor="middle" font-weight="700">C1</text>
+<text x="106.0" y="182.0" font-size="10.5" fill="#64748b" text-anchor="middle">1</text>
+<rect x="130.0" y="150.0" width="38.0" height="40.0" rx="5" fill="#dbeafe" stroke="#2563eb" stroke-width="1.1"/>
+<text x="149.0" y="167.0" font-size="11" fill="#2563eb" text-anchor="middle" font-weight="700">C1</text>
+<text x="149.0" y="182.0" font-size="10.5" fill="#64748b" text-anchor="middle">2</text>
+<rect x="173.0" y="150.0" width="38.0" height="40.0" rx="5" fill="#dbeafe" stroke="#2563eb" stroke-width="1.1"/>
+<text x="192.0" y="167.0" font-size="11" fill="#2563eb" text-anchor="middle" font-weight="700">C1</text>
+<text x="192.0" y="182.0" font-size="10.5" fill="#64748b" text-anchor="middle">3</text>
+<rect x="216.0" y="150.0" width="38.0" height="40.0" rx="5" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.1"/>
+<text x="235.0" y="167.0" font-size="11" fill="#7c3aed" text-anchor="middle" font-weight="700">C2</text>
+<text x="235.0" y="182.0" font-size="10.5" fill="#64748b" text-anchor="middle">4</text>
+<rect x="259.0" y="150.0" width="38.0" height="40.0" rx="5" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.1"/>
+<text x="278.0" y="167.0" font-size="11" fill="#7c3aed" text-anchor="middle" font-weight="700">C2</text>
+<text x="278.0" y="182.0" font-size="10.5" fill="#64748b" text-anchor="middle">5</text>
+<rect x="302.0" y="150.0" width="38.0" height="40.0" rx="5" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.1"/>
+<text x="321.0" y="167.0" font-size="11" fill="#7c3aed" text-anchor="middle" font-weight="700">C2</text>
+<text x="321.0" y="182.0" font-size="10.5" fill="#64748b" text-anchor="middle">6</text>
+<rect x="345.0" y="150.0" width="38.0" height="40.0" rx="5" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.1"/>
+<text x="364.0" y="167.0" font-size="11" fill="#7c3aed" text-anchor="middle" font-weight="700">C2</text>
+<text x="364.0" y="182.0" font-size="10.5" fill="#64748b" text-anchor="middle">7</text>
+<rect x="30.0" y="226.0" width="367.0" height="102.0" rx="8" fill="#ffffff" stroke="#475569" stroke-width="1.2"/>
+<text x="44.0" y="248.0" font-size="12.5" fill="#475569" text-anchor="start" font-weight="700">Uncore Cache 1</text>
+<text x="383.0" y="248.0" font-size="11.5" fill="#64748b" text-anchor="end">8 核</text>
+<rect x="44.0" y="262.0" width="38.0" height="40.0" rx="5" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.1"/>
+<text x="63.0" y="279.0" font-size="11" fill="#7c3aed" text-anchor="middle" font-weight="700">C2</text>
+<text x="63.0" y="294.0" font-size="10.5" fill="#64748b" text-anchor="middle">0</text>
+<rect x="87.0" y="262.0" width="38.0" height="40.0" rx="5" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.1"/>
+<text x="106.0" y="279.0" font-size="11" fill="#7c3aed" text-anchor="middle" font-weight="700">C2</text>
+<text x="106.0" y="294.0" font-size="10.5" fill="#64748b" text-anchor="middle">1</text>
+<rect x="130.0" y="262.0" width="38.0" height="40.0" rx="5" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.1"/>
+<text x="149.0" y="279.0" font-size="11" fill="#7c3aed" text-anchor="middle" font-weight="700">C2</text>
+<text x="149.0" y="294.0" font-size="10.5" fill="#64748b" text-anchor="middle">2</text>
+<rect x="173.0" y="262.0" width="38.0" height="40.0" rx="5" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.1"/>
+<text x="192.0" y="279.0" font-size="11" fill="#7c3aed" text-anchor="middle" font-weight="700">C2</text>
+<text x="192.0" y="294.0" font-size="10.5" fill="#64748b" text-anchor="middle">3</text>
+<rect x="216.0" y="262.0" width="38.0" height="40.0" rx="5" fill="#f8fafc" stroke="#475569" stroke-width="1.1"/>
+<text x="235.0" y="279.0" font-size="11" fill="#475569" text-anchor="middle" font-weight="700">—</text>
+<text x="235.0" y="294.0" font-size="10.5" fill="#64748b" text-anchor="middle">4</text>
+<rect x="259.0" y="262.0" width="38.0" height="40.0" rx="5" fill="#f8fafc" stroke="#475569" stroke-width="1.1"/>
+<text x="278.0" y="279.0" font-size="11" fill="#475569" text-anchor="middle" font-weight="700">—</text>
+<text x="278.0" y="294.0" font-size="10.5" fill="#64748b" text-anchor="middle">5</text>
+<rect x="302.0" y="262.0" width="38.0" height="40.0" rx="5" fill="#f8fafc" stroke="#475569" stroke-width="1.1"/>
+<text x="321.0" y="279.0" font-size="11" fill="#475569" text-anchor="middle" font-weight="700">—</text>
+<text x="321.0" y="294.0" font-size="10.5" fill="#64748b" text-anchor="middle">6</text>
+<rect x="345.0" y="262.0" width="38.0" height="40.0" rx="5" fill="#f8fafc" stroke="#475569" stroke-width="1.1"/>
+<text x="364.0" y="279.0" font-size="11" fill="#475569" text-anchor="middle" font-weight="700">—</text>
+<text x="364.0" y="294.0" font-size="10.5" fill="#64748b" text-anchor="middle">7</text>
+<text x="44.0" y="356.0" font-size="11.5" fill="#64748b" text-anchor="start">· Container 2 跨两个 cache：跨 cache 延迟</text>
+<text x="44.0" y="376.0" font-size="11.5" fill="#64748b" text-anchor="start">· C1 与 C2 在 Cache 0 上抢缓存：noisy neighbor</text>
+<text x="683.5" y="100.0" font-size="13.5" fill="#059669" text-anchor="middle" font-weight="700">prefer-align-cpus-by-uncorecache</text>
+<rect x="500.0" y="114.0" width="367.0" height="102.0" rx="8" fill="#ffffff" stroke="#475569" stroke-width="1.2"/>
+<text x="514.0" y="136.0" font-size="12.5" fill="#475569" text-anchor="start" font-weight="700">Uncore Cache 0</text>
+<text x="853.0" y="136.0" font-size="11.5" fill="#64748b" text-anchor="end">8 核</text>
+<rect x="514.0" y="150.0" width="38.0" height="40.0" rx="5" fill="#dbeafe" stroke="#2563eb" stroke-width="1.1"/>
+<text x="533.0" y="167.0" font-size="11" fill="#2563eb" text-anchor="middle" font-weight="700">C1</text>
+<text x="533.0" y="182.0" font-size="10.5" fill="#64748b" text-anchor="middle">0</text>
+<rect x="557.0" y="150.0" width="38.0" height="40.0" rx="5" fill="#dbeafe" stroke="#2563eb" stroke-width="1.1"/>
+<text x="576.0" y="167.0" font-size="11" fill="#2563eb" text-anchor="middle" font-weight="700">C1</text>
+<text x="576.0" y="182.0" font-size="10.5" fill="#64748b" text-anchor="middle">1</text>
+<rect x="600.0" y="150.0" width="38.0" height="40.0" rx="5" fill="#dbeafe" stroke="#2563eb" stroke-width="1.1"/>
+<text x="619.0" y="167.0" font-size="11" fill="#2563eb" text-anchor="middle" font-weight="700">C1</text>
+<text x="619.0" y="182.0" font-size="10.5" fill="#64748b" text-anchor="middle">2</text>
+<rect x="643.0" y="150.0" width="38.0" height="40.0" rx="5" fill="#dbeafe" stroke="#2563eb" stroke-width="1.1"/>
+<text x="662.0" y="167.0" font-size="11" fill="#2563eb" text-anchor="middle" font-weight="700">C1</text>
+<text x="662.0" y="182.0" font-size="10.5" fill="#64748b" text-anchor="middle">3</text>
+<rect x="686.0" y="150.0" width="38.0" height="40.0" rx="5" fill="#f8fafc" stroke="#475569" stroke-width="1.1"/>
+<text x="705.0" y="167.0" font-size="11" fill="#475569" text-anchor="middle" font-weight="700">—</text>
+<text x="705.0" y="182.0" font-size="10.5" fill="#64748b" text-anchor="middle">4</text>
+<rect x="729.0" y="150.0" width="38.0" height="40.0" rx="5" fill="#f8fafc" stroke="#475569" stroke-width="1.1"/>
+<text x="748.0" y="167.0" font-size="11" fill="#475569" text-anchor="middle" font-weight="700">—</text>
+<text x="748.0" y="182.0" font-size="10.5" fill="#64748b" text-anchor="middle">5</text>
+<rect x="772.0" y="150.0" width="38.0" height="40.0" rx="5" fill="#f8fafc" stroke="#475569" stroke-width="1.1"/>
+<text x="791.0" y="167.0" font-size="11" fill="#475569" text-anchor="middle" font-weight="700">—</text>
+<text x="791.0" y="182.0" font-size="10.5" fill="#64748b" text-anchor="middle">6</text>
+<rect x="815.0" y="150.0" width="38.0" height="40.0" rx="5" fill="#f8fafc" stroke="#475569" stroke-width="1.1"/>
+<text x="834.0" y="167.0" font-size="11" fill="#475569" text-anchor="middle" font-weight="700">—</text>
+<text x="834.0" y="182.0" font-size="10.5" fill="#64748b" text-anchor="middle">7</text>
+<rect x="500.0" y="226.0" width="367.0" height="102.0" rx="8" fill="#ffffff" stroke="#475569" stroke-width="1.2"/>
+<text x="514.0" y="248.0" font-size="12.5" fill="#475569" text-anchor="start" font-weight="700">Uncore Cache 1</text>
+<text x="853.0" y="248.0" font-size="11.5" fill="#64748b" text-anchor="end">8 核</text>
+<rect x="514.0" y="262.0" width="38.0" height="40.0" rx="5" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.1"/>
+<text x="533.0" y="279.0" font-size="11" fill="#7c3aed" text-anchor="middle" font-weight="700">C2</text>
+<text x="533.0" y="294.0" font-size="10.5" fill="#64748b" text-anchor="middle">0</text>
+<rect x="557.0" y="262.0" width="38.0" height="40.0" rx="5" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.1"/>
+<text x="576.0" y="279.0" font-size="11" fill="#7c3aed" text-anchor="middle" font-weight="700">C2</text>
+<text x="576.0" y="294.0" font-size="10.5" fill="#64748b" text-anchor="middle">1</text>
+<rect x="600.0" y="262.0" width="38.0" height="40.0" rx="5" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.1"/>
+<text x="619.0" y="279.0" font-size="11" fill="#7c3aed" text-anchor="middle" font-weight="700">C2</text>
+<text x="619.0" y="294.0" font-size="10.5" fill="#64748b" text-anchor="middle">2</text>
+<rect x="643.0" y="262.0" width="38.0" height="40.0" rx="5" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.1"/>
+<text x="662.0" y="279.0" font-size="11" fill="#7c3aed" text-anchor="middle" font-weight="700">C2</text>
+<text x="662.0" y="294.0" font-size="10.5" fill="#64748b" text-anchor="middle">3</text>
+<rect x="686.0" y="262.0" width="38.0" height="40.0" rx="5" fill="#f8fafc" stroke="#475569" stroke-width="1.1"/>
+<text x="705.0" y="279.0" font-size="11" fill="#475569" text-anchor="middle" font-weight="700">—</text>
+<text x="705.0" y="294.0" font-size="10.5" fill="#64748b" text-anchor="middle">4</text>
+<rect x="729.0" y="262.0" width="38.0" height="40.0" rx="5" fill="#f8fafc" stroke="#475569" stroke-width="1.1"/>
+<text x="748.0" y="279.0" font-size="11" fill="#475569" text-anchor="middle" font-weight="700">—</text>
+<text x="748.0" y="294.0" font-size="10.5" fill="#64748b" text-anchor="middle">5</text>
+<rect x="772.0" y="262.0" width="38.0" height="40.0" rx="5" fill="#f8fafc" stroke="#475569" stroke-width="1.1"/>
+<text x="791.0" y="279.0" font-size="11" fill="#475569" text-anchor="middle" font-weight="700">—</text>
+<text x="791.0" y="294.0" font-size="10.5" fill="#64748b" text-anchor="middle">6</text>
+<rect x="815.0" y="262.0" width="38.0" height="40.0" rx="5" fill="#f8fafc" stroke="#475569" stroke-width="1.1"/>
+<text x="834.0" y="279.0" font-size="11" fill="#475569" text-anchor="middle" font-weight="700">—</text>
+<text x="834.0" y="294.0" font-size="10.5" fill="#64748b" text-anchor="middle">7</text>
+<text x="514.0" y="356.0" font-size="11.5" fill="#64748b" text-anchor="start">· 每个容器的 CPU 落在同一个 uncore cache 内</text>
+<text x="514.0" y="376.0" font-size="11.5" fill="#64748b" text-anchor="start">· 两个容器不再共享 cache，延迟与争用同时下降</text>
+<text x="480.0" y="410.0" font-size="11.5" fill="#64748b" text-anchor="middle">C1 = Container 1 分到的 4 个 CPU；C2 = Container 2 分到的 4 个 CPU；数字是该 cache 内的核序号</text>
+<text x="480.0" y="432.0" font-size="11.5" fill="#64748b" text-anchor="middle">两种分配都满足「各 4 个独占 CPU」的请求，差别只在 CPU 与 uncore cache 的物理归属</text>
+</svg>

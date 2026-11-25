@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 600" width="920" height="600" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="920" height="600" fill="#ffffff"/>
+<text x="460.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">Table Panel 的数据流：查询结果 → transform → 表格</text>
+<text x="460.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">Grafana 2.6 把「取什么数」和「表格长什么样」拆成两层，中间这层决定行列语义</text>
+<rect x="260.0" y="110.0" width="360.0" height="348.0" rx="10" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2" stroke-dasharray="5 4"/>
+<text x="440.0" y="136.0" font-size="14" fill="#0d9488" text-anchor="middle" font-weight="700">To Table Transform</text>
+<text x="440.0" y="156.0" font-size="11.5" fill="#64748b" text-anchor="middle">四种模式，同一份查询长出不同的表</text>
+<rect x="282.0" y="176.0" width="316.0" height="59.9" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="296.0" y="200.5" font-size="13.5" fill="#2563eb" text-anchor="start" font-weight="700">Time series to rows</text>
+<text x="296.0" y="220.5" font-size="12.0" fill="#64748b" text-anchor="start">Time | Metric | Value 三列</text>
+<rect x="282.0" y="244.0" width="316.0" height="59.9" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="296.0" y="268.5" font-size="13.5" fill="#2563eb" text-anchor="start" font-weight="700">Time series to columns</text>
+<text x="296.0" y="288.5" font-size="12.0" fill="#64748b" text-anchor="start">Time 列 + 每条 series 各占一列</text>
+<rect x="282.0" y="312.0" width="316.0" height="59.9" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="296.0" y="336.5" font-size="13.5" fill="#7c3aed" text-anchor="start" font-weight="700">Time series to aggregations</text>
+<text x="296.0" y="356.5" font-size="12.0" fill="#64748b" text-anchor="start">每条 series 一行，聚合列在 Options 里加</text>
+<rect x="282.0" y="380.0" width="316.0" height="59.9" rx="8" fill="#f1f5f9" stroke="#475569" stroke-width="1.2"/>
+<text x="296.0" y="404.5" font-size="13.5" fill="#475569" text-anchor="start" font-weight="700">JSON Data / Raw Document</text>
+<text x="296.0" y="424.5" font-size="12.0" fill="#64748b" text-anchor="start">挑文档里哪些字段进表（Elasticsearch）</text>
+<rect x="30.0" y="269.6" width="190.0" height="60.9" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="44.0" y="295.1" font-size="13.5" fill="#2563eb" text-anchor="start" font-weight="700">查询结果</text>
+<text x="44.0" y="315.1" font-size="12.0" fill="#64748b" text-anchor="start">多条 series 的时间点序列</text>
+<rect x="690.0" y="252.2" width="200.0" height="95.7" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="704.0" y="277.6" font-size="13.5" fill="#059669" text-anchor="start" font-weight="700">Table Panel 渲染</text>
+<text x="704.0" y="297.6" font-size="12.0" fill="#64748b" text-anchor="start">按 transform 定下的行列渲</text>
+<text x="704.0" y="315.0" font-size="12.0" fill="#64748b" text-anchor="start">染；Column Styles 只管日</text>
+<text x="704.0" y="332.4" font-size="12.0" fill="#64748b" text-anchor="start">期和数值的格式化与着色</text>
+<path d="M220.0,300.0 L260.0,300.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<path d="M620.0,300.0 L690.0,300.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="655.0" y="288.0" font-size="11" fill="#64748b" text-anchor="middle">行列已定</text>
+<rect x="30.0" y="480.0" width="830.0" height="77.3" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.2"/>
+<text x="44.0" y="504.5" font-size="13.5" fill="#ea580c" text-anchor="start" font-weight="700">为什么 Time series to aggregations 的数字可能不准</text>
+<text x="44.0" y="524.5" font-size="12.0" fill="#64748b" text-anchor="start">Grafana 只能对数据库已经聚合好的点做二次归约：查询按 1m 粒度取点、panel 再求 max，拿到的是「每分钟最大值里的最大值」。要得到区间</text>
+<text x="44.0" y="541.9" font-size="12.0" fill="#64748b" text-anchor="start">真值，必须让数据库侧直接算——Elasticsearch 去掉 Date Histogram、InfluxDB 去掉 group by time 都是这个道理。</text>
+</svg>

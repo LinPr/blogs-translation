@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 252" width="1000" height="252" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="1000" height="252" fill="#ffffff"/>
+<text x="500.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">Karpenter 的供应循环</text>
+<text x="500.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">从 pending Pod 到新节点就绪</text>
+<rect x="10.0" y="100.0" width="185.0" height="82.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="102.5" y="126.0" font-size="13.5" fill="#2563eb" text-anchor="middle" font-weight="700">unschedulable Pod</text>
+<text x="102.5" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">调度器标记为无法调度</text>
+<path d="M201.0,141.0 L269.0,141.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="235.0" y="133.0" font-size="11.5" fill="#64748b" text-anchor="middle">watch</text>
+<rect x="275.0" y="100.0" width="185.0" height="82.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="367.5" y="126.0" font-size="13.5" fill="#0d9488" text-anchor="middle" font-weight="700">Karpenter</text>
+<text x="367.5" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">解析 scheduling 约束</text>
+<path d="M466.0,141.0 L534.0,141.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="500.0" y="133.0" font-size="9.5" fill="#64748b" text-anchor="middle">Create / Delete</text>
+<rect x="540.0" y="100.0" width="185.0" height="82.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="632.5" y="126.0" font-size="13.5" fill="#7c3aed" text-anchor="middle" font-weight="700">云厂商 API</text>
+<text x="632.5" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">创建 / 终止实例</text>
+<path d="M731.0,141.0 L799.0,141.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="765.0" y="133.0" font-size="9.5" fill="#64748b" text-anchor="middle">kubelet 注册</text>
+<rect x="805.0" y="100.0" width="185.0" height="82.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="897.5" y="126.0" font-size="13.5" fill="#059669" text-anchor="middle" font-weight="700">Node</text>
+<text x="897.5" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">加入集群，Pod 绑定</text>
+</svg>

@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 870 366" width="870" height="366" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="870" height="366" fill="#ffffff"/>
+<text x="435.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">Linkerd CNI 插件：为什么改成只走 chained 模式</text>
+<text x="435.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">CNI 配置是多个插件共享的同一份状态，谁写、何时写，决定最终生效的链</text>
+<rect x="40.0" y="110.0" width="360.0" height="206.0" rx="8" fill="#f1f5f9" stroke="#475569" stroke-width="1.2"/>
+<text x="60.0" y="138.0" font-size="14" fill="#475569" text-anchor="start" font-weight="700">旧行为：找不到配置就自己建</text>
+<text x="60.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· CNI 插件启动时检查有无 CNI 配置</text>
+<text x="60.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· 没有则自行创建一份 Linkerd 的配置</text>
+<text x="60.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· 其他 CNI 插件稍后安装，可能整份覆盖</text>
+<text x="60.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· 启动期的顺序不确定 → 竞态</text>
+<text x="60.0" y="260.0" font-size="12" fill="#64748b" text-anchor="start">· 竞态一旦命中，就是启动阶段的问题</text>
+<rect x="470.0" y="110.0" width="360.0" height="206.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="490.0" y="138.0" font-size="14" fill="#2563eb" text-anchor="start" font-weight="700">chained 模式（edge-23.6.1 起）</text>
+<text x="490.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· 不再自己创建 CNI 配置</text>
+<text x="490.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· 始终等待链上其他组件先创建</text>
+<text x="490.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· 只把自己追加进既有的 CNI 链</text>
+<text x="490.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· 「谁创建配置」的不确定性被移除</text>
+<text x="490.0" y="260.0" font-size="12" fill="#64748b" text-anchor="start">· 无论用哪家 CNI 提供方都更难被覆盖</text>
+<text x="490.0" y="284.0" font-size="12" fill="#64748b" text-anchor="start">· 本质：用放弃主动权换取顺序确定性</text>
+<text x="435.0" y="217.0" font-size="13" fill="#94a3b8" text-anchor="middle" font-weight="700">vs</text>
+</svg>

@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 910 318" width="910" height="318" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="910" height="318" fill="#ffffff"/>
+<text x="455.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">什么时候需要给 Agent 单独的身份</text>
+<text x="455.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">零信任下用户身份与工作负载身份都要认证、授权，并用明确的信任边界隔离</text>
+<rect x="40.0" y="110.0" width="380.0" height="158.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="60.0" y="138.0" font-size="14" fill="#2563eb" text-anchor="start" font-weight="700">只用用户身份</text>
+<text x="60.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· Agent 的存在与能力绑定用户会话</text>
+<text x="60.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· 用户登出或会话过期 → Agent 停止工作</text>
+<text x="60.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· Agent 权限 = 用户权限，不加不减</text>
+<text x="60.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· 适合：短时、由用户发起的任务</text>
+<rect x="490.0" y="110.0" width="380.0" height="158.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="510.0" y="138.0" font-size="14" fill="#7c3aed" text-anchor="start" font-weight="700">必须有独立 Agent 身份</text>
+<text x="510.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· Agent 要越过用户权限边界做操作</text>
+<text x="510.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· Agent 自主决策：起流程、调 API、下单</text>
+<text x="510.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· Agent 与其他 Agent 交互、触发下游</text>
+<text x="510.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· 需要持久身份以支撑审计与追责</text>
+<text x="455.0" y="193.0" font-size="13" fill="#94a3b8" text-anchor="middle" font-weight="700">vs</text>
+</svg>

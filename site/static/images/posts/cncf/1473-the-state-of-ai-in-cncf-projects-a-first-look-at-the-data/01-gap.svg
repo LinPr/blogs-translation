@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 870 318" width="870" height="318" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="870" height="318" fill="#ffffff"/>
+<text x="435.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">采纳与治理之间的缺口</text>
+<text x="435.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">同一批 133 位受访者、近 100 个项目，两个维度的答案完全不对称</text>
+<rect x="40.0" y="110.0" width="360.0" height="158.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="60.0" y="138.0" font-size="14" fill="#2563eb" text-anchor="start" font-weight="700">已经发生的：工具进得很深</text>
+<text x="60.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· 近一半：直接在 IDE / CLI 里用 AI 助手</text>
+<text x="60.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· 约 10%：已把 AI 嵌进 PR 评审与 issue 分诊</text>
+<text x="60.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· 约 10%：仍靠复制粘贴网页聊天框</text>
+<text x="60.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· Claude Code 与 GitHub Copilot 明显领先</text>
+<rect x="470.0" y="110.0" width="360.0" height="158.0" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.2"/>
+<text x="490.0" y="138.0" font-size="14" fill="#ea580c" text-anchor="start" font-weight="700">还没发生的：治理基本空白</text>
+<text x="490.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· 约三分之二：不知道有规范，或确认没有政策</text>
+<text x="490.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· 绝大多数项目：公开文档里不提 AI 使用</text>
+<text x="490.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· 不到 4%：明确禁止 AI</text>
+<text x="490.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· 超过一半：认为应强制标注 AI 参与</text>
+<text x="435.0" y="193.0" font-size="13" fill="#94a3b8" text-anchor="middle" font-weight="700">vs</text>
+</svg>

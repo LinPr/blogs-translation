@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 400" width="900" height="400" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="900" height="400" fill="#ffffff"/>
+<text x="450.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">MySQL 数据源图例 bug 的两步修复</text>
+<text x="450.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">第一步修排序结果，第二步修顺序稳定性（保留键被加入的次序）</text>
+<rect x="50.0" y="95.0" width="300.0" height="97.4" rx="8" fill="#fef2f2" stroke="#dc2626" stroke-width="1.2"/>
+<text x="64.0" y="120.0" font-size="14" fill="#dc2626" text-anchor="start" font-weight="700">问题：图例顺序会变</text>
+<text x="64.0" y="140.0" font-size="12.5" fill="#64748b" text-anchor="start">#8604：新 MySQL 数据源里，图例中数值的排</text>
+<text x="64.0" y="158.1" font-size="12.5" fill="#64748b" text-anchor="start">序不对；同一查询两次刷新，条目先后可能不一</text>
+<text x="64.0" y="176.2" font-size="12.5" fill="#64748b" text-anchor="start">致。</text>
+<rect x="420.0" y="95.0" width="200.0" height="79.2" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="434.0" y="120.0" font-size="14" fill="#2563eb" text-anchor="start" font-weight="700">PR 1 · robinsonjj</text>
+<text x="434.0" y="140.0" font-size="12.5" fill="#64748b" text-anchor="start">接手问题，提交带初版修复的 </text>
+<text x="434.0" y="158.1" font-size="12.5" fill="#64748b" text-anchor="start">PR：先让排序结果正确。</text>
+<path d="M350.0,150.0 L414.0,150.0" stroke="#2563eb" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="680.0" y="95.0" width="180.0" height="79.2" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="694.0" y="120.0" font-size="14" fill="#7c3aed" text-anchor="start" font-weight="700">PR 2 · pdoan017</text>
+<text x="694.0" y="140.0" font-size="12.5" fill="#64748b" text-anchor="start">在初版基础上补一个 PR：</text>
+<text x="694.0" y="158.1" font-size="12.5" fill="#64748b" text-anchor="start">保留键被加入的顺序。</text>
+<path d="M620.0,150.0 L674.0,150.0" stroke="#7c3aed" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="420.0" y="250.0" width="440.0" height="61.1" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="434.0" y="275.0" font-size="14" fill="#059669" text-anchor="start" font-weight="700">结果：图例顺序 = 查询返回的列序</text>
+<text x="434.0" y="295.0" font-size="12.5" fill="#64748b" text-anchor="start">顺序不再随每次请求漂移，读图的人可以稳定地把颜色和序列对上。</text>
+<path d="M770.0,200.0 L770.0,240.0 L700.0,244.0" stroke="#059669" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="50.0" y="250.0" width="300.0" height="97.4" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.2"/>
+<text x="64.0" y="275.0" font-size="14" fill="#ea580c" text-anchor="start" font-weight="700">为什么值得修</text>
+<text x="64.0" y="295.0" font-size="12.5" fill="#64748b" text-anchor="start">图对了、数值也对，只有图例顺序在变——最容易</text>
+<text x="64.0" y="313.1" font-size="12.5" fill="#64748b" text-anchor="start">得出错误结论、也最难怀疑到排序上的那类 bug</text>
+<text x="64.0" y="331.2" font-size="12.5" fill="#64748b" text-anchor="start">。</text>
+<text x="50.0" y="372.0" font-size="11.5" fill="#64748b" text-anchor="start">★ 依据原文表述整理：#8604 的 bug 是「图例中数值的排序」，第二个 PR 的目标是「保留键被加入的顺序」。</text>
+</svg>

@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 870 318" width="870" height="318" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="870" height="318" fill="#ffffff"/>
+<text x="435.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">发布节奏变化：4 次/年 → 3 次/年</text>
+<text x="435.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">2021 年 4 月 23 日 Release Team 合并 KEP 后生效</text>
+<rect x="40.0" y="110.0" width="360.0" height="158.0" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.2"/>
+<text x="60.0" y="138.0" font-size="14" fill="#ea580c" text-anchor="start" font-weight="700">旧节奏：每年 4 次</text>
+<text x="60.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· 每季度一次发布</text>
+<text x="60.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· alpha → stable 约 9 个月</text>
+<text x="60.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· SIG Release 管理开销更高</text>
+<text x="60.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· 周期短，特性成熟时间被压缩</text>
+<rect x="470.0" y="110.0" width="360.0" height="158.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="490.0" y="138.0" font-size="14" fill="#059669" text-anchor="start" font-weight="700">新节奏：每年 3 次</text>
+<text x="490.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· 单周期约 15 周</text>
+<text x="490.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· 周期之间至少 2 周显式休整</text>
+<text x="490.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· KubeCon + CloudNativeCon 周不计为工作周</text>
+<text x="490.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· alpha → stable 约 12 个月</text>
+<text x="435.0" y="193.0" font-size="13" fill="#94a3b8" text-anchor="middle" font-weight="700">vs</text>
+</svg>

@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 870 318" width="870" height="318" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="870" height="318" fill="#ffffff"/>
+<text x="435.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">云厂商集成：从内置代码到独立组件</text>
+<text x="435.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">KEP-2395 的落地步骤——v1.29 翻转两个 feature gate 的默认值</text>
+<rect x="40.0" y="110.0" width="360.0" height="158.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="60.0" y="138.0" font-size="14" fill="#2563eb" text-anchor="start" font-weight="700">v1.28 及之前（默认 in-tree）</text>
+<text x="60.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· kube-apiserver 直接调用内置 provider 代码</text>
+<text x="60.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· kube-controller-manager 内置 cloud controller</text>
+<text x="60.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· kubelet 向云厂商镜像仓库自取拉取凭证</text>
+<text x="60.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· --cloud-provider=aws / azure / gce / vsphere</text>
+<rect x="470.0" y="110.0" width="360.0" height="158.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="490.0" y="138.0" font-size="14" fill="#2563eb" text-anchor="start" font-weight="700">v1.29（默认 external）</text>
+<text x="490.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· 三个组件只认 --cloud-provider=external</text>
+<text x="490.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· cloud controller manager 独立部署、独立发版</text>
+<text x="490.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· 凭证由 CCM 或节点上的 credential provider 提供</text>
+<text x="490.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· --feature-gates 可临时退回，最早 v1.31 失效</text>
+<text x="435.0" y="193.0" font-size="13" fill="#94a3b8" text-anchor="middle" font-weight="700">vs</text>
+</svg>

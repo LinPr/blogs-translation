@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 870 342" width="870" height="342" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="870" height="342" fill="#ffffff"/>
+<text x="435.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">Prometheus 与 OpenTelemetry 的职责边界</text>
+<text x="435.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">一个是端到端观测系统，一个是信号的生产与搬运层</text>
+<rect x="40.0" y="110.0" width="360.0" height="182.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="60.0" y="138.0" font-size="14" fill="#2563eb" text-anchor="start" font-weight="700">Prometheus（观测系统）</text>
+<text x="60.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· 抓取 + 存储 + 查询，一整套</text>
+<text x="60.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· 文本暴露格式，模型简单</text>
+<text x="60.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· 4 类型：counter/gauge/histogram/summary</text>
+<text x="60.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· 只支持 cumulative 与 float64</text>
+<text x="60.0" y="260.0" font-size="12" fill="#64748b" text-anchor="start">· PromQL 内置，长期存储需外挂</text>
+<rect x="470.0" y="110.0" width="360.0" height="182.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="490.0" y="138.0" font-size="14" fill="#2563eb" text-anchor="start" font-weight="700">OpenTelemetry（信号管线）</text>
+<text x="490.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· 只采集与转换，不存储不查询</text>
+<text x="490.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· 二进制 OTLP 传输，三层模型</text>
+<text x="490.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· 5 类型：多 sum/gauge 与指数直方图</text>
+<text x="490.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· 支持 delta 时序与整数值</text>
+<text x="490.0" y="260.0" font-size="12" fill="#64748b" text-anchor="start">· 同一 SDK 覆盖 traces/logs/metrics</text>
+<text x="435.0" y="205.0" font-size="13" fill="#94a3b8" text-anchor="middle" font-weight="700">vs</text>
+</svg>

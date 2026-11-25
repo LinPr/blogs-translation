@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 272" width="1000" height="272" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="1000" height="272" fill="#ffffff"/>
+<text x="500.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">Packer 造一个 Marketplace 镜像的四步</text>
+<text x="500.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">前三步决定镜像里有什么，最后一步决定它能不能被 DigitalOcean 接受</text>
+<rect x="17.0" y="100.0" width="180.0" height="74.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="107.0" y="126.0" font-size="13.5" fill="#2563eb" text-anchor="middle" font-weight="700">builder</text>
+<text x="107.0" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">拉起 droplet，指定快照名</text>
+<text x="107.0" y="161.0" font-size="11.5" fill="#64748b" text-anchor="middle">与规格</text>
+<text x="107.0" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">digitalocean builder</text>
+<path d="M203.0,137.0 L273.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="238.0" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">droplet</text>
+<rect x="279.0" y="100.0" width="180.0" height="74.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="369.0" y="126.0" font-size="13.5" fill="#0d9488" text-anchor="middle" font-weight="700">provisioner 1</text>
+<text x="369.0" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">按安装指南装 Grafana</text>
+<text x="369.0" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">apt 安装命令</text>
+<path d="M465.0,137.0 L535.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="500.0" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">安装</text>
+<rect x="541.0" y="100.0" width="180.0" height="74.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="631.0" y="126.0" font-size="13.5" fill="#7c3aed" text-anchor="middle" font-weight="700">provisioner 2</text>
+<text x="631.0" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">拷入 MOTD</text>
+<text x="631.0" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">登录提示</text>
+<path d="M727.0,137.0 L797.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="762.0" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">拷贝</text>
+<rect x="803.0" y="100.0" width="180.0" height="74.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="893.0" y="126.0" font-size="13.5" fill="#059669" text-anchor="middle" font-weight="700">provisioner 3</text>
+<text x="893.0" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">清理日志/密钥 + 跑验证脚本</text>
+<text x="893.0" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">最容易卡住的一步</text>
+</svg>

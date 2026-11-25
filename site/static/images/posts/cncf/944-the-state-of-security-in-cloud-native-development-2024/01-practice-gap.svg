@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 870 366" width="870" height="366" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="870" height="366" fill="#ffffff"/>
+<text x="435.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">两组组织的安全实践差距</text>
+<text x="435.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">The Linux Foundation 2024 年调研，200 家组织自评</text>
+<rect x="40.0" y="110.0" width="360.0" height="206.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="60.0" y="138.0" font-size="14" fill="#2563eb" text-anchor="start" font-weight="700">自评「明显更安全」的一组</text>
+<text x="60.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· SAST 69%</text>
+<text x="60.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· 软件成分分析 67%</text>
+<text x="60.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· Web 应用扫描 63%</text>
+<text x="60.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· 自动化安全测试 82%</text>
+<text x="60.0" y="260.0" font-size="12" fill="#64748b" text-anchor="start">· 漏洞扫描与修复 75%</text>
+<text x="60.0" y="284.0" font-size="12" fill="#64748b" text-anchor="start">· 合规检查 66%</text>
+<rect x="470.0" y="110.0" width="360.0" height="206.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="490.0" y="138.0" font-size="14" fill="#2563eb" text-anchor="start" font-weight="700">自评「两年基本没变」的一组</text>
+<text x="490.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· SAST 55%</text>
+<text x="490.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· 软件成分分析 45%</text>
+<text x="490.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· Web 应用扫描 38%</text>
+<text x="490.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· 自动化安全测试 42%</text>
+<text x="490.0" y="260.0" font-size="12" fill="#64748b" text-anchor="start">· 漏洞扫描与修复 34%</text>
+<text x="490.0" y="284.0" font-size="12" fill="#64748b" text-anchor="start">· 合规检查 27%</text>
+<text x="435.0" y="217.0" font-size="13" fill="#94a3b8" text-anchor="middle" font-weight="700">vs</text>
+</svg>

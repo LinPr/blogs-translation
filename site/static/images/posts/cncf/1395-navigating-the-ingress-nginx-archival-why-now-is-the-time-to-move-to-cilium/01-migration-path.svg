@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 272" width="1000" height="272" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="1000" height="272" fill="#ffffff"/>
+<text x="500.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">从 ingress-nginx 迁出的两条路径</text>
+<text x="500.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">同一条 eBPF 数据面，先换控制器再迁移到 Gateway API，不必更换厂商</text>
+<rect x="1.0" y="100.0" width="200.0" height="74.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="101.0" y="126.0" font-size="13.5" fill="#2563eb" text-anchor="middle" font-weight="700">ingress-nginx</text>
+<text x="101.0" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">2026 年初归档，不再有安全补丁</text>
+<path d="M207.0,137.0 L394.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="300.5" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">ingressClassName: cilium</text>
+<rect x="400.0" y="100.0" width="200.0" height="74.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="500.0" y="126.0" font-size="13.5" fill="#0d9488" text-anchor="middle" font-weight="700">Cilium Ingress</text>
+<text x="500.0" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">兼容标准 Ingress 资源，改动最小</text>
+<path d="M606.0,137.0 L793.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="699.5" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">Ingress → HTTPRoute</text>
+<rect x="799.0" y="100.0" width="200.0" height="74.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="899.0" y="126.0" font-size="13.5" fill="#7c3aed" text-anchor="middle" font-weight="700">Cilium Gateway API</text>
+<text x="899.0" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">header 路由 / 流量切分 / GAMMA</text>
+</svg>

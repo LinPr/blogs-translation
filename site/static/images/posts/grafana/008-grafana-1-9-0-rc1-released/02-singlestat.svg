@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 560" width="900" height="560" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="900" height="560" fill="#ffffff"/>
+<text x="450.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">Singlestat 面板：把一条序列压成一个数字</text>
+<text x="450.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">1.9.0 新增的面板 —— 五个选项决定这个数字长什么样</text>
+<rect x="48.0" y="96.0" width="250.0" height="300.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="66.0" y="124.0" font-size="14" fill="#2563eb" text-anchor="start" font-weight="700">Singlestat 面板</text>
+<line x1="66.0" y1="140.0" x2="280.0" y2="140.0" stroke="#bfdbfe" stroke-width="1"/>
+<text x="66.0" y="188.0" font-size="12.5" fill="#64748b" text-anchor="start">stat: avg</text>
+<text x="66.0" y="242.0" font-size="30" fill="#2563eb" text-anchor="start" font-weight="700">42.7 ms</text>
+<text x="66.0" y="272.0" font-size="12" fill="#ea580c" text-anchor="start">↑ 高于阈值，数字变红</text>
+<line x1="66.0" y1="292.0" x2="280.0" y2="292.0" stroke="#bfdbfe" stroke-width="1"/>
+<polyline points="70,342 102,332 134,348 166,324 198,338 230,320 262,330" fill="none" stroke="#2563eb" stroke-width="1.8"/>
+<text x="66.0" y="376.0" font-size="11.5" fill="#64748b" text-anchor="start">sparkline</text>
+<rect x="380.0" y="96.0" width="472.0" height="59.9" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="394.0" y="120.5" font-size="13.5" fill="#7c3aed" text-anchor="start" font-weight="700">① sparkline</text>
+<text x="394.0" y="140.5" font-size="12.0" fill="#64748b" text-anchor="start">面板底部一条迷你趋势线，告诉你这个数字正在往哪走</text>
+<path d="M302.0,126.0 L380.0,126.0" stroke="#cbd5e1" stroke-width="1.2" fill="none" marker-end="url(#a)" stroke-dasharray="5 4"/>
+<rect x="380.0" y="167.9" width="472.0" height="59.9" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="394.0" y="192.4" font-size="13.5" fill="#0d9488" text-anchor="start" font-weight="700">② 数值前后文本</text>
+<text x="394.0" y="212.4" font-size="12.0" fill="#64748b" text-anchor="start">在数字前后各加一段文字，例如补上单位或说明</text>
+<path d="M302.0,197.8 L380.0,197.8" stroke="#cbd5e1" stroke-width="1.2" fill="none" marker-end="url(#a)" stroke-dasharray="5 4"/>
+<rect x="380.0" y="239.8" width="472.0" height="59.9" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.2"/>
+<text x="394.0" y="264.3" font-size="13.5" fill="#ea580c" text-anchor="start" font-weight="700">③ 颜色阈值</text>
+<text x="394.0" y="284.3" font-size="12.0" fill="#64748b" text-anchor="start">按数值给数字上色，或给整块面板背景上色</text>
+<path d="M302.0,269.8 L380.0,269.8" stroke="#cbd5e1" stroke-width="1.2" fill="none" marker-end="url(#a)" stroke-dasharray="5 4"/>
+<rect x="380.0" y="311.7" width="472.0" height="59.9" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="394.0" y="336.2" font-size="13.5" fill="#2563eb" text-anchor="start" font-weight="700">④ 字号</text>
+<text x="394.0" y="356.2" font-size="12.0" fill="#64748b" text-anchor="start">控制数字大小，让它在墙上的大屏也看得清</text>
+<path d="M302.0,341.7 L380.0,341.7" stroke="#cbd5e1" stroke-width="1.2" fill="none" marker-end="url(#a)" stroke-dasharray="5 4"/>
+<rect x="380.0" y="383.6" width="472.0" height="59.9" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="394.0" y="408.1" font-size="13.5" fill="#059669" text-anchor="start" font-weight="700">⑤ 面板链接</text>
+<text x="394.0" y="428.1" font-size="12.0" fill="#64748b" text-anchor="start">给整块面板加链接，整块面板变成跳转入口</text>
+<path d="M302.0,413.6 L380.0,413.6" stroke="#cbd5e1" stroke-width="1.2" fill="none" marker-end="url(#a)" stroke-dasharray="5 4"/>
+<line x1="48.0" y1="440.0" x2="852.0" y2="440.0" stroke="#e2e8f0" stroke-width="1"/>
+<text x="48.0" y="472.0" font-size="13" fill="#1e293b" text-anchor="start" font-weight="700">一个数字加一种颜色，比一张折线图更快回答「现在正不正常」。</text>
+<text x="48.0" y="500.0" font-size="12.5" fill="#64748b" text-anchor="start">代价是信息密度低：它只适合盯单个关键指标，不负责展示趋势 —— 趋势要回到 graph 面板看。</text>
+<text x="48.0" y="522.0" font-size="12.5" fill="#64748b" text-anchor="start">五个选项都在同一块面板上叠加，最终形态主要由阈值和前后缀决定。</text>
+</svg>

@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 450" width="760" height="450" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="760" height="450" fill="#ffffff"/>
+<text x="380.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">KubeVirt 的组件分层</text>
+<text x="380.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">一个 VM 从 kubectl apply 到 domain 启动，依次经过这四层</text>
+<rect x="40.0" y="100.0" width="680.0" height="64.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="60.0" y="126.0" font-size="13.5" fill="#2563eb" text-anchor="start" font-weight="700">API server —— VirtualMachine CRD</text>
+<text x="60.0" y="148.0" font-size="12" fill="#64748b" text-anchor="start">定义 VM 规格：机器/CPU 类型、RAM 与 vCPU 数量、网卡数量与类型、磁盘与卷。</text>
+<path d="M380.0,166.0 L380.0,180.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="40.0" y="182.0" width="680.0" height="64.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="60.0" y="208.0" font-size="13.5" fill="#0d9488" text-anchor="start" font-weight="700">集群级 —— virt-controller</text>
+<text x="60.0" y="230.0" font-size="12" fill="#64748b" text-anchor="start">Operator，监听 VM 对象，创建承载它的 Pod；Pod 调度后把 nodeName 写回 VM。</text>
+<path d="M380.0,248.0 L380.0,262.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="40.0" y="264.0" width="680.0" height="64.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="60.0" y="290.0" font-size="13.5" fill="#7c3aed" text-anchor="start" font-weight="700">节点级 —— virt-handler（每节点一个）</text>
+<text x="60.0" y="312.0" font-size="12" fill="#64748b" text-anchor="start">监听 VM 变更，按 VM 规格向所在 Pod 的 libvirtd 发出创建/关闭 domain 的信号。</text>
+<path d="M380.0,330.0 L380.0,344.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="40.0" y="346.0" width="680.0" height="64.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="60.0" y="372.0" font-size="13.5" fill="#059669" text-anchor="start" font-weight="700">Pod 内 —— virt-launcher + libvirtd</text>
+<text x="60.0" y="394.0" font-size="12" fill="#64748b" text-anchor="start">作为 Pod 主容器提供 cgroup 与 namespace，用容器内 libvirtd 启动并监控 qemu 进程，VM 退出后终止。</text>
+</svg>

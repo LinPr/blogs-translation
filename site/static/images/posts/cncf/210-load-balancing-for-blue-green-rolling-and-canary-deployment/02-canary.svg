@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 430" width="900" height="430" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="900" height="430" fill="#ffffff"/>
+<text x="450.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">金丝雀的阶段性放量</text>
+<text x="450.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">每档都对比基线指标；指标异常即停在当前档或回退，而不是继续加量</text>
+<rect x="39.5" y="120.0" width="170.0" height="96.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="124.5" y="150.0" font-size="20" fill="#059669" text-anchor="middle" font-weight="700">5%</text>
+<text x="124.5" y="172.0" font-size="11" fill="#64748b" text-anchor="middle">新版本</text>
+<text x="124.5" y="190.0" font-size="11.5" fill="#64748b" text-anchor="middle">首档试探</text>
+<text x="124.5" y="206.0" font-size="11" fill="#64748b" text-anchor="middle">错误率 / 延迟对比基线</text>
+<path d="M214.5,168.0 L251.5,168.0" stroke="#059669" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="233.0" y="158.0" font-size="11" fill="#059669" text-anchor="middle">通过</text>
+<rect x="256.5" y="120.0" width="170.0" height="96.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="341.5" y="150.0" font-size="20" fill="#0d9488" text-anchor="middle" font-weight="700">20%</text>
+<text x="341.5" y="172.0" font-size="11" fill="#64748b" text-anchor="middle">新版本</text>
+<text x="341.5" y="190.0" font-size="11.5" fill="#64748b" text-anchor="middle">指标稳定后加一档</text>
+<text x="341.5" y="206.0" font-size="11" fill="#64748b" text-anchor="middle">扩大样本量提高置信度</text>
+<path d="M431.5,168.0 L468.5,168.0" stroke="#059669" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="450.0" y="158.0" font-size="11" fill="#059669" text-anchor="middle">通过</text>
+<rect x="473.5" y="120.0" width="170.0" height="96.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="558.5" y="150.0" font-size="20" fill="#7c3aed" text-anchor="middle" font-weight="700">50%</text>
+<text x="558.5" y="172.0" font-size="11" fill="#64748b" text-anchor="middle">新版本</text>
+<text x="558.5" y="190.0" font-size="11.5" fill="#64748b" text-anchor="middle">持续观察</text>
+<text x="558.5" y="206.0" font-size="11" fill="#64748b" text-anchor="middle">仍保留一半基线可对比</text>
+<path d="M648.5,168.0 L685.5,168.0" stroke="#059669" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="667.0" y="158.0" font-size="11" fill="#059669" text-anchor="middle">通过</text>
+<rect x="690.5" y="120.0" width="170.0" height="96.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="775.5" y="150.0" font-size="20" fill="#2563eb" text-anchor="middle" font-weight="700">100%</text>
+<text x="775.5" y="172.0" font-size="11" fill="#64748b" text-anchor="middle">新版本</text>
+<text x="775.5" y="190.0" font-size="11.5" fill="#64748b" text-anchor="middle">全量</text>
+<text x="775.5" y="206.0" font-size="11" fill="#64748b" text-anchor="middle">旧版本退场</text>
+<rect x="39.5" y="258.0" width="821.0" height="62.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="55.5" y="283.0" font-size="13" fill="#2563eb" text-anchor="start" font-weight="700">Baseline（旧版本）</text>
+<text x="55.5" y="304.0" font-size="11.5" fill="#64748b" text-anchor="start">全程保留，作为每一档指标对比的参照——这是金丝雀能判断「新版本是否变差」的前提。</text>
+<path d="M618.5,218.0 L618.5,250.0" stroke="#ea580c" stroke-width="1.6" fill="none" marker-end="url(#a)" stroke-dasharray="5 4"/>
+<rect x="628.5" y="236.0" width="165.0" height="26.0" rx="13" fill="#fff7ed" stroke="#ea580c" stroke-width="1"/>
+<text x="711.0" y="253.5" font-size="12.5" fill="#ea580c" text-anchor="middle">指标抖动 → 停住 / 回退</text>
+<text x="60.0" y="366.0" font-size="12" fill="#64748b" text-anchor="start">放量比例是风险敞口，放量速度是观察窗口：两者共同决定「坏版本伤到多少人」与「多久能发现」。</text>
+<text x="60.0" y="390.0" font-size="12" fill="#64748b" text-anchor="start">50% 以上的档位通常只在指标非常平稳时短暂停留，因为它已失去「一半用户是安全的」这个主要优势。</text>
+</svg>

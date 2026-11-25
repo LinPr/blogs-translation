@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 870 366" width="870" height="366" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="870" height="366" fill="#ffffff"/>
+<text x="435.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">容器逃逸之后还剩多少权力</text>
+<text x="435.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">同一个 HIGH 级漏洞，在这两种配置下的后果完全不同</text>
+<rect x="40.0" y="110.0" width="360.0" height="206.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="60.0" y="138.0" font-size="14" fill="#2563eb" text-anchor="start" font-weight="700">没有 user namespace</text>
+<text x="60.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· 容器内 UID 0 = 宿主机 UID 0</text>
+<text x="60.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· 逃逸后直接拿到节点 root</text>
+<text x="60.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· granted capabilities 在宿主机同样有效</text>
+<text x="60.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· 可读写节点上任意路径</text>
+<text x="60.0" y="260.0" font-size="12" fill="#64748b" text-anchor="start">· 可在节点上以 root 启动进程</text>
+<text x="60.0" y="284.0" font-size="12" fill="#64748b" text-anchor="start">· CVE-2022-0492 即此路径</text>
+<rect x="470.0" y="110.0" width="360.0" height="206.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="490.0" y="138.0" font-size="14" fill="#2563eb" text-anchor="start" font-weight="700">启用 user namespace</text>
+<text x="490.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· 容器内 UID 0 = 宿主机 100000</text>
+<text x="490.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· 逃逸后只是非特权用户</text>
+<text x="490.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· capabilities 仅在 namespace 内有效</text>
+<text x="490.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· 只能读写「其他人」有权限的文件</text>
+<text x="490.0" y="260.0" font-size="12" fill="#64748b" text-anchor="start">· 无法向节点上的进程发信号</text>
+<text x="490.0" y="284.0" font-size="12" fill="#64748b" text-anchor="start">· 同一 CVE 不可利用</text>
+<text x="435.0" y="217.0" font-size="13" fill="#94a3b8" text-anchor="middle" font-weight="700">vs</text>
+</svg>

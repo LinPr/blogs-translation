@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 660" width="960" height="660" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="960" height="660" fill="#ffffff"/>
+<text x="480.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">四种推理并行方式：各自切的是什么</text>
+<text x="480.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">同一份模型权重，被切分的维度不同；代价也不同</text>
+<rect x="30.0" y="96.0" width="440.0" height="250.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="48.0" y="124.0" font-size="12.5" fill="#2563eb" text-anchor="start" font-weight="700">① Data Parallelism（DP）</text>
+<text x="48.0" y="146.0" font-size="15" fill="#1e293b" text-anchor="start" font-weight="700">同一份模型复制到每张卡上</text>
+<text x="48.0" y="168.0" font-size="11.5" fill="#64748b" text-anchor="start">每张卡跑完整模型，处理不同的请求批次；</text>
+<text x="48.0" y="184.0" font-size="11.5" fill="#64748b" text-anchor="start">不解决「模型装不下」的问题。</text>
+<rect x="48.0" y="206.0" width="92.0" height="46.0" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="1"/>
+<text x="94.0" y="224.0" font-size="11.5" fill="#2563eb" text-anchor="middle" font-weight="700">GPU 0</text>
+<text x="94.0" y="241.0" font-size="10.5" fill="#64748b" text-anchor="middle">完整权重</text>
+<rect x="151.0" y="206.0" width="92.0" height="46.0" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="1"/>
+<text x="197.0" y="224.0" font-size="11.5" fill="#2563eb" text-anchor="middle" font-weight="700">GPU 1</text>
+<text x="197.0" y="241.0" font-size="10.5" fill="#64748b" text-anchor="middle">完整权重</text>
+<rect x="254.0" y="206.0" width="92.0" height="46.0" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="1"/>
+<text x="300.0" y="224.0" font-size="11.5" fill="#2563eb" text-anchor="middle" font-weight="700">GPU 2</text>
+<text x="300.0" y="241.0" font-size="10.5" fill="#64748b" text-anchor="middle">完整权重</text>
+<rect x="357.0" y="206.0" width="92.0" height="46.0" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="1"/>
+<text x="403.0" y="224.0" font-size="11.5" fill="#2563eb" text-anchor="middle" font-weight="700">GPU 3</text>
+<text x="403.0" y="241.0" font-size="10.5" fill="#64748b" text-anchor="middle">完整权重</text>
+<text x="48.0" y="278.0" font-size="11.5" fill="#64748b" text-anchor="start">请求 A / B / C / D 各发往一张卡</text>
+<text x="48.0" y="302.0" font-size="11.5" fill="#ea580c" text-anchor="start">瓶颈：单卡显存必须装得下整个模型</text>
+<text x="48.0" y="326.0" font-size="11.5" fill="#64748b" text-anchor="start">适合：小模型 + 大 batch，扩吞吐最简单</text>
+<rect x="490.0" y="96.0" width="440.0" height="250.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="508.0" y="124.0" font-size="12.5" fill="#0d9488" text-anchor="start" font-weight="700">② Tensor Parallelism（TP）</text>
+<text x="508.0" y="146.0" font-size="15" fill="#1e293b" text-anchor="start" font-weight="700">每一层张量按维度切 N 份</text>
+<text x="508.0" y="168.0" font-size="11.5" fill="#64748b" text-anchor="start">同一层被拆到多张卡，前向中各卡只算 1/N，</text>
+<text x="508.0" y="184.0" font-size="11.5" fill="#64748b" text-anchor="start">结果通过 GPU 间高速互联汇总。</text>
+<rect x="508.0" y="206.0" width="92.0" height="46.0" rx="6" fill="#f0fdfa" stroke="#0d9488" stroke-width="1"/>
+<text x="554.0" y="224.0" font-size="11.5" fill="#0d9488" text-anchor="middle" font-weight="700">GPU 0</text>
+<text x="554.0" y="241.0" font-size="10.5" fill="#64748b" text-anchor="middle">张量 0-1/4</text>
+<rect x="611.0" y="206.0" width="92.0" height="46.0" rx="6" fill="#f0fdfa" stroke="#0d9488" stroke-width="1"/>
+<text x="657.0" y="224.0" font-size="11.5" fill="#0d9488" text-anchor="middle" font-weight="700">GPU 1</text>
+<text x="657.0" y="241.0" font-size="10.5" fill="#64748b" text-anchor="middle">张量 1/4-2/4</text>
+<rect x="714.0" y="206.0" width="92.0" height="46.0" rx="6" fill="#f0fdfa" stroke="#0d9488" stroke-width="1"/>
+<text x="760.0" y="224.0" font-size="11.5" fill="#0d9488" text-anchor="middle" font-weight="700">GPU 2</text>
+<text x="760.0" y="241.0" font-size="10.5" fill="#64748b" text-anchor="middle">张量 2/4-3/4</text>
+<rect x="817.0" y="206.0" width="92.0" height="46.0" rx="6" fill="#f0fdfa" stroke="#0d9488" stroke-width="1"/>
+<text x="863.0" y="224.0" font-size="11.5" fill="#0d9488" text-anchor="middle" font-weight="700">GPU 3</text>
+<text x="863.0" y="241.0" font-size="10.5" fill="#64748b" text-anchor="middle">张量 3/4-4/4</text>
+<path d="M602.0,229.0 L609.0,229.0" stroke="#94a3b8" stroke-width="1.2" fill="none" marker-end="url(#a)"/>
+<path d="M705.0,229.0 L712.0,229.0" stroke="#94a3b8" stroke-width="1.2" fill="none" marker-end="url(#a)"/>
+<path d="M808.0,229.0 L815.0,229.0" stroke="#94a3b8" stroke-width="1.2" fill="none" marker-end="url(#a)"/>
+<text x="508.0" y="278.0" font-size="11.5" fill="#64748b" text-anchor="start">每一层都要 all-reduce 一次，通信频繁</text>
+<text x="508.0" y="302.0" font-size="11.5" fill="#ea580c" text-anchor="start">瓶颈：GPU 间互联带宽（NVLink 远优于 PCIe）</text>
+<text x="508.0" y="326.0" font-size="11.5" fill="#64748b" text-anchor="start">适合：单卡装不下的宽模型（单层矩阵巨大）</text>
+<rect x="30.0" y="366.0" width="440.0" height="250.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="48.0" y="394.0" font-size="12.5" fill="#7c3aed" text-anchor="start" font-weight="700">③ Pipeline Parallelism（PP）</text>
+<text x="48.0" y="416.0" font-size="15" fill="#1e293b" text-anchor="start" font-weight="700">按层号纵向切成若干 stage</text>
+<text x="48.0" y="438.0" font-size="11.5" fill="#64748b" text-anchor="start">模型层分成连续块，每块占一张卡，</text>
+<text x="48.0" y="454.0" font-size="11.5" fill="#64748b" text-anchor="start">请求像流水线一样依次穿过各 stage。</text>
+<rect x="48.0" y="476.0" width="92.0" height="46.0" rx="6" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1"/>
+<text x="94.0" y="494.0" font-size="11.5" fill="#7c3aed" text-anchor="middle" font-weight="700">GPU 0</text>
+<text x="94.0" y="511.0" font-size="10.5" fill="#64748b" text-anchor="middle">层 0-7</text>
+<rect x="151.0" y="476.0" width="92.0" height="46.0" rx="6" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1"/>
+<text x="197.0" y="494.0" font-size="11.5" fill="#7c3aed" text-anchor="middle" font-weight="700">GPU 1</text>
+<text x="197.0" y="511.0" font-size="10.5" fill="#64748b" text-anchor="middle">层 8-15</text>
+<rect x="254.0" y="476.0" width="92.0" height="46.0" rx="6" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1"/>
+<text x="300.0" y="494.0" font-size="11.5" fill="#7c3aed" text-anchor="middle" font-weight="700">GPU 2</text>
+<text x="300.0" y="511.0" font-size="10.5" fill="#64748b" text-anchor="middle">层 16-23</text>
+<rect x="357.0" y="476.0" width="92.0" height="46.0" rx="6" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1"/>
+<text x="403.0" y="494.0" font-size="11.5" fill="#7c3aed" text-anchor="middle" font-weight="700">GPU 3</text>
+<text x="403.0" y="511.0" font-size="10.5" fill="#64748b" text-anchor="middle">层 24-31</text>
+<path d="M142.0,499.0 L149.0,499.0" stroke="#94a3b8" stroke-width="1.2" fill="none" marker-end="url(#a)"/>
+<path d="M245.0,499.0 L252.0,499.0" stroke="#94a3b8" stroke-width="1.2" fill="none" marker-end="url(#a)"/>
+<path d="M348.0,499.0 L355.0,499.0" stroke="#94a3b8" stroke-width="1.2" fill="none" marker-end="url(#a)"/>
+<text x="48.0" y="548.0" font-size="11.5" fill="#64748b" text-anchor="start">例：LLaMA3-8B 共 32 层，4 卡各 8 层</text>
+<text x="48.0" y="572.0" font-size="11.5" fill="#ea580c" text-anchor="start">瓶颈：pipeline bubble + 串行带来的额外延迟</text>
+<text x="48.0" y="596.0" font-size="11.5" fill="#64748b" text-anchor="start">适合：层数很多的深模型</text>
+<rect x="490.0" y="366.0" width="440.0" height="250.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="508.0" y="394.0" font-size="12.5" fill="#059669" text-anchor="start" font-weight="700">④ Expert Parallelism（EP）</text>
+<text x="508.0" y="416.0" font-size="15" fill="#1e293b" text-anchor="start" font-weight="700">MoE：专家子网分散在不同卡</text>
+<text x="508.0" y="438.0" font-size="11.5" fill="#64748b" text-anchor="start">Router / Gating 为每个 token 选少数专家，</text>
+<text x="508.0" y="454.0" font-size="11.5" fill="#64748b" text-anchor="start">未命中的专家不消耗算力。</text>
+<rect x="508.0" y="476.0" width="92.0" height="46.0" rx="6" fill="#ecfdf5" stroke="#059669" stroke-width="1"/>
+<text x="554.0" y="494.0" font-size="11.5" fill="#059669" text-anchor="middle" font-weight="700">GPU 0</text>
+<text x="554.0" y="511.0" font-size="10.5" fill="#64748b" text-anchor="middle">Expert 0</text>
+<rect x="611.0" y="476.0" width="92.0" height="46.0" rx="6" fill="#ecfdf5" stroke="#059669" stroke-width="1"/>
+<text x="657.0" y="494.0" font-size="11.5" fill="#059669" text-anchor="middle" font-weight="700">GPU 1</text>
+<text x="657.0" y="511.0" font-size="10.5" fill="#64748b" text-anchor="middle">Expert 1</text>
+<rect x="714.0" y="476.0" width="92.0" height="46.0" rx="6" fill="#ecfdf5" stroke="#059669" stroke-width="1"/>
+<text x="760.0" y="494.0" font-size="11.5" fill="#059669" text-anchor="middle" font-weight="700">GPU 2</text>
+<text x="760.0" y="511.0" font-size="10.5" fill="#64748b" text-anchor="middle">Expert 2</text>
+<rect x="817.0" y="476.0" width="92.0" height="46.0" rx="6" fill="#ecfdf5" stroke="#059669" stroke-width="1"/>
+<text x="863.0" y="494.0" font-size="11.5" fill="#059669" text-anchor="middle" font-weight="700">GPU 3</text>
+<text x="863.0" y="511.0" font-size="10.5" fill="#64748b" text-anchor="middle">Expert 3</text>
+<rect x="508.0" y="532.0" width="400.0" height="24.0" rx="4" fill="#fff7ed" stroke="#ea580c" stroke-width="1"/>
+<text x="708.0" y="548.0" font-size="11.5" fill="#ea580c" text-anchor="middle">Router：token → 选中的专家（如 top-2）</text>
+<text x="508.0" y="578.0" font-size="11.5" fill="#ea580c" text-anchor="start">瓶颈：token 需跨卡重排，路由与负载均衡复杂</text>
+<text x="508.0" y="602.0" font-size="11.5" fill="#64748b" text-anchor="start">适合：Mixtral 8x7B 这类多专家模型</text>
+</svg>

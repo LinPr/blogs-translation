@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 990 390" width="990" height="390" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="990" height="390" fill="#ffffff"/>
+<text x="495.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">沙箱 vs 运行时：两种 agent 承载模型</text>
+<text x="495.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">同一个安全目标，不同的资源模型：常驻独占 vs 解耦复用</text>
+<rect x="40.0" y="110.0" width="420.0" height="230.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="60.0" y="138.0" font-size="14" fill="#2563eb" text-anchor="start" font-weight="700">agent-sandbox（SIG Apps）</text>
+<text x="60.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· 问题：如何安全地运行 agent？</text>
+<text x="60.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· Sandbox CRD + controller</text>
+<text x="60.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· agent 身份、持久存储、隔离</text>
+<text x="60.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· 沙箱 pod 生命周期管理</text>
+<text x="60.0" y="260.0" font-size="12" fill="#64748b" text-anchor="start">· 每个 agent 一个常驻 pod</text>
+<text x="60.0" y="284.0" font-size="12" fill="#64748b" text-anchor="start">· 空闲时资源仍在预留</text>
+<text x="60.0" y="308.0" font-size="12" fill="#64748b" text-anchor="start">· 强隔离，密度低</text>
+<rect x="530.0" y="110.0" width="420.0" height="230.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="550.0" y="138.0" font-size="14" fill="#059669" text-anchor="start" font-weight="700">agent-substrate（独立项目）</text>
+<text x="550.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· 问题：如何安全且高效地大规模运行 agent？</text>
+<text x="550.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· worker pod 短时爆发执行</text>
+<text x="550.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· 空闲即挂起，之后任意 worker 恢复</text>
+<text x="550.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· worker 生命周期与 agent actor 解耦</text>
+<text x="550.0" y="260.0" font-size="12" fill="#64748b" text-anchor="start">· actor 由控制面管理（模板化）</text>
+<text x="550.0" y="284.0" font-size="12" fill="#64748b" text-anchor="start">· 共享 worker 池，按并发扩容</text>
+<text x="550.0" y="308.0" font-size="12" fill="#64748b" text-anchor="start">· gVisor / Kata 提供同等级隔离</text>
+<text x="495.0" y="229.0" font-size="13" fill="#94a3b8" text-anchor="middle" font-weight="700">vs</text>
+</svg>

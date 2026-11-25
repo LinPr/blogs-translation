@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 420" width="920" height="420" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="920" height="420" fill="#ffffff"/>
+<text x="460.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">告警通知链路</text>
+<text x="460.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">4.1 新增的两个渠道接在 alerting engine 的下游</text>
+<rect x="40.0" y="104.0" width="230.0" height="79.2" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="54.0" y="129.0" font-size="14" fill="#2563eb" text-anchor="start" font-weight="700">Alert rule</text>
+<text x="54.0" y="149.0" font-size="12.5" fill="#64748b" text-anchor="start">面板查询 + 条件，例如 avg() &gt;</text>
+<text x="54.0" y="167.1" font-size="12.5" fill="#64748b" text-anchor="start"> 80 持续 5m</text>
+<rect x="310.0" y="104.0" width="250.0" height="79.2" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="324.0" y="129.0" font-size="14" fill="#7c3aed" text-anchor="start" font-weight="700">Alerting engine</text>
+<text x="324.0" y="149.0" font-size="12.5" fill="#64748b" text-anchor="start">按规则间隔反复评估，状态切换为 ale</text>
+<text x="324.0" y="167.1" font-size="12.5" fill="#64748b" text-anchor="start">rting</text>
+<rect x="600.0" y="104.0" width="280.0" height="79.2" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="614.0" y="129.0" font-size="14" fill="#0d9488" text-anchor="start" font-weight="700">Channel config</text>
+<text x="614.0" y="149.0" font-size="12.5" fill="#64748b" text-anchor="start">进入 alerting 时触发一次通知，按渠道配</text>
+<text x="614.0" y="167.1" font-size="12.5" fill="#64748b" text-anchor="start">置发送</text>
+<path d="M270.0,143.6 L307.0,143.6" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<path d="M560.0,143.6 L597.0,143.6" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<line x1="740.0" y1="183.2" x2="740.0" y2="240.0" stroke="#475569" stroke-width="1.4"/>
+<line x1="323.0" y1="240.0" x2="740.0" y2="240.0" stroke="#475569" stroke-width="1.4"/>
+<path d="M323.0,240.0 L323.0,287.0" stroke="#059669" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<path d="M657.0,240.0 L657.0,287.0" stroke="#475569" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="198.0" y="290.0" width="250.0" height="79.2" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="212.0" y="315.0" font-size="14" fill="#059669" text-anchor="start" font-weight="700">VictorOps / OpsGenie</text>
+<text x="212.0" y="335.0" font-size="12.5" fill="#64748b" text-anchor="start">4.1 新增（PR #6411 / #6687）：</text>
+<text x="212.0" y="353.1" font-size="12.5" fill="#64748b" text-anchor="start">送达后进入值班与升级流程</text>
+<rect x="532.0" y="290.0" width="250.0" height="79.2" rx="8" fill="#f1f5f9" stroke="#475569" stroke-width="1.2"/>
+<text x="546.0" y="315.0" font-size="14" fill="#475569" text-anchor="start" font-weight="700">Email / Slack</text>
+<text x="546.0" y="335.0" font-size="12.5" fill="#64748b" text-anchor="start">原有渠道，只负责把通知送出去，没有</text>
+<text x="546.0" y="353.1" font-size="12.5" fill="#64748b" text-anchor="start">确认与升级</text>
+</svg>

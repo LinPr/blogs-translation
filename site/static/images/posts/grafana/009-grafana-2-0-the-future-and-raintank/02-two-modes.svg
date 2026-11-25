@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 600" width="980" height="600" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="980" height="600" fill="#ffffff"/>
+<text x="490.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">Grafana 2.0 的两种部署形态</text>
+<text x="490.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">同一份前端代码；加不加 backend，决定 dashboard 存哪、谁能登录、谁去访问数据源</text>
+<rect x="44.0" y="84.0" width="200.0" height="26.0" rx="13" fill="#f1f5f9" stroke="#475569" stroke-width="1"/>
+<text x="144.0" y="101.5" font-size="12.5" fill="#475569" text-anchor="middle">standalone（1.x 就是这种）</text>
+<rect x="44.0" y="120.0" width="408.0" height="83.2" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="58.0" y="145.0" font-size="14" fill="#2563eb" text-anchor="start" font-weight="700">Grafana 前端（纯静态资源）</text>
+<text x="58.0" y="165.0" font-size="12.5" fill="#64748b" text-anchor="start">dashboard JSON、面板渲染、templating 全在浏览器里</text>
+<text x="58.0" y="183.1" font-size="12.5" fill="#64748b" text-anchor="start">服务端可以不存任何状态</text>
+<path d="M248.0,203.2 L248.0,235.2" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="44.0" y="239.2" width="408.0" height="83.2" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="58.0" y="264.2" font-size="14" fill="#7c3aed" text-anchor="start" font-weight="700">dashboard 存哪</text>
+<text x="58.0" y="284.2" font-size="12.5" fill="#64748b" text-anchor="start">浏览器直接读写：本地文件 / Elasticsearch / InfluxDB</text>
+<text x="58.0" y="302.4" font-size="12.5" fill="#64748b" text-anchor="start">存在哪个由配置文件指定</text>
+<path d="M248.0,322.5 L248.0,354.5" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="44.0" y="358.5" width="408.0" height="83.2" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.2"/>
+<text x="58.0" y="383.5" font-size="14" fill="#ea580c" text-anchor="start" font-weight="700">数据源</text>
+<text x="58.0" y="403.5" font-size="12.5" fill="#64748b" text-anchor="start">浏览器直接打数据源</text>
+<text x="58.0" y="421.6" font-size="12.5" fill="#64748b" text-anchor="start">跨域（CORS）要自己解决，登录也得自己加一层代理</text>
+<rect x="528.0" y="84.0" width="190.0" height="26.0" rx="13" fill="#ecfdf5" stroke="#059669" stroke-width="1"/>
+<text x="623.0" y="101.5" font-size="12.5" fill="#059669" text-anchor="middle">backend mode（2.0 新增）</text>
+<rect x="528.0" y="120.0" width="408.0" height="83.2" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="542.0" y="145.0" font-size="14" fill="#2563eb" text-anchor="start" font-weight="700">Grafana 前端（同一份代码）</text>
+<text x="542.0" y="165.0" font-size="12.5" fill="#64748b" text-anchor="start">多出一批只有后端模式才打开的视图</text>
+<text x="542.0" y="183.1" font-size="12.5" fill="#64748b" text-anchor="start">login / admin / 数据源管理</text>
+<path d="M732.0,203.2 L732.0,235.2" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="528.0" y="239.2" width="408.0" height="101.4" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="542.0" y="264.2" font-size="14" fill="#059669" text-anchor="start" font-weight="700">Grafana backend</text>
+<text x="542.0" y="284.2" font-size="12.5" fill="#64748b" text-anchor="start">sqlite3 / mysql / postgres 存 dashboard 与用户</text>
+<text x="542.0" y="302.4" font-size="12.5" fill="#64748b" text-anchor="start">多租户与授权（可关）；密码 / GitHub / Google / LDAP</text>
+<text x="542.0" y="320.5" font-size="12.5" fill="#64748b" text-anchor="start">服务端把 panel 渲染成 PNG；数据源 HTTP 代理；HTTP API</text>
+<path d="M732.0,340.6 L732.0,372.6" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="528.0" y="376.6" width="408.0" height="83.2" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="542.0" y="401.6" font-size="14" fill="#0d9488" text-anchor="start" font-weight="700">数据源</text>
+<text x="542.0" y="421.6" font-size="12.5" fill="#64748b" text-anchor="start">浏览器只跟 backend 说话，查询由 backend 转发</text>
+<text x="542.0" y="439.8" font-size="12.5" fill="#64748b" text-anchor="start">CORS 问题在服务端消失</text>
+<rect x="44.0" y="489.9" width="107.5" height="26.0" rx="13" fill="#f1f5f9" stroke="#475569" stroke-width="1" stroke-dasharray="5 4"/>
+<text x="97.8" y="507.4" font-size="12.5" fill="#475569" text-anchor="middle">不用后端也能跑</text>
+<rect x="528.0" y="489.9" width="120.0" height="26.0" rx="13" fill="#ecfdf5" stroke="#059669" stroke-width="1" stroke-dasharray="5 4"/>
+<text x="588.0" y="507.4" font-size="12.5" fill="#059669" text-anchor="middle">不必把前端拆出去</text>
+<text x="44.0" y="547.9" font-size="12.5" fill="#64748b" text-anchor="start">1.x 用户升级到 2.0 可以继续用 standalone，dashboard 仍存在原来的地方；</text>
+<text x="44.0" y="567.9" font-size="12.5" fill="#64748b" text-anchor="start">想要登录、多租户、PNG 渲染，才需要把 backend 一起部署起来。</text>
+</svg>

@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 968 272" width="968" height="272" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="968" height="272" fill="#ffffff"/>
+<text x="484.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">策略化的 Tekton 流水线防护链</text>
+<text x="484.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">每个阶段都由 Kyverno 策略收口，最终由可验证的 provenance 闭环</text>
+<rect x="40.0" y="100.0" width="168.0" height="74.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="124.0" y="126.0" font-size="13.5" fill="#2563eb" text-anchor="middle" font-weight="700">提交</text>
+<text x="124.0" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">PipelineRun / TaskRun</text>
+<text x="124.0" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">原生 API，无需改造</text>
+<path d="M214.0,137.0 L274.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="244.0" y="129.0" font-size="10.370370370370372" fill="#64748b" text-anchor="middle">admission</text>
+<rect x="280.0" y="100.0" width="168.0" height="74.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="364.0" y="126.0" font-size="13.5" fill="#0d9488" text-anchor="middle" font-weight="700">准入校验</text>
+<text x="364.0" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">Kyverno webhook</text>
+<text x="364.0" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">不通过直接拒绝</text>
+<path d="M454.0,137.0 L514.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="484.0" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">签名校验</text>
+<rect x="520.0" y="100.0" width="168.0" height="74.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="604.0" y="126.0" font-size="13.5" fill="#7c3aed" text-anchor="middle" font-weight="700">执行</text>
+<text x="604.0" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">Tekton Task 与 Step</text>
+<text x="604.0" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">securityContext 强制</text>
+<path d="M694.0,137.0 L754.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="724.0" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">链式签名</text>
+<rect x="760.0" y="100.0" width="168.0" height="74.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="844.0" y="126.0" font-size="13.5" fill="#059669" text-anchor="middle" font-weight="700">证明</text>
+<text x="844.0" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">Tekton Chains 签名</text>
+<text x="844.0" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">部署时再次校验</text>
+</svg>

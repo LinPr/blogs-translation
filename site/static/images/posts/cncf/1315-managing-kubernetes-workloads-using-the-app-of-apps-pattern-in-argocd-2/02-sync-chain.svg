@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 953 272" width="953" height="272" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="953" height="272" fill="#ffffff"/>
+<text x="476.5" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">一次同步的完整链路</text>
+<text x="476.5" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">父应用不同步业务资源，只负责把子应用「生」出来</text>
+<rect x="40.0" y="100.0" width="150.0" height="74.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="115.0" y="126.0" font-size="13.5" fill="#2563eb" text-anchor="middle" font-weight="700">Git: apps/ + charts/</text>
+<text x="115.0" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">values.yaml 存配置</text>
+<path d="M196.0,137.0 L275.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="235.5" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">读目录</text>
+<rect x="281.0" y="100.0" width="150.0" height="74.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="356.0" y="126.0" font-size="13.5" fill="#0d9488" text-anchor="middle" font-weight="700">父 Application</text>
+<text x="356.0" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">只渲染 apps/*.yaml</text>
+<path d="M437.0,137.0 L516.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="476.5" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">apply</text>
+<rect x="522.0" y="100.0" width="150.0" height="74.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="597.0" y="126.0" font-size="13.5" fill="#7c3aed" text-anchor="middle" font-weight="700">子 Application</text>
+<text x="597.0" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">Argo 接管子应用</text>
+<path d="M678.0,137.0 L757.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="717.5" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">各自 sync</text>
+<rect x="763.0" y="100.0" width="150.0" height="74.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="838.0" y="126.0" font-size="13.5" fill="#059669" text-anchor="middle" font-weight="700">集群内资源</text>
+<text x="838.0" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">namespace 内的工作负载</text>
+</svg>

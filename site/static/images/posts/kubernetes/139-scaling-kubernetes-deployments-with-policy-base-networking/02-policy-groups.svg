@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 870 318" width="870" height="318" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="870" height="318" fill="#ffffff"/>
+<text x="435.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">为什么按组声明策略</text>
+<text x="435.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">逐 Pod 的 ACL 会 N² 堆积，按组声明把复杂度压回策略层</text>
+<rect x="40.0" y="110.0" width="360.0" height="158.0" rx="8" fill="#fef2f2" stroke="#dc2626" stroke-width="1.2"/>
+<text x="60.0" y="138.0" font-size="14" fill="#dc2626" text-anchor="start" font-weight="700">逐 Pod 写 ACL</text>
+<text x="60.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· 每个新 Pod 都要重写一遍规则</text>
+<text x="60.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· N 个 Pod 之间需 N×(N−1) 条规则</text>
+<text x="60.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· 扩缩容时规则表同步成为瓶颈</text>
+<text x="60.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· 策略语义散落在 ACL 里，难审计</text>
+<rect x="470.0" y="110.0" width="360.0" height="158.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="490.0" y="138.0" font-size="14" fill="#059669" text-anchor="start" font-weight="700">Policy Group</text>
+<text x="490.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· 一条策略作用于一整组 Pod</text>
+<text x="490.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· 规则数随「组」增长，与 Pod 数解耦</text>
+<text x="490.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· 跨 Namespace 复用同一套抽象</text>
+<text x="490.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· 策略可延伸到外部网络与服务</text>
+<text x="435.0" y="193.0" font-size="13" fill="#94a3b8" text-anchor="middle" font-weight="700">vs</text>
+</svg>

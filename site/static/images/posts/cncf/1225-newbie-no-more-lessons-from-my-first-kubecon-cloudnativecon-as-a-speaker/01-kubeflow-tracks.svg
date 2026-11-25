@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 302" width="760" height="302" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="760" height="302" fill="#ffffff"/>
+<text x="380.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">演讲覆盖的两条 Kubeflow 能力扩展</text>
+<text x="380.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">同一套 Training Operator 之上，向上提供两种训练场景的编排能力</text>
+<rect x="40.0" y="131.0" width="200.0" height="90.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="140.0" y="159.0" font-size="13.5" fill="#2563eb" text-anchor="middle" font-weight="700">Training Operator</text>
+<text x="140.0" y="181.0" font-size="11.5" fill="#64748b" text-anchor="middle">Kubernetes 上的训练作业</text>
+<rect x="360.0" y="100.0" width="300.0" height="68.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="378.0" y="126.0" font-size="13" fill="#0d9488" text-anchor="start" font-weight="700">JAX 分布式训练</text>
+<text x="378.0" y="145.0" font-size="11.5" fill="#64748b" text-anchor="start">在 K8s 上做 JAX 多 Pod 协同训练，支撑 HPC</text>
+<text x="378.0" y="160.0" font-size="11.5" fill="#64748b" text-anchor="start"> 规模扩展</text>
+<path d="M244.0,176.0 L290.4,176.0 L290.4,134.0 L354.0,134.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="360.0" y="184.0" width="300.0" height="68.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="378.0" y="210.0" font-size="13" fill="#7c3aed" text-anchor="start" font-weight="700">LLM 超参自动调优</text>
+<text x="378.0" y="229.0" font-size="11.5" fill="#64748b" text-anchor="start">高层 API，把超参搜索流程自动化</text>
+<path d="M244.0,176.0 L290.4,176.0 L290.4,218.0 L354.0,218.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+</svg>

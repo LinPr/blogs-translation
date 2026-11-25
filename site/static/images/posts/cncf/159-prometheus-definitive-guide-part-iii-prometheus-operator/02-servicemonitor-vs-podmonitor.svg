@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 830 318" width="830" height="318" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="830" height="318" fill="#ffffff"/>
+<text x="415.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">ServiceMonitor 与 PodMonitor 的分界线</text>
+<text x="415.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">唯一的判断依据：这些 Pod 前面有没有一个 Service</text>
+<rect x="40.0" y="110.0" width="340.0" height="158.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="60.0" y="138.0" font-size="14" fill="#2563eb" text-anchor="start" font-weight="700">ServiceMonitor</text>
+<text x="60.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· 以 Service 为入口，挑选其 Endpoints</text>
+<text x="60.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· Pod 已通过 Service 暴露时首选</text>
+<text x="60.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· 生成的 job 用 kubernetes_sd role=endpoints</text>
+<text x="60.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· 抓取路径默认 /metrics</text>
+<rect x="450.0" y="110.0" width="340.0" height="158.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="470.0" y="138.0" font-size="14" fill="#2563eb" text-anchor="start" font-weight="700">PodMonitor</text>
+<text x="470.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· 直接以 Pod 为抓取对象</text>
+<text x="470.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· Pod 没有对应 Service 时使用</text>
+<text x="470.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· 按 Pod 标签选择，不经过 Service</text>
+<text x="470.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· 同样由 operator 渲染进配置</text>
+<text x="415.0" y="193.0" font-size="13" fill="#94a3b8" text-anchor="middle" font-weight="700">vs</text>
+</svg>

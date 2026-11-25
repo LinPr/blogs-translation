@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 270" width="1000" height="270" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="1000" height="270" fill="#ffffff"/>
+<text x="500.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">分布式追踪：数据面本地的 Collector 管线</text>
+<text x="500.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">四步：接收 → 增强 → 采样 → 导出</text>
+<rect x="32.0" y="112.0" width="168.0" height="74.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="116.0" y="154.0" font-size="12.5" fill="#2563eb" text-anchor="middle" font-weight="700">应用 SDK</text>
+<path d="M203.0,149.0 L221.0,149.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="116.0" y="208.0" font-size="10.6" fill="#64748b" text-anchor="middle">标准 OTel SDK，按语言插桩</text>
+<text x="116.0" y="223.0" font-size="10.6" fill="#64748b" text-anchor="middle">通过 OTLP 导出 span</text>
+<rect x="224.0" y="112.0" width="168.0" height="74.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="308.0" y="154.0" font-size="12.5" fill="#0d9488" text-anchor="middle" font-weight="700">otlp receiver</text>
+<path d="M395.0,149.0 L413.0,149.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="308.0" y="208.0" font-size="10.6" fill="#64748b" text-anchor="middle">每个数据面本地一个 Collector</text>
+<text x="308.0" y="223.0" font-size="10.6" fill="#64748b" text-anchor="middle">span 离开集群前先处理</text>
+<rect x="416.0" y="112.0" width="168.0" height="74.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="500.0" y="154.0" font-size="12.5" fill="#7c3aed" text-anchor="middle" font-weight="700">k8sattributes</text>
+<path d="M587.0,149.0 L605.0,149.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="500.0" y="208.0" font-size="10.6" fill="#64748b" text-anchor="middle">关联到产生 span 的 Pod</text>
+<text x="500.0" y="223.0" font-size="10.6" fill="#64748b" text-anchor="middle">标签映射成 project / component</text>
+<rect x="608.0" y="112.0" width="168.0" height="74.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="692.0" y="154.0" font-size="12.5" fill="#059669" text-anchor="middle" font-weight="700">tail_sampling</text>
+<path d="M779.0,149.0 L797.0,149.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="692.0" y="208.0" font-size="10.6" fill="#64748b" text-anchor="middle">看完整条 trace 再决定</text>
+<text x="692.0" y="223.0" font-size="10.6" fill="#64748b" text-anchor="middle">不靠第一个 span 去猜</text>
+<rect x="800.0" y="112.0" width="168.0" height="74.0" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.2"/>
+<text x="884.0" y="154.0" font-size="12.5" fill="#ea580c" text-anchor="middle" font-weight="700">导出 exporter</text>
+<text x="884.0" y="208.0" font-size="10.6" fill="#64748b" text-anchor="middle">中央 Collector，或直接送</text>
+<text x="884.0" y="223.0" font-size="10.6" fill="#64748b" text-anchor="middle">googlecloud / awsxray 等</text>
+</svg>

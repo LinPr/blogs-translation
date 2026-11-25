@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 570" width="1000" height="570" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="1000" height="570" fill="#ffffff"/>
+<text x="500.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">移动端 span 的两条投递路径</text>
+<text x="500.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">快照走旁路补上下文，完整 span 走 OTel 规范参与聚合</text>
+<rect x="40.0" y="210.0" width="190.0" height="79.2" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="54.0" y="235.0" font-size="14" fill="#2563eb" text-anchor="start" font-weight="700">移动端 span 开始</text>
+<text x="54.0" y="255.0" font-size="12.5" fill="#64748b" text-anchor="start">SDK 插桩，分配 TraceId </text>
+<text x="54.0" y="273.1" font-size="12.5" fill="#64748b" text-anchor="start">/ SpanId</text>
+<rect x="320.0" y="90.0" width="280.0" height="61.1" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="334.0" y="115.0" font-size="14" fill="#7c3aed" text-anchor="start" font-weight="700">进行中：span 快照</text>
+<text x="334.0" y="135.0" font-size="12.5" fill="#64748b" text-anchor="start">去掉 endTime，status 置 nil</text>
+<rect x="320.0" y="330.0" width="280.0" height="61.1" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="334.0" y="355.0" font-size="14" fill="#059669" text-anchor="start" font-weight="700">已结束：完整 span</text>
+<text x="334.0" y="375.0" font-size="12.5" fill="#64748b" text-anchor="start">endTime 与 status 齐全，符合规范</text>
+<rect x="700.0" y="90.0" width="268.0" height="61.1" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="714.0" y="115.0" font-size="14" fill="#7c3aed" text-anchor="start" font-weight="700">会话 payload → 后端</text>
+<text x="714.0" y="135.0" font-size="12.5" fill="#64748b" text-anchor="start">只补单次会话的上下文，不参与聚合</text>
+<rect x="700.0" y="330.0" width="268.0" height="61.1" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="714.0" y="355.0" font-size="14" fill="#059669" text-anchor="start" font-weight="700">OTel Collector → 存储</text>
+<text x="714.0" y="375.0" font-size="12.5" fill="#64748b" text-anchor="start">唯一参与聚合的数据源</text>
+<path d="M232.0,249.6 L275.0,249.6 L275.0,120.6 L316.0,120.6" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<path d="M232.0,249.6 L275.0,249.6 L275.0,360.6 L316.0,360.6" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<path d="M602.0,120.6 L696.0,120.6" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="649.0" y="110.6" font-size="11" fill="#64748b" text-anchor="middle">前台 / 刚进后台</text>
+<text x="649.0" y="138.6" font-size="11" fill="#64748b" text-anchor="middle">随会话上传</text>
+<path d="M602.0,360.6 L696.0,360.6" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="649.0" y="350.6" font-size="11" fill="#64748b" text-anchor="middle">span 结束时</text>
+<text x="649.0" y="378.6" font-size="11" fill="#64748b" text-anchor="middle">按规范导出</text>
+<path d="M318.0,120.6 L258.0,120.6 L258.0,512.0 L834.0,512.0 L834.0,394.1" stroke="#ea580c" stroke-width="1.6" fill="none" marker-end="url(#a)" stroke-dasharray="5 4"/>
+<text x="560.0" y="504.0" font-size="11.5" fill="#ea580c" text-anchor="middle">应用被系统杀死：快照在下次启动时恢复，转成 failed span 后导出</text>
+</svg>

@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 272" width="1000" height="272" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="1000" height="272" fill="#ffffff"/>
+<text x="500.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">流量如何被切开</text>
+<text x="500.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">Argo Rollouts 只调权重，不发流量</text>
+<rect x="21.5" y="100.0" width="150.0" height="74.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="96.5" y="126.0" font-size="13.5" fill="#2563eb" text-anchor="middle" font-weight="700">hey 压测</text>
+<text x="96.5" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">HTTP 负载</text>
+<path d="M177.5,137.0 L284.5,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="231.0" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">60 分钟</text>
+<rect x="290.5" y="100.0" width="150.0" height="74.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="365.5" y="126.0" font-size="13.5" fill="#0d9488" text-anchor="middle" font-weight="700">Istio Gateway</text>
+<text x="365.5" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">istio-ingress</text>
+<path d="M446.5,137.0 L553.5,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="500.0" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">$HOST 域名</text>
+<rect x="559.5" y="100.0" width="150.0" height="74.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="634.5" y="126.0" font-size="13.5" fill="#7c3aed" text-anchor="middle" font-weight="700">VirtualService</text>
+<text x="634.5" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">按 revision 分配</text>
+<path d="M715.5,137.0 L822.5,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="769.0" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">权重 10%→100%</text>
+<rect x="828.5" y="100.0" width="150.0" height="74.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="903.5" y="126.0" font-size="13.5" fill="#059669" text-anchor="middle" font-weight="700">stable + canary</text>
+<text x="903.5" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">两套 ReplicaSet</text>
+</svg>

@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 520" width="900" height="520" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="900" height="520" fill="#ffffff"/>
+<text x="450.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">Clock Panel 的生命周期</text>
+<text x="450.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">Grafana 3.0 在哪个时点调用插件的哪个方法</text>
+<line x1="112.0" y1="120.0" x2="112.0" y2="420.0" stroke="#94a3b8" stroke-width="1.6"/>
+<path d="M112.0,420.0 L112.0,440.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="112.0" y="134.0" font-size="15" fill="#2563eb" text-anchor="middle" font-weight="700">1</text>
+<rect x="150.0" y="100.0" width="610.0" height="61.1" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="164.0" y="125.0" font-size="14" fill="#2563eb" text-anchor="start" font-weight="700">constructor</text>
+<text x="164.0" y="145.0" font-size="12.5" fill="#64748b" text-anchor="start">_.defaults(this.panel, panelDefaults) 写入默认值；订阅 init-edit-mode 事件</text>
+<text x="112.0" y="217.1" font-size="15" fill="#7c3aed" text-anchor="middle" font-weight="700">2</text>
+<rect x="150.0" y="183.1" width="610.0" height="61.1" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="164.0" y="208.1" font-size="14" fill="#7c3aed" text-anchor="start" font-weight="700">init-edit-mode</text>
+<text x="164.0" y="228.1" font-size="12.5" fill="#64748b" text-anchor="start">用户点 Edit 进入编辑模式，onInitEditMode() 调用 addEditorTab() 挂出 Options 页</text>
+<text x="112.0" y="300.2" font-size="15" fill="#0d9488" text-anchor="middle" font-weight="700">3</text>
+<rect x="150.0" y="266.2" width="610.0" height="61.1" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="164.0" y="291.2" font-size="14" fill="#0d9488" text-anchor="start" font-weight="700">编辑与渲染</text>
+<text x="164.0" y="311.2" font-size="12.5" fill="#64748b" text-anchor="start">ng-model 改 ctrl.panel.*，ng-change 触发 ctrl.render()；$timeout 每秒刷新一次时间</text>
+<text x="112.0" y="383.4" font-size="15" fill="#ea580c" text-anchor="middle" font-weight="700">4</text>
+<rect x="150.0" y="349.4" width="610.0" height="61.1" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.2"/>
+<text x="164.0" y="374.4" font-size="14" fill="#ea580c" text-anchor="start" font-weight="700">panel-teardown</text>
+<text x="164.0" y="394.4" font-size="12.5" fill="#64748b" text-anchor="start">面板被销毁，onPanelTeardown() 调用 $timeout.cancel() 停掉计时器</text>
+<rect x="150.0" y="452.0" width="610.0" height="46.0" rx="10" fill="#f1f5f9" stroke="#475569" stroke-width="1.2" stroke-dasharray="5 4"/>
+<text x="168.0" y="481.0" font-size="12.5" fill="#64748b" text-anchor="start">默认值只对新建面板生效；已保存面板沿用 JSON 里的旧值。</text>
+</svg>

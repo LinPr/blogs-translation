@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 870 318" width="870" height="318" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="870" height="318" fill="#ffffff"/>
+<text x="435.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">两层 RBAC 各管一段</text>
+<text x="435.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">用户只触达业务动作，平台再用自己的身份去操作集群</text>
+<rect x="40.0" y="110.0" width="360.0" height="158.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="60.0" y="138.0" font-size="14" fill="#2563eb" text-anchor="start" font-weight="700">Kubernetes 原生 RBAC</text>
+<text x="60.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· 管 Pod / Node / CRD 等集群资源</text>
+<text x="60.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· 对象是 User / Group / ServiceAccount</text>
+<text x="60.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· 不表达备份、恢复等业务语义</text>
+<text x="60.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· 由 kube-apiserver 强制实施</text>
+<rect x="470.0" y="110.0" width="360.0" height="158.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="490.0" y="138.0" font-size="14" fill="#2563eb" text-anchor="start" font-weight="700">平台层 RBAC</text>
+<text x="490.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· 管 UI / API / CLI 上的业务动作</text>
+<text x="490.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· 对象是平台用户，不需要 kubeconfig</text>
+<text x="490.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· 资源名如 database-clusters、backup-storages</text>
+<text x="490.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· 由平台自己校验 CSV 策略</text>
+<text x="435.0" y="193.0" font-size="13" fill="#94a3b8" text-anchor="middle" font-weight="700">vs</text>
+</svg>

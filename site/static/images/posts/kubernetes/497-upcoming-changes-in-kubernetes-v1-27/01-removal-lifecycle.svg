@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 631" width="940" height="631" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="940" height="631" fill="#ffffff"/>
+<text x="470.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">弃用策略决定各项移除的时间表</text>
+<text x="470.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">v1.27 的每一项移除，都落在下面三档稳定性级别之一</text>
+<rect x="30.0" y="105.0" width="272.0" height="96.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="166.0" y="135.0" font-size="14" fill="#059669" text-anchor="middle" font-weight="700">GA / stable</text>
+<text x="166.0" y="161.0" font-size="11.5" fill="#64748b" text-anchor="middle">同一大版本内不得移除；</text>
+<text x="166.0" y="178.0" font-size="11.5" fill="#64748b" text-anchor="middle">弃用后至少保留 1 年</text>
+<rect x="334.0" y="105.0" width="272.0" height="96.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="470.0" y="135.0" font-size="14" fill="#7c3aed" text-anchor="middle" font-weight="700">Beta</text>
+<text x="470.0" y="161.0" font-size="11.5" fill="#64748b" text-anchor="middle">弃用后至少再支持 3 个版本</text>
+<rect x="638.0" y="105.0" width="272.0" height="96.0" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.2"/>
+<text x="774.0" y="135.0" font-size="14" fill="#ea580c" text-anchor="middle" font-weight="700">Alpha</text>
+<text x="774.0" y="161.0" font-size="11.5" fill="#64748b" text-anchor="middle">任何版本都可直接移除，</text>
+<text x="774.0" y="178.0" font-size="11.5" fill="#64748b" text-anchor="middle">无需提前公告</text>
+<text x="470.0" y="227.0" font-size="12" fill="#64748b" text-anchor="middle">v1.27 实际移除的东西，按形态分四类：</text>
+<rect x="70.0" y="247.0" width="800.0" height="58.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="90.0" y="270.0" font-size="12.5" fill="#2563eb" text-anchor="start" font-weight="700">API 版本被移除（1 项）</text>
+<text x="90.0" y="291.0" font-size="11" fill="#64748b" text-anchor="start">CSIStorageCapacity 的 storage.k8s.io/v1beta1，v1.24 弃用</text>
+<rect x="70.0" y="317.0" width="800.0" height="106.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="90.0" y="340.0" font-size="12.5" fill="#0d9488" text-anchor="start" font-weight="700">特性门控被移除（12 个，功能早已 GA）</text>
+<text x="90.0" y="361.0" font-size="11" fill="#64748b" text-anchor="start">ExpandCSIVolumes、ExpandInUsePersistentVolumes、ExpandPersistentVolumes</text>
+<text x="90.0" y="377.0" font-size="11" fill="#64748b" text-anchor="start">CSIMigration、CSIInlineVolume、EphemeralContainers</text>
+<text x="90.0" y="393.0" font-size="11" fill="#64748b" text-anchor="start">LocalStorageCapacityIsolation、NetworkPolicyEndPort、StatefulSetMinReadySeconds</text>
+<text x="90.0" y="409.0" font-size="11" fill="#64748b" text-anchor="start">IdentifyPodOS、DaemonSetUpdateSurge、ControllerManagerLeaderMigration</text>
+<rect x="70.0" y="435.0" width="800.0" height="74.0" rx="8" fill="#f1f5f9" stroke="#475569" stroke-width="1.2"/>
+<text x="90.0" y="458.0" font-size="12.5" fill="#475569" text-anchor="start" font-weight="700">命令行参数被移除（4 个）</text>
+<text x="90.0" y="479.0" font-size="11" fill="#64748b" text-anchor="start">--master-service-namespace、--enable-taint-manager</text>
+<text x="90.0" y="495.0" font-size="11" fill="#64748b" text-anchor="start">--pod-eviction-timeout、--container-runtime（kubelet）</text>
+<rect x="70.0" y="521.0" width="800.0" height="74.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="90.0" y="544.0" font-size="12.5" fill="#7c3aed" text-anchor="start" font-weight="700">注解形式被移除（2 个）</text>
+<text x="90.0" y="565.0" font-size="11" fill="#64748b" text-anchor="start">seccomp.security.alpha.kubernetes.io/pod</text>
+<text x="90.0" y="581.0" font-size="11" fill="#64748b" text-anchor="start">container.seccomp.security.alpha.kubernetes.io</text>
+</svg>

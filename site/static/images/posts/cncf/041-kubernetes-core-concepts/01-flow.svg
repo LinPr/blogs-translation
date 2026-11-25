@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 946 272" width="946" height="272" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="946" height="272" fill="#ffffff"/>
+<text x="473.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">Kubernetes 里一个请求怎么走</text>
+<text x="473.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">每一跳由哪个对象负责，以及 L7 / L4 的分界线在哪</text>
+<rect x="40.0" y="100.0" width="170.0" height="74.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="125.0" y="126.0" font-size="13.5" fill="#2563eb" text-anchor="middle" font-weight="700">Ingress（规则）</text>
+<text x="125.0" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">本身不监听端口，需 Controller 实现</text>
+<path d="M216.0,137.0 L382.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="299.0" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">L7 路由 + TLS 终止</text>
+<rect x="388.0" y="100.0" width="170.0" height="74.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="473.0" y="126.0" font-size="13.5" fill="#0d9488" text-anchor="middle" font-weight="700">Service (L4)</text>
+<text x="473.0" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">给一组会漂移的 Pod 稳定地址</text>
+<path d="M564.0,137.0 L730.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="647.0" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">selector 选中后端（L4）</text>
+<rect x="736.0" y="100.0" width="170.0" height="74.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="821.0" y="126.0" font-size="13.5" fill="#7c3aed" text-anchor="middle" font-weight="700">Pod + Container</text>
+<text x="821.0" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">副本由 ReplicaSet 维持，容器共享网络</text>
+</svg>

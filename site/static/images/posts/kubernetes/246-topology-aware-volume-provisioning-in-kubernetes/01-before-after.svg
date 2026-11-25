@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 300" width="960" height="300" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="960" height="300" fill="#ffffff"/>
+<text x="480.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">供给顺序的两种模式</text>
+<text x="480.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">volumeBindingMode: Immediate vs WaitForFirstConsumer</text>
+<text x="40.0" y="110.0" font-size="13" fill="#2563eb" text-anchor="start" font-weight="700">Immediate（默认，旧行为）</text>
+<rect x="40.0" y="124.0" width="150.0" height="46.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="115.0" y="152.0" font-size="12.5" fill="#2563eb" text-anchor="middle" font-weight="700">创建 PVC</text>
+<path d="M194.0,147.0 L224.0,147.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="228.0" y="124.0" width="200.0" height="46.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="328.0" y="152.0" font-size="12.5" fill="#2563eb" text-anchor="middle" font-weight="700">立刻供给卷</text>
+<path d="M432.0,147.0 L462.0,147.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="466.0" y="124.0" width="160.0" height="46.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="546.0" y="152.0" font-size="12.5" fill="#2563eb" text-anchor="middle" font-weight="700">Pod 调度</text>
+<text x="646.0" y="152.0" font-size="12" fill="#64748b" text-anchor="start">→ 卷的 zone 与 Pod 约束可能冲突</text>
+<text x="40.0" y="214.0" font-size="13" fill="#059669" text-anchor="start" font-weight="700">WaitForFirstConsumer（1.12 beta）</text>
+<rect x="40.0" y="228.0" width="150.0" height="46.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="115.0" y="256.0" font-size="12.5" fill="#059669" text-anchor="middle" font-weight="700">创建 PVC</text>
+<path d="M194.0,251.0 L224.0,251.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="228.0" y="228.0" width="90.0" height="46.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="273.0" y="256.0" font-size="12.5" fill="#059669" text-anchor="middle" font-weight="700">等待</text>
+<path d="M322.0,251.0 L352.0,251.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="356.0" y="228.0" width="170.0" height="46.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="441.0" y="256.0" font-size="12.5" fill="#059669" text-anchor="middle" font-weight="700">Pod 调度完成</text>
+<path d="M530.0,251.0 L560.0,251.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="564.0" y="228.0" width="200.0" height="46.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="664.0" y="256.0" font-size="12.5" fill="#059669" text-anchor="middle" font-weight="700">按调度结果供给卷</text>
+<text x="784.0" y="256.0" font-size="12" fill="#64748b" text-anchor="start">→ 卷与 Pod 同 zone</text>
+</svg>

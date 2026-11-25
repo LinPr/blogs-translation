@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 342" width="960" height="342" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="960" height="342" fill="#ffffff"/>
+<text x="480.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">两种 waypoint 部署的职责划分</text>
+<text x="480.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">隧道归 ztunnel、L7 归 waypoint，替换才成为可能</text>
+<rect x="40.0" y="110.0" width="400.0" height="182.0" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.2"/>
+<text x="60.0" y="138.0" font-size="14" fill="#ea580c" text-anchor="start" font-weight="700">默认 waypoint</text>
+<text x="60.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· waypoint 终结进入的 HBONE 隧道</text>
+<text x="60.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· waypoint 再向目标服务新建 HBONE</text>
+<text x="60.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· L7 策略在隧道处理过程中施加</text>
+<text x="60.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· 隧道与 L7 职责耦合在一个组件里</text>
+<text x="60.0" y="260.0" font-size="12" fill="#64748b" text-anchor="start">· 替换内置 waypoint = 同时接管隧道</text>
+<rect x="520.0" y="110.0" width="400.0" height="182.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="540.0" y="138.0" font-size="14" fill="#059669" text-anchor="start" font-weight="700">三明治模型</text>
+<text x="540.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· ztunnel 在前后各出现一次（同一实例）</text>
+<text x="540.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· HBONE 隧道全部由 ztunnel 管理</text>
+<text x="540.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· waypoint 只做 L7 管理与策略执行</text>
+<text x="540.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· 内置 waypoint 可被 Envoy Gateway 替换</text>
+<text x="540.0" y="260.0" font-size="12" fill="#64748b" text-anchor="start">· Envoy Gateway 的完整 Gateway API 可用</text>
+<text x="480.0" y="205.0" font-size="13" fill="#94a3b8" text-anchor="middle" font-weight="700">vs</text>
+</svg>

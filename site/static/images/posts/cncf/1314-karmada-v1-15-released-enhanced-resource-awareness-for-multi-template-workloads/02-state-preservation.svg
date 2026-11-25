@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 968 272" width="968" height="272" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="968" height="272" fill="#ffffff"/>
+<text x="484.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">集群级故障转移中的状态保留</text>
+<text x="484.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">迁移后新集群上的应用接着旧 job 的 checkpoint 继续跑</text>
+<rect x="40.0" y="100.0" width="150.0" height="74.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="115.0" y="126.0" font-size="13.5" fill="#2563eb" text-anchor="middle" font-weight="700">提取 jobID</text>
+<text x="115.0" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">{ .jobStatus.jobID }</text>
+<path d="M196.0,137.0 L280.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="238.0" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">JSONPath</text>
+<rect x="286.0" y="100.0" width="150.0" height="74.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="361.0" y="126.0" font-size="13.5" fill="#0d9488" text-anchor="middle" font-weight="700">注入别名标签</text>
+<text x="361.0" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">拦截创建请求</text>
+<path d="M442.0,137.0 L526.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="484.0" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">label</text>
+<rect x="532.0" y="100.0" width="150.0" height="74.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="607.0" y="126.0" font-size="13.5" fill="#7c3aed" text-anchor="middle" font-weight="700">Kyverno 改写</text>
+<text x="607.0" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">改 initialSavepointPath</text>
+<path d="M688.0,137.0 L772.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="730.0" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">savepoint</text>
+<rect x="778.0" y="100.0" width="150.0" height="74.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="853.0" y="126.0" font-size="13.5" fill="#059669" text-anchor="middle" font-weight="700">Flink 恢复</text>
+<text x="853.0" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">继承迁移前状态</text>
+</svg>

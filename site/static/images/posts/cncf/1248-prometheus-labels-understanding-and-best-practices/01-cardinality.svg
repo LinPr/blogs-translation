@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 870 342" width="870" height="342" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="870" height="342" fill="#ffffff"/>
+<text x="435.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">标签基数如何放大时间序列数量</text>
+<text x="435.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">每多一个高基数标签，序列总数按乘法增长</text>
+<rect x="40.0" y="110.0" width="360.0" height="182.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="60.0" y="138.0" font-size="14" fill="#2563eb" text-anchor="start" font-weight="700">低基数标签（推荐）</text>
+<text x="60.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· status="200" / "404" / "500" → 3 种取值</text>
+<text x="60.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· region="us-west" / "eu-central" → 2 种</text>
+<text x="60.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· method="GET" / "POST" → 2 种取值</text>
+<text x="60.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· 组合后序列数 = 3 × 2 × 2 = 12</text>
+<text x="60.0" y="260.0" font-size="12" fill="#64748b" text-anchor="start">· 索引小、查询快、可长期保留</text>
+<rect x="470.0" y="110.0" width="360.0" height="182.0" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.2"/>
+<text x="490.0" y="138.0" font-size="14" fill="#ea580c" text-anchor="start" font-weight="700">高基数标签（禁止）</text>
+<text x="490.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· user_id="12345" … → 10 万种取值</text>
+<text x="490.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· request_id="abc-123" → 每次请求一个新值</text>
+<text x="490.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· client_ip="10.2.3.4" → 随客户端数量增长</text>
+<text x="490.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· 组合后序列数 = 10 万 × 2 × 2 = 40 万</text>
+<text x="490.0" y="260.0" font-size="12" fill="#64748b" text-anchor="start">· 内存与查询延迟随基数线性恶化</text>
+<text x="435.0" y="205.0" font-size="13" fill="#94a3b8" text-anchor="middle" font-weight="700">vs</text>
+</svg>

@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 550" width="760" height="550" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="760" height="550" fill="#ffffff"/>
+<text x="380.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">一个扩展的生命周期</text>
+<text x="380.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">meshery-extensions 同时是孵化器：今天的三等公民，可能是明天的核心组件</text>
+<line x1="156.0" y1="100.0" x2="156.0" y2="520.0" stroke="#94a3b8" stroke-width="1.6"/>
+<text x="138.0" y="120.0" font-size="12" fill="#64748b" text-anchor="end" font-weight="700">第 1 步</text>
+<rect x="151.0" y="113.0" width="10.0" height="10.0" rx="5" fill="#eff6ff" stroke="#2563eb" stroke-width="1.4"/>
+<text x="176.0" y="120.0" font-size="13" fill="#2563eb" text-anchor="start" font-weight="700">在 meshery-extensions 立项</text>
+<text x="176.0" y="140.0" font-size="11.5" fill="#64748b" text-anchor="start">社区成员或专项团队发起，不需要核心维护者背书，也不必先证明普适价值。</text>
+<text x="138.0" y="204.0" font-size="12" fill="#64748b" text-anchor="end" font-weight="700">第 2 步</text>
+<rect x="151.0" y="197.0" width="10.0" height="10.0" rx="5" fill="#eff6ff" stroke="#2563eb" stroke-width="1.4"/>
+<text x="176.0" y="204.0" font-size="13" fill="#2563eb" text-anchor="start" font-weight="700">独立迭代</text>
+<text x="176.0" y="224.0" font-size="11.5" fill="#64748b" text-anchor="start">扩展有自己的发布节奏与维护者，只依赖核心平台稳定的 extension points 与 API。</text>
+<text x="138.0" y="288.0" font-size="12" fill="#64748b" text-anchor="end" font-weight="700">第 3 步</text>
+<rect x="151.0" y="281.0" width="10.0" height="10.0" rx="5" fill="#eff6ff" stroke="#2563eb" stroke-width="1.4"/>
+<text x="176.0" y="288.0" font-size="13" fill="#2563eb" text-anchor="start" font-weight="700">按版本验证兼容性</text>
+<text x="176.0" y="308.0" font-size="11.5" fill="#64748b" text-anchor="start">对多个核心平台版本做兼容性测试，GitHub Actions 自动跑测试并产出 snapshot。</text>
+<text x="138.0" y="372.0" font-size="12" fill="#64748b" text-anchor="end" font-weight="700">第 4 步</text>
+<rect x="151.0" y="365.0" width="10.0" height="10.0" rx="5" fill="#eff6ff" stroke="#2563eb" stroke-width="1.4"/>
+<text x="176.0" y="372.0" font-size="13" fill="#2563eb" text-anchor="start" font-weight="700">获得采用与稳定性</text>
+<text x="176.0" y="392.0" font-size="11.5" fill="#64748b" text-anchor="start">当扩展被广泛使用、质量稳定后，由 steering committee 评审是否提升支持级别。</text>
+<text x="138.0" y="456.0" font-size="12" fill="#64748b" text-anchor="end" font-weight="700">第 5 步</text>
+<rect x="151.0" y="449.0" width="10.0" height="10.0" rx="5" fill="#eff6ff" stroke="#2563eb" stroke-width="1.4"/>
+<text x="176.0" y="456.0" font-size="13" fill="#2563eb" text-anchor="start" font-weight="700">迁入核心或就近集成</text>
+<text x="176.0" y="476.0" font-size="11.5" fill="#64748b" text-anchor="start">达到门槛的扩展被考虑迁移或更紧密地集成进核心项目。</text>
+</svg>

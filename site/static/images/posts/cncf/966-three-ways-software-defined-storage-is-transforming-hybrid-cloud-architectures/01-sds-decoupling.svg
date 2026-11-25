@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 870 294" width="870" height="294" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="870" height="294" fill="#ffffff"/>
+<text x="435.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">SDS 改变了什么</text>
+<text x="435.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">同一套管理平面之上，硬件从「采购约束」变成「可替换资源」</text>
+<rect x="40.0" y="110.0" width="360.0" height="134.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="60.0" y="138.0" font-size="14" fill="#2563eb" text-anchor="start" font-weight="700">传统专有存储</text>
+<text x="60.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· 价格昂贵的专有存储方案</text>
+<text x="60.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· DR 区域需自建、安装与维护</text>
+<text x="60.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· 技术或供应商变更即需迁移数据</text>
+<rect x="470.0" y="110.0" width="360.0" height="134.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="490.0" y="138.0" font-size="14" fill="#2563eb" text-anchor="start" font-weight="700">SDS：软件与硬件解耦</text>
+<text x="490.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· 可用成本更低的行业标准服务器</text>
+<text x="490.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· 云上 DR 区域按需获得，无需自建</text>
+<text x="490.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· 数据可在云与本地之间近乎即时移动</text>
+<text x="435.0" y="181.0" font-size="13" fill="#94a3b8" text-anchor="middle" font-weight="700">vs</text>
+</svg>

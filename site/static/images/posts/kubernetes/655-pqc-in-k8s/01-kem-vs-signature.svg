@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 870 366" width="870" height="366" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="870" height="366" fill="#ffffff"/>
+<text x="435.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">TLS 两条密码学迁移线</text>
+<text x="435.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">同一场量子威胁，两种完全不同的紧迫度与工程约束</text>
+<rect x="40.0" y="110.0" width="360.0" height="206.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="60.0" y="138.0" font-size="14" fill="#2563eb" text-anchor="start" font-weight="700">密钥交换 (KEM) — 已落地</text>
+<text x="60.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· 威胁模型：先录制、后解密的被动攻击</text>
+<text x="60.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· 今天抓的包，将来可被量子计算机解开</text>
+<text x="60.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· 混合方案：ECDHE + ML-KEM 拼一起</text>
+<text x="60.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· X25519MLKEM768 已成为事实标准</text>
+<text x="60.0" y="260.0" font-size="12" fill="#64748b" text-anchor="start">· Go 1.24 默认启用 → K8s v1.33 直接受益</text>
+<text x="60.0" y="284.0" font-size="12" fill="#64748b" text-anchor="start">· RFC/工具链成熟，无需换证书链</text>
+<rect x="470.0" y="110.0" width="360.0" height="206.0" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.2"/>
+<text x="490.0" y="138.0" font-size="14" fill="#ea580c" text-anchor="start" font-weight="700">数字签名 (Certificate) — 仍在早期</text>
+<text x="490.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· 威胁模型：只在握手瞬间校验真实性</text>
+<text x="490.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· 事后伪造签名没有实际价值</text>
+<text x="490.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· Dilithium2 密钥 ≈ Ed25519 的 30 倍</text>
+<text x="490.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· 证书体积 ≈ 经典方案的 12 倍</text>
+<text x="490.0" y="260.0" font-size="12" fill="#64748b" text-anchor="start">· 签名/验签性能差 10–1000 倍</text>
+<text x="490.0" y="284.0" font-size="12" fill="#64748b" text-anchor="start">· ML-DSA 最早进 Go 1.26；根证书难换发</text>
+<text x="435.0" y="217.0" font-size="13" fill="#94a3b8" text-anchor="middle" font-weight="700">vs</text>
+</svg>

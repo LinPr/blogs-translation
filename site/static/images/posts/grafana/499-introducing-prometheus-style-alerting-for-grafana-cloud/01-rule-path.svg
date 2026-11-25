@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 272" width="1000" height="272" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="1000" height="272" fill="#ffffff"/>
+<text x="500.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">Grafana Cloud 告警规则的写入与求值路径</text>
+<text x="500.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">规则在 UI 里编辑，后台轮询生效，通知由 Alertmanager 路由</text>
+<rect x="3.5" y="100.0" width="180.0" height="74.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="93.5" y="126.0" font-size="13.5" fill="#2563eb" text-anchor="middle" font-weight="700">Cloud Alerting UI</text>
+<text x="93.5" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">Add rules / Save</text>
+<path d="M189.5,137.0 L268.5,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="229.0" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">规则 YAML</text>
+<rect x="274.5" y="100.0" width="180.0" height="74.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="364.5" y="126.0" font-size="13.5" fill="#0d9488" text-anchor="middle" font-weight="700">托管 Prometheus</text>
+<text x="364.5" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">最长约 1 分钟</text>
+<path d="M460.5,137.0 L539.5,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="500.0" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">轮询求值</text>
+<rect x="545.5" y="100.0" width="180.0" height="74.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="635.5" y="126.0" font-size="13.5" fill="#7c3aed" text-anchor="middle" font-weight="700">Alertmanager</text>
+<text x="635.5" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">silence 暂不在此</text>
+<path d="M731.5,137.0 L810.5,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="771.0" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">路由/分组</text>
+<rect x="816.5" y="100.0" width="180.0" height="74.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="906.5" y="126.0" font-size="13.5" fill="#059669" text-anchor="middle" font-weight="700">通知渠道</text>
+<text x="906.5" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">Email / Slack 等</text>
+</svg>

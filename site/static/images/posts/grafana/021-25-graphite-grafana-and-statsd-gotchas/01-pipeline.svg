@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 580" width="920" height="580" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="920" height="580" fill="#ffffff"/>
+<text x="460.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">一个指标从客户端到看板的五段改写</text>
+<text x="460.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">每段都按自己的规则改一次数值，彼此不知道对方选了什么函数</text>
+<rect x="48.0" y="96.0" width="596.0" height="66.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="64.0" y="123.0" font-size="14" fill="#2563eb" text-anchor="start" font-weight="700">statsd client（应用内）</text>
+<text x="64.0" y="145.0" font-size="11.5" fill="#64748b" text-anchor="start">每次 statsd 调用 = 一次 UDP write，会阻塞到内核收下</text>
+<rect x="666.0" y="116.0" width="43.0" height="26.0" rx="13" fill="#eff6ff" stroke="#2563eb" stroke-width="1"/>
+<text x="687.5" y="133.5" font-size="11.5" fill="#2563eb" text-anchor="middle">写入</text>
+<path d="M78.0,164.0 L78.0,172.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="48.0" y="176.0" width="596.0" height="66.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="64.0" y="203.0" font-size="14" fill="#2563eb" text-anchor="start" font-weight="700">statsd server</text>
+<text x="64.0" y="225.0" font-size="11.5" fill="#64748b" text-anchor="start">flushInterval 聚合 + 打上自己的时间戳</text>
+<rect x="666.0" y="196.0" width="91.3" height="26.0" rx="13" fill="#eff6ff" stroke="#2563eb" stroke-width="1"/>
+<text x="711.6" y="213.5" font-size="11.5" fill="#2563eb" text-anchor="middle">statsd 聚合</text>
+<path d="M78.0,244.0 L78.0,252.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="48.0" y="256.0" width="596.0" height="66.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="64.0" y="283.0" font-size="14" fill="#7c3aed" text-anchor="start" font-weight="700">carbon → whisper</text>
+<text x="64.0" y="305.0" font-size="11.5" fill="#64748b" text-anchor="start">storage-aggregation.conf：rollup 只选一个函数</text>
+<rect x="666.0" y="276.0" width="116.6" height="26.0" rx="13" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1"/>
+<text x="724.3" y="293.5" font-size="11.5" fill="#7c3aed" text-anchor="middle">storage rollup</text>
+<path d="M78.0,324.0 L78.0,332.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="48.0" y="336.0" width="596.0" height="66.0" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.2"/>
+<text x="64.0" y="363.0" font-size="14" fill="#ea580c" text-anchor="start" font-weight="700">graphite-web render</text>
+<text x="64.0" y="385.0" font-size="11.5" fill="#64748b" text-anchor="start">runtime consolidation：默认 average，除非 consolidateBy()</text>
+<rect x="666.0" y="356.0" width="98.2" height="26.0" rx="13" fill="#fff7ed" stroke="#ea580c" stroke-width="1"/>
+<text x="715.1" y="373.5" font-size="11.5" fill="#ea580c" text-anchor="middle">runtime 聚合</text>
+<path d="M78.0,404.0 L78.0,412.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="48.0" y="416.0" width="596.0" height="66.0" rx="8" fill="#fef2f2" stroke="#dc2626" stroke-width="1.2"/>
+<text x="64.0" y="443.0" font-size="14" fill="#dc2626" text-anchor="start" font-weight="700">Grafana</text>
+<text x="64.0" y="465.0" font-size="11.5" fill="#64748b" text-anchor="start">min/max/avg 统计，算在已被改过两道的数据上</text>
+<rect x="666.0" y="436.0" width="77.5" height="26.0" rx="13" fill="#fef2f2" stroke="#dc2626" stroke-width="1"/>
+<text x="704.8" y="453.5" font-size="11.5" fill="#dc2626" text-anchor="middle">可视化统计</text>
+<rect x="48.0" y="490.0" width="824.0" height="86.0" rx="8" fill="#f1f5f9" stroke="#475569" stroke-width="1.2"/>
+<text x="68.0" y="518.0" font-size="13" fill="#475569" text-anchor="start" font-weight="700">所以同一个原始数据点，在「1 分钟视图」和「1 天视图」里不可比</text>
+<text x="68.0" y="542.0" font-size="11.5" fill="#64748b" text-anchor="start">rollup 配了 max、runtime 默认 average —— 落盘时算的数和渲染时算的数，本来就是两个不同的数；</text>
+<text x="68.0" y="559.2" font-size="11.5" fill="#64748b" text-anchor="start">sumSeries()/averageSeries()/groupByNode() 再叠一层跨序列聚合，是第五条路径，同样不共享配置。</text>
+</svg>

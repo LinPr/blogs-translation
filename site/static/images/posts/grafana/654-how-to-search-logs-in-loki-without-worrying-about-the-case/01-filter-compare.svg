@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 870 342" width="870" height="342" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="870" height="342" fill="#ffffff"/>
+<text x="435.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">两种「跨大小写搜索」写法</text>
+<text x="435.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">左边是直觉上会想到的拼法，右边是能真正生效的做法</text>
+<rect x="40.0" y="110.0" width="360.0" height="182.0" rx="8" fill="#fef2f2" stroke="#dc2626" stroke-width="1.2"/>
+<text x="60.0" y="138.0" font-size="14" fill="#dc2626" text-anchor="start" font-weight="700">多个 line filter 拼接（走不通）</text>
+<text x="60.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· {app="loki"} |= "error" |= "Error"</text>
+<text x="60.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· 过滤条件之间是 and 关系</text>
+<text x="60.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· 要求同一行同时含 error 和 Error</text>
+<text x="60.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· 大小写混排的行永远匹配不到</text>
+<text x="60.0" y="260.0" font-size="12" fill="#64748b" text-anchor="start">· 想覆盖 N 种写法需要 N 个分支</text>
+<rect x="470.0" y="110.0" width="360.0" height="182.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="490.0" y="138.0" font-size="14" fill="#059669" text-anchor="start" font-weight="700">RE2 大小写不敏感（推荐）</text>
+<text x="490.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· {app="loki"} |~ "(?i)error"</text>
+<text x="490.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· 单个 regex，一次扫描</text>
+<text x="490.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· error / Error / ErRor 全都命中</text>
+<text x="490.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· Loki 把 (?i) 改写成不区分大小写匹配</text>
+<text x="490.0" y="260.0" font-size="12" fill="#64748b" text-anchor="start">· 不进入正则引擎，性能不降</text>
+<text x="435.0" y="205.0" font-size="13" fill="#94a3b8" text-anchor="middle" font-weight="700">vs</text>
+</svg>

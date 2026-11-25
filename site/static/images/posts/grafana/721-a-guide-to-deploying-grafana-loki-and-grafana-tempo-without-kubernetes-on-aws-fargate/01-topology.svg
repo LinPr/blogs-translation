@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 700" width="960" height="700" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="960" height="700" fill="#ffffff"/>
+<text x="480.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">AWS Fargate 上的 Loki / Tempo 部署拓扑</text>
+<text x="480.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">同一份配置文件配 target 参数决定服务角色；CloudMap 承担服务发现，ALB 按 path 分流</text>
+<rect x="40.0" y="160.0" width="170.0" height="64.0" rx="8" fill="#f1f5f9" stroke="#475569" stroke-width="1.2"/>
+<text x="125.0" y="186.0" font-size="12.5" fill="#475569" text-anchor="middle" font-weight="700">Grafana / Promtail</text>
+<text x="125.0" y="207.0" font-size="11.5" fill="#64748b" text-anchor="middle">Grafana Agent</text>
+<rect x="285.0" y="160.0" width="150.0" height="64.0" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.2"/>
+<text x="360.0" y="186.0" font-size="13" fill="#ea580c" text-anchor="middle" font-weight="700">ALB</text>
+<text x="360.0" y="207.0" font-size="11.5" fill="#64748b" text-anchor="middle">按 path 分流</text>
+<path d="M214.0,192.0 L281.0,192.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="520.0" y="100.0" width="150.0" height="64.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="595.0" y="126.0" font-size="12.5" fill="#2563eb" text-anchor="middle" font-weight="700">distributor</text>
+<text x="595.0" y="147.0" font-size="11.5" fill="#64748b" text-anchor="middle">写入入口</text>
+<path d="M437.0,190.0 L516.0,132.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="740.0" y="100.0" width="160.0" height="64.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="820.0" y="126.0" font-size="12.5" fill="#2563eb" text-anchor="middle" font-weight="700">ingester</text>
+<text x="820.0" y="147.0" font-size="11.5" fill="#64748b" text-anchor="middle">未刷盘的 chunk</text>
+<path d="M674.0,132.0 L736.0,132.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="520.0" y="300.0" width="150.0" height="64.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="595.0" y="326.0" font-size="12.5" fill="#059669" text-anchor="middle" font-weight="700">query-frontend</text>
+<text x="595.0" y="347.0" font-size="11.5" fill="#64748b" text-anchor="middle">拆分 / 合并查询</text>
+<path d="M437.0,196.0 L516.0,332.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="740.0" y="300.0" width="160.0" height="64.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="820.0" y="326.0" font-size="12.5" fill="#059669" text-anchor="middle" font-weight="700">querier</text>
+<text x="820.0" y="347.0" font-size="11.5" fill="#64748b" text-anchor="middle">拉取 chunk 计算</text>
+<path d="M674.0,332.0 L736.0,332.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="740.0" y="440.0" width="160.0" height="64.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="820.0" y="466.0" font-size="12.5" fill="#7c3aed" text-anchor="middle" font-weight="700">AWS S3</text>
+<text x="820.0" y="487.0" font-size="11.5" fill="#64748b" text-anchor="middle">chunk / 索引落盘</text>
+<path d="M820.0,364.0 L820.0,436.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<path d="M904.0,132.0 L925.0,132.0 L925.0,472.0 L908.0,472.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="928.0" y="300.0" font-size="11" fill="#64748b" text-anchor="middle">刷盘</text>
+<rect x="285.0" y="420.0" width="230.0" height="84.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="400.0" y="444.0" font-size="12.5" fill="#0d9488" text-anchor="middle" font-weight="700">ECS Service Discovery</text>
+<text x="400.0" y="465.0" font-size="11.5" fill="#64748b" text-anchor="middle">（AWS CloudMap）</text>
+<text x="400.0" y="485.0" font-size="11.5" fill="#64748b" text-anchor="middle">Route53 A / SRV 记录</text>
+<path d="M581.0,164.0 L470.0,416.0" stroke="#0d9488" stroke-width="1.6" fill="none" marker-end="url(#a)" stroke-dasharray="5 4"/>
+<path d="M576.0,364.0 L452.0,416.0" stroke="#0d9488" stroke-width="1.6" fill="none" marker-end="url(#a)" stroke-dasharray="5 4"/>
+<text x="508.0" y="240.0" font-size="11" fill="#0d9488" text-anchor="middle">memberlist 注册</text>
+<text x="40.0" y="550.0" font-size="13" fill="#2563eb" text-anchor="start" font-weight="700">部署前提</text>
+<text x="40.0" y="576.0" font-size="12" fill="#64748b" text-anchor="start">· 配置：Grafana 官方镜像 + Gomplate 渲染模板，不用 EFS、不用 S3 拉配置</text>
+<text x="40.0" y="598.0" font-size="12" fill="#64748b" text-anchor="start">· 网络：Fargate 1.4.0 的容器网卡是 eth1，需在配置里指定 interface_names</text>
+<text x="40.0" y="620.0" font-size="12" fill="#64748b" text-anchor="start">· 关停：trap SIGTERM + /ingester/flush_shutdown，stop_timeout 上限 120s</text>
+<text x="40.0" y="642.0" font-size="12" fill="#64748b" text-anchor="start">· 入口：ALB 按 /loki/api/v1/query* 转发到 query-frontend，/tail 走 querier 的 WebSocket</text>
+<text x="40.0" y="672.0" font-size="11.5" fill="#64748b" text-anchor="start">实线 = 数据流　虚线 = 服务发现</text>
+</svg>

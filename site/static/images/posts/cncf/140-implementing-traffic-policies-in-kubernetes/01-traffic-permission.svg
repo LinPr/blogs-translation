@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 904 244" width="904" height="244" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="904" height="244" fill="#ffffff"/>
+<text x="452.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">Kuma 流量策略的放行路径</text>
+<text x="452.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">TrafficPermission 只放行 publicAPI → backend 的调用，其余来源一律拒绝</text>
+<rect x="40.0" y="100.0" width="200.0" height="74.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="140.0" y="126.0" font-size="13.5" fill="#2563eb" text-anchor="middle" font-weight="700">外部客户端</text>
+<text x="140.0" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">来自公网</text>
+<path d="M246.0,137.0 L346.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="296.0" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">Ingress 放行</text>
+<rect x="352.0" y="100.0" width="200.0" height="74.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="452.0" y="126.0" font-size="13.5" fill="#0d9488" text-anchor="middle" font-weight="700">publicAPI</text>
+<text x="452.0" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">唯一对外暴露</text>
+<path d="M558.0,137.0 L658.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="608.0" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">mTLS 内流量</text>
+<rect x="664.0" y="100.0" width="200.0" height="74.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="764.0" y="126.0" font-size="13.5" fill="#7c3aed" text-anchor="middle" font-weight="700">backend1 / backend2</text>
+<text x="764.0" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">只接受 publicAPI</text>
+</svg>

@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 971 244" width="971" height="244" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="971" height="244" fill="#ffffff"/>
+<text x="485.5" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">从提交到生产：版本流</text>
+<text x="485.5" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">以 tag 而非 branch 驱动，回滚 = 把 tag 指回上一版本</text>
+<rect x="40.0" y="100.0" width="165.0" height="74.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="122.5" y="126.0" font-size="13.5" fill="#2563eb" text-anchor="middle" font-weight="700">semantic-release</text>
+<text x="122.5" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">为每个 commit 打 tag</text>
+<path d="M211.0,137.0 L276.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="243.5" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">tag</text>
+<rect x="282.0" y="100.0" width="165.0" height="74.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="364.5" y="126.0" font-size="13.5" fill="#0d9488" text-anchor="middle" font-weight="700">renovate</text>
+<text x="364.5" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">发现组件新版本</text>
+<path d="M453.0,137.0 L518.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="485.5" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">更新 MR</text>
+<rect x="524.0" y="100.0" width="165.0" height="74.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="606.5" y="126.0" font-size="13.5" fill="#7c3aed" text-anchor="middle" font-weight="700">MR + 审查</text>
+<text x="606.5" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">合并即生效</text>
+<path d="M695.0,137.0 L760.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="727.5" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">≤15min</text>
+<rect x="766.0" y="100.0" width="165.0" height="74.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="848.5" y="126.0" font-size="13.5" fill="#059669" text-anchor="middle" font-weight="700">Flux reconcile</text>
+<text x="848.5" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">按 tag 拉取并应用</text>
+</svg>

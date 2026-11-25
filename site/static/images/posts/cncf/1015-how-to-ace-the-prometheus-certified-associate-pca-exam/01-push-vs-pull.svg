@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 930 342" width="930" height="342" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="930" height="342" fill="#ffffff"/>
+<text x="465.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">Push 与 Pull 的取舍</text>
+<text x="465.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">考纲里这是一道概念题，工程上它决定你如何发现目标、如何判断存活</text>
+<rect x="40.0" y="110.0" width="390.0" height="182.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="60.0" y="138.0" font-size="14" fill="#2563eb" text-anchor="start" font-weight="700">Pull（拉取）</text>
+<text x="60.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· 由 Prometheus 主动发起抓取</text>
+<text x="60.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· 按 scrape_interval 定期轮询 /metrics</text>
+<text x="60.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· 目标是否存活本身就是信号（up==0）</text>
+<text x="60.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· 需要服务发现来知道抓谁</text>
+<text x="60.0" y="260.0" font-size="12" fill="#64748b" text-anchor="start">· 短命 Job 的指标容易抓不到</text>
+<rect x="500.0" y="110.0" width="390.0" height="182.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="520.0" y="138.0" font-size="14" fill="#7c3aed" text-anchor="start" font-weight="700">Push（推送）</text>
+<text x="520.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· 由应用主动推给接收端</text>
+<text x="520.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· 通常经 Pushgateway 中转</text>
+<text x="520.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· 适合批量任务、短生命周期进程</text>
+<text x="520.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· Pushgateway 会保留最后一份指标</text>
+<text x="520.0" y="260.0" font-size="12" fill="#64748b" text-anchor="start">· 无法通过抓取失败判断目标存活</text>
+<text x="465.0" y="205.0" font-size="13" fill="#94a3b8" text-anchor="middle" font-weight="700">vs</text>
+</svg>

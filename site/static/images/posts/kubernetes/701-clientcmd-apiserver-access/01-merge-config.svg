@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 500" width="920" height="500" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="920" height="500" fill="#ffffff"/>
+<text x="460.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">clientcmd 把三个来源合成一份 restclient.Config</text>
+<text x="460.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">加载规则合并文件，覆盖承接命令行参数；两者都延迟到 ClientConfig() 才求值</text>
+<rect x="42.0" y="86.0" width="236.0" height="59.9" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="56.0" y="110.5" font-size="13.5" fill="#2563eb" text-anchor="start" font-weight="700">KUBECONFIG</text>
+<text x="56.0" y="130.5" font-size="12.0" fill="#64748b" text-anchor="start">环境变量，可列出多个文件</text>
+<rect x="42.0" y="194.0" width="236.0" height="59.9" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="56.0" y="218.5" font-size="13.5" fill="#0d9488" text-anchor="start" font-weight="700">~/.kube/config</text>
+<text x="56.0" y="238.5" font-size="12.0" fill="#64748b" text-anchor="start">未设置 KUBECONFIG 时使用</text>
+<rect x="42.0" y="302.0" width="236.0" height="59.9" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="56.0" y="326.5" font-size="13.5" fill="#7c3aed" text-anchor="start" font-weight="700">命令行参数</text>
+<text x="56.0" y="346.5" font-size="12.0" fill="#64748b" text-anchor="start">--namespace / --context 等</text>
+<rect x="352.0" y="158.0" width="216.0" height="118.0" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.2"/>
+<text x="366.0" y="184.0" font-size="13.5" fill="#ea580c" text-anchor="start" font-weight="700">clientcmd</text>
+<text x="366.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">LoadingRules</text>
+<text x="366.0" y="232.0" font-size="12" fill="#64748b" text-anchor="start">ConfigOverrides</text>
+<text x="366.0" y="254.0" font-size="12" fill="#64748b" text-anchor="start">先合并，再覆盖</text>
+<path d="M283.0,116.0 L318.0,116.0 L318.0,217.0 L347.0,217.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<path d="M283.0,223.9 L318.0,223.9 L318.0,217.0 L347.0,217.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<path d="M283.0,331.9 L318.0,331.9 L318.0,217.0 L347.0,217.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="648.0" y="172.0" width="232.0" height="77.3" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="662.0" y="196.5" font-size="13.5" fill="#059669" text-anchor="start" font-weight="700">restclient.Config</text>
+<text x="662.0" y="216.5" font-size="12.0" fill="#64748b" text-anchor="start">交给 clientset 或任意 client </text>
+<text x="662.0" y="233.9" font-size="12.0" fill="#64748b" text-anchor="start">发请求</text>
+<path d="M573.0,217.0 L643.0,217.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="42.0" y="424.0" font-size="12.5" fill="#64748b" text-anchor="start">合并规则：map 里的字段先定义者胜，非 map 字段后定义者胜。</text>
+<text x="42.0" y="452.0" font-size="12.5" fill="#64748b" text-anchor="start">KUBECONFIG 里缺失的文件只告警；显式指定的 --kubeconfig 路径必须有对应文件。</text>
+<text x="42.0" y="480.0" font-size="12.5" fill="#64748b" text-anchor="start">"deferred" 指配置尽量晚地求值，所以可以在解析命令行参数之前就创建它。</text>
+</svg>

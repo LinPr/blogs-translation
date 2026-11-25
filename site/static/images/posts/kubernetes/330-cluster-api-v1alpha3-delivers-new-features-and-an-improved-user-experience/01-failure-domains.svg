@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 400" width="860" height="400" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="860" height="400" fill="#ffffff"/>
+<text x="430.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">KCP 把控制面副本均匀铺到故障域</text>
+<text x="430.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">新增节点优先落到节点最少的可用域，缩容优先从节点最多的域移除</text>
+<rect x="40.0" y="150.0" width="190.0" height="96.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="135.0" y="178.0" font-size="14" fill="#2563eb" text-anchor="middle" font-weight="700">KCP</text>
+<text x="135.0" y="200.0" font-size="11.5" fill="#64748b" text-anchor="middle">replicas: 3</text>
+<text x="135.0" y="218.0" font-size="11.5" fill="#64748b" text-anchor="middle">声明式管理控制面</text>
+<text x="135.0" y="234.0" font-size="11.5" fill="#64748b" text-anchor="middle">（含 etcd）</text>
+<rect x="400.0" y="100.0" width="300.0" height="58.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="418.0" y="124.0" font-size="12.5" fill="#059669" text-anchor="True">domain-one</text>
+<text x="418.0" y="143.0" font-size="11.5" fill="#64748b" text-anchor="start">controlPlane: true</text>
+<path d="M232.0,198.0 L330.0,198.0 L330.0,129.0 L396.0,129.0" stroke="#059669" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="348.0" y="122.0" font-size="10.5" fill="#059669" text-anchor="start">部署 1 副本</text>
+<rect x="400.0" y="176.0" width="300.0" height="58.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="418.0" y="200.0" font-size="12.5" fill="#059669" text-anchor="True">domain-two</text>
+<text x="418.0" y="219.0" font-size="11.5" fill="#64748b" text-anchor="start">controlPlane: true</text>
+<path d="M232.0,198.0 L330.0,198.0 L330.0,205.0 L396.0,205.0" stroke="#059669" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="348.0" y="198.0" font-size="10.5" fill="#059669" text-anchor="start">部署 1 副本</text>
+<rect x="400.0" y="252.0" width="300.0" height="58.0" rx="8" fill="#f1f5f9" stroke="#475569" stroke-width="1.2" stroke-dasharray="5 4"/>
+<text x="418.0" y="276.0" font-size="12.5" fill="#475569" text-anchor="True">domain-three</text>
+<text x="418.0" y="295.0" font-size="11.5" fill="#64748b" text-anchor="start">controlPlane: false</text>
+<path d="M232.0,198.0 L330.0,198.0 L330.0,281.0 L396.0,281.0" stroke="#475569" stroke-width="1.6" fill="none" marker-end="url(#a)" stroke-dasharray="5 4"/>
+<text x="348.0" y="274.0" font-size="10.5" fill="#475569" text-anchor="start">跳过</text>
+<text x="430.0" y="348.0" font-size="12" fill="#64748b" text-anchor="middle">域不可用时，落在该域的控制面节点一起失效；均匀分布把「一次域故障」的损失压到 1 个副本</text>
+<text x="430.0" y="372.0" font-size="12" fill="#64748b" text-anchor="middle">虚线框 = 该故障域被标记为不适合承载控制面节点，KCP 不会向其调度</text>
+</svg>

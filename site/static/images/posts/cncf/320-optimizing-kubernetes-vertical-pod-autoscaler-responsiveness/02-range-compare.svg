@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 870 318" width="870" height="318" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="870" height="318" fill="#ffffff"/>
+<text x="435.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">推荐区间的两种算法</text>
+<text x="435.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">左：默认按历史长度放大；右：作者改成固定 ±30%</text>
+<rect x="40.0" y="110.0" width="360.0" height="158.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="60.0" y="138.0" font-size="14" fill="#2563eb" text-anchor="start" font-weight="700">默认实现：区间被历史长度放大</text>
+<text x="60.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· 3 分钟历史、实测 0.6 cpu → [0.27, 289] cpu</text>
+<text x="60.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· 历史 5 分钟：下限再 ×0.6</text>
+<text x="60.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· 历史 12 小时：上限 ×3</text>
+<text x="60.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· 历史 1 周：上限 ×1.14</text>
+<rect x="470.0" y="110.0" width="360.0" height="158.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="490.0" y="138.0" font-size="14" fill="#059669" text-anchor="start" font-weight="700">改造后：区间只跟实测值走</text>
+<text x="490.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· LowerLimit = 实测值 × 0.7</text>
+<text x="490.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· UpperLimit = 实测值 × 1.3</text>
+<text x="490.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· 不再乘 confidence multiplier</text>
+<text x="490.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· 超出区间即触发 Pod 重建</text>
+<text x="435.0" y="193.0" font-size="13" fill="#94a3b8" text-anchor="middle" font-weight="700">vs</text>
+</svg>

@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 870 342" width="870" height="342" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="870" height="342" fill="#ffffff"/>
+<text x="435.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">十项清单按「何时能验证」分成两类</text>
+<text x="435.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">左边写进 PoC 验收项，右边只能靠试用期与故障演练暴露</text>
+<rect x="40.0" y="110.0" width="360.0" height="182.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="60.0" y="138.0" font-size="14" fill="#0d9488" text-anchor="start" font-weight="700">签约前就能验证</text>
+<text x="60.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· 高基数场景下的写入与存储</text>
+<text x="60.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· 多人并发查询不崩</text>
+<text x="60.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· OTel / OpenMetrics 兼容</text>
+<text x="60.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· 与 Prometheus 等工具集成</text>
+<text x="60.0" y="260.0" font-size="12" fill="#64748b" text-anchor="start">· TSDB 是否自带告警能力</text>
+<rect x="470.0" y="110.0" width="360.0" height="182.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="490.0" y="138.0" font-size="14" fill="#2563eb" text-anchor="start" font-weight="700">必须试用期才暴露</text>
+<text x="490.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· 真实 MTTD（几次点击定位）</text>
+<text x="490.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· 上手与迁移的实际耗时</text>
+<text x="490.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· 长期工程开销（人力）</text>
+<text x="490.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· 故障时的支持响应速度</text>
+<text x="490.0" y="260.0" font-size="12" fill="#64748b" text-anchor="start">· 第三方集成的累积成本</text>
+<text x="435.0" y="205.0" font-size="13" fill="#94a3b8" text-anchor="middle" font-weight="700">vs</text>
+</svg>

@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 470" width="900" height="470" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="900" height="470" fill="#ffffff"/>
+<text x="450.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">Profiles 与其它信号的关联</text>
+<text x="450.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">关联是双向的：既能从资源指标下钻到代码，也能从代码回到具体实例</text>
+<rect x="545.0" y="190.0" width="300.0" height="100.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="565.0" y="224.0" font-size="15" fill="#7c3aed" text-anchor="start" font-weight="700">Profile</text>
+<text x="565.0" y="248.0" font-size="11.5" fill="#64748b" text-anchor="start">函数 / 行级别的 CPU、内存采样</text>
+<text x="565.0" y="268.0" font-size="11.5" fill="#64748b" text-anchor="start">带 resource 与时间戳，可跨服务聚合</text>
+<rect x="50.0" y="105.0" width="310.0" height="76.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="70.0" y="135.0" font-size="14" fill="#2563eb" text-anchor="start" font-weight="700">Metrics</text>
+<text x="70.0" y="157.0" font-size="11.5" fill="#64748b" text-anchor="start">CPU / 内存尖刺 → 定位到消耗它的代码</text>
+<path d="M366.0,135.0 L450.5,135.0 L450.5,226.0 L535.0,226.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<path d="M535.0,256.0 L468.5,256.0 L468.5,167.0 L366.0,167.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="50.0" y="210.0" width="310.0" height="76.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="70.0" y="240.0" font-size="14" fill="#2563eb" text-anchor="start" font-weight="700">Traces</text>
+<text x="70.0" y="262.0" font-size="11.5" fill="#64748b" text-anchor="start">延迟在哪个 span → 再看该段代码</text>
+<path d="M366.0,240.0 L450.5,240.0 L450.5,226.0 L535.0,226.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<path d="M535.0,256.0 L468.5,256.0 L468.5,272.0 L366.0,272.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="50.0" y="315.0" width="310.0" height="76.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="70.0" y="345.0" font-size="14" fill="#2563eb" text-anchor="start" font-weight="700">Logs</text>
+<text x="70.0" y="367.0" font-size="11.5" fill="#64748b" text-anchor="start">OOM 等报错 → 哪部分代码在吃内存</text>
+<path d="M366.0,345.0 L450.5,345.0 L450.5,226.0 L535.0,226.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<path d="M535.0,256.0 L468.5,256.0 L468.5,377.0 L366.0,377.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="450.0" y="448.0" font-size="11.5" fill="#64748b" text-anchor="middle">两条箭头同色表示双向关联（bi-directional links）：可从任一端出发</text>
+</svg>

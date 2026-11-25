@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 494" width="960" height="494" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="960" height="494" fill="#ffffff"/>
+<text x="480.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">Cedar for Kubernetes：把两种策略判断收进同一条路径</text>
+<text x="480.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">左：授权与准入各用一套格式、各自求值　右：一份 Cedar 策略，两个 webhook 复用同一引擎</text>
+<rect x="30.0" y="92.0" width="430.0" height="318.0" rx="8" fill="#f1f5f9" stroke="#475569" stroke-width="1.2" stroke-dasharray="5 4"/>
+<text x="46.0" y="118.0" font-size="13" fill="#475569" text-anchor="start" font-weight="700">传统做法：两套策略、两处求值</text>
+<rect x="500.0" y="92.0" width="430.0" height="318.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2" stroke-dasharray="5 4"/>
+<text x="516.0" y="118.0" font-size="13" fill="#059669" text-anchor="start" font-weight="700">Cedar：一份策略、一个引擎</text>
+<rect x="54.0" y="136.0" width="382.0" height="58.7" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="68.0" y="160.0" font-size="13" fill="#0d9488" text-anchor="start" font-weight="700">kubectl / 控制器</text>
+<text x="68.0" y="180.0" font-size="11.5" fill="#64748b" text-anchor="start">发起 API 请求，携带 user、group、目标资源与对象</text>
+<rect x="54.0" y="212.7" width="183.0" height="75.3" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="68.0" y="236.7" font-size="13" fill="#2563eb" text-anchor="start" font-weight="700">RBAC</text>
+<text x="68.0" y="256.7" font-size="11.5" fill="#64748b" text-anchor="start">只有 allow，没有 deny；</text>
+<text x="68.0" y="273.4" font-size="11.5" fill="#64748b" text-anchor="start">无属性条件</text>
+<rect x="253.0" y="212.7" width="183.0" height="58.7" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.2"/>
+<text x="267.0" y="236.7" font-size="13" fill="#ea580c" text-anchor="start" font-weight="700">准入 webhook</text>
+<text x="267.0" y="256.7" font-size="11.5" fill="#64748b" text-anchor="start">另一门语言；能看完整对象</text>
+<path d="M245.0,196.7 L245.0,210.7" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<path d="M245.0,290.0 L245.0,308.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="54.0" y="310.0" width="382.0" height="58.7" rx="8" fill="#fef2f2" stroke="#dc2626" stroke-width="1.2"/>
+<text x="68.0" y="334.0" font-size="13" fill="#dc2626" text-anchor="start" font-weight="700">API server 落盘</text>
+<text x="68.0" y="354.0" font-size="11.5" fill="#64748b" text-anchor="start">两套策略各自判断，缝隙处即安全盲区</text>
+<rect x="524.0" y="136.0" width="382.0" height="58.7" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="538.0" y="160.0" font-size="13" fill="#0d9488" text-anchor="start" font-weight="700">kubectl / 控制器</text>
+<text x="538.0" y="180.0" font-size="11.5" fill="#64748b" text-anchor="start">同样的请求，进入统一的策略求值</text>
+<rect x="524.0" y="212.7" width="183.0" height="75.3" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="538.0" y="236.7" font-size="13" fill="#7c3aed" text-anchor="start" font-weight="700">Cedar 授权 webhook</text>
+<text x="538.0" y="256.7" font-size="11.5" fill="#64748b" text-anchor="start">principal / action /</text>
+<text x="538.0" y="273.4" font-size="11.5" fill="#64748b" text-anchor="start">resource</text>
+<rect x="723.0" y="212.7" width="183.0" height="58.7" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="737.0" y="236.7" font-size="13" fill="#7c3aed" text-anchor="start" font-weight="700">Cedar 准入 webhook</text>
+<text x="737.0" y="256.7" font-size="11.5" fill="#64748b" text-anchor="start">校验对象属性与 label</text>
+<path d="M715.0,196.7 L715.0,210.7" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<path d="M715.0,290.0 L715.0,308.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="524.0" y="310.0" width="382.0" height="58.7" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="538.0" y="334.0" font-size="13" fill="#059669" text-anchor="start" font-weight="700">Cedar 策略（CRD 存在集群内）</text>
+<text x="538.0" y="354.0" font-size="11.5" fill="#64748b" text-anchor="start">permit / forbid + 属性条件 + label 规则，同一门语言</text>
+<rect x="30.0" y="433.0" width="95.0" height="26.0" rx="13" fill="#f1f5f9" stroke="#475569" stroke-width="1" stroke-dasharray="5 4"/>
+<text x="77.5" y="450.5" font-size="12.5" fill="#475569" text-anchor="middle">RBAC 的限制</text>
+<text x="158.0" y="450.0" font-size="12" fill="#64748b" text-anchor="start">只能允许、无属性条件、无 glob → 最小权限难以表达</text>
+<rect x="500.0" y="433.0" width="102.5" height="26.0" rx="13" fill="#ecfdf5" stroke="#059669" stroke-width="1"/>
+<text x="551.2" y="450.5" font-size="12.5" fill="#059669" text-anchor="middle">Cedar 的补法</text>
+<text x="622.0" y="450.0" font-size="12" fill="#64748b" text-anchor="start">可 forbid、可写条件 → 授权与准入同源</text>
+</svg>

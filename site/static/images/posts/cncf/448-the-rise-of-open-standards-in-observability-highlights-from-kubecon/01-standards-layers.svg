@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 466" width="760" height="466" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="760" height="466" fill="#ffffff"/>
+<text x="380.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">可观测性标准的四层版图</text>
+<text x="380.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">每一项都在独立推进，但上层能否互通取决于下层的稳定程度</text>
+<rect x="100.0" y="100.0" width="560.0" height="64.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="120.0" y="126.0" font-size="13.5" fill="#2563eb" text-anchor="start" font-weight="700">查询语言 QLS（工作组 2023-05-30 首次会议）</text>
+<text x="120.0" y="148.0" font-size="12" fill="#64748b" text-anchor="start">eBay / Netflix 牵头 · TAG Observability 之下 · 目标：与厂商无关的统一查询语言</text>
+<path d="M380.0,166.0 L380.0,180.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="100.0" y="182.0" width="560.0" height="64.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="120.0" y="208.0" font-size="13.5" fill="#0d9488" text-anchor="start" font-weight="700">语义约定 Semantic Conventions</text>
+<text x="120.0" y="230.0" font-size="12" fill="#64748b" text-anchor="start">ECS 已并入 OTel SemConv · 统一字段命名，日志与指标共享词表</text>
+<path d="M380.0,248.0 L380.0,262.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="100.0" y="264.0" width="560.0" height="80.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="120.0" y="290.0" font-size="13.5" fill="#7c3aed" text-anchor="start" font-weight="700">信号模型 Signal Data Model</text>
+<text x="120.0" y="312.0" font-size="12" fill="#64748b" text-anchor="start">Logs Data Model（2022-06 稳定）· Logs Bridge 规范已合并 · Logs API/SDK 推进</text>
+<text x="120.0" y="329.0" font-size="12" fill="#64748b" text-anchor="start">稳定中</text>
+<path d="M380.0,346.0 L380.0,360.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="100.0" y="362.0" width="560.0" height="64.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="120.0" y="388.0" font-size="13.5" fill="#059669" text-anchor="start" font-weight="700">传输协议 OTLP 1.0.0</text>
+<text x="120.0" y="410.0" font-size="12" fill="#64748b" text-anchor="start">统一规定编码 / 传输 / 投递，横跨 traces、metrics、logs 三种信号</text>
+</svg>

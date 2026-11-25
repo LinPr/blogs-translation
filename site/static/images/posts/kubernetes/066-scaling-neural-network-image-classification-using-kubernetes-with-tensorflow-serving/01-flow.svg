@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 772 244" width="772" height="244" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="772" height="244" fill="#ffffff"/>
+<text x="386.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">一次图像分类请求的路径</text>
+<text x="386.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">每个 Pod 一份自包含镜像，扩缩容只改副本数</text>
+<rect x="40.0" y="100.0" width="190.0" height="74.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="135.0" y="126.0" font-size="13.5" fill="#2563eb" text-anchor="middle" font-weight="700">客户端</text>
+<text x="135.0" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">提交图像分类请求</text>
+<path d="M236.0,137.0 L285.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="260.5" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">gRPC</text>
+<rect x="291.0" y="100.0" width="190.0" height="74.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="386.0" y="126.0" font-size="13.5" fill="#0d9488" text-anchor="middle" font-weight="700">External LB</text>
+<text x="386.0" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">稳定入口</text>
+<path d="M487.0,137.0 L536.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="511.5" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">分发</text>
+<rect x="542.0" y="100.0" width="190.0" height="74.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="637.0" y="126.0" font-size="13.5" fill="#7c3aed" text-anchor="middle" font-weight="700">Pod 副本</text>
+<text x="637.0" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">gRPC 服务端 + 模型文件</text>
+</svg>

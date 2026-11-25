@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 490" width="960" height="490" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="960" height="490" fill="#ffffff"/>
+<text x="480.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">多集群 OpenCost 共用一个 Mimir</text>
+<text x="480.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">每个集群各跑一份 OpenCost 写入同一后端；查询时用 prom-label-proxy 把范围裁剪回单个实例</text>
+<rect x="36.0" y="126.0" width="180.0" height="59.9" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="50.0" y="150.5" font-size="13.5" fill="#0d9488" text-anchor="start" font-weight="700">cluster-a</text>
+<text x="50.0" y="170.5" font-size="12.0" fill="#64748b" text-anchor="start">OpenCost Pod</text>
+<rect x="36.0" y="206.0" width="180.0" height="59.9" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="50.0" y="230.5" font-size="13.5" fill="#0d9488" text-anchor="start" font-weight="700">cluster-b</text>
+<text x="50.0" y="250.5" font-size="12.0" fill="#64748b" text-anchor="start">OpenCost Pod</text>
+<rect x="36.0" y="286.0" width="180.0" height="59.9" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="50.0" y="310.5" font-size="13.5" fill="#0d9488" text-anchor="start" font-weight="700">cluster-c</text>
+<text x="50.0" y="330.5" font-size="12.0" fill="#64748b" text-anchor="start">OpenCost Pod</text>
+<rect x="278.0" y="170.0" width="176.0" height="59.9" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="292.0" y="194.5" font-size="13.5" fill="#2563eb" text-anchor="start" font-weight="700">remote write</text>
+<text x="292.0" y="214.5" font-size="12.0" fill="#64748b" text-anchor="start">全部实例写同一 Mimir</text>
+<path d="M220.0,156.0 L274.0,202.0" stroke="#2563eb" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<path d="M220.0,236.0 L274.0,202.0" stroke="#2563eb" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<path d="M220.0,316.0 L274.0,202.0" stroke="#2563eb" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="500.0" y="118.0" width="216.0" height="59.9" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="514.0" y="142.5" font-size="13.5" fill="#059669" text-anchor="start" font-weight="700">Grafana Mimir</text>
+<text x="514.0" y="162.5" font-size="12.0" fill="#64748b" text-anchor="start">整个舰队的成本指标，一份存储</text>
+<path d="M458.0,202.0 L496.0,170.0" stroke="#059669" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="500.0" y="242.0" width="216.0" height="59.9" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="514.0" y="266.5" font-size="13.5" fill="#7c3aed" text-anchor="start" font-weight="700">prom-label-proxy</text>
+<text x="514.0" y="286.5" font-size="12.0" fill="#64748b" text-anchor="start">按标签裁剪数据范围</text>
+<path d="M608.0,188.0 L608.0,238.0" stroke="#7c3aed" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="500.0" y="352.0" width="216.0" height="59.9" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.2"/>
+<text x="514.0" y="376.5" font-size="13.5" fill="#ea580c" text-anchor="start" font-weight="700">查询客户端</text>
+<text x="514.0" y="396.5" font-size="12.0" fill="#64748b" text-anchor="start">单个实例或全舰队</text>
+<path d="M608.0,306.0 L608.0,348.0" stroke="#ea580c" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="480.0" y="462.0" font-size="11.5" fill="#64748b" text-anchor="middle">收益：省掉「每个 OpenCost 一套后端」；代价：每个实例的查询必须被正确裁剪，否则会读到别人的数据</text>
+</svg>

@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 482" width="760" height="482" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="760" height="482" fill="#ffffff"/>
+<text x="380.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">Graphite 查询解析器：字符串 → 结构 → 可编辑的表单</text>
+<text x="380.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">v1 最核心的一层抽象；有了它，「更容易编辑」只是副产品，「更容易理解」才是目的</text>
+<rect x="100.0" y="100.0" width="560.0" height="80.0" rx="8" fill="#f1f5f9" stroke="#475569" stroke-width="1.2"/>
+<text x="120.0" y="126.0" font-size="13.5" fill="#475569" text-anchor="start" font-weight="700">原始查询字符串（一个 token 流）</text>
+<text x="120.0" y="148.0" font-size="12" fill="#64748b" text-anchor="start">sumSeries(app.api.request.count, app.api.error.count) —— 逗号、括号、点号在</text>
+<text x="120.0" y="165.0" font-size="12" fill="#64748b" text-anchor="start">解析器眼里都只是字符</text>
+<path d="M380.0,182.0 L380.0,196.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="100.0" y="198.0" width="560.0" height="80.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="120.0" y="224.0" font-size="13.5" fill="#0d9488" text-anchor="start" font-weight="700">Parser：表达式树</text>
+<text x="120.0" y="246.0" font-size="12" fill="#64748b" text-anchor="start">函数节点 sumSeries 持有两个参数子节点；每个指标路径再拆成 app → api → request →</text>
+<text x="120.0" y="263.0" font-size="12" fill="#64748b" text-anchor="start"> count 四层</text>
+<path d="M380.0,280.0 L380.0,294.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="100.0" y="296.0" width="560.0" height="64.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="120.0" y="322.0" font-size="13.5" fill="#2563eb" text-anchor="start" font-weight="700">结构化的查询模型（query model）</text>
+<text x="120.0" y="344.0" font-size="12" fill="#64748b" text-anchor="start">每个指标段、每个函数参数都是可寻址的节点，可以单独渲染控件、单独替换值</text>
+<path d="M380.0,362.0 L380.0,376.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="100.0" y="378.0" width="560.0" height="64.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="120.0" y="404.0" font-size="13.5" fill="#7c3aed" text-anchor="start" font-weight="700">查询编辑器 UI</text>
+<text x="120.0" y="426.0" font-size="12" fill="#64748b" text-anchor="start">分段下拉、参数输入框、指标主机与函数补全：改动只发生在被点中的那个节点上</text>
+</svg>

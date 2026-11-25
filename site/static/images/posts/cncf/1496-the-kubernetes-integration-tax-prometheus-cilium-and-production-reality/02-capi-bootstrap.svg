@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 938 244" width="938" height="244" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="938" height="244" fill="#ffffff"/>
+<text x="469.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">Cluster API 的引导顺序：四朵云完全一致</text>
+<text x="469.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">管理集群只做引导，最后 move 成自管理；之后从 Git 状态即可重建整个集群</text>
+<rect x="40.0" y="100.0" width="168.0" height="74.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="124.0" y="126.0" font-size="13.5" fill="#2563eb" text-anchor="middle" font-weight="700">K3D 管理集群</text>
+<path d="M214.0,137.0 L264.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="239.0" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">安装</text>
+<rect x="270.0" y="100.0" width="168.0" height="74.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="354.0" y="126.0" font-size="13.5" fill="#0d9488" text-anchor="middle" font-weight="700">部署 CAPI provider</text>
+<path d="M444.0,137.0 L494.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="469.0" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">建 CR</text>
+<rect x="500.0" y="100.0" width="168.0" height="74.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="584.0" y="126.0" font-size="13.5" fill="#7c3aed" text-anchor="middle" font-weight="700">创建工作负载集群</text>
+<path d="M674.0,137.0 L724.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="699.0" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">转自管理</text>
+<rect x="730.0" y="100.0" width="168.0" height="74.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="814.0" y="126.0" font-size="13.5" fill="#059669" text-anchor="middle" font-weight="700">clusterctl move</text>
+</svg>

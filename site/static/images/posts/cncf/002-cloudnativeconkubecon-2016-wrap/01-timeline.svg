@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 500" width="940" height="500" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="940" height="500" fill="#ffffff"/>
+<text x="470.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">从西雅图到 Berlin / Austin</text>
+<text x="470.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">2016 年 11 月会议 → 会期公告 → 2017 年双城站的截止日期</text>
+<line x1="60.0" y1="272.0" x2="880.0" y2="272.0" stroke="#94a3b8" stroke-width="2"/>
+<path d="M858.0,272.0 L884.0,272.0" stroke="#94a3b8" stroke-width="2" fill="none" marker-end="url(#a)"/>
+<text x="884.0" y="258.0" font-size="12.5" fill="#64748b" text-anchor="end">时间 →</text>
+<line x1="172.0" y1="226.0" x2="172.0" y2="272.0" stroke="#2563eb" stroke-width="1.4"/>
+<rect x="56.0" y="118.4" width="232.0" height="107.6" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="70.0" y="141.4" font-size="13.5" fill="#2563eb" text-anchor="start" font-weight="700">11/08–11/09</text>
+<text x="70.0" y="160.6" font-size="12.0" fill="#1e293b" text-anchor="start">CloudNativeCon/KubeCon NA</text>
+<text x="70.0" y="178.0" font-size="12.0" fill="#1e293b" text-anchor="start">2016 在西雅图举行</text>
+<text x="70.0" y="195.4" font-size="12.0" fill="#1e293b" text-anchor="start">1000+ 人 · 108 场 session</text>
+<text x="70.0" y="212.8" font-size="12.0" fill="#1e293b" text-anchor="start">38 家赞助商</text>
+<circle cx="172" cy="272" r="5" fill="#ffffff" stroke="#2563eb" stroke-width="2"/>
+<line x1="400.0" y1="272.0" x2="400.0" y2="318.0" stroke="#0d9488" stroke-width="1.4"/>
+<rect x="284.0" y="318.0" width="232.0" height="90.2" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="298.0" y="341.0" font-size="13.5" fill="#0d9488" text-anchor="start" font-weight="700">11/17</text>
+<text x="298.0" y="360.2" font-size="12.0" fill="#1e293b" text-anchor="start">本回顾发布</text>
+<text x="298.0" y="377.6" font-size="12.0" fill="#1e293b" text-anchor="start">四起会期公告已放出</text>
+<text x="298.0" y="395.0" font-size="12.0" fill="#1e293b" text-anchor="start">YouTube 全程录像上线</text>
+<circle cx="400" cy="272" r="5" fill="#ffffff" stroke="#0d9488" stroke-width="2"/>
+<line x1="622.0" y1="226.0" x2="622.0" y2="272.0" stroke="#ea580c" stroke-width="1.4"/>
+<rect x="506.0" y="153.2" width="232.0" height="72.8" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.2"/>
+<text x="520.0" y="176.2" font-size="13.5" fill="#ea580c" text-anchor="start" font-weight="700">12/06</text>
+<text x="520.0" y="195.4" font-size="12.0" fill="#1e293b" text-anchor="start">Berlin 早鸟</text>
+<text x="520.0" y="212.8" font-size="12.0" fill="#1e293b" text-anchor="start">注册折扣截止</text>
+<circle cx="622" cy="272" r="5" fill="#ffffff" stroke="#ea580c" stroke-width="2"/>
+<line x1="800.0" y1="272.0" x2="800.0" y2="318.0" stroke="#ea580c" stroke-width="1.4"/>
+<rect x="684.0" y="318.0" width="232.0" height="72.8" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.2"/>
+<text x="698.0" y="341.0" font-size="13.5" fill="#ea580c" text-anchor="start" font-weight="700">12/16</text>
+<text x="698.0" y="360.2" font-size="12.0" fill="#1e293b" text-anchor="start">Berlin CFP</text>
+<text x="698.0" y="377.6" font-size="12.0" fill="#1e293b" text-anchor="start">提交截止</text>
+<circle cx="800" cy="272" r="5" fill="#ffffff" stroke="#ea580c" stroke-width="2"/>
+<text x="60.0" y="452.0" font-size="12.5" fill="#64748b" text-anchor="start">接下来</text>
+<rect x="120.0" y="438.0" width="185.0" height="26.0" rx="13" fill="#ecfdf5" stroke="#059669" stroke-width="1"/>
+<text x="212.5" y="455.5" font-size="12.5" fill="#059669" text-anchor="middle">2017 · Berlin, Germany</text>
+<rect x="300.0" y="438.0" width="170.0" height="26.0" rx="13" fill="#ecfdf5" stroke="#059669" stroke-width="1"/>
+<text x="385.0" y="455.5" font-size="12.5" fill="#059669" text-anchor="middle">2017 · Austin, Texas</text>
+<rect x="470.0" y="438.0" width="280.0" height="26.0" rx="13" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1"/>
+<text x="610.0" y="455.5" font-size="12.5" fill="#7c3aed" text-anchor="middle">1/24–26 Roadshow：温哥华→西雅图→波特兰</text>
+</svg>

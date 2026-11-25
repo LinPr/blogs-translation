@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 384" width="760" height="384" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="760" height="384" fill="#ffffff"/>
+<text x="380.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">平台工程的三层结构</text>
+<text x="380.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">越往下越靠近基础设施，越往上越靠近开发者；抽象只向上暴露</text>
+<rect x="60.0" y="100.0" width="640.0" height="80.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="80.0" y="126.0" font-size="13.5" fill="#2563eb" text-anchor="start" font-weight="700">App Choregraphy（应用编排层）</text>
+<text x="80.0" y="148.0" font-size="12" fill="#64748b" text-anchor="start">开发者只接触这一层：门户表单、Score / Humanitec 这类抽象声明，描述想要什么应用，不出现 K8s 资源</text>
+<text x="80.0" y="165.0" font-size="12" fill="#64748b" text-anchor="start">细节。</text>
+<path d="M380.0,182.0 L380.0,196.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="60.0" y="198.0" width="640.0" height="64.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="80.0" y="224.0" font-size="13.5" fill="#0d9488" text-anchor="start" font-weight="700">Platform Orchestrator（平台编排层）</text>
+<text x="80.0" y="246.0" font-size="12" fill="#64748b" text-anchor="start">把上层抽象翻译成资源决策：选哪套 resource class、落到哪个集群和 namespace、注入哪些策略。</text>
+<path d="M380.0,264.0 L380.0,278.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="60.0" y="280.0" width="640.0" height="64.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="80.0" y="306.0" font-size="13.5" fill="#7c3aed" text-anchor="start" font-weight="700">Infra composition（基础设施组合层）</text>
+<text x="80.0" y="328.0" font-size="12" fill="#64748b" text-anchor="start">真正落地：Crossplane / OpenTofu 组合出云资源，Helm 与 ArgoCD / Flux 组合出 K8s 对象。</text>
+</svg>

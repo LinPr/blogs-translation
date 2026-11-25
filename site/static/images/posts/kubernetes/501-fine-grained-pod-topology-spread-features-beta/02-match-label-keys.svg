@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 470" width="900" height="470" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="900" height="470" fill="#ffffff"/>
+<text x="450.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">滚动升级期间，分布计算把新旧 Pod 混在一起</text>
+<text x="450.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">KEP-3243：matchLabelKeys 让候选集合只包含「同一修订版本」的 Pod</text>
+<text x="70.0" y="92.0" font-size="13.5" fill="#dc2626" text-anchor="start" font-weight="700">没有 matchLabelKeys</text>
+<text x="70.0" y="112.0" font-size="11.5" fill="#64748b" text-anchor="start">labelSelector 为 app=foo，新旧 ReplicaSet 的 Pod 都命中</text>
+<rect x="70.0" y="128.0" width="236.0" height="96.0" rx="8" fill="#ffffff" stroke="#475569" stroke-width="1.2"/>
+<text x="84.0" y="150.0" font-size="12.5" fill="#475569" text-anchor="start" font-weight="700">node-1</text>
+<rect x="84.0" y="162.0" width="26.0" height="26.0" rx="5" fill="#f1f5f9" stroke="#475569" stroke-width="1.1"/>
+<rect x="116.0" y="162.0" width="26.0" height="26.0" rx="5" fill="#f1f5f9" stroke="#475569" stroke-width="1.1"/>
+<text x="292.0" y="210.0" font-size="10.5" fill="#64748b" text-anchor="end">计入 2</text>
+<rect x="330.0" y="128.0" width="236.0" height="96.0" rx="8" fill="#ffffff" stroke="#475569" stroke-width="1.2"/>
+<text x="344.0" y="150.0" font-size="12.5" fill="#475569" text-anchor="start" font-weight="700">node-2</text>
+<rect x="344.0" y="162.0" width="26.0" height="26.0" rx="5" fill="#f1f5f9" stroke="#475569" stroke-width="1.1"/>
+<rect x="344.0" y="192.0" width="26.0" height="26.0" rx="5" fill="#eff6ff" stroke="#2563eb" stroke-width="1.1"/>
+<text x="552.0" y="210.0" font-size="10.5" fill="#64748b" text-anchor="end">计入 2</text>
+<rect x="590.0" y="128.0" width="236.0" height="96.0" rx="8" fill="#ffffff" stroke="#475569" stroke-width="1.2"/>
+<text x="604.0" y="150.0" font-size="12.5" fill="#475569" text-anchor="start" font-weight="700">node-3</text>
+<rect x="604.0" y="192.0" width="26.0" height="26.0" rx="5" fill="#eff6ff" stroke="#2563eb" stroke-width="1.1"/>
+<rect x="636.0" y="192.0" width="26.0" height="26.0" rx="5" fill="#eff6ff" stroke="#2563eb" stroke-width="1.1"/>
+<text x="812.0" y="210.0" font-size="10.5" fill="#64748b" text-anchor="end">计入 2</text>
+<rect x="70.0" y="234.0" width="24.0" height="20.0" rx="4" fill="#f1f5f9" stroke="#475569" stroke-width="1.1"/>
+<text x="102.0" y="249.0" font-size="11" fill="#64748b" text-anchor="start">旧修订版本 Pod</text>
+<rect x="210.0" y="234.0" width="24.0" height="20.0" rx="4" fill="#eff6ff" stroke="#2563eb" stroke-width="1.1"/>
+<text x="242.0" y="249.0" font-size="11" fill="#64748b" text-anchor="start">新修订版本 Pod（正在滚动升级）</text>
+<text x="70.0" y="288.0" font-size="13.5" fill="#059669" text-anchor="start" font-weight="700">配置 matchLabelKeys: [pod-template-hash]</text>
+<text x="70.0" y="308.0" font-size="11.5" fill="#64748b" text-anchor="start">候选集合被收窄到与待调度 Pod 相同的 pod-template-hash</text>
+<rect x="70.0" y="324.0" width="236.0" height="96.0" rx="8" fill="#ffffff" stroke="#059669" stroke-width="1.2"/>
+<text x="84.0" y="346.0" font-size="12.5" fill="#059669" text-anchor="start" font-weight="700">node-1</text>
+<rect x="84.0" y="358.0" width="26.0" height="26.0" rx="5" fill="#ffffff" stroke="#475569" stroke-width="1.1" stroke-dasharray="5 4"/>
+<rect x="116.0" y="358.0" width="26.0" height="26.0" rx="5" fill="#ffffff" stroke="#475569" stroke-width="1.1" stroke-dasharray="5 4"/>
+<text x="292.0" y="406.0" font-size="10.5" fill="#64748b" text-anchor="end">计入 0</text>
+<rect x="330.0" y="324.0" width="236.0" height="96.0" rx="8" fill="#ffffff" stroke="#059669" stroke-width="1.2"/>
+<text x="344.0" y="346.0" font-size="12.5" fill="#059669" text-anchor="start" font-weight="700">node-2</text>
+<rect x="344.0" y="358.0" width="26.0" height="26.0" rx="5" fill="#ffffff" stroke="#475569" stroke-width="1.1" stroke-dasharray="5 4"/>
+<rect x="344.0" y="358.0" width="26.0" height="26.0" rx="5" fill="#ecfdf5" stroke="#059669" stroke-width="1.1"/>
+<text x="552.0" y="406.0" font-size="10.5" fill="#64748b" text-anchor="end">计入 1</text>
+<rect x="590.0" y="324.0" width="236.0" height="96.0" rx="8" fill="#ffffff" stroke="#059669" stroke-width="1.2"/>
+<text x="604.0" y="346.0" font-size="12.5" fill="#059669" text-anchor="start" font-weight="700">node-3</text>
+<rect x="604.0" y="358.0" width="26.0" height="26.0" rx="5" fill="#ecfdf5" stroke="#059669" stroke-width="1.1"/>
+<rect x="636.0" y="358.0" width="26.0" height="26.0" rx="5" fill="#ecfdf5" stroke="#059669" stroke-width="1.1"/>
+<text x="812.0" y="406.0" font-size="10.5" fill="#64748b" text-anchor="end">计入 2</text>
+</svg>

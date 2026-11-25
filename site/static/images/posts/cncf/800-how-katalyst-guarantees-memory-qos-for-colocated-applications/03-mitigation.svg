@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 482" width="760" height="482" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="760" height="482" fill="#ffffff"/>
+<text x="380.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">Memory Advisor 的四级递进缓解措施</text>
+<text x="380.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">异常程度从低到高，对 victim pod 的影响从轻到重</text>
+<rect x="100.0" y="100.0" width="560.0" height="64.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="120.0" y="126.0" font-size="13.5" fill="#2563eb" text-anchor="start" font-weight="700">① 禁止调度 Forbid Scheduling</text>
+<text x="120.0" y="148.0" font-size="12" fill="#64748b" text-anchor="start">在节点上打 Node Taint，挡住新 Pod 调度进来，对现有 Pod 零影响，代价最小</text>
+<path d="M380.0,166.0 L380.0,180.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="100.0" y="182.0" width="560.0" height="80.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="120.0" y="208.0" font-size="13.5" fill="#0d9488" text-anchor="start" font-weight="700">② 调 Memcg Tune Memcg</text>
+<text x="120.0" y="230.0" font-size="12" fill="#64748b" text-anchor="start">给部分 reclaimed_cores Pod 配置更激进的回收阈值，让回收提前发生。默认不开启，依赖 </text>
+<text x="120.0" y="247.0" font-size="12" fill="#64748b" text-anchor="start">veLinux 内核的 memcg 异步回收补丁</text>
+<path d="M380.0,264.0 L380.0,278.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="100.0" y="280.0" width="560.0" height="80.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="120.0" y="306.0" font-size="13.5" fill="#7c3aed" text-anchor="start" font-weight="700">③ 清缓存 Drop Cache</text>
+<text x="120.0" y="328.0" font-size="12" fill="#64748b" text-anchor="start">挑选缓存占用高的 reclaimed_cores Pod，强制释放 page cache。异步任务框架执行，不</text>
+<text x="120.0" y="345.0" font-size="12" fill="#64748b" text-anchor="start">阻塞主流程</text>
+<path d="M380.0,362.0 L380.0,376.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="100.0" y="378.0" width="560.0" height="64.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="120.0" y="404.0" font-size="13.5" fill="#059669" text-anchor="start" font-weight="700">④ 驱逐 Eviction</text>
+<text x="120.0" y="426.0" font-size="12" fill="#64748b" text-anchor="start">按 QoS 层级 → 优先级 → 内存用量三级排序淘汰，最快也最痛的兜底手段</text>
+</svg>

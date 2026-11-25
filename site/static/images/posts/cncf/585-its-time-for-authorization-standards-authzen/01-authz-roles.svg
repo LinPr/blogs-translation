@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 470" width="960" height="470" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="960" height="470" fill="#ffffff"/>
+<text x="480.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">XACML 四角色与 AuthZEN 要标准化的三条交互</text>
+<text x="480.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">实线 = 主协议（PEP 问、PDP 答）；虚线 = 策略与属性的下行供给</text>
+<rect x="350.0" y="190.0" width="250.0" height="100.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="366.0" y="216.0" font-size="13.5" fill="#2563eb" text-anchor="start" font-weight="700">PDP 决策点</text>
+<text x="366.0" y="238.0" font-size="11.5" fill="#64748b" text-anchor="start">授权服务：结合策略与上下文给出决策</text>
+<rect x="50.0" y="100.0" width="200.0" height="92.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="66.0" y="126.0" font-size="13.5" fill="#0d9488" text-anchor="start" font-weight="700">PAP 策略管理</text>
+<text x="66.0" y="148.0" font-size="11.5" fill="#64748b" text-anchor="start">策略的编写、版本与分发</text>
+<rect x="50.0" y="300.0" width="200.0" height="92.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="66.0" y="326.0" font-size="13.5" fill="#0d9488" text-anchor="start" font-weight="700">PIP 属性信息</text>
+<text x="66.0" y="348.0" font-size="11.5" fill="#64748b" text-anchor="start">用户 / 资源 / 环境属性</text>
+<rect x="700.0" y="96.0" width="200.0" height="80.0" rx="8" fill="#f1f5f9" stroke="#475569" stroke-width="1.2"/>
+<text x="716.0" y="122.0" font-size="13.5" fill="#475569" text-anchor="start" font-weight="700">受保护资源</text>
+<text x="716.0" y="144.0" font-size="11.5" fill="#64748b" text-anchor="start">被访问的业务对象</text>
+<rect x="700.0" y="206.0" width="200.0" height="88.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="716.0" y="232.0" font-size="13.5" fill="#059669" text-anchor="start" font-weight="700">PEP 执行点</text>
+<text x="716.0" y="254.0" font-size="11.5" fill="#64748b" text-anchor="start">应用里拦截访问、发起决策请求</text>
+<path d="M250.0,146.0 L344.0,212.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)" stroke-dasharray="5 4"/>
+<text x="262.0" y="170.0" font-size="11.5" fill="#64748b" text-anchor="start">策略</text>
+<path d="M250.0,346.0 L344.0,282.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)" stroke-dasharray="5 4"/>
+<text x="262.0" y="330.0" font-size="11.5" fill="#64748b" text-anchor="start">属性</text>
+<path d="M604.0,224.0 L694.0,224.0" stroke="#2563eb" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="656.0" y="216.0" font-size="11.5" fill="#2563eb" text-anchor="end">决策请求</text>
+<path d="M694.0,262.0 L604.0,262.0" stroke="#2563eb" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="656.0" y="278.0" font-size="11.5" fill="#2563eb" text-anchor="end">决策响应</text>
+<path d="M830.0,206.0 L830.0,178.0" stroke="#059669" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="842.0" y="198.0" font-size="11.5" fill="#059669" text-anchor="start" font-weight="700">放行 / 拒绝</text>
+<rect x="50.0" y="425.0" width="272.5" height="26.0" rx="13" fill="#eff6ff" stroke="#2563eb" stroke-width="1"/>
+<text x="186.2" y="442.5" font-size="12.5" fill="#2563eb" text-anchor="middle">PEP ↔ PDP：主协议，AuthZEN 的首要目标</text>
+<rect x="400.0" y="425.0" width="257.5" height="26.0" rx="13" fill="#f0fdfa" stroke="#0d9488" stroke-width="1"/>
+<text x="528.8" y="442.5" font-size="12.5" fill="#0d9488" text-anchor="middle">PAP / PIP → PDP：互操作的第二个缺口</text>
+</svg>

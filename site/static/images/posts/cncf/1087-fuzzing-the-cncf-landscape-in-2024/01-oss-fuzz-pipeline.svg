@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 388" width="960" height="388" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="960" height="388" fill="#ffffff"/>
+<text x="480.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">接入 OSS-Fuzz 之后，一个 CNCF 项目把哪些工作托管了出去</text>
+<text x="480.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">项目侧只负责 harness 与构建脚本，右侧全部由 OSS-Fuzz 自动完成</text>
+<rect x="40.0" y="130.0" width="168.0" height="84.0" rx="8" fill="#f1f5f9" stroke="#475569" stroke-width="1.2"/>
+<text x="124.0" y="158.0" font-size="12.5" fill="#475569" text-anchor="middle" font-weight="700">CNCF 项目仓库</text>
+<text x="124.0" y="180.0" font-size="11.5" fill="#64748b" text-anchor="middle">fuzz harness</text>
+<text x="124.0" y="198.0" font-size="11.5" fill="#64748b" text-anchor="middle">+ 构建脚本（一次性）</text>
+<rect x="230.0" y="94.0" width="682.0" height="156.0" rx="8" fill="none" stroke="#2563eb" stroke-width="1.2" stroke-dasharray="5 4"/>
+<text x="234.0" y="86.0" font-size="11.5" fill="#2563eb" text-anchor="start" font-weight="700">OSS-Fuzz（Google 运营，全自动）</text>
+<rect x="240.0" y="108.0" width="118.0" height="128.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="299.0" y="140.0" font-size="12.5" fill="#2563eb" text-anchor="middle" font-weight="700">构建 fuzzer</text>
+<text x="299.0" y="164.0" font-size="11" fill="#64748b" text-anchor="middle">按项目脚本</text>
+<text x="299.0" y="182.0" font-size="11" fill="#64748b" text-anchor="middle">编译所有目标</text>
+<path d="M360.0,172.0 L374.0,172.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="376.0" y="108.0" width="118.0" height="128.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="435.0" y="140.0" font-size="12.5" fill="#2563eb" text-anchor="middle" font-weight="700">规模化运行</text>
+<text x="435.0" y="164.0" font-size="11" fill="#64748b" text-anchor="middle">数千 CPU 核</text>
+<text x="435.0" y="182.0" font-size="11" fill="#64748b" text-anchor="middle">并行执行</text>
+<path d="M496.0,172.0 L510.0,172.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="512.0" y="108.0" width="118.0" height="128.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="571.0" y="140.0" font-size="12.5" fill="#2563eb" text-anchor="middle" font-weight="700">语料积累</text>
+<text x="571.0" y="164.0" font-size="11" fill="#64748b" text-anchor="middle">corpus 随</text>
+<text x="571.0" y="182.0" font-size="11" fill="#64748b" text-anchor="middle">执行持续增长</text>
+<path d="M632.0,172.0 L646.0,172.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="648.0" y="108.0" width="118.0" height="128.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="707.0" y="140.0" font-size="12.5" fill="#2563eb" text-anchor="middle" font-weight="700">pruning</text>
+<text x="707.0" y="164.0" font-size="11" fill="#64748b" text-anchor="middle">定期裁剪</text>
+<text x="707.0" y="182.0" font-size="11" fill="#64748b" text-anchor="middle">冗余语料</text>
+<path d="M768.0,172.0 L782.0,172.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="784.0" y="108.0" width="118.0" height="128.0" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.2"/>
+<text x="843.0" y="140.0" font-size="12.5" fill="#ea580c" text-anchor="middle" font-weight="700">崩溃处理</text>
+<text x="843.0" y="164.0" font-size="11" fill="#64748b" text-anchor="middle">去重 / 聚类</text>
+<text x="843.0" y="182.0" font-size="11" fill="#64748b" text-anchor="middle">/ 复现</text>
+<path d="M210.0,172.0 L226.0,172.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="781.0" y="300.0" width="124.0" height="52.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="843.0" y="322.0" font-size="12" fill="#059669" text-anchor="middle" font-weight="700">维护者</text>
+<text x="843.0" y="340.0" font-size="10.5" fill="#64748b" text-anchor="middle">收到 issue 并评估</text>
+<path d="M843.0,240.0 L843.0,296.0" stroke="#ea580c" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="851.0" y="272.0" font-size="10.5" fill="#ea580c" text-anchor="start">发现后自动开 issue</text>
+<line x1="40.0" y1="356.0" x2="920.0" y2="356.0" stroke="#cbd5e1" stroke-width="1"/>
+<text x="40.0" y="378.0" font-size="11.2" fill="#64748b" text-anchor="start">开发者本地跑一次 fuzz 只能覆盖很短的执行时间；接入 OSS-Fuzz 等于让同一份 harness 持续、并行地在几十个项目上跑。</text>
+</svg>

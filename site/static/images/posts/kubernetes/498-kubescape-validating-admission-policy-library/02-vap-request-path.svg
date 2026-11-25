@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 952 272" width="952" height="272" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="952" height="272" fill="#ffffff"/>
+<text x="476.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">一条 ValidatingAdmissionPolicy 的生效路径</text>
+<text x="476.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">策略对象本身不生效，被 binding 绑到资源上才开始求值</text>
+<rect x="40.0" y="100.0" width="190.0" height="74.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="135.0" y="126.0" font-size="13.5" fill="#2563eb" text-anchor="middle" font-weight="700">API 请求</text>
+<text x="135.0" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">CREATE / UPDATE 进入准入链</text>
+<path d="M236.0,137.0 L375.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="305.5" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">namespaceSelector</text>
+<rect x="381.0" y="100.0" width="190.0" height="74.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="476.0" y="126.0" font-size="13.5" fill="#0d9488" text-anchor="middle" font-weight="700">binding</text>
+<text x="476.0" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">绑定决定打在哪些命名空间</text>
+<path d="M577.0,137.0 L716.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="646.5" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">逐条求值</text>
+<rect x="722.0" y="100.0" width="190.0" height="74.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="817.0" y="126.0" font-size="13.5" fill="#7c3aed" text-anchor="middle" font-weight="700">CEL validations</text>
+<text x="817.0" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">全 true 放行，否则拒绝</text>
+</svg>

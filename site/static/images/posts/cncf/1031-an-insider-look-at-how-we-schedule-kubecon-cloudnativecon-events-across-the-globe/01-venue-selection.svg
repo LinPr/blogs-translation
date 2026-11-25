@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 272" width="1000" height="272" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="1000" height="272" fill="#ffffff"/>
+<text x="500.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">KubeCon 场地与日期的收敛过程</text>
+<text x="500.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">容量、档期、可达性三重约束逐层过滤</text>
+<rect x="11.0" y="100.0" width="150.0" height="74.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="86.0" y="126.0" font-size="13.5" fill="#2563eb" text-anchor="middle" font-weight="700">候选城市</text>
+<text x="86.0" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">上千座城市</text>
+<text x="86.0" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">区域兴趣</text>
+<path d="M167.0,137.0 L281.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="224.0" y="129.0" font-size="10.5" fill="#64748b" text-anchor="middle">737,000 平方英尺</text>
+<rect x="287.0" y="100.0" width="150.0" height="74.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="362.0" y="126.0" font-size="13.5" fill="#0d9488" text-anchor="middle" font-weight="700">容量筛选</text>
+<text x="362.0" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">&lt; 25 城</text>
+<text x="362.0" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">北美合格城市</text>
+<path d="M443.0,137.0 L557.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="500.0" y="129.0" font-size="10.5" fill="#64748b" text-anchor="middle">订满至 2028</text>
+<rect x="563.0" y="100.0" width="150.0" height="74.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="638.0" y="126.0" font-size="13.5" fill="#7c3aed" text-anchor="middle" font-weight="700">档期筛选</text>
+<text x="638.0" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">提前 2–4 年</text>
+<text x="638.0" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">可用档期</text>
+<path d="M719.0,137.0 L833.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="776.0" y="129.0" font-size="10.5" fill="#64748b" text-anchor="middle">RFP 招标</text>
+<rect x="839.0" y="100.0" width="150.0" height="74.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="914.0" y="126.0" font-size="13.5" fill="#059669" text-anchor="middle" font-weight="700">定案</text>
+<text x="914.0" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">场地 + 日期</text>
+<text x="914.0" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">轮换以扩大参与</text>
+</svg>

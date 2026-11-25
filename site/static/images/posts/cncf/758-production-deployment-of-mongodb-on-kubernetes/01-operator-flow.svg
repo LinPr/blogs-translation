@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 272" width="1000" height="272" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="1000" height="272" fill="#ffffff"/>
+<text x="500.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">Operator 如何把声明式配置变成 MongoDB 集群</text>
+<text x="500.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">用户只写期望状态，Operator 负责调谐（reconcile）</text>
+<rect x="31.0" y="100.0" width="170.0" height="74.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="116.0" y="126.0" font-size="13.5" fill="#2563eb" text-anchor="middle" font-weight="700">Custom Resource (CR)</text>
+<text x="116.0" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">spec: replicas / 资源 / 存储</text>
+<path d="M207.0,137.0 L281.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="244.0" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">watch</text>
+<rect x="287.0" y="100.0" width="170.0" height="74.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="372.0" y="126.0" font-size="13.5" fill="#0d9488" text-anchor="middle" font-weight="700">Percona Operator</text>
+<text x="372.0" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">对比实际状态并收敛</text>
+<path d="M463.0,137.0 L537.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="500.0" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">创建/更新</text>
+<rect x="543.0" y="100.0" width="170.0" height="74.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="628.0" y="126.0" font-size="13.5" fill="#7c3aed" text-anchor="middle" font-weight="700">StatefulSet</text>
+<text x="628.0" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">每个 mongod 一个 Pod</text>
+<path d="M719.0,137.0 L793.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="756.0" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">调度</text>
+<rect x="799.0" y="100.0" width="170.0" height="74.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="884.0" y="126.0" font-size="13.5" fill="#059669" text-anchor="middle" font-weight="700">mongod Pods</text>
+<text x="884.0" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">独立 PVC，绑定 StorageClass</text>
+</svg>

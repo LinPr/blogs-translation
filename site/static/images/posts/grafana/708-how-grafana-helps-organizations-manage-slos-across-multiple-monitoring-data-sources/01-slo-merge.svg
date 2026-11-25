@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 982 244" width="982" height="244" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="982" height="244" fill="#ffffff"/>
+<text x="491.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">跨数据源合成一个 SLO 视图</text>
+<text x="491.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">Grafana Enterprise 在查询层合并，不改动原始数据源</text>
+<rect x="40.0" y="100.0" width="182.0" height="74.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="131.0" y="126.0" font-size="13.5" fill="#2563eb" text-anchor="middle" font-weight="700">Grafana Cloud</text>
+<text x="131.0" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">Prometheus 兼容，SLI 1</text>
+<path d="M228.0,137.0 L274.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="280.0" y="100.0" width="182.0" height="74.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="371.0" y="126.0" font-size="13.5" fill="#0d9488" text-anchor="middle" font-weight="700">AppDynamics</text>
+<text x="371.0" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">非 Prometheus，SLI 2</text>
+<path d="M468.0,137.0 L514.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="491.0" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">math</text>
+<rect x="520.0" y="100.0" width="182.0" height="74.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="611.0" y="126.0" font-size="13.5" fill="#7c3aed" text-anchor="middle" font-weight="700">Server-side math</text>
+<text x="611.0" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">两路 error budget 相加</text>
+<path d="M708.0,137.0 L754.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="731.0" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">breach</text>
+<rect x="760.0" y="100.0" width="182.0" height="74.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="851.0" y="126.0" font-size="13.5" fill="#059669" text-anchor="middle" font-weight="700">SLO 面板 + 告警</text>
+<text x="851.0" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">30 天窗口，违约即通知</text>
+</svg>

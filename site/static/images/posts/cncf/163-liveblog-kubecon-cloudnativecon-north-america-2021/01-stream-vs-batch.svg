@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 870 342" width="870" height="342" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="870" height="342" fill="#ffffff"/>
+<text x="435.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">Gibbs Cullen：指标的流式聚合 vs 批量聚合</text>
+<text x="435.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">同一目标（降低高基数查询成本），两条不同的成本转移路径</text>
+<rect x="40.0" y="110.0" width="360.0" height="182.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="60.0" y="138.0" font-size="14" fill="#0d9488" text-anchor="start" font-weight="700">M3：流式聚合</text>
+<text x="60.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· M3 Coordinator + M3 Aggregator</text>
+<text x="60.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· 写入时在内存中按 roll-up rules 聚合</text>
+<text x="60.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· 查询直接命中去重后的结果</text>
+<text x="60.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· 聚合成本前移到写入路径</text>
+<text x="60.0" y="260.0" font-size="12" fill="#64748b" text-anchor="start">· 适合高基数、持续写入的指标</text>
+<rect x="470.0" y="110.0" width="360.0" height="182.0" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.2"/>
+<text x="490.0" y="138.0" font-size="14" fill="#ea580c" text-anchor="start" font-weight="700">Thanos：批量聚合</text>
+<text x="490.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· Thanos Query + Thanos Ruler</text>
+<text x="490.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· 按 Prometheus recording rules 周期性计算</text>
+<text x="490.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· 预计算结果落回时序存储供查询</text>
+<text x="490.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· 聚合成本压在规则计算窗口上</text>
+<text x="490.0" y="260.0" font-size="12" fill="#64748b" text-anchor="start">· 适合已有 recording rules 体系</text>
+<text x="435.0" y="205.0" font-size="13" fill="#94a3b8" text-anchor="middle" font-weight="700">vs</text>
+</svg>

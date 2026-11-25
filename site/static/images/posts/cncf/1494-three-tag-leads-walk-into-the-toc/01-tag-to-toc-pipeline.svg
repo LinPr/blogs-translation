@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 386" width="900" height="386" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="900" height="386" fill="#ffffff"/>
+<text x="450.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">五个 TAG，一个 TOC：决策的证据从哪来</text>
+<text x="450.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">TOC 的生命周期决策不是从投票开始，而是从 TAG 写出来的材料开始</text>
+<rect x="60.0" y="96.0" width="300.0" height="122.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="210.0" y="124.0" font-size="13.5" fill="#0d9488" text-anchor="middle" font-weight="700">TAG（领域焦点小组）</text>
+<text x="82.0" y="150.0" font-size="11.5" fill="#64748b" text-anchor="start">· 技术评审（project reviews）</text>
+<text x="82.0" y="168.0" font-size="11.5" fill="#64748b" text-anchor="start">· 治理评审</text>
+<text x="82.0" y="186.0" font-size="11.5" fill="#64748b" text-anchor="start">· 联合安全评估</text>
+<text x="82.0" y="204.0" font-size="11.5" fill="#64748b" text-anchor="start">· 白皮书与最佳实践</text>
+<rect x="420.0" y="108.0" width="170.0" height="98.0" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.2"/>
+<text x="505.0" y="136.0" font-size="13" fill="#ea580c" text-anchor="middle" font-weight="700">可引用的证据</text>
+<text x="505.0" y="160.0" font-size="11" fill="#64748b" text-anchor="middle">评审结论 / 评估记录</text>
+<text x="505.0" y="178.0" font-size="11" fill="#64748b" text-anchor="middle">被机构引用的白皮书</text>
+<rect x="650.0" y="108.0" width="190.0" height="98.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="745.0" y="136.0" font-size="13.5" fill="#7c3aed" text-anchor="middle" font-weight="700">TOC</text>
+<text x="745.0" y="160.0" font-size="11.5" fill="#64748b" text-anchor="middle">项目生命周期决策</text>
+<text x="745.0" y="178.0" font-size="11.5" fill="#64748b" text-anchor="middle">政策 / 基金会战略</text>
+<path d="M364.0,157.0 L416.0,157.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<path d="M594.0,157.0 L646.0,157.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="60.0" y="250.0" width="780.0" height="80.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="82.0" y="278.0" font-size="12.5" fill="#64748b" text-anchor="start" font-weight="700">TAG lead 是这条输送带上最熟悉证据的人，因此 TOC 席位常从 TAG 领导层产生。</text>
+<text x="82.0" y="304.0" font-size="11.5" fill="#64748b" text-anchor="start">但 CNCF 治理禁止 TOC 成员兼任 TAG lead——否则同一批人既写评审又用它做决策，独立性就没了。</text>
+<text x="82.0" y="322.0" font-size="11.5" fill="#64748b" text-anchor="start">三位作者加入 TOC 时全部卸任，正是这条规则在起作用。</text>
+</svg>

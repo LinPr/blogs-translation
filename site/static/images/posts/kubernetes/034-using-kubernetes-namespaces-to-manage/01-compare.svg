@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 870 342" width="870" height="342" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="870" height="342" fill="#ffffff"/>
+<text x="435.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">同一个服务名，两个 namespace</text>
+<text x="435.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">短名只在当前 namespace 生效，因此配置可以跨环境保持一致</text>
+<rect x="40.0" y="110.0" width="360.0" height="182.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="60.0" y="138.0" font-size="14" fill="#2563eb" text-anchor="start" font-weight="700">mytunes-staging</text>
+<text x="60.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· 短名 mytunes  →  10.43.250.14</text>
+<text x="60.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· 短名 mysql    →  10.43.250.63</text>
+<text x="60.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· 全名 mysql.mytunes-staging</text>
+<text x="60.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· 应用配置只写短名</text>
+<text x="60.0" y="260.0" font-size="12" fill="#64748b" text-anchor="start">· 解析范围 = 本 namespace</text>
+<rect x="470.0" y="110.0" width="360.0" height="182.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="490.0" y="138.0" font-size="14" fill="#2563eb" text-anchor="start" font-weight="700">mytunes-prod</text>
+<text x="490.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· 短名 mytunes  →  10.43.241.145</text>
+<text x="490.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· 短名 mysql    →  10.43.245.77</text>
+<text x="490.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· 全名 mysql.mytunes-prod</text>
+<text x="490.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· 应用配置一字不改</text>
+<text x="490.0" y="260.0" font-size="12" fill="#64748b" text-anchor="start">· 跨环境访问须写全名</text>
+<text x="435.0" y="205.0" font-size="13" fill="#94a3b8" text-anchor="middle" font-weight="700">vs</text>
+</svg>

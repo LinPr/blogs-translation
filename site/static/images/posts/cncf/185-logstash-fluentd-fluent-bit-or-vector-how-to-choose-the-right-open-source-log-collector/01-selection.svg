@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 870 318" width="870" height="318" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="870" height="318" fill="#ffffff"/>
+<text x="435.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">日志采集器选型的两条主轴</text>
+<text x="435.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">没有通吃全场的产品：先在资源上限与协议覆盖上定死，再比较吞吐</text>
+<rect x="40.0" y="110.0" width="360.0" height="158.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="60.0" y="138.0" font-size="14" fill="#2563eb" text-anchor="start" font-weight="700">处理能力优先：Logstash / Fluentd</text>
+<text x="60.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· 插件生态最全，filter 表达力最强</text>
+<text x="60.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· Logstash 需 JVM，内存占用高</text>
+<text x="60.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· Fluentd 用 Ruby，解析选项灵活</text>
+<text x="60.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· 适合做集中式聚合与重加工</text>
+<rect x="470.0" y="110.0" width="360.0" height="158.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="490.0" y="138.0" font-size="14" fill="#059669" text-anchor="start" font-weight="700">资源效率优先：Fluent Bit / Vector</text>
+<text x="490.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· Fluent Bit 常驻内存典型 &lt; 1MB</text>
+<text x="490.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· Vector 用 Rust，内存安全且高效</text>
+<text x="490.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· 适合每节点 DaemonSet / 边缘设备</text>
+<text x="490.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· Fluent Bit 支持 SQL 流处理</text>
+<text x="435.0" y="193.0" font-size="13" fill="#94a3b8" text-anchor="middle" font-weight="700">vs</text>
+</svg>

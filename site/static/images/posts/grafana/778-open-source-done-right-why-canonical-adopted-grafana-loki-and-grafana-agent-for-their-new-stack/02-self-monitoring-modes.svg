@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 930 318" width="930" height="318" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="930" height="318" fill="#ffffff"/>
+<text x="465.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">LMA2 自监控的两种模式</text>
+<text x="465.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">用同一个 Grafana Agent 实现，区别只在数据写往哪里</text>
+<rect x="40.0" y="110.0" width="390.0" height="158.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="60.0" y="138.0" font-size="14" fill="#2563eb" text-anchor="start" font-weight="700">模式一：数据发往远端 LMA2</text>
+<text x="60.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· 每个环境的 Agent 远程写入中央栈</text>
+<text x="60.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· 类似 Prometheus federation，但覆盖整个栈</text>
+<text x="60.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· 适合多个集群统一观测</text>
+<text x="60.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· 跨环境需要网络可达</text>
+<rect x="500.0" y="110.0" width="390.0" height="158.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="520.0" y="138.0" font-size="14" fill="#059669" text-anchor="start" font-weight="700">模式二：栈自我监控</text>
+<text x="520.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· LMA2 的 Agent 采集自身各组件</text>
+<text x="520.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· 数据不出本集群</text>
+<text x="520.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· 用于自包含 / 离线部署</text>
+<text x="520.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· 没有额外外部依赖</text>
+<text x="465.0" y="193.0" font-size="13" fill="#94a3b8" text-anchor="middle" font-weight="700">vs</text>
+</svg>

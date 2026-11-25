@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 330" width="960" height="330" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="960" height="330" fill="#ffffff"/>
+<text x="480.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">一次 trace 的瀑布图：父 span 包住子 span</text>
+<text x="480.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">横轴是时间，一个 trace ID 贯穿整棵调用树</text>
+<line x1="230.0" y1="116.0" x2="900.0" y2="116.0" stroke="#cbd5e1" stroke-width="1"/>
+<line x1="230.0" y1="112.0" x2="230.0" y2="120.0" stroke="#cbd5e1" stroke-width="1"/>
+<text x="230.0" y="104.0" font-size="11" fill="#64748b" text-anchor="middle">0ms</text>
+<line x1="364.0" y1="112.0" x2="364.0" y2="120.0" stroke="#cbd5e1" stroke-width="1"/>
+<text x="364.0" y="104.0" font-size="11" fill="#64748b" text-anchor="middle">100ms</text>
+<line x1="498.0" y1="112.0" x2="498.0" y2="120.0" stroke="#cbd5e1" stroke-width="1"/>
+<text x="498.0" y="104.0" font-size="11" fill="#64748b" text-anchor="middle">200ms</text>
+<line x1="632.0" y1="112.0" x2="632.0" y2="120.0" stroke="#cbd5e1" stroke-width="1"/>
+<text x="632.0" y="104.0" font-size="11" fill="#64748b" text-anchor="middle">300ms</text>
+<line x1="766.0" y1="112.0" x2="766.0" y2="120.0" stroke="#cbd5e1" stroke-width="1"/>
+<text x="766.0" y="104.0" font-size="11" fill="#64748b" text-anchor="middle">400ms</text>
+<line x1="900.0" y1="112.0" x2="900.0" y2="120.0" stroke="#cbd5e1" stroke-width="1"/>
+<text x="900.0" y="104.0" font-size="11" fill="#64748b" text-anchor="middle">500ms</text>
+<text x="210.0" y="145.0" font-size="12" fill="#2563eb" text-anchor="end" font-weight="700">GET /checkout</text>
+<rect x="230.0" y="132.0" width="603.0" height="24.0" rx="5" fill="#eff6ff" stroke="#2563eb" stroke-width="1"/>
+<text x="841.0" y="148.0" font-size="11" fill="#64748b" text-anchor="start">450ms</text>
+<text x="194.0" y="187.0" font-size="12" fill="#0d9488" text-anchor="end">POST /cart</text>
+<line x1="202.0" y1="171.0" x2="202.0" y2="186.0" stroke="#cbd5e1" stroke-width="1"/>
+<line x1="202.0" y1="186.0" x2="210.0" y2="186.0" stroke="#cbd5e1" stroke-width="1"/>
+<rect x="243.4" y="174.0" width="160.8" height="24.0" rx="5" fill="#f0fdfa" stroke="#0d9488" stroke-width="1"/>
+<text x="412.2" y="190.0" font-size="11" fill="#64748b" text-anchor="start">120ms</text>
+<text x="178.0" y="229.0" font-size="12" fill="#475569" text-anchor="end">SELECT cart_items</text>
+<line x1="186.0" y1="213.0" x2="186.0" y2="228.0" stroke="#cbd5e1" stroke-width="1"/>
+<line x1="186.0" y1="228.0" x2="194.0" y2="228.0" stroke="#cbd5e1" stroke-width="1"/>
+<rect x="256.8" y="216.0" width="46.9" height="24.0" rx="5" fill="#f1f5f9" stroke="#475569" stroke-width="1"/>
+<text x="311.7" y="232.0" font-size="11" fill="#64748b" text-anchor="start">35ms</text>
+<text x="194.0" y="271.0" font-size="12" fill="#0d9488" text-anchor="end">POST /payment</text>
+<line x1="202.0" y1="255.0" x2="202.0" y2="270.0" stroke="#cbd5e1" stroke-width="1"/>
+<line x1="202.0" y1="270.0" x2="210.0" y2="270.0" stroke="#cbd5e1" stroke-width="1"/>
+<rect x="431.0" y="258.0" width="375.2" height="24.0" rx="5" fill="#f0fdfa" stroke="#0d9488" stroke-width="1"/>
+<text x="814.2" y="274.0" font-size="11" fill="#64748b" text-anchor="start">280ms</text>
+<text x="178.0" y="313.0" font-size="12" fill="#ea580c" text-anchor="end">gRPC charge</text>
+<line x1="186.0" y1="297.0" x2="186.0" y2="312.0" stroke="#cbd5e1" stroke-width="1"/>
+<line x1="186.0" y1="312.0" x2="194.0" y2="312.0" stroke="#cbd5e1" stroke-width="1"/>
+<rect x="444.4" y="300.0" width="348.4" height="24.0" rx="5" fill="#fff7ed" stroke="#ea580c" stroke-width="1"/>
+<text x="800.8" y="316.0" font-size="11" fill="#64748b" text-anchor="start">260ms</text>
+<text x="480.0" y="364.0" font-size="11.5" fill="#64748b" text-anchor="middle">子 span 的耗时是父 span 的一部分：父 span 结束不代表请求结束</text>
+</svg>

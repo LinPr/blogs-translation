@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 968 272" width="968" height="272" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="968" height="272" fill="#ffffff"/>
+<text x="484.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">span 从应用走到 Tempo</text>
+<text x="484.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">Grafana Agent 作为本地 OTLP 接收端，附带 basic_auth 转发到云端</text>
+<rect x="40.0" y="100.0" width="200.0" height="74.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="140.0" y="126.0" font-size="13.5" fill="#2563eb" text-anchor="middle" font-weight="700">.NET 5 Web API</text>
+<text x="140.0" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">Startup.cs 注册 OTel</text>
+<text x="140.0" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">AspNetCore 插桩产生 span</text>
+<path d="M246.0,137.0 L378.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="312.0" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">OTLP gRPC :55680</text>
+<rect x="384.0" y="100.0" width="200.0" height="74.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="484.0" y="126.0" font-size="13.5" fill="#0d9488" text-anchor="middle" font-weight="700">Grafana Agent</text>
+<text x="484.0" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">OTLP 接收端 + auth</text>
+<text x="484.0" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">credentials 在此注入</text>
+<path d="M590.0,137.0 L722.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="656.0" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">gRPC 443</text>
+<rect x="728.0" y="100.0" width="200.0" height="74.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="828.0" y="126.0" font-size="13.5" fill="#7c3aed" text-anchor="middle" font-weight="700">Tempo</text>
+<text x="828.0" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">Grafana Cloud 托管</text>
+<text x="828.0" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">Explore 里按 trace ID 打开</text>
+</svg>

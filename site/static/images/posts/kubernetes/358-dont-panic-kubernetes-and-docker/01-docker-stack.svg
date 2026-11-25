@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 480" width="900" height="480" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="900" height="480" fill="#ffffff"/>
+<text x="450.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">「Docker」其实是一个技术栈</text>
+<text x="450.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">Kubernetes 需要的只是其中 containerd 及其以下的运行时能力</text>
+<rect x="200.0" y="110.0" width="460.0" height="52.0" rx="8" fill="#f1f5f9" stroke="#475569" stroke-width="1.2"/>
+<text x="218.0" y="132.0" font-size="13.5" fill="#475569" text-anchor="start" font-weight="700">docker CLI</text>
+<text x="218.0" y="151.0" font-size="11.5" fill="#64748b" text-anchor="start">面向人的命令行与 UX：构建、运行、compose</text>
+<rect x="200.0" y="186.0" width="460.0" height="52.0" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.2"/>
+<text x="218.0" y="208.0" font-size="13.5" fill="#ea580c" text-anchor="start" font-weight="700">dockerd</text>
+<text x="218.0" y="227.0" font-size="11.5" fill="#64748b" text-anchor="start">daemon：镜像构建、网络、卷、日志等 UX 增强</text>
+<path d="M430.0,166.0 L430.0,182.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="200.0" y="262.0" width="460.0" height="52.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="218.0" y="284.0" font-size="13.5" fill="#7c3aed" text-anchor="start" font-weight="700">containerd</text>
+<text x="218.0" y="303.0" font-size="11.5" fill="#64748b" text-anchor="start">高层容器运行时：拉镜像、管容器生命周期</text>
+<path d="M430.0,242.0 L430.0,258.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="200.0" y="338.0" width="460.0" height="52.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="218.0" y="360.0" font-size="13.5" fill="#059669" text-anchor="start" font-weight="700">runc</text>
+<text x="218.0" y="379.0" font-size="11.5" fill="#64748b" text-anchor="start">OCI runtime-spec 实现：真正创建容器进程</text>
+<path d="M430.0,318.0 L430.0,334.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<line x1="700.0" y1="256.0" x2="700.0" y2="396.0" stroke="#0d9488" stroke-width="1.8"/>
+<line x1="700.0" y1="256.0" x2="714.0" y2="256.0" stroke="#0d9488" stroke-width="1.8"/>
+<line x1="700.0" y1="396.0" x2="714.0" y2="396.0" stroke="#0d9488" stroke-width="1.8"/>
+<text x="724.0" y="322.0" font-size="12.5" fill="#0d9488" text-anchor="start" font-weight="700">Kubernetes 真正需要这里</text>
+<text x="724.0" y="342.0" font-size="11.5" fill="#64748b" text-anchor="start">通过 CRI 直接对话运行时</text>
+<line x1="170.0" y1="104.0" x2="170.0" y2="244.0" stroke="#ea580c" stroke-width="1.8"/>
+<line x1="170.0" y1="104.0" x2="158.0" y2="104.0" stroke="#ea580c" stroke-width="1.8"/>
+<line x1="170.0" y1="244.0" x2="158.0" y2="244.0" stroke="#ea580c" stroke-width="1.8"/>
+<text x="144.0" y="174.0" font-size="11.5" fill="#ea580c" text-anchor="middle" font-weight="700" transform="rotate(-90 144.0 174.0)">给人用的 UX 层，Kubernetes 不需要</text>
+<text x="430.0" y="430.0" font-size="12" fill="#64748b" text-anchor="middle">dockershim 就是为跨过 dockerd 这层 UX、直接够到 containerd 而存在的垫片</text>
+</svg>

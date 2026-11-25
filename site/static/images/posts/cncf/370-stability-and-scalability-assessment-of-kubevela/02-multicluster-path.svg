@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 342" width="900" height="342" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="900" height="342" fill="#ffffff"/>
+<text x="450.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">多集群请求路径的两版对比</text>
+<text x="450.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">v1.8 让 application controller 直接与 cluster-gateway 通信，减少一跳与 apiserver 压力</text>
+<rect x="40.0" y="110.0" width="380.0" height="182.0" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.2"/>
+<text x="60.0" y="138.0" font-size="14" fill="#ea580c" text-anchor="start" font-weight="700">默认：经聚合 API 转发</text>
+<text x="60.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· vela-core → hub kube-apiserver</text>
+<text x="60.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· hub apiserver → cluster-gateway</text>
+<text x="60.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· cluster-gateway → 托管集群 apiserver</text>
+<text x="60.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· 4 跳，hub apiserver 承担全部请求</text>
+<text x="60.0" y="260.0" font-size="12" fill="#64748b" text-anchor="start">· 单次多集群请求约 11 ms</text>
+<rect x="480.0" y="110.0" width="380.0" height="182.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="500.0" y="138.0" font-size="14" fill="#059669" text-anchor="start" font-weight="700">v1.8：controller 直连 gateway</text>
+<text x="500.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· vela-core → cluster-gateway</text>
+<text x="500.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· cluster-gateway → 托管集群 apiserver</text>
+<text x="500.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· 3 跳，绕开 hub apiserver</text>
+<text x="500.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· hub apiserver 负载随之下降</text>
+<text x="500.0" y="260.0" font-size="12" fill="#64748b" text-anchor="start">· 单次多集群请求约 6 ms（-40%）</text>
+<text x="450.0" y="205.0" font-size="13" fill="#94a3b8" text-anchor="middle" font-weight="700">vs</text>
+</svg>

@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 898 272" width="898" height="272" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="898" height="272" fill="#ffffff"/>
+<text x="449.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">一次基数尖刺的完整链路</text>
+<text x="449.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">起点往往不是架构问题，而是一行埋点多带了一个高基数字段</text>
+<rect x="40.0" y="100.0" width="140.0" height="74.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="110.0" y="126.0" font-size="13.5" fill="#2563eb" text-anchor="middle" font-weight="700">加 label</text>
+<text x="110.0" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">埋点多带一个字段</text>
+<path d="M186.0,137.0 L260.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="223.0" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">user_id</text>
+<rect x="266.0" y="100.0" width="140.0" height="74.0" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.2"/>
+<text x="336.0" y="126.0" font-size="13.5" fill="#ea580c" text-anchor="middle" font-weight="700">序列膨胀</text>
+<text x="336.0" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">每组合一条序列</text>
+<path d="M412.0,137.0 L486.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="449.0" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">内存/计费</text>
+<rect x="492.0" y="100.0" width="140.0" height="74.0" rx="8" fill="#fef2f2" stroke="#dc2626" stroke-width="1.2"/>
+<text x="562.0" y="126.0" font-size="13.5" fill="#dc2626" text-anchor="middle" font-weight="700">资源与账单</text>
+<text x="562.0" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">面板变慢、账单上涨</text>
+<path d="M638.0,137.0 L712.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="675.0" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">drop</text>
+<rect x="718.0" y="100.0" width="140.0" height="74.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="788.0" y="126.0" font-size="13.5" fill="#059669" text-anchor="middle" font-weight="700">治理</text>
+<text x="788.0" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">把基数拉回可控</text>
+</svg>

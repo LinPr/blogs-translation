@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 480" width="940" height="480" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="940" height="480" fill="#ffffff"/>
+<text x="470.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">Grafana 3.0 的插件模型与分发链路</text>
+<text x="470.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">三类插件定成公共契约，grafana-cli 从 grafana.net 拉包，装插件不再重编译 Grafana</text>
+<rect x="40.0" y="88.0" width="400.0" height="306.0" rx="10" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="60.0" y="118.0" font-size="13.5" fill="#0d9488" text-anchor="start" font-weight="700">App 插件 = 一个可打包的分发单元</text>
+<rect x="64.0" y="138.0" width="352.0" height="55.9" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="76.0" y="160.5" font-size="13.5" fill="#2563eb" text-anchor="start" font-weight="700">Panel 插件</text>
+<text x="76.0" y="180.5" font-size="12.0" fill="#64748b" text-anchor="start">新的面板类型，出现在 dashboard 的面板选择里</text>
+<rect x="64.0" y="205.9" width="352.0" height="73.3" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="76.0" y="228.4" font-size="13.5" fill="#7c3aed" text-anchor="start" font-weight="700">Data Source 插件</text>
+<text x="76.0" y="248.4" font-size="12.0" fill="#64748b" text-anchor="start">重构后的架构；Prometheus / InfluxDB / OpenTSDB </text>
+<text x="76.0" y="265.8" font-size="12.0" fill="#64748b" text-anchor="start">都走它</text>
+<rect x="64.0" y="291.2" width="352.0" height="55.9" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="76.0" y="313.7" font-size="13.5" fill="#059669" text-anchor="start" font-weight="700">Dashboards + Pages</text>
+<text x="76.0" y="333.7" font-size="12.0" fill="#64748b" text-anchor="start">App 自带的 dashboard，以及在 Grafana 内新增的页面</text>
+<rect x="480.0" y="92.0" width="420.0" height="79.2" rx="8" fill="#f1f5f9" stroke="#475569" stroke-width="1.2"/>
+<text x="494.0" y="117.0" font-size="14" fill="#475569" text-anchor="start" font-weight="700">Grafana.net（预览版）</text>
+<text x="494.0" y="137.0" font-size="12.5" fill="#64748b" text-anchor="start">插件与 Dashboard 的中央仓库：Data Source / Panel / App </text>
+<text x="494.0" y="155.1" font-size="12.5" fill="#64748b" text-anchor="start">都能在这里被发现</text>
+<rect x="480.0" y="201.2" width="420.0" height="61.1" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="494.0" y="226.2" font-size="14" fill="#2563eb" text-anchor="start" font-weight="700">grafana-cli install &lt;plugin&gt;</text>
+<text x="494.0" y="246.2" font-size="12.5" fill="#64748b" text-anchor="start">命令行从仓库拉包，落到 Grafana 本地插件目录</text>
+<path d="M520.0,173.2 L520.0,195.2" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="480.0" y="292.4" width="420.0" height="61.1" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="494.0" y="317.4" font-size="14" fill="#059669" text-anchor="start" font-weight="700">plugins 目录</text>
+<text x="494.0" y="337.4" font-size="12.5" fill="#64748b" text-anchor="start">Grafana 启动时扫描并注册，dashboard 里直接可选</text>
+<path d="M520.0,264.4 L520.0,286.4" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="40.0" y="412.0" width="860.0" height="52.0" rx="10" fill="#fff7ed" stroke="#ea580c" stroke-width="1.2"/>
+<text x="60.0" y="436.0" font-size="12.5" fill="#ea580c" text-anchor="start" font-weight="700">装插件 = 往插件目录放一份文件；但自研 Data Source / Panel 的代码必须按新 API 重写一遍</text>
+<text x="60.0" y="456.0" font-size="11.5" fill="#64748b" text-anchor="start">这正是 Breaking changes 里第一条的由来：插件接口本身换了，编译期的内部依赖全部失效。</text>
+</svg>

@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 425" width="900" height="425" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="900" height="425" fill="#ffffff"/>
+<text x="450.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">仪表盘从导出到导入的链路</text>
+<text x="450.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">3.1 把「panel 用哪些数据源类型」写进 JSON，导入时才谈得上自动提示</text>
+<rect x="25.0" y="100.0" width="250.0" height="117.5" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="39.0" y="125.0" font-size="14" fill="#2563eb" text-anchor="start" font-weight="700">Grafana 3.1 实例</text>
+<text x="39.0" y="147.0" font-size="12.5" fill="#64748b" text-anchor="start">Share 菜单 -&gt; Export，</text>
+<text x="39.0" y="165.1" font-size="12.5" fill="#64748b" text-anchor="start">导出的 JSON 里附带</text>
+<text x="39.0" y="183.2" font-size="12.5" fill="#64748b" text-anchor="start">每个 panel 用到的</text>
+<text x="39.0" y="201.4" font-size="12.5" fill="#64748b" text-anchor="start">data source 类型</text>
+<rect x="325.0" y="100.0" width="250.0" height="117.5" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="339.0" y="125.0" font-size="14" fill="#7c3aed" text-anchor="start" font-weight="700">Grafana.net</text>
+<text x="339.0" y="147.0" font-size="12.5" fill="#64748b" text-anchor="start">Dashboard Repository</text>
+<text x="339.0" y="165.1" font-size="12.5" fill="#64748b" text-anchor="start">浏览 / 搜索 / 上传：</text>
+<text x="339.0" y="183.2" font-size="12.5" fill="#64748b" text-anchor="start">README 与截图</text>
+<text x="339.0" y="201.4" font-size="12.5" fill="#64748b" text-anchor="start">随仪表盘一起发布</text>
+<rect x="625.0" y="100.0" width="250.0" height="117.5" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="639.0" y="125.0" font-size="14" fill="#059669" text-anchor="start" font-weight="700">另一台 Grafana</text>
+<text x="639.0" y="147.0" font-size="12.5" fill="#64748b" text-anchor="start">Import 向导：粘贴 URL</text>
+<text x="639.0" y="165.1" font-size="12.5" fill="#64748b" text-anchor="start">或上传 JSON，再选</text>
+<text x="639.0" y="183.2" font-size="12.5" fill="#64748b" text-anchor="start">data source、</text>
+<text x="639.0" y="201.4" font-size="12.5" fill="#64748b" text-anchor="start">填 metric prefix</text>
+<path d="M281.0,152.0 L321.0,152.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="300.0" y="143.0" font-size="11.5" fill="#64748b" text-anchor="middle">导出</text>
+<path d="M581.0,152.0 L621.0,152.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="600.0" y="143.0" font-size="11.5" fill="#64748b" text-anchor="middle">导入</text>
+<rect x="25.0" y="257.5" width="850.0" height="81.2" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="39.0" y="282.5" font-size="14" fill="#0d9488" text-anchor="start" font-weight="700">URL 即视图状态（3.1 起始终如此）</text>
+<text x="39.0" y="304.5" font-size="12.5" fill="#64748b" text-anchor="start">当前 time range 与全部 template variable 的值都写进 URL：复制地址栏给同事，对方打开看到的</text>
+<text x="39.0" y="322.6" font-size="12.5" fill="#64748b" text-anchor="start">就是同一张图，不必再走 Share 弹窗生成快照链接。</text>
+<rect x="25.0" y="370.8" width="222.5" height="26.0" rx="13" fill="#eff6ff" stroke="#2563eb" stroke-width="1"/>
+<text x="136.2" y="388.2" font-size="12.5" fill="#2563eb" text-anchor="middle">Import from Grafana.net URL</text>
+<rect x="263.5" y="370.8" width="172.5" height="26.0" rx="13" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1"/>
+<text x="349.8" y="388.2" font-size="12.5" fill="#7c3aed" text-anchor="middle">Import from JSON 文件</text>
+<rect x="452.0" y="370.8" width="242.5" height="26.0" rx="13" fill="#ecfdf5" stroke="#059669" stroke-width="1"/>
+<text x="573.2" y="388.2" font-size="12.5" fill="#059669" text-anchor="middle">Constant 变量统一 metric prefix</text>
+</svg>

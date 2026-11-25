@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 400" width="960" height="400" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="960" height="400" fill="#ffffff"/>
+<text x="480.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">Prometheus Alertmanager 数据源的数据流</text>
+<text x="480.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">查的是「当前告警状态」，不是指标历史</text>
+<rect x="25.0" y="100.0" width="195.0" height="96.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="39.0" y="124.0" font-size="13" fill="#2563eb" text-anchor="start" font-weight="700">Prometheus</text>
+<text x="39.0" y="144.0" font-size="11.5" fill="#64748b" text-anchor="start">规则命中后推送告警</text>
+<rect x="245.0" y="100.0" width="195.0" height="96.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="259.0" y="124.0" font-size="13" fill="#2563eb" text-anchor="start" font-weight="700">Alertmanager</text>
+<text x="259.0" y="144.0" font-size="11.5" fill="#64748b" text-anchor="start">去重 / 分组 / 静默 / 路由，</text>
+<text x="259.0" y="160.7" font-size="11.5" fill="#64748b" text-anchor="start">维护当前告警状态</text>
+<rect x="465.0" y="100.0" width="195.0" height="96.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="479.0" y="124.0" font-size="13" fill="#7c3aed" text-anchor="start" font-weight="700">Grafana 数据源</text>
+<text x="479.0" y="144.0" font-size="11.5" fill="#64748b" text-anchor="start">由后端代理请求它的 API</text>
+<rect x="685.0" y="100.0" width="195.0" height="96.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="699.0" y="124.0" font-size="13" fill="#0d9488" text-anchor="start" font-weight="700">Table / SingleStat</text>
+<text x="699.0" y="144.0" font-size="11.5" fill="#64748b" text-anchor="start">把告警列表渲染成表格或单值</text>
+<path d="M220.0,148.0 L245.0,148.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<path d="M440.0,148.0 L465.0,148.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<path d="M660.0,148.0 L685.0,148.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<line x1="30.0" y1="240.0" x2="935.0" y2="240.0" stroke="#e2e8f0" stroke-width="1"/>
+<rect x="25.0" y="262.0" width="170.0" height="26.0" rx="13" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1"/>
+<text x="110.0" y="279.5" font-size="12.5" fill="#7c3aed" text-anchor="middle">面板每次刷新都重新查一次</text>
+<rect x="300.0" y="262.0" width="145.0" height="26.0" rx="13" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1"/>
+<text x="372.5" y="279.5" font-size="12.5" fill="#7c3aed" text-anchor="middle">数据源不缓存、不落盘</text>
+<rect x="545.0" y="262.0" width="120.0" height="26.0" rx="13" fill="#fff7ed" stroke="#ea580c" stroke-width="1"/>
+<text x="605.0" y="279.5" font-size="12.5" fill="#ea580c" text-anchor="middle">没有历史曲线可画</text>
+<text x="25.0" y="320.0" font-size="12" fill="#64748b" text-anchor="start">Alertmanager 不是时序库：它保存的是每条告警此刻的状态与标签，而不是按时间采样的序列。</text>
+<text x="25.0" y="337.4" font-size="12" fill="#64748b" text-anchor="start">所以这个数据源天然落在 Table / SingleStat 上——要看「告警什么时候开始、持续了多久」，得回到</text>
+<text x="25.0" y="354.8" font-size="12" fill="#64748b" text-anchor="start">Prometheus 里的 ALERTS 指标，或者等告警本身被送进别的存储。</text>
+</svg>

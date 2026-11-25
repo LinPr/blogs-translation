@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 400" width="920" height="400" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="920" height="400" fill="#ffffff"/>
+<text x="460.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">三种 span 来源，三条协议通道</text>
+<text x="460.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">Tempo distributor 按端口区分 receiver，span 原样写入对象存储</text>
+<rect x="48.0" y="96.0" width="316.0" height="82.0" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.2"/>
+<text x="62.0" y="121.0" font-size="13" fill="#ea580c" text-anchor="start" font-weight="700">NGINX Ingress Controller</text>
+<text x="62.0" y="141.0" font-size="11.5" fill="#64748b" text-anchor="start">v1.0.4 · 入站请求的 span</text>
+<text x="62.0" y="162.0" font-size="11.5" fill="#ea580c" text-anchor="start">→ Zipkin TCP :9411</text>
+<rect x="48.0" y="192.0" width="316.0" height="82.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="62.0" y="217.0" font-size="13" fill="#7c3aed" text-anchor="start" font-weight="700">Linkerd Proxy</text>
+<text x="62.0" y="237.0" font-size="11.5" fill="#64748b" text-anchor="start">stable-2.11.1 · mesh 边的 span</text>
+<text x="62.0" y="258.0" font-size="11.5" fill="#7c3aed" text-anchor="start">→ OpenCensus TCP :55678</text>
+<rect x="48.0" y="288.0" width="316.0" height="82.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="62.0" y="313.0" font-size="13" fill="#2563eb" text-anchor="start" font-weight="700">Grafana</text>
+<text x="62.0" y="333.0" font-size="11.5" fill="#64748b" text-anchor="start">v8.2.4 · 应用自身的 span</text>
+<text x="62.0" y="354.0" font-size="11.5" fill="#2563eb" text-anchor="start">→ Jaeger Compact UDP :6831</text>
+<rect x="632.0" y="150.0" width="250.0" height="132.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="648.0" y="178.0" font-size="13.5" fill="#059669" text-anchor="start" font-weight="700">Grafana Tempo v1.2</text>
+<text x="648.0" y="200.0" font-size="13.5" fill="#059669" text-anchor="start" font-weight="700">distributor</text>
+<text x="648.0" y="224.0" font-size="11.5" fill="#64748b" text-anchor="start">按端口区分 jaeger / opencensus / </text>
+<text x="648.0" y="240.0" font-size="11.5" fill="#64748b" text-anchor="start">zipkin receiver，span 原样写入对</text>
+<text x="648.0" y="256.0" font-size="11.5" fill="#64748b" text-anchor="start">象存储</text>
+<path d="M368.0,137.0 L470.0,137.0 L470.0,172.0 L626.0,172.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<path d="M368.0,233.0 L505.0,233.0 L505.0,216.0 L626.0,216.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<path d="M368.0,329.0 L540.0,329.0 L540.0,260.0 L626.0,260.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+</svg>

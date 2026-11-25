@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 870 342" width="870" height="342" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="870" height="342" fill="#ffffff"/>
+<text x="435.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">推理请求的路由决策差异</text>
+<text x="435.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">Gateway API Inference Extension 把"实例负载"接进了路由层</text>
+<rect x="40.0" y="110.0" width="360.0" height="182.0" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.2"/>
+<text x="60.0" y="138.0" font-size="14" fill="#ea580c" text-anchor="start" font-weight="700">传统负载均衡</text>
+<text x="60.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· 请求直接进入 Envoy 负载均衡池</text>
+<text x="60.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· 依据：连接数 / 轮询 / 最少请求</text>
+<text x="60.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· 后端 Pod 一视同仁，不看负载状态</text>
+<text x="60.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· 长推理请求占满 GPU 时仍继续分流</text>
+<text x="60.0" y="260.0" font-size="12" fill="#64748b" text-anchor="start">· 结果：部分实例排队溢出、部分空转</text>
+<rect x="470.0" y="110.0" width="360.0" height="182.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="490.0" y="138.0" font-size="14" fill="#2563eb" text-anchor="start" font-weight="700">推理感知路由（Inference Extension）</text>
+<text x="490.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· Kgateway 先调用端点选择扩展</text>
+<text x="490.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· 读取 Prometheus：LLM 队列深度 / 可用显存</text>
+<text x="490.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· 按实时状态选出最优 model server Pod</text>
+<text x="490.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· 转发后响应以流式返回客户端</text>
+<text x="490.0" y="260.0" font-size="12" fill="#64748b" text-anchor="start">· 结果：GPU 利用率更高、P99 延迟更低</text>
+<text x="435.0" y="205.0" font-size="13" fill="#94a3b8" text-anchor="middle" font-weight="700">vs</text>
+</svg>

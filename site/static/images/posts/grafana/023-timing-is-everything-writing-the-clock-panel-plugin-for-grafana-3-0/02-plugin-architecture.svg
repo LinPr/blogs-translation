@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 450" width="900" height="450" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="900" height="450" fill="#ffffff"/>
+<text x="450.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">从插件发现到面板渲染</text>
+<text x="450.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">plugin.json 负责注册，module.js 负责渲染</text>
+<text x="30.0" y="96.0" font-size="12" fill="#64748b" text-anchor="start" font-weight="700">启动阶段</text>
+<rect x="30.0" y="106.0" width="185.0" height="94.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="44.0" y="130.0" font-size="13.5" fill="#2563eb" text-anchor="start" font-weight="700">plugin.json</text>
+<text x="44.0" y="152.0" font-size="12" fill="#64748b" text-anchor="start">type: panel</text>
+<text x="44.0" y="170.0" font-size="12" fill="#64748b" text-anchor="start">id: grafana-clock-panel</text>
+<text x="44.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">grafanaVersion: 3.x.x</text>
+<rect x="245.0" y="106.0" width="185.0" height="94.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="259.0" y="130.0" font-size="13.5" fill="#0d9488" text-anchor="start" font-weight="700">grafana-server</text>
+<text x="259.0" y="152.0" font-size="12" fill="#64748b" text-anchor="start">扫描插件目录</text>
+<text x="259.0" y="170.0" font-size="12" fill="#64748b" text-anchor="start">读取每个 plugin.json</text>
+<text x="259.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">注册插件元信息</text>
+<rect x="460.0" y="106.0" width="185.0" height="94.0" rx="8" fill="#f1f5f9" stroke="#475569" stroke-width="1.2"/>
+<text x="474.0" y="130.0" font-size="13.5" fill="#475569" text-anchor="start" font-weight="700">插件注册表</text>
+<text x="474.0" y="152.0" font-size="12" fill="#64748b" text-anchor="start">内存中的面板类型列表</text>
+<text x="474.0" y="170.0" font-size="12" fill="#64748b" text-anchor="start">id → 构造函数</text>
+<text x="474.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">＋ 版本约束校验</text>
+<rect x="675.0" y="106.0" width="185.0" height="94.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="689.0" y="130.0" font-size="13.5" fill="#059669" text-anchor="start" font-weight="700">Dashboard 面板列表</text>
+<text x="689.0" y="152.0" font-size="12" fill="#64748b" text-anchor="start">「Add panel」里</text>
+<text x="689.0" y="170.0" font-size="12" fill="#64748b" text-anchor="start">出现 Clock</text>
+<text x="689.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">用户选中它</text>
+<text x="30.0" y="288.0" font-size="12" fill="#64748b" text-anchor="start" font-weight="700">运行阶段</text>
+<rect x="30.0" y="298.0" width="185.0" height="94.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="44.0" y="322.0" font-size="13.5" fill="#7c3aed" text-anchor="start" font-weight="700">module.js</text>
+<text x="44.0" y="344.0" font-size="12" fill="#64748b" text-anchor="start">import ClockCtrl</text>
+<text x="44.0" y="362.0" font-size="12" fill="#64748b" text-anchor="start">export ClockCtrl</text>
+<text x="44.0" y="380.0" font-size="12" fill="#64748b" text-anchor="start">  as PanelCtrl</text>
+<rect x="245.0" y="298.0" width="185.0" height="94.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="259.0" y="322.0" font-size="13.5" fill="#7c3aed" text-anchor="start" font-weight="700">SystemJS loader</text>
+<text x="259.0" y="344.0" font-size="12" fill="#64748b" text-anchor="start">按需加载 dist/module.js</text>
+<text x="259.0" y="362.0" font-size="12" fill="#64748b" text-anchor="start">解析 System.register</text>
+<text x="259.0" y="380.0" font-size="12" fill="#64748b" text-anchor="start">拿到 ClockCtrl</text>
+<rect x="460.0" y="298.0" width="185.0" height="94.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="474.0" y="322.0" font-size="13.5" fill="#2563eb" text-anchor="start" font-weight="700">ClockCtrl 实例</text>
+<text x="474.0" y="344.0" font-size="12" fill="#64748b" text-anchor="start">updateClock() 每秒写</text>
+<text x="474.0" y="362.0" font-size="12" fill="#64748b" text-anchor="start">this.time；$timeout</text>
+<text x="474.0" y="380.0" font-size="12" fill="#64748b" text-anchor="start">触发 digest</text>
+<rect x="675.0" y="298.0" width="185.0" height="94.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="689.0" y="322.0" font-size="13.5" fill="#059669" text-anchor="start" font-weight="700">panel 渲染结果</text>
+<text x="689.0" y="344.0" font-size="12" fill="#64748b" text-anchor="start">&lt;h2&gt;{{ctrl.time}}&lt;/h2&gt;</text>
+<text x="689.0" y="362.0" font-size="12" fill="#64748b" text-anchor="start">height: {{ctrl.height}}px</text>
+<text x="689.0" y="380.0" font-size="12" fill="#64748b" text-anchor="start">每秒刷新</text>
+<path d="M215.0,156.0 L233.0,156.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<path d="M215.0,348.0 L233.0,348.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<path d="M430.0,156.0 L448.0,156.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<path d="M430.0,348.0 L448.0,348.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<path d="M645.0,156.0 L663.0,156.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<path d="M645.0,348.0 L663.0,348.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<path d="M767.5,206.0 L767.5,252.0 L337.5,252.0 L337.5,286.0" stroke="#475569" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="775.5" y="244.0" font-size="11.5" fill="#64748b" text-anchor="start">选中面板时触发加载</text>
+<text x="30.0" y="430.0" font-size="12" fill="#64748b" text-anchor="start">只有 plugin.json 变更才需要重启 grafana-server；JS 变更是运行时加载的，刷新浏览器即可</text>
+</svg>

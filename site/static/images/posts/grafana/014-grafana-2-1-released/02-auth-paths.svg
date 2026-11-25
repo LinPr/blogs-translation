@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 460" width="900" height="460" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="900" height="460" fill="#ffffff"/>
+<text x="450.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">Grafana 2.1 的三条登录入口与角色边界</text>
+<text x="450.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">LDAP / Basic Auth / Auth Proxy 最终都落到同一套组织角色上；2.1 把 Viewer 的编辑权拆给了 Read-only Editor</text>
+<rect x="40.0" y="104.0" width="276.0" height="71.3" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="52.0" y="126.5" font-size="13.5" fill="#2563eb" text-anchor="start" font-weight="700">LDAP 登录</text>
+<text x="52.0" y="146.5" font-size="12.0" fill="#64748b" text-anchor="start">用 LDAP 凭据登录，</text>
+<text x="52.0" y="163.9" font-size="12.0" fill="#64748b" text-anchor="start">可把 LDAP 组映射成组织角色</text>
+<rect x="40.0" y="195.3" width="276.0" height="71.3" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="52.0" y="217.8" font-size="13.5" fill="#0d9488" text-anchor="start" font-weight="700">Basic Auth</text>
+<text x="52.0" y="237.8" font-size="12.0" fill="#64748b" text-anchor="start">用户名 + 密码做 basic HTTP 认证</text>
+<text x="52.0" y="255.2" font-size="12.0" fill="#64748b" text-anchor="start">直接调 API，不必先建 API key</text>
+<rect x="40.0" y="286.6" width="276.0" height="71.3" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="52.0" y="309.1" font-size="13.5" fill="#7c3aed" text-anchor="start" font-weight="700">Auth Proxy</text>
+<text x="52.0" y="329.1" font-size="12.0" fill="#64748b" text-anchor="start">信任反向代理注入的请求头</text>
+<text x="52.0" y="346.5" font-size="12.0" fill="#64748b" text-anchor="start">（如 X-WEBAUTH-USER）完成认证</text>
+<rect x="388.0" y="140.0" width="178.0" height="71.3" rx="8" fill="#f1f5f9" stroke="#475569" stroke-width="1.2"/>
+<text x="400.0" y="162.5" font-size="13.5" fill="#475569" text-anchor="start" font-weight="700">Grafana 认证层</text>
+<text x="400.0" y="182.5" font-size="12.0" fill="#64748b" text-anchor="start">认证成功后，把用户</text>
+<text x="400.0" y="199.9" font-size="12.0" fill="#64748b" text-anchor="start">挂到对应组织并绑角色</text>
+<path d="M316.0,139.7 L384.0,175.7" stroke="#475569" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<path d="M316.0,231.0 L384.0,175.7" stroke="#475569" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<path d="M316.0,322.2 L384.0,175.7" stroke="#475569" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="622.0" y="92.0" width="232.0" height="292.0" rx="10" fill="#f1f5f9" stroke="#475569" stroke-width="1.2"/>
+<text x="638.0" y="120.0" font-size="14" fill="#475569" text-anchor="start" font-weight="700">组织角色</text>
+<rect x="634.0" y="132.0" width="208.0" height="54.0" rx="8" fill="#f1f5f9" stroke="#475569" stroke-width="1.2"/>
+<text x="646.0" y="154.0" font-size="12.5" fill="#475569" text-anchor="start" font-weight="700">Admin</text>
+<text x="646.0" y="173.0" font-size="11.5" fill="#64748b" text-anchor="start">全部权限</text>
+<rect x="634.0" y="192.0" width="208.0" height="54.0" rx="8" fill="#f1f5f9" stroke="#475569" stroke-width="1.2"/>
+<text x="646.0" y="214.0" font-size="12.5" fill="#475569" text-anchor="start" font-weight="700">Editor</text>
+<text x="646.0" y="233.0" font-size="11.5" fill="#64748b" text-anchor="start">可编辑、可保存 dashboard</text>
+<rect x="634.0" y="252.0" width="208.0" height="54.0" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.2"/>
+<text x="646.0" y="274.0" font-size="12.5" fill="#ea580c" text-anchor="start" font-weight="700">Read-only Editor</text>
+<text x="646.0" y="293.0" font-size="11.5" fill="#64748b" text-anchor="start">能改图表与查询，不能保存</text>
+<rect x="634.0" y="312.0" width="208.0" height="54.0" rx="8" fill="#fef2f2" stroke="#dc2626" stroke-width="1.2"/>
+<text x="646.0" y="334.0" font-size="12.5" fill="#dc2626" text-anchor="start" font-weight="700">Viewer</text>
+<text x="646.0" y="353.0" font-size="11.5" fill="#64748b" text-anchor="start">2.1 起不能再编辑 panel</text>
+<path d="M566.0,175.7 L618.0,238.0" stroke="#475569" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="40.0" y="428.0" font-size="12" fill="#64748b" text-anchor="start">橙 / 红标出的是 2.1 对角色语义的改动：旧的 Viewer 行为整体搬到 Read-only Editor，Viewer 只剩只读。</text>
+</svg>

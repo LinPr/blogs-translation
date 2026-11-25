@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 470" width="900" height="470" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="900" height="470" fill="#ffffff"/>
+<text x="450.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">MVCC 的版本链与可见性</text>
+<text x="450.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">Snapshot 隔离下，读事务只看到 R 之前提交的版本；旧版本等到没有读者引用后才回收</text>
+<line x1="90.0" y1="110.0" x2="810.0" y2="110.0" stroke="#94a3b8" stroke-width="1.6"/>
+<text x="78.0" y="114.0" font-size="12" fill="#64748b" text-anchor="end">时间</text>
+<line x1="180.0" y1="102.0" x2="180.0" y2="118.0" stroke="#94a3b8" stroke-width="1.6"/>
+<text x="180.0" y="136.0" font-size="12" fill="#64748b" text-anchor="middle">T1 提交</text>
+<line x1="380.0" y1="102.0" x2="380.0" y2="118.0" stroke="#94a3b8" stroke-width="1.6"/>
+<text x="380.0" y="136.0" font-size="12" fill="#64748b" text-anchor="middle">T2 提交</text>
+<line x1="620.0" y1="102.0" x2="620.0" y2="118.0" stroke="#94a3b8" stroke-width="1.6"/>
+<text x="620.0" y="136.0" font-size="12" fill="#64748b" text-anchor="middle">T3 提交</text>
+<rect x="140.0" y="190.0" width="140.0" height="66.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="210.0" y="216.0" font-size="13" fill="#059669" text-anchor="middle" font-weight="700">v1 @T1</text>
+<text x="210.0" y="237.0" font-size="12" fill="#64748b" text-anchor="middle">Key1 = AA</text>
+<rect x="330.0" y="190.0" width="140.0" height="66.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="400.0" y="216.0" font-size="13" fill="#2563eb" text-anchor="middle" font-weight="700">v2 @T2</text>
+<text x="400.0" y="237.0" font-size="12" fill="#64748b" text-anchor="middle">Key1 = CC</text>
+<rect x="570.0" y="190.0" width="140.0" height="66.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="640.0" y="216.0" font-size="13" fill="#7c3aed" text-anchor="middle" font-weight="700">v3 @T3</text>
+<text x="640.0" y="237.0" font-size="12" fill="#64748b" text-anchor="middle">Key1 = DD</text>
+<path d="M574.0,223.0 L466.0,223.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<path d="M334.0,223.0 L276.0,223.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="360.0" y="286.0" font-size="11.5" fill="#64748b" text-anchor="middle">每个新版本保留旧版本，形成版本链</text>
+<line x1="470.0" y1="90.0" x2="470.0" y2="300.0" stroke="#ea580c" stroke-width="1.6" stroke-dasharray="5 4"/>
+<text x="478.0" y="84.0" font-size="11.5" fill="#ea580c" text-anchor="start">读事务的读时间戳 R</text>
+<text x="460.0" y="340.0" font-size="12" fill="#059669" text-anchor="end" font-weight="700">R 之前提交：可见</text>
+<text x="480.0" y="340.0" font-size="12" fill="#dc2626" text-anchor="start" font-weight="700">R 之后提交：不可见</text>
+<rect x="90.0" y="360.0" width="720.0" height="74.0" rx="8" fill="#f1f5f9" stroke="#475569" stroke-width="1.2"/>
+<text x="108.0" y="388.0" font-size="13" fill="#475569" text-anchor="start" font-weight="700">读操作</text>
+<text x="168.0" y="388.0" font-size="12" fill="#64748b" text-anchor="start">事务在 R 时刻读取 Key1，只能读到 v2（T2 已提交、T3 尚未提交），即便 v3 之后写入，本次事务也不会看到。</text>
+</svg>

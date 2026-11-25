@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 870 342" width="870" height="342" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="870" height="342" fill="#ffffff"/>
+<text x="435.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">环的后端：从专用 KV 到内嵌 gossip</text>
+<text x="435.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">Mimir / Loki / Tempo 共用同一套 ring 库，换后端对上层透明</text>
+<rect x="40.0" y="110.0" width="360.0" height="182.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="60.0" y="138.0" font-size="14" fill="#2563eb" text-anchor="start" font-weight="700">Consul（独立部署）</text>
+<text x="60.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· 环的每次更新 = 一次 CAS 往返</text>
+<text x="60.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· CAS 带来大量额外读请求</text>
+<text x="60.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· 容量上限靠调参抬升</text>
+<text x="60.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· KV 存储是单点故障</text>
+<text x="60.0" y="260.0" font-size="12" fill="#64748b" text-anchor="start">· 环信息单独存储、单独运维</text>
+<rect x="470.0" y="110.0" width="360.0" height="182.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="490.0" y="138.0" font-size="14" fill="#2563eb" text-anchor="start" font-weight="700">memberlist（内嵌 gossip）</text>
+<text x="490.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· 环更新与网络消息解耦</text>
+<text x="490.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· 单条消息更小、流量更少</text>
+<text x="490.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· 最终一致，用短 gossip 间隔兜住</text>
+<text x="490.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· 无独立 KV 部署，去掉单点</text>
+<text x="490.0" y="260.0" font-size="12" fill="#64748b" text-anchor="start">· 环信息随 gossip 在成员间传播</text>
+<text x="435.0" y="205.0" font-size="13" fill="#94a3b8" text-anchor="middle" font-weight="700">vs</text>
+</svg>

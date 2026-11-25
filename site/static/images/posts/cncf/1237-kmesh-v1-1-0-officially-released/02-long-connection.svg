@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 862 244" width="862" height="244" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="862" height="244" fill="#ffffff"/>
+<text x="431.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">长连接的观测方式</text>
+<text x="431.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">v1.1.0 之前，指标只在连接关闭时更新一次；现在长连接也有连续数据</text>
+<rect x="40.0" y="100.0" width="200.0" height="74.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="140.0" y="126.0" font-size="13.5" fill="#2563eb" text-anchor="middle" font-weight="700">TCP 建连</text>
+<text x="140.0" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">访问日志记录建连事件
+与细粒度</text>
+<text x="140.0" y="161.0" font-size="11.5" fill="#64748b" text-anchor="middle">连接信息</text>
+<path d="M246.0,137.0 L325.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="285.5" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">周期性采样</text>
+<rect x="331.0" y="100.0" width="200.0" height="74.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="431.0" y="126.0" font-size="13.5" fill="#0d9488" text-anchor="middle" font-weight="700">长连接保持</text>
+<text x="431.0" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">周期性上报字节数、丢包、
+rtt、</text>
+<text x="431.0" y="161.0" font-size="11.5" fill="#64748b" text-anchor="middle">重传与连接状态</text>
+<path d="M537.0,137.0 L616.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="576.5" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">关闭时汇总</text>
+<rect x="622.0" y="100.0" width="200.0" height="74.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="722.0" y="126.0" font-size="13.5" fill="#7c3aed" text-anchor="middle" font-weight="700">连接关闭</text>
+<text x="722.0" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">按 workload / service
+维度</text>
+<text x="722.0" y="161.0" font-size="11.5" fill="#64748b" text-anchor="middle">汇总连接指标</text>
+</svg>

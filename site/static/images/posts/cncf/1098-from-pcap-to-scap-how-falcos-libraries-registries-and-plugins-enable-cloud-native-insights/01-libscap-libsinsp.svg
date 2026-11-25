@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 498" width="760" height="498" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="760" height="498" fill="#ffffff"/>
+<text x="380.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">Falco 的两层核心库</text>
+<text x="380.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">libscap 负责「抓得到」，libsinsp 负责「看得懂」</text>
+<rect x="100.0" y="100.0" width="560.0" height="80.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="120.0" y="126.0" font-size="13.5" fill="#2563eb" text-anchor="start" font-weight="700">事件来源层</text>
+<text x="120.0" y="148.0" font-size="12" fill="#64748b" text-anchor="start">Linux 内核驱动（kernel module）或 eBPF probe，也可由插件接入云审计日志、容器事件</text>
+<text x="120.0" y="165.0" font-size="12" fill="#64748b" text-anchor="start">等非 syscall 数据</text>
+<path d="M380.0,182.0 L380.0,196.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="100.0" y="198.0" width="560.0" height="80.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="120.0" y="224.0" font-size="13.5" fill="#0d9488" text-anchor="start" font-weight="700">libscap：System CAPture</text>
+<text x="120.0" y="246.0" font-size="12" fill="#64748b" text-anchor="start">直接与驱动通信，负责抓取活体流量、管理 trace 文件、取事件、抽取 OS 状态，并把事件落</text>
+<text x="120.0" y="263.0" font-size="12" fill="#64748b" text-anchor="start">成 .scap 文件</text>
+<path d="M380.0,280.0 L380.0,294.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="100.0" y="296.0" width="560.0" height="80.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="120.0" y="322.0" font-size="13.5" fill="#7c3aed" text-anchor="start" font-weight="700">libsinsp：System INSPection</text>
+<text x="120.0" y="344.0" font-size="12" fill="#64748b" text-anchor="start">在原始 syscall 之上补充进程元数据、文件描述符、用户归属等上下文，镜像 OS 状态并提供</text>
+<text x="120.0" y="361.0" font-size="12" fill="#64748b" text-anchor="start">事件过滤与规则引擎</text>
+<path d="M380.0,378.0 L380.0,392.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="100.0" y="394.0" width="560.0" height="64.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="120.0" y="420.0" font-size="13.5" fill="#059669" text-anchor="start" font-weight="700">消费端</text>
+<text x="120.0" y="442.0" font-size="12" fill="#64748b" text-anchor="start">Falco 规则引擎、Stratoshark 图形界面、Sysdig CLI，三者共用同一套 .scap 文件格式</text>
+</svg>

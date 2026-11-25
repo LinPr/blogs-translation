@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 878 272" width="878" height="272" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="878" height="272" fill="#ffffff"/>
+<text x="439.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">自定义事件聚合系统的三个组件</text>
+<text x="439.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">Watcher 只负责取，Processor 负责富化，Backend 负责留</text>
+<rect x="40.0" y="100.0" width="170.0" height="74.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="125.0" y="126.0" font-size="13.5" fill="#2563eb" text-anchor="middle" font-weight="700">Event Watcher</text>
+<text x="125.0" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">EventsV1().Events("")</text>
+<text x="125.0" y="161.0" font-size="11.5" fill="#64748b" text-anchor="middle">.Watch</text>
+<text x="125.0" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">遍历所有命名空间 watch</text>
+<path d="M216.0,137.0 L348.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="282.0" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">events.k8s.io/v1</text>
+<rect x="354.0" y="100.0" width="170.0" height="74.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="439.0" y="126.0" font-size="13.5" fill="#0d9488" text-anchor="middle" font-weight="700">Event Processor</text>
+<text x="439.0" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">分类 / 定级 / 关联</text>
+<text x="439.0" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">按规则打 Category/Severity，生成 CorrelationID</text>
+<path d="M530.0,137.0 L662.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="596.0" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">ProcessedEvent</text>
+<rect x="668.0" y="100.0" width="170.0" height="74.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="753.0" y="126.0" font-size="13.5" fill="#7c3aed" text-anchor="middle" font-weight="700">Storage Backend</text>
+<text x="753.0" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">长期保留 + 聚合查询</text>
+<text x="753.0" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">支持时间范围、分组聚合查询</text>
+</svg>

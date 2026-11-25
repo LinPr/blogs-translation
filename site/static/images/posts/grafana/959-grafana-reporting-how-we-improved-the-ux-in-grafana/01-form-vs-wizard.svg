@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 870 366" width="870" height="366" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="870" height="366" fill="#ffffff"/>
+<text x="435.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">报表创建流程：长表单 vs 多步向导</text>
+<text x="435.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">步骤顺序按用户真实心智重排——先决定「画什么」，再决定「发给谁」</text>
+<rect x="40.0" y="110.0" width="360.0" height="206.0" rx="8" fill="#f1f5f9" stroke="#475569" stroke-width="1.2"/>
+<text x="60.0" y="138.0" font-size="14" fill="#475569" text-anchor="start" font-weight="700">旧版：一张长表单</text>
+<text x="60.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· 选 dashboard</text>
+<text x="60.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· 填邮件主题与正文</text>
+<text x="60.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· 填收件人</text>
+<text x="60.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· 设调度（能力很有限）</text>
+<text x="60.0" y="260.0" font-size="12" fill="#64748b" text-anchor="start">· 选导出格式</text>
+<text x="60.0" y="284.0" font-size="12" fill="#64748b" text-anchor="start">· 一路往下滚，字段越加越多</text>
+<rect x="470.0" y="110.0" width="360.0" height="206.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="490.0" y="138.0" font-size="14" fill="#2563eb" text-anchor="start" font-weight="700">新版：多步向导</text>
+<text x="490.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· ① 选 dashboard 与模板变量</text>
+<text x="490.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· ② 定调度与重复区间</text>
+<text x="490.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· ③ 选格式：PDF / 附带 CSV / 图片内嵌</text>
+<text x="490.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· ④ 确认发送或暂停</text>
+<text x="490.0" y="260.0" font-size="12" fill="#64748b" text-anchor="start">· 各步可自由跳转，不强制线性完成</text>
+<text x="435.0" y="217.0" font-size="13" fill="#94a3b8" text-anchor="middle" font-weight="700">vs</text>
+</svg>

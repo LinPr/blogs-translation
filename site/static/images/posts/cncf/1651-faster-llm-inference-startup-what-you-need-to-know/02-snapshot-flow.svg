@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 244" width="1000" height="244" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="1000" height="244" fill="#ffffff"/>
+<text x="500.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">快照式冷启动：一次捕获，多次恢复</text>
+<text x="500.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">引擎知道何时状态可安全捕获，节点 agent 负责执行 checkpoint 工具</text>
+<rect x="2.0" y="100.0" width="132.0" height="74.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="68.0" y="126.0" font-size="13.5" fill="#2563eb" text-anchor="middle" font-weight="700">首实例</text>
+<text x="68.0" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">加载并 warmup</text>
+<path d="M140.0,137.0 L212.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="176.0" y="129.0" font-size="10" fill="#64748b" text-anchor="middle">预热</text>
+<rect x="218.0" y="100.0" width="132.0" height="74.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="284.0" y="126.0" font-size="13.5" fill="#0d9488" text-anchor="middle" font-weight="700">准备捕获</text>
+<text x="284.0" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">释放权重 / KV</text>
+<path d="M356.0,137.0 L428.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="392.0" y="129.0" font-size="10" fill="#64748b" text-anchor="middle">release</text>
+<rect x="434.0" y="100.0" width="132.0" height="74.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="500.0" y="126.0" font-size="13.5" fill="#7c3aed" text-anchor="middle" font-weight="700">capture</text>
+<text x="500.0" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">CRIU + CUDA</text>
+<path d="M572.0,137.0 L644.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="608.0" y="129.0" font-size="10" fill="#64748b" text-anchor="middle">archive</text>
+<rect x="650.0" y="100.0" width="132.0" height="74.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="716.0" y="126.0" font-size="13.5" fill="#059669" text-anchor="middle" font-weight="700">存放</text>
+<text x="716.0" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">PVC / 镜像</text>
+<path d="M788.0,137.0 L860.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="824.0" y="129.0" font-size="10" fill="#64748b" text-anchor="middle">同机同驱动</text>
+<rect x="866.0" y="100.0" width="132.0" height="74.0" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.2"/>
+<text x="932.0" y="126.0" font-size="13.5" fill="#ea580c" text-anchor="middle" font-weight="700">restore</text>
+<text x="932.0" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">校验后服务</text>
+</svg>

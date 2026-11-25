@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 470" width="980" height="470" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="980" height="470" fill="#ffffff"/>
+<text x="490.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">同一个二进制，三种装载方式</text>
+<text x="490.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">按启动时的 -target 参数决定装载哪些组件</text>
+<text x="170.0" y="82.0" font-size="14" fill="#2563eb" text-anchor="middle" font-weight="700">monolithic</text>
+<text x="170.0" y="102.0" font-size="11" fill="#64748b" text-anchor="middle">-target=all（默认）</text>
+<text x="490.0" y="82.0" font-size="14" fill="#7c3aed" text-anchor="middle" font-weight="700">simple scalable</text>
+<text x="490.0" y="102.0" font-size="11" fill="#64748b" text-anchor="middle">-target=read / write</text>
+<text x="810.0" y="82.0" font-size="14" fill="#475569" text-anchor="middle" font-weight="700">microservices</text>
+<text x="810.0" y="102.0" font-size="11" fill="#64748b" text-anchor="middle">每组件独立进程</text>
+<rect x="30.0" y="108.0" width="280.0" height="34.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="44.0" y="130.0" font-size="12" fill="#2563eb" text-anchor="start" font-weight="700">distributor + ingester</text>
+<rect x="30.0" y="152.0" width="280.0" height="34.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="44.0" y="174.0" font-size="12" fill="#2563eb" text-anchor="start" font-weight="700">query frontend + querier</text>
+<rect x="30.0" y="196.0" width="280.0" height="34.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="44.0" y="218.0" font-size="12" fill="#0d9488" text-anchor="start" font-weight="700">compactor（ring 选主）</text>
+<text x="170.0" y="260.0" font-size="11.5" fill="#64748b" text-anchor="middle">一个进程干完全部活</text>
+<text x="170.0" y="280.0" font-size="11.5" fill="#64748b" text-anchor="middle">多实例靠共享 hash ring 扩展</text>
+<rect x="342.0" y="96.0" width="296.0" height="148.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2" stroke-dasharray="5 4"/>
+<rect x="350.0" y="110.0" width="280.0" height="34.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="364.0" y="132.0" font-size="12" fill="#7c3aed" text-anchor="start" font-weight="700">write 实例：distributor</text>
+<rect x="350.0" y="152.0" width="280.0" height="34.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="364.0" y="174.0" font-size="12" fill="#7c3aed" text-anchor="start" font-weight="700">write 实例：ingester</text>
+<rect x="350.0" y="194.0" width="280.0" height="40.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="364.0" y="216.0" font-size="12" fill="#7c3aed" text-anchor="start" font-weight="700">read 实例：query frontend + querier</text>
+<text x="490.0" y="266.0" font-size="11.5" fill="#64748b" text-anchor="middle">读写各自独立伸缩，可增减 read 实例</text>
+<text x="490.0" y="286.0" font-size="11.5" fill="#64748b" text-anchor="middle">来调节查询并行度</text>
+<rect x="670.0" y="110.0" width="280.0" height="30.0" rx="8" fill="#f1f5f9" stroke="#475569" stroke-width="1.2"/>
+<text x="684.0" y="132.0" font-size="12" fill="#475569" text-anchor="start" font-weight="700">distributor</text>
+<rect x="670.0" y="148.0" width="280.0" height="30.0" rx="8" fill="#f1f5f9" stroke="#475569" stroke-width="1.2"/>
+<text x="684.0" y="170.0" font-size="12" fill="#475569" text-anchor="start" font-weight="700">ingester</text>
+<rect x="670.0" y="186.0" width="280.0" height="30.0" rx="8" fill="#f1f5f9" stroke="#475569" stroke-width="1.2"/>
+<text x="684.0" y="208.0" font-size="12" fill="#475569" text-anchor="start" font-weight="700">querier</text>
+<rect x="670.0" y="224.0" width="280.0" height="30.0" rx="8" fill="#f1f5f9" stroke="#475569" stroke-width="1.2"/>
+<text x="684.0" y="246.0" font-size="12" fill="#475569" text-anchor="start" font-weight="700">query frontend</text>
+<rect x="670.0" y="262.0" width="280.0" height="30.0" rx="8" fill="#f1f5f9" stroke="#475569" stroke-width="1.2"/>
+<text x="684.0" y="284.0" font-size="12" fill="#475569" text-anchor="start" font-weight="700">compactor</text>
+<text x="810.0" y="308.0" font-size="11.5" fill="#64748b" text-anchor="middle">可支撑每天数百 TB 日志，组件最多</text>
+<rect x="30.0" y="344.0" width="920.0" height="56.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="490.0" y="368.0" font-size="13" fill="#059669" text-anchor="middle" font-weight="700">对象存储：三种形态共用同一份 chunk / index 布局</text>
+<text x="490.0" y="388.0" font-size="11.5" fill="#64748b" text-anchor="middle">因此形态之间的迁移不需要重写数据</text>
+<line x1="170.0" y1="322.0" x2="170.0" y2="344.0" stroke="#94a3b8" stroke-width="1.4"/>
+<line x1="490.0" y1="322.0" x2="490.0" y2="344.0" stroke="#94a3b8" stroke-width="1.4"/>
+<line x1="810.0" y1="322.0" x2="810.0" y2="344.0" stroke="#94a3b8" stroke-width="1.4"/>
+<text x="490.0" y="436.0" font-size="11.5" fill="#64748b" text-anchor="middle">从单体到 simple scalable 不换镜像、不换配置体系，只是换 -target 参数</text>
+</svg>

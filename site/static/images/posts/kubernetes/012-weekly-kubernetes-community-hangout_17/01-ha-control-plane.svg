@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 520" width="980" height="520" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="980" height="520" fill="#ffffff"/>
+<text x="490.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">2015-04 的 Kubernetes 高可用（HA）提案</text>
+<text x="490.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">etcd 集群 + apiserver 负载均衡 + master 组件冷备</text>
+<rect x="30.0" y="150.0" width="205.0" height="86.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="44.0" y="175.0" font-size="14" fill="#2563eb" text-anchor="start" font-weight="700">客户端</text>
+<text x="44.0" y="195.0" font-size="12.5" fill="#64748b" text-anchor="start">kubectl、dashboard、外部</text>
+<text x="44.0" y="213.1" font-size="12.5" fill="#64748b" text-anchor="start">集成</text>
+<rect x="270.0" y="150.0" width="185.0" height="86.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="284.0" y="175.0" font-size="14" fill="#0d9488" text-anchor="start" font-weight="700">负载均衡</text>
+<text x="284.0" y="195.0" font-size="12.5" fill="#64748b" text-anchor="start">对外只暴露一个 VIP，把请</text>
+<text x="284.0" y="213.1" font-size="12.5" fill="#64748b" text-anchor="start">求摊到后端各实例</text>
+<rect x="490.0" y="96.0" width="190.0" height="61.1" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="504.0" y="121.0" font-size="14" fill="#2563eb" text-anchor="start" font-weight="700">kube-apiserver #1</text>
+<text x="504.0" y="141.0" font-size="12.5" fill="#64748b" text-anchor="start">无状态，可同时全活</text>
+<rect x="490.0" y="176.0" width="190.0" height="61.1" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="504.0" y="201.0" font-size="14" fill="#2563eb" text-anchor="start" font-weight="700">kube-apiserver #2</text>
+<text x="504.0" y="221.0" font-size="12.5" fill="#64748b" text-anchor="start">无状态，可同时全活</text>
+<rect x="490.0" y="256.0" width="190.0" height="61.1" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="504.0" y="281.0" font-size="14" fill="#2563eb" text-anchor="start" font-weight="700">kube-apiserver #3</text>
+<text x="504.0" y="301.0" font-size="12.5" fill="#64748b" text-anchor="start">无状态，可同时全活</text>
+<rect x="730.0" y="150.0" width="215.0" height="84.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="744.0" y="175.0" font-size="14" fill="#7c3aed" text-anchor="start" font-weight="700">etcd 集群</text>
+<text x="744.0" y="195.0" font-size="12.5" fill="#64748b" text-anchor="start">3 节点 Raft 复制，全集群唯一</text>
+<text x="744.0" y="213.1" font-size="12.5" fill="#64748b" text-anchor="start">的状态源</text>
+<rect x="110.0" y="400.0" width="260.0" height="86.0" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.2"/>
+<text x="124.0" y="425.0" font-size="14" fill="#ea580c" text-anchor="start" font-weight="700">kube-controller-manager</text>
+<text x="124.0" y="445.0" font-size="12.5" fill="#64748b" text-anchor="start">单个实例跑控制循环；冷备实例待命，故</text>
+<text x="124.0" y="463.1" font-size="12.5" fill="#64748b" text-anchor="start">障时接管</text>
+<rect x="480.0" y="400.0" width="260.0" height="86.0" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.2"/>
+<text x="494.0" y="425.0" font-size="14" fill="#ea580c" text-anchor="start" font-weight="700">kube-scheduler</text>
+<text x="494.0" y="445.0" font-size="12.5" fill="#64748b" text-anchor="start">同理：冷备而非同时多活</text>
+<path d="M237.0,193.0 L268.0,193.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<path d="M457.0,193.0 L488.0,124.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<path d="M457.0,193.0 L488.0,204.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<path d="M457.0,193.0 L488.0,284.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<path d="M682.0,180.0 L728.0,190.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<path d="M682.0,210.0 L728.0,206.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="705.0" y="158.0" font-size="10.5" fill="#64748b" text-anchor="middle">读/写</text>
+<line x1="240.0" y1="398.0" x2="240.0" y2="372.0" stroke="#64748b" stroke-width="1.6"/>
+<line x1="610.0" y1="398.0" x2="610.0" y2="372.0" stroke="#64748b" stroke-width="1.6"/>
+<line x1="240.0" y1="372.0" x2="610.0" y2="372.0" stroke="#64748b" stroke-width="1.6"/>
+<path d="M585.0,372.0 L585.0,328.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="300.0" y="364.0" font-size="10.5" fill="#64748b" text-anchor="start">watch 期望状态 / 回写 status</text>
+</svg>

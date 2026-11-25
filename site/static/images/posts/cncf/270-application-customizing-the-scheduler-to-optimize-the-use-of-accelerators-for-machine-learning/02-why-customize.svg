@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 870 318" width="870" height="318" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="870" height="318" fill="#ffffff"/>
+<text x="435.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">为什么要把调度器改掉</text>
+<text x="435.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">GPU 计算是异步的主从结构：CPU 把向量计算交给 GPU 之后就中断不了它，所以「CPU 空闲」并不等于节点空闲</text>
+<rect x="40.0" y="110.0" width="360.0" height="158.0" rx="8" fill="#f1f5f9" stroke="#475569" stroke-width="1.2"/>
+<text x="60.0" y="138.0" font-size="14" fill="#475569" text-anchor="start" font-weight="700">默认 kube-scheduler</text>
+<text x="60.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· 只看 CPU / 内存 / 网络</text>
+<text x="60.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· 不感知 GPU 利用率</text>
+<text x="60.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· GPU 不可共享，整卡分配</text>
+<text x="60.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· 无法做基于用量的公平调度</text>
+<rect x="470.0" y="110.0" width="360.0" height="158.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="490.0" y="138.0" font-size="14" fill="#2563eb" text-anchor="start" font-weight="700">Gemini 定制调度器</text>
+<text x="490.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· 把 GPU 纳入 filter / prioritize</text>
+<text x="490.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· 一个物理 GPU 切成多个 sharePOD</text>
+<text x="490.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· 按时间片轮流占用，目标 % 可声明</text>
+<text x="490.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· 按实时用量决定下一个补位者</text>
+<text x="435.0" y="193.0" font-size="13" fill="#94a3b8" text-anchor="middle" font-weight="700">vs</text>
+</svg>

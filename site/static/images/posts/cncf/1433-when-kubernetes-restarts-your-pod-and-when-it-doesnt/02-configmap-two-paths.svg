@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 950 342" width="950" height="342" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="950" height="342" fill="#ffffff"/>
+<text x="475.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">同一份 ConfigMap，两种挂载方式两种行为</text>
+<text x="475.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">env var 冻结在进程启动那一刻；volume 靠符号链接替换把新内容换进去</text>
+<rect x="40.0" y="110.0" width="400.0" height="182.0" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.2"/>
+<text x="60.0" y="138.0" font-size="14" fill="#ea580c" text-anchor="start" font-weight="700">env var 模式（envFrom / valueFrom）</text>
+<text x="60.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· 启动时写进 /proc/&lt;pid&gt;/environ</text>
+<text x="60.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· 内存归进程所有，外部改不了</text>
+<text x="60.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· 改 ConfigMap 不触发 kubelet</text>
+<text x="60.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· 旧值一直留到进程退出</text>
+<text x="60.0" y="260.0" font-size="12" fill="#64748b" text-anchor="start">· 必须 rollout restart 才生效</text>
+<rect x="510.0" y="110.0" width="400.0" height="182.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="530.0" y="138.0" font-size="14" fill="#059669" text-anchor="start" font-weight="700">volume 模式（volumeMount）</text>
+<text x="530.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· kubelet 周期性同步挂载目录</text>
+<text x="530.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· 通过 ..data 符号链接原子切换</text>
+<text x="530.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· 事件是 IN_CREATE，不是 IN_MODIFY</text>
+<text x="530.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· 应用必须监听目录而非文件</text>
+<text x="530.0" y="260.0" font-size="12" fill="#64748b" text-anchor="start">· 不重启容器也能读到新值</text>
+<text x="475.0" y="205.0" font-size="13" fill="#94a3b8" text-anchor="middle" font-weight="700">vs</text>
+</svg>

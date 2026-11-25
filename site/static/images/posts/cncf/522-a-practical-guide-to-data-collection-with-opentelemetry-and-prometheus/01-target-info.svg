@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 318" width="800" height="318" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="800" height="318" fill="#ffffff"/>
+<text x="400.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">按 resource 属性查询的两种方式</text>
+<text x="400.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">k8s_namespace_name 是 resource 属性，默认不在指标 label 上</text>
+<rect x="40.0" y="110.0" width="330.0" height="158.0" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.2"/>
+<text x="60.0" y="138.0" font-size="14" fill="#ea580c" text-anchor="start" font-weight="700">默认：属性只落在 target_info</text>
+<text x="60.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· resource 属性不进入普通 label</text>
+<text x="60.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· 筛选要 on (job, instance) join</text>
+<text x="60.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· group_left 才能按属性分组</text>
+<text x="60.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· join 写错会静默丢样本</text>
+<rect x="430.0" y="110.0" width="330.0" height="158.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="450.0" y="138.0" font-size="14" fill="#059669" text-anchor="start" font-weight="700">复制成普通 label</text>
+<text x="450.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· transform processor 一次性复制</text>
+<text x="450.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· label matcher 直接筛选</text>
+<text x="450.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· sum by (…) 直接可用</text>
+<text x="450.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· 代价：label 基数变大</text>
+<text x="400.0" y="193.0" font-size="13" fill="#94a3b8" text-anchor="middle" font-weight="700">vs</text>
+</svg>

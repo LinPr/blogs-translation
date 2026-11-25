@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 342" width="1000" height="342" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="1000" height="342" fill="#ffffff"/>
+<text x="500.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">Micrometer registry 的归属问题</text>
+<text x="500.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">不是「agent 不支持 Micrometer」，而是注册到了错误的 registry 实例</text>
+<rect x="40.0" y="110.0" width="430.0" height="182.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="60.0" y="138.0" font-size="14" fill="#2563eb" text-anchor="start" font-weight="700">修复前：两个 registry，数据分叉</text>
+<text x="60.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· agent 把 registry 注册到 globalRegistry</text>
+<text x="60.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· Spring 经依赖注入拿到自己的实例</text>
+<text x="60.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· 两者互不可见，指标到不了 OTLP</text>
+<text x="60.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· logback_events_total 消失</text>
+<text x="60.0" y="260.0" font-size="12" fill="#64748b" text-anchor="start">· 自定义的 greetings_total 消失</text>
+<rect x="530.0" y="110.0" width="430.0" height="182.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="550.0" y="138.0" font-size="14" fill="#2563eb" text-anchor="start" font-weight="700">修复后：交给 Spring 容器管理</text>
+<text x="550.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· @Bean 从 globalRegistry 摘出该 registry</text>
+<text x="550.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· 再作为 Spring bean 暴露给容器</text>
+<text x="550.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· Spring 装配时把它纳入同一实例</text>
+<text x="550.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· 没挂 agent 时该 bean 不执行</text>
+<text x="550.0" y="260.0" font-size="12" fill="#64748b" text-anchor="start">· Spring 全部 Micrometer 指标走 OTLP</text>
+<text x="500.0" y="205.0" font-size="13" fill="#94a3b8" text-anchor="middle" font-weight="700">vs</text>
+</svg>

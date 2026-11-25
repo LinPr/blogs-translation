@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 870 318" width="870" height="318" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="870" height="318" fill="#ffffff"/>
+<text x="435.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">为什么不是简单取模</text>
+<text x="435.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">扩容时 traceID 的重新分布范围（N 为实例数）</text>
+<rect x="40.0" y="110.0" width="360.0" height="158.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="60.0" y="138.0" font-size="14" fill="#2563eb" text-anchor="start" font-weight="700">简单取模 hash</text>
+<text x="60.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· 扩容 N → N+1，键空间整体重新划分</text>
+<text x="60.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· 几乎每条 trace 都可能换实例</text>
+<text x="60.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· churn 期间大量 span 成 orphan</text>
+<text x="60.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· 尾部采样只能在残缺 trace 上判断</text>
+<rect x="470.0" y="110.0" width="360.0" height="158.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="490.0" y="138.0" font-size="14" fill="#059669" text-anchor="start" font-weight="700">jumphash</text>
+<text x="490.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· 只有约 1/N 的 trace 需要重新分配</text>
+<text x="490.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· 其余 trace 的归属保持不变</text>
+<text x="490.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· 扩容过程中仍能凑齐完整 trace</text>
+<text x="490.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· 代价：实现更复杂，且各实例需对节点列表持一致视图</text>
+<text x="435.0" y="193.0" font-size="13" fill="#94a3b8" text-anchor="middle" font-weight="700">vs</text>
+</svg>

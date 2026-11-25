@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 870 342" width="870" height="342" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="870" height="342" fill="#ffffff"/>
+<text x="435.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">前端 vs 后端性能测试</text>
+<text x="435.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">同一份压测资源，两条完全不同的度量口径</text>
+<rect x="40.0" y="110.0" width="360.0" height="182.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="60.0" y="138.0" font-size="14" fill="#2563eb" text-anchor="start" font-weight="700">前端性能测试</text>
+<text x="60.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· 在浏览器内模拟真实用户交互</text>
+<text x="60.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· 度量页面渲染与可交互时间</text>
+<text x="60.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· 覆盖约 80% 的用户侧问题</text>
+<text x="60.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· 资源开销大：一台压测机约 50 VU</text>
+<text x="60.0" y="260.0" font-size="12" fill="#64748b" text-anchor="start">· 响应时间不随并发数放大</text>
+<rect x="470.0" y="110.0" width="360.0" height="182.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="490.0" y="138.0" font-size="14" fill="#2563eb" text-anchor="start" font-weight="700">后端性能测试</text>
+<text x="490.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· 在协议层直接压 API 与依赖</text>
+<text x="490.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· 度量响应时间、可用性与容量</text>
+<text x="490.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· 覆盖约 20% 但最难排查的瓶颈</text>
+<text x="490.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· 资源开销小：可跑到数万 VU</text>
+<text x="490.0" y="260.0" font-size="12" fill="#64748b" text-anchor="start">· 响应时间随并发数显著劣化</text>
+<text x="435.0" y="205.0" font-size="13" fill="#94a3b8" text-anchor="middle" font-weight="700">vs</text>
+</svg>

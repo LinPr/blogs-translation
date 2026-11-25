@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 400" width="960" height="400" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="960" height="400" fill="#ffffff"/>
+<rect x="0.0" y="0.0" width="960.0" height="400.0" rx="0" fill="#ffffff" stroke="6" stroke-width="0"/>
+<text x="480.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">这些用例共用的接入模式</text>
+<text x="480.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">设备不直接上网，先交给边缘节点，再由边缘节点写入 Grafana Cloud</text>
+<rect x="2.0" y="120.0" width="176.0" height="118.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="16.0" y="146.0" font-size="12.5" fill="#0d9488" text-anchor="start" font-weight="700">传感器 / 设备</text>
+<text x="16.0" y="168.0" font-size="10.5" fill="#64748b" text-anchor="start">· 温湿度、盐位、GPS</text>
+<text x="16.0" y="184.0" font-size="10.5" fill="#64748b" text-anchor="start">· Garmin 手表、ESP32</text>
+<text x="16.0" y="200.0" font-size="10.5" fill="#64748b" text-anchor="start">· 无直连互联网能力</text>
+<path d="M184.0,179.0 L256.0,179.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="220.0" y="169.0" font-size="10.5" fill="#64748b" text-anchor="middle">原始读数</text>
+<rect x="262.0" y="120.0" width="176.0" height="118.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="276.0" y="146.0" font-size="12.5" fill="#7c3aed" text-anchor="start" font-weight="700">边缘节点</text>
+<text x="276.0" y="168.0" font-size="10.5" fill="#64748b" text-anchor="start">· 树莓派 / Node-RED</text>
+<text x="276.0" y="184.0" font-size="10.5" fill="#64748b" text-anchor="start">· Mosquitto、InfluxDB</text>
+<text x="276.0" y="200.0" font-size="10.5" fill="#64748b" text-anchor="start">· 做缓冲与协议转换</text>
+<path d="M444.0,179.0 L516.0,179.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="480.0" y="169.0" font-size="10.5" fill="#64748b" text-anchor="middle">HTTP / push</text>
+<rect x="522.0" y="120.0" width="176.0" height="118.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="536.0" y="146.0" font-size="12.5" fill="#2563eb" text-anchor="start" font-weight="700">Grafana Cloud</text>
+<text x="536.0" y="168.0" font-size="10.5" fill="#64748b" text-anchor="start">· Prometheus / Loki</text>
+<text x="536.0" y="184.0" font-size="10.5" fill="#64748b" text-anchor="start">· Grafana Mimir 存储</text>
+<text x="536.0" y="200.0" font-size="10.5" fill="#64748b" text-anchor="start">· 统一的查询入口</text>
+<path d="M704.0,179.0 L776.0,179.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="740.0" y="169.0" font-size="10.5" fill="#64748b" text-anchor="middle">查询</text>
+<rect x="782.0" y="120.0" width="176.0" height="118.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="796.0" y="146.0" font-size="12.5" fill="#059669" text-anchor="start" font-weight="700">Dashboard 与告警</text>
+<text x="796.0" y="168.0" font-size="10.5" fill="#64748b" text-anchor="start">· 实时面板与历史对比</text>
+<text x="796.0" y="184.0" font-size="10.5" fill="#64748b" text-anchor="start">· 阈值告警 + 通知</text>
+<text x="796.0" y="200.0" font-size="10.5" fill="#64748b" text-anchor="start">· 手机、网页均可查看</text>
+<text x="480.0" y="300.0" font-size="11.5" fill="#475569" text-anchor="middle">同一套模式在不同领域反复出现：老人家中的活动传感器、酸面团酵种、硬水软化器、蟒蛇饲养箱、跑步手表</text>
+<text x="480.0" y="324.0" font-size="11.5" fill="#64748b" text-anchor="middle">差异只在「传感器是什么」和「谁来看图」，链路的四段几乎不变</text>
+</svg>

@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 597" width="760" height="597" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="760" height="597" fill="#ffffff"/>
+<text x="380.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">稀疏直方图的 chunk 编码结构</text>
+<text x="380.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">元数据把「形状」讲清楚，样本只花增量成本</text>
+<rect x="100.0" y="100.0" width="560.0" height="97.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="120.0" y="126.0" font-size="13.5" fill="#2563eb" text-anchor="start" font-weight="700">Chunk 头部 · 元数据（描述直方图的完整形状）</text>
+<text x="120.0" y="148.0" font-size="12" fill="#64748b" text-anchor="start">schema：一个整数，即增长因子。上例增长因子 1.1，编码成简单整数即可。bucket 布局：一</text>
+<text x="120.0" y="165.0" font-size="12" fill="#64748b" text-anchor="start">串「跳过 N 个空 bucket / 接下来用 M 个 bucket」的游程，把无限桶空间压缩成实际用到</text>
+<text x="120.0" y="182.0" font-size="12" fill="#64748b" text-anchor="start">的部分。</text>
+<path d="M380.0,199.0 L380.0,213.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="100.0" y="215.0" width="560.0" height="64.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="120.0" y="241.0" font-size="13.5" fill="#7c3aed" text-anchor="start" font-weight="700">样本 1 · 全部原样存</text>
+<text x="120.0" y="263.0" font-size="12" fill="#64748b" text-anchor="start">所有字段按原始整数、浮点数、整数序列写入，不做压缩，作为后续差分的基线。</text>
+<path d="M380.0,281.0 L380.0,295.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="100.0" y="297.0" width="560.0" height="64.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="120.0" y="323.0" font-size="13.5" fill="#0d9488" text-anchor="start" font-weight="700">样本 2 · 存 delta</text>
+<text x="120.0" y="345.0" font-size="12" fill="#64748b" text-anchor="start">相对第一个样本存差值，数值变小、前导零变多，为位流编码做准备。</text>
+<path d="M380.0,363.0 L380.0,377.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="100.0" y="379.0" width="560.0" height="80.0" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.2"/>
+<text x="120.0" y="405.0" font-size="13.5" fill="#ea580c" text-anchor="start" font-weight="700">样本 3 起 · 存 delta-of-delta</text>
+<text x="120.0" y="427.0" font-size="12" fill="#64748b" text-anchor="start">一阶差分再差分，绝大多数情况下结果落在 0 附近，编码后只占几个比特。唯一例外是 sum 字</text>
+<text x="120.0" y="444.0" font-size="12" fill="#64748b" text-anchor="start">段：它是浮点数，沿用 Prometheus 时间序列的 XOR 编码。</text>
+<path d="M380.0,461.0 L380.0,475.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="100.0" y="477.0" width="560.0" height="80.0" rx="8" fill="#f1f5f9" stroke="#475569" stroke-width="1.2"/>
+<text x="120.0" y="503.0" font-size="13.5" fill="#475569" text-anchor="start" font-weight="700">位流 → chunk 字节</text>
+<text x="120.0" y="525.0" font-size="12" fill="#64748b" text-anchor="start">以上全部写进一条位流，序列化成字节块。一个 chunk = 完整元数据 + 全部样本，所以一条 </text>
+<text x="120.0" y="542.0" font-size="12" fill="#64748b" text-anchor="start">series 就能代表一个直方图。</text>
+</svg>

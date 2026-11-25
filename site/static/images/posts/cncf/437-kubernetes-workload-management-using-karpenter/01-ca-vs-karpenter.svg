@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 870 342" width="870" height="342" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="870" height="342" fill="#ffffff"/>
+<text x="435.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">pod 调度不上去之后，两者走的路不同</text>
+<text x="435.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">左边多两跳：扩 ASG → 等上线 → 重新调度；右边跳过节点组直接供给</text>
+<rect x="40.0" y="110.0" width="360.0" height="182.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="60.0" y="138.0" font-size="14" fill="#2563eb" text-anchor="start" font-weight="700">Cluster Autoscaler</text>
+<text x="60.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· pod pending 触发扩容</text>
+<text x="60.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· 扩的是预先定义好的 Node Group (ASG)</text>
+<text x="60.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· 实例类型/可用区/计费方式被分组固化</text>
+<text x="60.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· 等新节点上线</text>
+<text x="60.0" y="260.0" font-size="12" fill="#64748b" text-anchor="start">· kube-scheduler 再调度一次，pod 才落地</text>
+<rect x="470.0" y="110.0" width="360.0" height="182.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="490.0" y="138.0" font-size="14" fill="#059669" text-anchor="start" font-weight="700">Karpenter</text>
+<text x="490.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· pod pending 触发供给</text>
+<text x="490.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· 读 Provisioner 约束，实时挑实例</text>
+<text x="490.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· 数百种实例 × 多可用区 × Spot 任意组合</text>
+<text x="490.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· 乐观创建 Node 对象，立刻绑定 pod</text>
+<text x="490.0" y="260.0" font-size="12" fill="#64748b" text-anchor="start">· 节点上线即生效，无需重调度</text>
+<text x="435.0" y="205.0" font-size="13" fill="#94a3b8" text-anchor="middle" font-weight="700">vs</text>
+</svg>

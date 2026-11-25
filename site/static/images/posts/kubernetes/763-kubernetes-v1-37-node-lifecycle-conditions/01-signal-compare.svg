@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 870 342" width="870" height="342" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="870" height="342" fill="#ffffff"/>
+<text x="435.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">Node 生命周期信号：推断 vs 声明</text>
+<text x="435.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">生命周期条件把「Node 正在经历什么」变成 Node 上的稳定字段</text>
+<rect x="40.0" y="110.0" width="360.0" height="182.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="60.0" y="138.0" font-size="14" fill="#2563eb" text-anchor="start" font-weight="700">v1.37 之前：各自反推</text>
+<text x="60.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· 调度器：看 Node Ready 与 taint</text>
+<text x="60.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· DaemonSet 控制器：看 Pod 是否可用</text>
+<text x="60.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· Job 控制器：等 Pod 进入终态</text>
+<text x="60.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· 存储 operator：另行自建信号</text>
+<text x="60.0" y="260.0" font-size="12" fill="#64748b" text-anchor="start">· 结论：各自正确，彼此冲突</text>
+<rect x="470.0" y="110.0" width="360.0" height="182.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="490.0" y="138.0" font-size="14" fill="#2563eb" text-anchor="start" font-weight="700">v1.37 起：读取同一份声明</text>
+<text x="490.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· Node .status.conditions 写入事实</text>
+<text x="490.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· DrainInProgress / Drained</text>
+<text x="490.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· MaintenancePlanned / InProgress</text>
+<text x="490.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· GracefulNodeShutdownInProgress</text>
+<text x="490.0" y="260.0" font-size="12" fill="#64748b" text-anchor="start">· 结论：权威上下文只有一个来源</text>
+<text x="435.0" y="205.0" font-size="13" fill="#94a3b8" text-anchor="middle" font-weight="700">vs</text>
+</svg>

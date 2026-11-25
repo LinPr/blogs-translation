@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 486" width="800" height="486" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="800" height="486" fill="#ffffff"/>
+<text x="400.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">Kubeflow pipeline：从 PR 到模型上线</text>
+<text x="400.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">每一步是独立的容器步骤，产物通过 artifact 传给下一步</text>
+<rect x="60.0" y="100.0" width="200.0" height="84.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="76.0" y="126.0" font-size="13" fill="#2563eb" text-anchor="start" font-weight="700">checkout</text>
+<text x="76.0" y="148.0" font-size="11" fill="#64748b" text-anchor="start">拉取待测 PR 的源码，</text>
+<text x="76.0" y="164.0" font-size="11" fill="#64748b" text-anchor="start">作为 artifact 传给后续步骤</text>
+<path d="M264.0,142.0 L296.0,142.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="300.0" y="100.0" width="200.0" height="84.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="316.0" y="126.0" font-size="13" fill="#2563eb" text-anchor="start" font-weight="700">update-api</text>
+<text x="316.0" y="148.0" font-size="11" fill="#64748b" text-anchor="start">按 delta 增量拉取</text>
+<text x="316.0" y="164.0" font-size="11" fill="#64748b" text-anchor="start">GitHub API 数据</text>
+<path d="M504.0,142.0 L536.0,142.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="540.0" y="100.0" width="200.0" height="84.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="556.0" y="126.0" font-size="13" fill="#7c3aed" text-anchor="start" font-weight="700">train</text>
+<text x="556.0" y="148.0" font-size="11" fill="#64748b" text-anchor="start">TfidfVectorizer + MLP</text>
+<text x="556.0" y="164.0" font-size="11" fill="#64748b" text-anchor="start">训练，产出 model.h5</text>
+<rect x="60.0" y="232.0" width="200.0" height="84.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="76.0" y="258.0" font-size="13" fill="#0d9488" text-anchor="start" font-weight="700">predict-test</text>
+<text x="76.0" y="280.0" font-size="11" fill="#64748b" text-anchor="start">用真实 release note</text>
+<text x="76.0" y="296.0" font-size="11" fill="#64748b" text-anchor="start">做正负样本回归测试</text>
+<path d="M264.0,274.0 L296.0,274.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="300.0" y="232.0" width="200.0" height="84.0" rx="8" fill="#f1f5f9" stroke="#475569" stroke-width="1.2"/>
+<text x="316.0" y="258.0" font-size="13" fill="#475569" text-anchor="start" font-weight="700">build-image</text>
+<text x="316.0" y="280.0" font-size="11" fill="#64748b" text-anchor="start">把 model / vectorizer /</text>
+<text x="316.0" y="296.0" font-size="11" fill="#64748b" text-anchor="start">selector 打进镜像</text>
+<path d="M504.0,274.0 L536.0,274.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="540.0" y="232.0" width="200.0" height="84.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="556.0" y="258.0" font-size="13" fill="#059669" text-anchor="start" font-weight="700">commit + rollout</text>
+<text x="556.0" y="280.0" font-size="11" fill="#64748b" text-anchor="start">仅 master：提交数据、</text>
+<text x="556.0" y="296.0" font-size="11" fill="#64748b" text-anchor="start">发 canary 再转正</text>
+<path d="M640.0,186.0 L640.0,208.0 L160.0,208.0 L160.0,230.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="400.0" y="202.0" font-size="10.5" fill="#64748b" text-anchor="middle">PR 校验通过 → 进入发布阶段</text>
+<rect x="40.0" y="340.0" width="720.0" height="58.0" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.2"/>
+<text x="56.0" y="364.0" font-size="12" fill="#ea580c" text-anchor="start" font-weight="700">PR 上的运行（Prow 触发）</text>
+<text x="56.0" y="385.0" font-size="11" fill="#64748b" text-anchor="start">只跑前 5 步：不提交数据、不发布版本，纯做回归验证。</text>
+<rect x="40.0" y="410.0" width="720.0" height="58.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="56.0" y="434.0" font-size="12" fill="#059669" text-anchor="start" font-weight="700">merge 到 master 之后</text>
+<text x="56.0" y="455.0" font-size="11" fill="#64748b" text-anchor="start">补跑 commit-changes 与 rollout；另有 24h 周期任务保证数据至少每天更新。</text>
+</svg>

@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 430" width="900" height="430" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="900" height="430" fill="#ffffff"/>
+<text x="450.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">kubelet 与容器运行时之间的两条路径</text>
+<text x="450.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">dockershim 就是"Docker 没有实现 CRI"这件事的翻译层</text>
+<text x="60.0" y="98.0" font-size="12.5" fill="#64748b" text-anchor="start" font-weight="700">① 移除前：kubelet 自带一个 shim</text>
+<rect x="60.0" y="112.0" width="150.0" height="70.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="80.0" y="140.0" font-size="13" fill="#2563eb" text-anchor="start" font-weight="700">kubelet</text>
+<text x="80.0" y="162.0" font-size="11.5" fill="#64748b" text-anchor="start">内置 CRI 客户端</text>
+<rect x="280.0" y="112.0" width="180.0" height="70.0" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.2"/>
+<text x="300.0" y="140.0" font-size="13" fill="#ea580c" text-anchor="start" font-weight="700">dockershim</text>
+<text x="300.0" y="162.0" font-size="11.5" fill="#64748b" text-anchor="start">kubelet 内置代码</text>
+<rect x="530.0" y="112.0" width="160.0" height="70.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="548.0" y="140.0" font-size="12.5" fill="#7c3aed" text-anchor="start" font-weight="700">Docker Engine</text>
+<text x="548.0" y="162.0" font-size="11.5" fill="#64748b" text-anchor="start">自有 HTTP API</text>
+<rect x="740.0" y="112.0" width="110.0" height="70.0" rx="8" fill="#f1f5f9" stroke="#475569" stroke-width="1.2"/>
+<text x="756.0" y="140.0" font-size="13" fill="#475569" text-anchor="start" font-weight="700">容器</text>
+<text x="756.0" y="162.0" font-size="11.5" fill="#64748b" text-anchor="start">runc 等</text>
+<path d="M214.0,147.0 L276.0,147.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<path d="M464.0,147.0 L526.0,147.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<path d="M694.0,147.0 L736.0,147.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="245.0" y="138.0" font-size="10.5" fill="#64748b" text-anchor="middle">CRI</text>
+<text x="495.0" y="138.0" font-size="10.5" fill="#64748b" text-anchor="middle">翻译</text>
+<text x="60.0" y="250.0" font-size="12.5" fill="#64748b" text-anchor="start" font-weight="700">② 移除后：kubelet 只认 CRI，Docker 变成可选项</text>
+<rect x="60.0" y="264.0" width="150.0" height="110.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="80.0" y="292.0" font-size="13" fill="#2563eb" text-anchor="start" font-weight="700">kubelet</text>
+<text x="80.0" y="314.0" font-size="11.5" fill="#64748b" text-anchor="start">只认 CRI</text>
+<rect x="300.0" y="264.0" width="200.0" height="44.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="318.0" y="292.0" font-size="12.5" fill="#059669" text-anchor="start" font-weight="700">containerd / CRI-O</text>
+<rect x="300.0" y="330.0" width="200.0" height="44.0" rx="8" fill="#f1f5f9" stroke="#475569" stroke-width="1.2"/>
+<text x="318.0" y="358.0" font-size="13" fill="#475569" text-anchor="start" font-weight="700">cri-dockerd</text>
+<path d="M214.0,286.0 L296.0,286.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<path d="M214.0,320.0 L260.0,320.0 L260.0,352.0 L296.0,352.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="232.0" y="278.0" font-size="10.5" fill="#64748b" text-anchor="start">CRI</text>
+<rect x="590.0" y="330.0" width="160.0" height="44.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="608.0" y="358.0" font-size="12.5" fill="#7c3aed" text-anchor="start" font-weight="700">Docker Engine</text>
+<path d="M504.0,352.0 L586.0,352.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="545.0" y="343.0" font-size="10.5" fill="#64748b" text-anchor="middle">CRI</text>
+<text x="300.0" y="398.0" font-size="11.5" fill="#64748b" text-anchor="start">containerd 与 CRI-O 原生实现 CRI；需要继续用 Docker Engine 时才引入 cri-dockerd</text>
+</svg>

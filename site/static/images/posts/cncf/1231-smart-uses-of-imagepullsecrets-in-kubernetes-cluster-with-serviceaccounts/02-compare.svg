@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 810 342" width="810" height="342" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="810" height="342" fill="#ffffff"/>
+<text x="405.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">两种做法对比</text>
+<text x="405.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">差异在于「秘密名字写几遍」</text>
+<rect x="40.0" y="110.0" width="330.0" height="182.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="60.0" y="138.0" font-size="14" fill="#2563eb" text-anchor="start" font-weight="700">逐个对象声明</text>
+<text x="60.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· 每个 Deployment / Pod 都手写</text>
+<text x="60.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· spec.imagePullSecrets 遍地出现</text>
+<text x="60.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· 改 Secret 名 = 重写全部 YAML</text>
+<text x="60.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· 换命名规范需全量 reapply</text>
+<text x="60.0" y="260.0" font-size="12" fill="#64748b" text-anchor="start">· 漏写一个就 ImagePullBackOff</text>
+<rect x="440.0" y="110.0" width="330.0" height="182.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="460.0" y="138.0" font-size="14" fill="#2563eb" text-anchor="start" font-weight="700">挂到 ServiceAccount 上</text>
+<text x="460.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· Secret 名只出现在 SA 一处</text>
+<text x="460.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· Pod 由准入控制器自动补全</text>
+<text x="460.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· 改一处，新 Pod 全部生效</text>
+<text x="460.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· helm 与 vanilla YAML 都适用</text>
+<text x="460.0" y="260.0" font-size="12" fill="#64748b" text-anchor="start">· 历史 YAML 无需改动</text>
+<text x="405.0" y="205.0" font-size="13" fill="#94a3b8" text-anchor="middle" font-weight="700">vs</text>
+</svg>

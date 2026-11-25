@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 282" width="1000" height="282" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="1000" height="282" fill="#ffffff"/>
+<text x="500.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">动态创建卷快照的组件链路</text>
+<text x="500.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">用户只声明 VolumeSnapshot，控制器与 CSI 组件把剩下的补完</text>
+<rect x="21.0" y="100.0" width="142.0" height="84.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="92.0" y="126.0" font-size="13.5" fill="#2563eb" text-anchor="middle" font-weight="700">VolumeSnapshot</text>
+<text x="92.0" y="206.0" font-size="11.5" fill="#64748b" text-anchor="middle">用户声明</text>
+<path d="M169.0,142.0 L287.0,142.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="228.0" y="134.0" font-size="11.5" fill="#64748b" text-anchor="middle">监听</text>
+<rect x="293.0" y="100.0" width="142.0" height="84.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="364.0" y="126.0" font-size="13.5" fill="#0d9488" text-anchor="middle" font-weight="700">controller</text>
+<text x="364.0" y="206.0" font-size="11.5" fill="#64748b" text-anchor="middle">snapshot controller</text>
+<path d="M441.0,142.0 L559.0,142.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="500.0" y="134.0" font-size="11.5" fill="#64748b" text-anchor="middle">创建 / 绑定</text>
+<rect x="565.0" y="100.0" width="142.0" height="84.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="636.0" y="126.0" font-size="13.5" fill="#7c3aed" text-anchor="middle" font-weight="700">SnapshotContent</text>
+<text x="636.0" y="206.0" font-size="11.5" fill="#64748b" text-anchor="middle">记录 snapshotHandle</text>
+<path d="M713.0,142.0 L831.0,142.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="772.0" y="134.0" font-size="11.5" fill="#64748b" text-anchor="middle">CreateSnapshot</text>
+<rect x="837.0" y="100.0" width="142.0" height="84.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="908.0" y="126.0" font-size="13.5" fill="#059669" text-anchor="middle" font-weight="700">CSI Snapshotter</text>
+<text x="908.0" y="206.0" font-size="11.5" fill="#64748b" text-anchor="middle">每驱动一个 sidecar</text>
+</svg>

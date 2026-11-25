@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 272" width="1000" height="272" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="1000" height="272" fill="#ffffff"/>
+<text x="500.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">Chaos Mesh 的组件分工</text>
+<text x="500.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">CRD 是入口，Daemon 是执行者；只有落在节点上的这一步需要特权（集群外的节点由 Chaosd 覆盖）</text>
+<rect x="18.0" y="100.0" width="190.0" height="74.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="113.0" y="126.0" font-size="13.5" fill="#2563eb" text-anchor="middle" font-weight="700">Chaos Dashboard</text>
+<text x="113.0" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">Web UI 或 YAML
+提交混沌对</text>
+<text x="113.0" y="161.0" font-size="11.5" fill="#64748b" text-anchor="middle">象</text>
+<text x="113.0" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">定义混沌对象</text>
+<path d="M214.0,137.0 L270.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="242.0" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">CRD</text>
+<rect x="276.0" y="100.0" width="190.0" height="74.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="371.0" y="126.0" font-size="13.5" fill="#0d9488" text-anchor="middle" font-weight="700">Controller Manager</text>
+<text x="371.0" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">调度、生命周期
+与状态检查</text>
+<text x="371.0" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">不接触目标节点</text>
+<path d="M472.0,137.0 L528.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="500.0" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">Watch</text>
+<rect x="534.0" y="100.0" width="190.0" height="74.0" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.2"/>
+<text x="629.0" y="126.0" font-size="13.5" fill="#ea580c" text-anchor="middle" font-weight="700">Chaos Daemon</text>
+<text x="629.0" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">DaemonSet（特权）
+真实故障</text>
+<text x="629.0" y="161.0" font-size="11.5" fill="#64748b" text-anchor="middle">注入</text>
+<text x="629.0" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">唯一需要 Privileged</text>
+<path d="M730.0,137.0 L786.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="758.0" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">注入</text>
+<rect x="792.0" y="100.0" width="190.0" height="74.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="887.0" y="126.0" font-size="13.5" fill="#7c3aed" text-anchor="middle" font-weight="700">目标工作负载</text>
+<text x="887.0" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">Pod / 节点内核
+网络·cgroup</text>
+<text x="887.0" y="161.0" font-size="11.5" fill="#64748b" text-anchor="middle">·文件</text>
+<text x="887.0" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">真正承受故障的一侧</text>
+</svg>

@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 463.5" width="900" height="463.5" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="900" height="463.5" fill="#ffffff"/>
+<text x="450.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">Ad-hoc filter：从「预设维度」到「现场切分」</text>
+<text x="450.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">过滤器不改 dashboard 定义，而是在查询发出前附加到该数据源的每一条查询</text>
+<rect x="40.0" y="96.0" width="400.0" height="118.8" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="55.0" y="123.5" font-size="14.5" fill="#2563eb" text-anchor="start" font-weight="700">传统模板变量：选项必须先被写出来</text>
+<text x="55.0" y="154.0" font-size="12.5" fill="#2563eb" text-anchor="start" font-weight="700">·</text>
+<text x="69.0" y="154.0" font-size="12.5" fill="#64748b" text-anchor="start">query / custom / interval 变量，选项由 dashboard </text>
+<text x="69.0" y="172.1" font-size="12.5" fill="#64748b" text-anchor="start">作者预先定义</text>
+<text x="55.0" y="198.9" font-size="12.5" fill="#2563eb" text-anchor="start" font-weight="700">·</text>
+<text x="69.0" y="198.9" font-size="12.5" fill="#64748b" text-anchor="start">读者只能在这些下拉框里选，选不到作者没想到的维度</text>
+<rect x="470.0" y="96.0" width="390.0" height="137.5" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="485.0" y="123.5" font-size="14.5" fill="#059669" text-anchor="start" font-weight="700">Ad-hoc filter：维度在使用时才有</text>
+<text x="485.0" y="154.0" font-size="12.5" fill="#059669" text-anchor="start" font-weight="700">·</text>
+<text x="499.0" y="154.0" font-size="12.5" fill="#64748b" text-anchor="start">不预置选项，运行时直接敲 key 与 value，两者都带自动补</text>
+<text x="499.0" y="172.1" font-size="12.5" fill="#64748b" text-anchor="start">全</text>
+<text x="485.0" y="198.9" font-size="12.5" fill="#059669" text-anchor="start" font-weight="700">·</text>
+<text x="499.0" y="198.9" font-size="12.5" fill="#64748b" text-anchor="start">条件自动作用于该数据源的每一条查询，一个过滤器覆盖多个</text>
+<text x="499.0" y="217.0" font-size="12.5" fill="#64748b" text-anchor="start">面板</text>
+<text x="40.0" y="267.5" font-size="13" fill="#1e293b" text-anchor="start" font-weight="700">一次过滤请求的路径：</text>
+<rect x="40.0" y="291.5" width="186.0" height="104.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="54.0" y="316.0" font-size="13.5" fill="#7c3aed" text-anchor="start" font-weight="700">① 顶部输入</text>
+<text x="54.0" y="336.0" font-size="12.0" fill="#64748b" text-anchor="start">key = host，value 自动</text>
+<text x="54.0" y="353.4" font-size="12.0" fill="#64748b" text-anchor="start">补全出 web-01</text>
+<rect x="250.0" y="291.5" width="186.0" height="104.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="264.0" y="316.0" font-size="13.5" fill="#7c3aed" text-anchor="start" font-weight="700">② 变量持有过滤器</text>
+<text x="264.0" y="336.0" font-size="12.0" fill="#64748b" text-anchor="start">Ad-Hoc Filters 变量保存</text>
+<text x="264.0" y="353.4" font-size="12.0" fill="#64748b" text-anchor="start"> key/value 列表</text>
+<rect x="460.0" y="291.5" width="186.0" height="104.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="474.0" y="316.0" font-size="13.5" fill="#2563eb" text-anchor="start" font-weight="700">③ 查询改写</text>
+<text x="474.0" y="336.0" font-size="12.0" fill="#64748b" text-anchor="start">每条查询发出前追加该过滤条</text>
+<text x="474.0" y="353.4" font-size="12.0" fill="#64748b" text-anchor="start">件</text>
+<rect x="670.0" y="291.5" width="186.0" height="104.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="684.0" y="316.0" font-size="13.5" fill="#0d9488" text-anchor="start" font-weight="700">④ 数据源执行</text>
+<text x="684.0" y="336.0" font-size="12.0" fill="#64748b" text-anchor="start">返回已过滤结果，其他面板同</text>
+<text x="684.0" y="353.4" font-size="12.0" fill="#64748b" text-anchor="start">样生效</text>
+<path d="M228.0,343.5 L246.0,343.5" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<path d="M438.0,343.5 L456.0,343.5" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<path d="M648.0,343.5 L666.0,343.5" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="40.0" y="417.5" width="157.5" height="26.0" rx="13" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1"/>
+<text x="118.8" y="435.0" font-size="12.5" fill="#7c3aed" text-anchor="middle">不改 dashboard JSON</text>
+<text x="230.0" y="435.5" font-size="12.5" fill="#64748b" text-anchor="start">过滤器是运行时的 dashboard 状态，不写进 dashboard 定义</text>
+</svg>

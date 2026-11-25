@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 870 318" width="870" height="318" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="870" height="318" fill="#ffffff"/>
+<text x="435.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">TAR 换来了成本，代价是故障转移路径</text>
+<text x="435.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">同一份 multi-AZ 集群，两种 endpoint 过滤策略的后果</text>
+<rect x="40.0" y="110.0" width="360.0" height="158.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="60.0" y="138.0" font-size="14" fill="#059669" text-anchor="start" font-weight="700">关闭 TAR（普通 Service 负载均衡）</text>
+<text x="60.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· A 可以打到任意 zone 的 B pod</text>
+<text x="60.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· 跨 zone 流量产生跨 AZ 计费</text>
+<text x="60.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· 某个 zone 的 B 挂了，流量自动外溢</text>
+<text x="60.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· 故障域之间互为备份</text>
+<rect x="470.0" y="110.0" width="360.0" height="158.0" rx="8" fill="#fef2f2" stroke="#dc2626" stroke-width="1.2"/>
+<text x="490.0" y="138.0" font-size="14" fill="#dc2626" text-anchor="start" font-weight="700">开启 TAR（Topology Aware Routing）</text>
+<text x="490.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· kube-proxy 只保留同 zone 的 endpoint</text>
+<text x="490.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· 跨 zone 流量归零，账单也归零</text>
+<text x="490.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· 同 zone 的 B 全挂则无处可去</text>
+<text x="490.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· multi-AZ 退化成三个单 AZ 系统</text>
+<text x="435.0" y="193.0" font-size="13" fill="#94a3b8" text-anchor="middle" font-weight="700">vs</text>
+</svg>

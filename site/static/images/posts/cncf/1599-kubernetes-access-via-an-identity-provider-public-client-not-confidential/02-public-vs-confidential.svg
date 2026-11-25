@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 910 342" width="910" height="342" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="910" height="342" fill="#ffffff"/>
+<text x="455.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">客户端类型的选择决定安全边界</text>
+<text x="455.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">同一套 OIDC 集成，唯一的实质分歧在这里</text>
+<rect x="40.0" y="110.0" width="380.0" height="182.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="60.0" y="138.0" font-size="14" fill="#2563eb" text-anchor="start" font-weight="700">confidential client（不推荐）</text>
+<text x="60.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· 签发 client secret</text>
+<text x="60.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· secret 要贴进 kubelogin 配置</text>
+<text x="60.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· secret 分发到每台机器</text>
+<text x="60.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· 换 secret 需全量推送配置</text>
+<text x="60.0" y="260.0" font-size="12" fill="#64748b" text-anchor="start">· 本质上仍是共享静态凭据</text>
+<rect x="490.0" y="110.0" width="380.0" height="182.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="510.0" y="138.0" font-size="14" fill="#2563eb" text-anchor="start" font-weight="700">public client + PKCE（推荐）</text>
+<text x="510.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· 不签发任何 secret</text>
+<text x="510.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· 配置里没有可泄漏的东西</text>
+<text x="510.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· 每次登录生成随机 code_verifier</text>
+<text x="510.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· 拦截到授权码也无法兑换</text>
+<text x="510.0" y="260.0" font-size="12" fill="#64748b" text-anchor="start">· 泄露一台机器只需禁用该身份</text>
+<text x="455.0" y="205.0" font-size="13" fill="#94a3b8" text-anchor="middle" font-weight="700">vs</text>
+</svg>

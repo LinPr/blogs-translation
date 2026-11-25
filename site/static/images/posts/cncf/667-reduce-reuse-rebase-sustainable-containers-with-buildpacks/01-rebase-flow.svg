@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 272" width="1000" height="272" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="1000" height="272" fill="#ffffff"/>
+<text x="500.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">rebase：不重建，只重挂</text>
+<text x="500.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">应用层 SHA 不变，直接摞到新的 OS 层上；整个过程只是编辑一个 JSON</text>
+<rect x="16.0" y="100.0" width="170.0" height="74.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="101.0" y="126.0" font-size="13.5" fill="#2563eb" text-anchor="middle" font-weight="700">检测 base image</text>
+<text x="101.0" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">本地或 registry 里</text>
+<path d="M192.0,137.0 L276.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="234.0" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">比较版本</text>
+<rect x="282.0" y="100.0" width="170.0" height="74.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="367.0" y="126.0" font-size="13.5" fill="#0d9488" text-anchor="middle" font-weight="700">拉取新 run image</text>
+<text x="367.0" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">不改动应用层</text>
+<path d="M458.0,137.0 L542.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="500.0" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">仅新 OS 层</text>
+<rect x="548.0" y="100.0" width="170.0" height="74.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="633.0" y="126.0" font-size="13.5" fill="#7c3aed" text-anchor="middle" font-weight="700">改写 layer metadata</text>
+<text x="633.0" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">指向新 base 的 digest</text>
+<path d="M724.0,137.0 L808.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="766.0" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">毫秒级</text>
+<rect x="814.0" y="100.0" width="170.0" height="74.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="899.0" y="126.0" font-size="13.5" fill="#059669" text-anchor="middle" font-weight="700">新 app image</text>
+<text x="899.0" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">无需 re-build</text>
+</svg>

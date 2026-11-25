@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 580" width="760" height="580" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="760" height="580" fill="#ffffff"/>
+<text x="380.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">生产化的四层依赖</text>
+<text x="380.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">上层可以随意重建，前提是下层不共享单点</text>
+<rect x="100.0" y="100.0" width="560.0" height="64.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="120.0" y="126.0" font-size="13.5" fill="#2563eb" text-anchor="start" font-weight="700">接入层</text>
+<text x="120.0" y="148.0" font-size="12" fill="#64748b" text-anchor="start">Ingress controller（如 Traefik）+ cert-manager，作为唯一入口并终结 TLS</text>
+<path d="M380.0,166.0 L380.0,180.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="100.0" y="182.0" width="560.0" height="80.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="120.0" y="208.0" font-size="13.5" fill="#0d9488" text-anchor="start" font-weight="700">无状态层</text>
+<text x="120.0" y="230.0" font-size="12" fill="#64748b" text-anchor="start">core / portal / registry / jobservice / trivy 各自 replicas ≥ 3，Pod 可随</text>
+<text x="120.0" y="247.0" font-size="12" fill="#64748b" text-anchor="start">时重建</text>
+<path d="M380.0,264.0 L380.0,278.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="100.0" y="280.0" width="560.0" height="80.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="120.0" y="306.0" font-size="13.5" fill="#7c3aed" text-anchor="start" font-weight="700">共享存储层</text>
+<text x="120.0" y="328.0" font-size="12" fill="#64748b" text-anchor="start">registry 的 blob 与各组件的 PVC 指向同一 StorageClass（vSAN、分布式文件系统），</text>
+<text x="120.0" y="345.0" font-size="12" fill="#64748b" text-anchor="start">resourcePolicy 设为 keep</text>
+<path d="M380.0,362.0 L380.0,376.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="100.0" y="378.0" width="560.0" height="80.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="120.0" y="404.0" font-size="13.5" fill="#059669" text-anchor="start" font-weight="700">外部有状态服务</text>
+<text x="120.0" y="426.0" font-size="12" fill="#64748b" text-anchor="start">HA PostgreSQL（Patroni / CloudNativePG / 托管服务）与 HA Redis（Sentinel /</text>
+<text x="120.0" y="443.0" font-size="12" fill="#64748b" text-anchor="start"> Cluster），脱离 chart 生命周期</text>
+<path d="M380.0,460.0 L380.0,474.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="100.0" y="476.0" width="560.0" height="64.0" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.2"/>
+<text x="120.0" y="502.0" font-size="13.5" fill="#ea580c" text-anchor="start" font-weight="700">运维支撑</text>
+<text x="120.0" y="524.0" font-size="12" fill="#64748b" text-anchor="start">Prometheus 抓 8001/metrics、Grafana 展示；Velero 备份 PV 与 K8s 资源</text>
+</svg>

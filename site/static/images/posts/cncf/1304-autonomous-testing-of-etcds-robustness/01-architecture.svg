@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 450" width="840" height="450" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="840" height="450" fill="#ffffff"/>
+<text x="420.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">测试架构：把 etcd 关进确定性沙箱</text>
+<text x="420.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">仿真层接管一切非确定性输入，故障与断言由平台统一调度</text>
+<rect x="40.0" y="100.0" width="760.0" height="64.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="60.0" y="126.0" font-size="13.5" fill="#2563eb" text-anchor="start" font-weight="700">Antithesis 确定性仿真平台（deterministic hypervisor）</text>
+<text x="60.0" y="148.0" font-size="12" fill="#64748b" text-anchor="start">接管所有非确定性来源：网络行为、线程调度、系统时钟，完全可控且可回放</text>
+<path d="M420.0,166.0 L420.0,180.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="40.0" y="182.0" width="760.0" height="64.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="60.0" y="208.0" font-size="13.5" fill="#0d9488" text-anchor="start" font-weight="700">被测 etcd 集群：3 节点 / 1 节点，3.4 · 3.5 · 3.6 · main</text>
+<text x="60.0" y="230.0" font-size="12" fill="#64748b" text-anchor="start">整条集群跑在仿真环境内部，不接触真实内核与真实网络</text>
+<path d="M420.0,248.0 L420.0,262.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="40.0" y="264.0" width="760.0" height="64.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="60.0" y="290.0" font-size="13.5" fill="#7c3aed" text-anchor="start" font-weight="700">故障注入：网络延迟 / 拥塞 / 分区；线程暂停 / 杀进程 / 时钟抖动 / CPU 限流</text>
+<text x="60.0" y="312.0" font-size="12" fill="#64748b" text-anchor="start">由平台按探索到的时序精确投放，而非随机撒点</text>
+<path d="M420.0,330.0 L420.0,344.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="40.0" y="346.0" width="760.0" height="64.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="60.0" y="372.0" font-size="13.5" fill="#059669" text-anchor="start" font-weight="700">不变量断言（property-based invariants）</text>
+<text x="60.0" y="394.0" font-size="12" fill="#64748b" text-anchor="start">「数据一致性永不被破坏」「watch 事件永不丢失」——平台的目标是找到打破它们的执行序列</text>
+</svg>

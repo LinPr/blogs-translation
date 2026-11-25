@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 470" width="960" height="470" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="960" height="470" fill="#ffffff"/>
+<text x="480.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">两条路：每个 Pod 注入 initContainer，还是全节点跑 CNI DaemonSet</text>
+<text x="480.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">iptables 规则总得有人改，区别在于「谁有权限改」以及「在几个 Pod 里改」</text>
+<rect x="40.0" y="100.0" width="420.0" height="300.0" rx="10" fill="#ffffff" stroke="#2563eb" stroke-width="1.4"/>
+<text x="250.0" y="128.0" font-size="12.5" fill="#2563eb" text-anchor="middle" font-weight="700">A. initContainer（istio-init / linkerd-init）</text>
+<rect x="64.0" y="146.0" width="372.0" height="48.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="78.0" y="166.0" font-size="11.5" fill="#2563eb" text-anchor="start" font-weight="700">Pod 1</text>
+<text x="78.0" y="184.0" font-size="10.5" fill="#64748b" text-anchor="start">initContainer: NET_ADMIN + NET_RAW → 改 iptables</text>
+<text x="300.0" y="166.0" font-size="11" fill="#2563eb" text-anchor="start">→ sidecar</text>
+<rect x="64.0" y="206.0" width="372.0" height="48.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="78.0" y="226.0" font-size="11.5" fill="#2563eb" text-anchor="start" font-weight="700">Pod 2</text>
+<text x="78.0" y="244.0" font-size="10.5" fill="#64748b" text-anchor="start">initContainer: NET_ADMIN + NET_RAW → 改 iptables</text>
+<text x="300.0" y="226.0" font-size="11" fill="#2563eb" text-anchor="start">→ sidecar</text>
+<rect x="64.0" y="266.0" width="372.0" height="48.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="78.0" y="286.0" font-size="11.5" fill="#2563eb" text-anchor="start" font-weight="700">Pod 3</text>
+<text x="78.0" y="304.0" font-size="10.5" fill="#64748b" text-anchor="start">initContainer: NET_ADMIN + NET_RAW → 改 iptables</text>
+<text x="300.0" y="286.0" font-size="11" fill="#2563eb" text-anchor="start">→ sidecar</text>
+<text x="250.0" y="372.0" font-size="11" fill="#ea580c" text-anchor="middle">权限散落在每个 Pod 里，正是 PSA 的 Capabilities 检查要拦的</text>
+<text x="250.0" y="392.0" font-size="10.5" fill="#64748b" text-anchor="middle">好处：无需额外组件；代价：安全策略要按镜像 + 位置开口子</text>
+<rect x="500.0" y="100.0" width="420.0" height="300.0" rx="10" fill="#ffffff" stroke="#0d9488" stroke-width="1.4"/>
+<text x="710.0" y="128.0" font-size="12.5" fill="#0d9488" text-anchor="middle" font-weight="700">B. CNI 插件 DaemonSet</text>
+<rect x="524.0" y="146.0" width="372.0" height="78.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="538.0" y="168.0" font-size="11.5" fill="#0d9488" text-anchor="start" font-weight="700">DaemonSet（每节点一个，privileged）</text>
+<text x="538.0" y="188.0" font-size="10.5" fill="#64748b" text-anchor="start">hostPath 挂载 + 复制 CNI 二进制与配置</text>
+<text x="538.0" y="206.0" font-size="10.5" fill="#64748b" text-anchor="start">统一在任何 Pod 启动前改好 iptables</text>
+<rect x="524.0" y="246.0" width="372.0" height="50.0" rx="8" fill="#f1f5f9" stroke="#475569" stroke-width="1.2"/>
+<text x="538.0" y="266.0" font-size="11.5" fill="#475569" text-anchor="start" font-weight="700">节点 1 上的工作负载 Pod</text>
+<text x="538.0" y="285.0" font-size="10.5" fill="#64748b" text-anchor="start">零特权，不需要 NET_ADMIN</text>
+<rect x="524.0" y="308.0" width="372.0" height="50.0" rx="8" fill="#f1f5f9" stroke="#475569" stroke-width="1.2"/>
+<text x="538.0" y="328.0" font-size="11.5" fill="#475569" text-anchor="start" font-weight="700">节点 2 上的工作负载 Pod</text>
+<text x="538.0" y="347.0" font-size="10.5" fill="#64748b" text-anchor="start">零特权，不需要 NET_ADMIN</text>
+<text x="710.0" y="372.0" font-size="11" fill="#059669" text-anchor="middle">只需对一个 Namespace 做例外（DaemonSet 所在处）</text>
+<text x="710.0" y="392.0" font-size="10.5" fill="#64748b" text-anchor="middle">代价：需要 CNI 专业知识、更复杂、可能与其他 CNI 冲突</text>
+</svg>

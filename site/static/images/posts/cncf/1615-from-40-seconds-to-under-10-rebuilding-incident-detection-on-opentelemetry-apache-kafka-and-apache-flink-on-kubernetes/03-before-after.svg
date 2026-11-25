@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 870 366" width="870" height="366" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="870" height="366" fill="#ffffff"/>
+<text x="435.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">迁移前后的平台指标</text>
+<text x="435.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">成本随事件量增长而非接入数量增长，重启归零靠自动扩缩参数</text>
+<rect x="40.0" y="110.0" width="360.0" height="206.0" rx="8" fill="#f1f5f9" stroke="#475569" stroke-width="1.2"/>
+<text x="60.0" y="138.0" font-size="14" fill="#475569" text-anchor="start" font-weight="700">第一代：Node.js + 90 VMs</text>
+<text x="60.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· 事件到指标：40 秒以上</text>
+<text x="60.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· 吞吐：约 500M 事件/天</text>
+<text x="60.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· 作业重启：每天约 8 次</text>
+<text x="60.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· 资源：约 90 台 VM + 队列 + 缓存</text>
+<text x="60.0" y="260.0" font-size="12" fill="#64748b" text-anchor="start">· 月成本：约 20,000 美元</text>
+<text x="60.0" y="284.0" font-size="12" fill="#64748b" text-anchor="start">· 卡死后恢复：手工介入</text>
+<rect x="470.0" y="110.0" width="360.0" height="206.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="490.0" y="138.0" font-size="14" fill="#059669" text-anchor="start" font-weight="700">第二代：Flink on K8s</text>
+<text x="490.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· 事件到指标：10 秒以内</text>
+<text x="490.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· 吞吐：每天 10 亿以上（50% 采样）</text>
+<text x="490.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· 稳态重启：0 次</text>
+<text x="490.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· 资源：4 个 Kubernetes pod</text>
+<text x="490.0" y="260.0" font-size="12" fill="#64748b" text-anchor="start">· 月成本：约 650 美元（降约 97%）</text>
+<text x="490.0" y="284.0" font-size="12" fill="#64748b" text-anchor="start">· 卡死后恢复：Kafka 回放约 20 分钟</text>
+<text x="435.0" y="217.0" font-size="13" fill="#94a3b8" text-anchor="middle" font-weight="700">vs</text>
+</svg>

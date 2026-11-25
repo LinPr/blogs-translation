@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 500" width="940" height="500" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="940" height="500" fill="#ffffff"/>
+<text x="470.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">Memory QoS 的 cgroup 树</text>
+<text x="470.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">父级保护值必须不小于子级之和，否则分层保护会被按比例摊薄</text>
+<rect x="250.0" y="100.0" width="440.0" height="84.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="470.0" y="125.0" font-size="12.5" fill="#2563eb" text-anchor="middle" font-weight="700">kubepods.slice（根）</text>
+<text x="470.0" y="145.0" font-size="11.5" fill="#64748b" text-anchor="middle">memory.min = 全部 Guaranteed + Burstable Pod 的 request 之和</text>
+<rect x="70.0" y="250.0" width="340.0" height="84.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="240.0" y="275.0" font-size="12.5" fill="#059669" text-anchor="middle" font-weight="700">Guaranteed Pod cgroup</text>
+<text x="240.0" y="295.0" font-size="11.5" fill="#64748b" text-anchor="middle">memory.min = requests.memory（硬保护）</text>
+<rect x="530.0" y="250.0" width="340.0" height="84.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="700.0" y="275.0" font-size="12.5" fill="#0d9488" text-anchor="middle" font-weight="700">kubepods-burstable.slice</text>
+<text x="700.0" y="295.0" font-size="11.5" fill="#64748b" text-anchor="middle">memory.low = 该类别全部 request 之和</text>
+<rect x="550.0" y="388.0" width="300.0" height="70.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="700.0" y="413.0" font-size="12.5" fill="#0d9488" text-anchor="middle" font-weight="700">Burstable Pod cgroup</text>
+<text x="700.0" y="433.0" font-size="11.5" fill="#64748b" text-anchor="middle">memory.low = requests.memory</text>
+<path d="M470.0,184.0 L470.0,216.0 L240.0,216.0 L240.0,248.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<path d="M470.0,184.0 L470.0,216.0 L700.0,216.0 L700.0,248.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<path d="M700.0,334.0 L700.0,386.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="470.0" y="486.0" font-size="11.5" fill="#64748b" text-anchor="middle">Guaranteed 直接挂在根下、只写 memory.min；Burstable 多一层：分组汇总 memory.low，Pod 再写自己的 memory.low。</text>
+</svg>

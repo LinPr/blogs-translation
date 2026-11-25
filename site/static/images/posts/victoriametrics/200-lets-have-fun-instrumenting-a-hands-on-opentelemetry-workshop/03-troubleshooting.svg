@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 828 272" width="828" height="272" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="828" height="272" fill="#ffffff"/>
+<text x="414.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">排查慢请求的三个信号</text>
+<text x="414.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">先用 metrics 缩小范围，再用 traces 定位，最后用 logs 解释原因</text>
+<rect x="40.0" y="100.0" width="170.0" height="74.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="125.0" y="126.0" font-size="13.5" fill="#2563eb" text-anchor="middle" font-weight="700">Metrics：发生了什么</text>
+<text x="125.0" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">趋势、基线、起点</text>
+<text x="125.0" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">不必是流量上涨</text>
+<path d="M216.0,137.0 L323.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="269.5" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">发现异常时段</text>
+<rect x="329.0" y="100.0" width="170.0" height="74.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="414.0" y="126.0" font-size="13.5" fill="#0d9488" text-anchor="middle" font-weight="700">Traces：时间花在哪</text>
+<text x="414.0" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">逐跳拆解一次请求</text>
+<text x="414.0" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">自定义 span、错误记录</text>
+<path d="M505.0,137.0 L612.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="558.5" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">关联 trace ID</text>
+<rect x="618.0" y="100.0" width="170.0" height="74.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="703.0" y="126.0" font-size="13.5" fill="#7c3aed" text-anchor="middle" font-weight="700">Logs：补充上下文</text>
+<text x="703.0" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">超时、错误细节</text>
+<text x="703.0" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">结构化字段更易查</text>
+</svg>

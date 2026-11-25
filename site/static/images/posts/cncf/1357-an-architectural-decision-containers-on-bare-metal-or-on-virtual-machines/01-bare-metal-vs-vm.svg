@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 870 342" width="870" height="342" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="870" height="342" fill="#ffffff"/>
+<text x="435.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">裸金属 vs 虚拟机：四条判断线</text>
+<text x="435.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">性能差距已收窄，差距转移到隔离、版本密度与资源刚性</text>
+<rect x="40.0" y="110.0" width="360.0" height="182.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="60.0" y="138.0" font-size="14" fill="#2563eb" text-anchor="start" font-weight="700">容器直接跑在裸金属上</text>
+<text x="60.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· 全部容器共享同一个主机内核</text>
+<text x="60.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· 一台主机通常只有一个 K8s 版本</text>
+<text x="60.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· cgroup limit 属软限制，争抢时可被突破</text>
+<text x="60.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· 无 hypervisor 开销，延迟最低</text>
+<text x="60.0" y="260.0" font-size="12" fill="#64748b" text-anchor="start">· namespace 只隔离视图，不是安全边界</text>
+<rect x="470.0" y="110.0" width="360.0" height="182.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="490.0" y="138.0" font-size="14" fill="#2563eb" text-anchor="start" font-weight="700">容器跑在虚拟机里</text>
+<text x="490.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· 每台 VM 拥有独立内核</text>
+<text x="490.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· 一台主机可跑多个 K8s 版本</text>
+<text x="490.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· hypervisor 层资源预留，属硬限制</text>
+<text x="490.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· AI/ML 负载可保留约 99% 裸金属性能</text>
+<text x="490.0" y="260.0" font-size="12" fill="#64748b" text-anchor="start">· 跨租户爆炸半径更小，SLA 更可预测</text>
+<text x="435.0" y="205.0" font-size="13" fill="#94a3b8" text-anchor="middle" font-weight="700">vs</text>
+</svg>
