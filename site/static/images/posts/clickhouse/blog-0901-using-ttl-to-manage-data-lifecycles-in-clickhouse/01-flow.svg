@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 996 272" width="996" height="272" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="996" height="272" fill="#ffffff"/>
+<text x="498.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">TTL 驱动的数据生命周期</text>
+<text x="498.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">同一条 TTL 表达式链按时间自动降级数据的存储形态</text>
+<rect x="40.0" y="100.0" width="172.0" height="74.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="126.0" y="126.0" font-size="13.5" fill="#2563eb" text-anchor="middle" font-weight="700">新数据</text>
+<text x="126.0" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">原始粒度</text>
+<text x="126.0" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">全维度、按秒</text>
+<path d="M218.0,137.0 L282.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="250.0" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">TTL 规则</text>
+<rect x="288.0" y="100.0" width="172.0" height="74.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="374.0" y="126.0" font-size="13.5" fill="#0d9488" text-anchor="middle" font-weight="700">1 个月后</text>
+<text x="374.0" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">GROUP BY 聚合</text>
+<text x="374.0" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">按天聚合，行数降到 1/10 以下</text>
+<path d="M466.0,137.0 L530.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="498.0" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">TTL 规则</text>
+<rect x="536.0" y="100.0" width="172.0" height="74.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="622.0" y="126.0" font-size="13.5" fill="#7c3aed" text-anchor="middle" font-weight="700">半年后</text>
+<text x="622.0" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">RECOMPRESS 高压缩</text>
+<text x="622.0" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">LZ4HC 换空间</text>
+<path d="M714.0,137.0 L778.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="746.0" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">TTL 规则</text>
+<rect x="784.0" y="100.0" width="172.0" height="74.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="870.0" y="126.0" font-size="13.5" fill="#059669" text-anchor="middle" font-weight="700">到期</text>
+<text x="870.0" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">DELETE 或转冷存储</text>
+<text x="870.0" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">后台 off-schedule merge</text>
+</svg>

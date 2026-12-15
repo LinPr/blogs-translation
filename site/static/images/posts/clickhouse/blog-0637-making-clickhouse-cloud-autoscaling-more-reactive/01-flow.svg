@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 992 272" width="992" height="272" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="992" height="272" fill="#ffffff"/>
+<text x="496.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">反应式扩缩容的信号链路</text>
+<text x="496.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">昂贵的过滤在写入时增量完成，读侧退化成一次 granule 级别的扫描</text>
+<rect x="40.0" y="100.0" width="117.0" height="74.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="98.5" y="126.0" font-size="13.5" fill="#2563eb" text-anchor="middle" font-weight="700">指标大表</text>
+<text x="98.5" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">全舰队指标流</text>
+<text x="98.5" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">prometheus_metrics</text>
+<path d="M163.0,137.0 L193.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="199.0" y="100.0" width="117.0" height="74.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="257.5" y="126.0" font-size="13.5" fill="#0d9488" text-anchor="middle" font-weight="700">物化视图</text>
+<text x="257.5" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">插入时过滤</text>
+<text x="257.5" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">metric_value &gt; 0</text>
+<path d="M322.0,137.0 L352.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="358.0" y="100.0" width="117.0" height="74.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="416.5" y="126.0" font-size="13.5" fill="#0d9488" text-anchor="middle" font-weight="700">signals 小表</text>
+<text x="416.5" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">只放越界行</text>
+<text x="416.5" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">TTL 1 小时</text>
+<path d="M481.0,137.0 L511.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="517.0" y="100.0" width="117.0" height="74.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="575.5" y="126.0" font-size="13.5" fill="#7c3aed" text-anchor="middle" font-weight="700">reactive source</text>
+<text x="575.5" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">每几秒查一次</text>
+<text x="575.5" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">SELECT DISTINCT</text>
+<path d="M640.0,137.0 L670.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="676.0" y="100.0" width="117.0" height="74.0" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.2"/>
+<text x="734.5" y="126.0" font-size="13.5" fill="#ea580c" text-anchor="middle" font-weight="700">rate-limited 队列</text>
+<text x="734.5" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">去重/退避/并发</text>
+<text x="734.5" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">controller-runtime</text>
+<path d="M799.0,137.0 L829.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="835.0" y="100.0" width="117.0" height="74.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="893.5" y="126.0" font-size="13.5" fill="#059669" text-anchor="middle" font-weight="700">reconcile</text>
+<text x="893.5" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">算出目标规格</text>
+<text x="893.5" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">幂等</text>
+</svg>

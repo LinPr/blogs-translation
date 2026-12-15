@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 870 366" width="870" height="366" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="870" height="366" fill="#ffffff"/>
+<text x="435.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">新鲜数据的三步准备：列存、排序、预聚合</text>
+<text x="435.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">同样三件事，一个在写入路径上同步完成，一个拆给三个异步服务</text>
+<rect x="40.0" y="110.0" width="360.0" height="206.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="60.0" y="138.0" font-size="14" fill="#2563eb" text-anchor="start" font-weight="700">ClickHouse Cloud 写入路径</text>
+<text x="60.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· 异步插入：节点内缓冲 INSERT</text>
+<text x="60.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· flushing 时按 (sym, t) 排序写 data part</text>
+<text x="60.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· 同一节点内联跑增量 MV</text>
+<text x="60.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· AggregatingMergeTree 按 (sym, day) 落预聚合</text>
+<text x="60.0" y="260.0" font-size="12" fill="#64748b" text-anchor="start">· 后台 merge 合并 part</text>
+<text x="60.0" y="284.0" font-size="12" fill="#64748b" text-anchor="start">· 原始数据与汇总同步前进</text>
+<rect x="470.0" y="110.0" width="360.0" height="206.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="490.0" y="138.0" font-size="14" fill="#2563eb" text-anchor="start" font-weight="700">BigQuery 写入路径</text>
+<text x="490.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· Storage Write API committed streams</text>
+<text x="490.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· 行先写入原生表（列存由服务管理）</text>
+<text x="490.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· automatic reclustering 异步整理聚类</text>
+<text x="490.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· MV 每 60 秒起一次增量刷新</text>
+<text x="490.0" y="260.0" font-size="12" fill="#64748b" text-anchor="start">· 聚类与刷新落后于新写入行</text>
+<text x="490.0" y="284.0" font-size="12" fill="#64748b" text-anchor="start">· 查询时补齐未汇总的新行</text>
+<text x="435.0" y="217.0" font-size="13" fill="#94a3b8" text-anchor="middle" font-weight="700">vs</text>
+</svg>

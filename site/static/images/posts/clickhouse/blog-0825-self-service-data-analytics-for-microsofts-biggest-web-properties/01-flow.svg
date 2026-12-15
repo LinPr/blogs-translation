@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 995 272" width="995" height="272" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="995" height="272" fill="#ffffff"/>
+<text x="497.5" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">Titan 的分层架构</text>
+<text x="497.5" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">WebXT 团队把 PB 级数据的自助分析拆成四段，缓存与预缓存挡在数据库之前</text>
+<rect x="40.0" y="100.0" width="159.0" height="74.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="119.5" y="126.0" font-size="13.5" fill="#2563eb" text-anchor="middle" font-weight="700">数据源引擎</text>
+<text x="119.5" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">Cosmos / Azure / 实</text>
+<text x="119.5" y="161.0" font-size="11.5" fill="#64748b" text-anchor="middle">时流</text>
+<text x="119.5" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">Bing、Edge、MSN 等</text>
+<path d="M205.0,137.0 L286.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="245.5" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">批量 + 流式</text>
+<rect x="292.0" y="100.0" width="159.0" height="74.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="371.5" y="126.0" font-size="13.5" fill="#0d9488" text-anchor="middle" font-weight="700">ClickHouse 集群</text>
+<text x="371.5" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">多集群，ZooKeeper 管</text>
+<text x="371.5" y="161.0" font-size="11.5" fill="#64748b" text-anchor="middle">理</text>
+<text x="371.5" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">数据引擎</text>
+<path d="M457.0,137.0 L538.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="497.5" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">查询</text>
+<rect x="544.0" y="100.0" width="159.0" height="74.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="623.5" y="126.0" font-size="13.5" fill="#7c3aed" text-anchor="middle" font-weight="700">API 层</text>
+<text x="623.5" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">鉴权、防打爆、缓存</text>
+<text x="623.5" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">预缓存挡峰值</text>
+<path d="M709.0,137.0 L790.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="749.5" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">查询结果</text>
+<rect x="796.0" y="100.0" width="159.0" height="74.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="875.5" y="126.0" font-size="13.5" fill="#059669" text-anchor="middle" font-weight="700">Superset</text>
+<text x="875.5" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">交互式可视化与仪表盘</text>
+<text x="875.5" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">自定义查询构建器</text>
+</svg>

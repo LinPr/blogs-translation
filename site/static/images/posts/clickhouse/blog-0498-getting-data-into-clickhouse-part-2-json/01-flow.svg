@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 870 318" width="870" height="318" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="870" height="318" fill="#ffffff"/>
+<text x="435.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">同一份 JSON 的两种读法</text>
+<text x="435.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">JSONEachRow 把 JSON 拆成列，JSONAsObject 把 JSON 原样留成对象</text>
+<rect x="40.0" y="110.0" width="360.0" height="158.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="60.0" y="138.0" font-size="14" fill="#2563eb" text-anchor="start" font-weight="700">JSONEachRow：当作列读</text>
+<text x="60.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· 按字段拆成物理列（id、type、time…）</text>
+<text x="60.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· 每列自动推断类型</text>
+<text x="60.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· schema 在读取时就固定下来</text>
+<text x="60.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· 可以指定主键、codec</text>
+<rect x="470.0" y="110.0" width="360.0" height="158.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="490.0" y="138.0" font-size="14" fill="#2563eb" text-anchor="start" font-weight="700">JSONAsObject：当作对象读</text>
+<text x="490.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· 整行落进一个 JSON 列</text>
+<text x="490.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· 子列自动创建（Object('json')）</text>
+<text x="490.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· 新字段随数据出现，无需 DDL</text>
+<text x="490.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· 子列不能做主键、不能设 codec</text>
+<text x="435.0" y="193.0" font-size="13" fill="#94a3b8" text-anchor="middle" font-weight="700">vs</text>
+</svg>

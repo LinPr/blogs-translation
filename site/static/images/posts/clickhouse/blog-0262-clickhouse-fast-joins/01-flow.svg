@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 548" width="760" height="548" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="760" height="548" fill="#ffffff"/>
+<text x="380.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">运行时过滤器如何裁剪哈希 join 的探测侧</text>
+<text x="380.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">省下的是那些注定匹配不上的行所消耗的 CPU 与内存带宽</text>
+<rect x="60.0" y="100.0" width="640.0" height="64.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="80.0" y="126.0" font-size="13.5" fill="#2563eb" text-anchor="start" font-weight="700">构建侧：过滤后的 customer 行</text>
+<text x="80.0" y="148.0" font-size="12" fill="#64748b" text-anchor="start">n_name = 'FRANCE' 谓词已下推，join key 只剩通过过滤的一小撮。</text>
+<path d="M380.0,166.0 L380.0,180.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="60.0" y="182.0" width="640.0" height="80.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="80.0" y="208.0" font-size="13.5" fill="#7c3aed" text-anchor="start" font-weight="700">构建阶段：切桶建哈希表 + 造过滤器</text>
+<text x="80.0" y="230.0" font-size="12" fill="#64748b" text-anchor="start">max_threads = 2 切成两个 bucket，各自在 DRAM 建一个哈希表；同时用真正进入构建侧的 key 造一份</text>
+<text x="80.0" y="247.0" font-size="12" fill="#64748b" text-anchor="start"> bloom filter 或 min-max 过滤器，体积小到能留在 L1/L2。</text>
+<path d="M380.0,264.0 L380.0,278.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="60.0" y="280.0" width="640.0" height="64.0" rx="8" fill="#f1f5f9" stroke="#475569" stroke-width="1.2"/>
+<text x="80.0" y="306.0" font-size="13.5" fill="#475569" text-anchor="start" font-weight="700">探测侧：orders 行并行流入</text>
+<text x="80.0" y="328.0" font-size="12" fill="#64748b" text-anchor="start">左侧全量流入，其中绝大多数 o_custkey 在构建侧并不存在，注定匹配不上。</text>
+<path d="M380.0,346.0 L380.0,360.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="60.0" y="362.0" width="640.0" height="64.0" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.2"/>
+<text x="80.0" y="388.0" font-size="13.5" fill="#ea580c" text-anchor="start" font-weight="700">PREWHERE：先用运行时过滤器裁剪</text>
+<text x="80.0" y="410.0" font-size="12" fill="#64748b" text-anchor="start">进过滤器判一次存在的成本，远低于一次哈希表随机访问；未命中的行在这里就被丢弃。</text>
+<path d="M380.0,428.0 L380.0,442.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="60.0" y="444.0" width="640.0" height="64.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="80.0" y="470.0" font-size="13.5" fill="#059669" text-anchor="start" font-weight="700">哈希表查找：只处理通过过滤的行</text>
+<text x="80.0" y="492.0" font-size="12" fill="#64748b" text-anchor="start">到达这一步的行数大幅减少，CPU 与内存带宽开销随之下降。</text>
+</svg>

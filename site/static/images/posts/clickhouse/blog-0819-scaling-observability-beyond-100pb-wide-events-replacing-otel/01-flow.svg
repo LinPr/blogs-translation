@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 997 276" width="997" height="276" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="997" height="276" fill="#ffffff"/>
+<text x="498.5" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">SysEx 的抓取路径</text>
+<text x="498.5" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">拉取 + 滑窗落后 5 分钟，全程不反序列化；schema 变化就新建版本表</text>
+<rect x="40.0" y="100.0" width="105.0" height="78.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="92.5" y="126.0" font-size="13.5" fill="#2563eb" text-anchor="middle" font-weight="700">源 system 表</text>
+<text x="92.5" y="200.0" font-size="11.5" fill="#64748b" text-anchor="middle">从运行中实例 SELECT</text>
+<path d="M151.0,139.0 L237.0,139.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="194.0" y="131.0" font-size="11.5" fill="#64748b" text-anchor="middle">滑动时间窗</text>
+<rect x="243.0" y="100.0" width="105.0" height="78.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="295.5" y="126.0" font-size="13.5" fill="#0d9488" text-anchor="middle" font-weight="700">SysEx scraper</text>
+<text x="295.5" y="200.0" font-size="11.5" fill="#64748b" text-anchor="middle">哈希环分配唯一 scraper</text>
+<path d="M354.0,139.0 L440.0,139.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="397.0" y="131.0" font-size="11.5" fill="#64748b" text-anchor="middle">不解析、只转发</text>
+<rect x="446.0" y="100.0" width="105.0" height="78.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="498.5" y="126.0" font-size="13.5" fill="#7c3aed" text-anchor="middle" font-weight="700">Native 字节流</text>
+<text x="498.5" y="200.0" font-size="11.5" fill="#64748b" text-anchor="middle">逐字节拷贝</text>
+<path d="M557.0,139.0 L643.0,139.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="600.0" y="131.0" font-size="9.5" fill="#64748b" text-anchor="middle">按 schema 哈希落表</text>
+<rect x="649.0" y="100.0" width="105.0" height="78.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="701.5" y="126.0" font-size="13.5" fill="#059669" text-anchor="middle" font-weight="700">LogHouse 表</text>
+<text x="701.5" y="200.0" font-size="11.5" fill="#64748b" text-anchor="middle">如 text_log_6</text>
+<path d="M760.0,139.0 L846.0,139.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="803.0" y="131.0" font-size="11.5" fill="#64748b" text-anchor="middle">跨版本查询</text>
+<rect x="852.0" y="100.0" width="105.0" height="78.0" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.2"/>
+<text x="904.5" y="126.0" font-size="13.5" fill="#ea580c" text-anchor="middle" font-weight="700">Merge 统一视图</text>
+<text x="904.5" y="200.0" font-size="11.5" fill="#64748b" text-anchor="middle">向前兼容</text>
+</svg>

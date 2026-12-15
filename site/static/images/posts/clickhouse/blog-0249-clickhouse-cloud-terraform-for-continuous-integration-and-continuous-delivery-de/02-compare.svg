@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 950 366" width="950" height="366" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="950" height="366" fill="#ffffff"/>
+<text x="475.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">测试基础设施的两种形态</text>
+<text x="475.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">同一个 Terraform provider，两种使用方式</text>
+<rect x="40.0" y="110.0" width="400.0" height="206.0" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.2"/>
+<text x="60.0" y="138.0" font-size="14" fill="#ea580c" text-anchor="start" font-weight="700">迁移前：单一共享服务</text>
+<text x="60.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· 所有 client、所有 PR 共用一个服务</text>
+<text x="60.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· 任何区域故障导致全部测试失败</text>
+<text x="60.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· 按 client 名 + 时间戳命名以避免冲突</text>
+<text x="60.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· 可能累积上百张表，需额外清理编排</text>
+<text x="60.0" y="260.0" font-size="12" fill="#64748b" text-anchor="start">· 服务常开，ZooKeeper 负载高</text>
+<text x="60.0" y="284.0" font-size="12" fill="#64748b" text-anchor="start">· 日志混杂，排查困难</text>
+<rect x="510.0" y="110.0" width="400.0" height="206.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="530.0" y="138.0" font-size="14" fill="#059669" text-anchor="start" font-weight="700">迁移后：每次运行一个临时服务</text>
+<text x="530.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· 每个 client 在测试开始时自建服务</text>
+<text x="530.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· 隔离到 client 级别，互不影响</text>
+<text x="530.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· 服务只活几分钟（多数 &lt; 10 分钟）</text>
+<text x="530.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· 不必做跨 client 的资源命名约定</text>
+<text x="530.0" y="260.0" font-size="12" fill="#64748b" text-anchor="start">· 用完即毁，按分钟计费</text>
+<text x="530.0" y="284.0" font-size="12" fill="#64748b" text-anchor="start">· service id 落日志，仍可回查</text>
+<text x="475.0" y="217.0" font-size="13" fill="#94a3b8" text-anchor="middle" font-weight="700">vs</text>
+</svg>

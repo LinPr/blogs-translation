@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 994 272" width="994" height="272" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="994" height="272" fill="#ffffff"/>
+<text x="497.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">ClickHouse Local 的 1BRC 处理链路</text>
+<text x="497.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">单条 SQL、单次线性扫描，8 核 32GB 上 19.9 秒</text>
+<rect x="40.0" y="100.0" width="146.0" height="74.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="113.0" y="126.0" font-size="13.5" fill="#2563eb" text-anchor="middle" font-weight="700">measurements.txt</text>
+<text x="113.0" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">13 GB，10 亿行</text>
+<text x="113.0" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">原始测量数据</text>
+<path d="M192.0,137.0 L226.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="232.0" y="100.0" width="146.0" height="74.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="305.0" y="126.0" font-size="13.5" fill="#0d9488" text-anchor="middle" font-weight="700">LineAsString</text>
+<text x="305.0" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">整行读入</text>
+<text x="305.0" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">省掉 CSV 解析 7.8 秒</text>
+<path d="M384.0,137.0 L418.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="424.0" y="100.0" width="146.0" height="74.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="497.0" y="126.0" font-size="13.5" fill="#7c3aed" text-anchor="middle" font-weight="700">substringIndex</text>
+<text x="497.0" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">按 ';' 切两列</text>
+<text x="497.0" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">city / temperature</text>
+<path d="M576.0,137.0 L610.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="616.0" y="100.0" width="146.0" height="74.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="689.0" y="126.0" font-size="13.5" fill="#059669" text-anchor="middle" font-weight="700">GROUP BY city</text>
+<text x="689.0" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">min / avg / max</text>
+<text x="689.0" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">向量化并行聚合</text>
+<path d="M768.0,137.0 L802.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="808.0" y="100.0" width="146.0" height="74.0" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.2"/>
+<text x="881.0" y="126.0" font-size="13.5" fill="#ea580c" text-anchor="middle" font-weight="700">CustomSeparated</text>
+<text x="881.0" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">自定义输出格式</text>
+<text x="881.0" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">413 行一次写出</text>
+</svg>

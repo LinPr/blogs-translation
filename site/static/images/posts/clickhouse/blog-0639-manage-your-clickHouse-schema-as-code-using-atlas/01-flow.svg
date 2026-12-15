@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 995 258" width="995" height="258" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="995" height="258" fill="#ffffff"/>
+<text x="497.5" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">声明式迁移的执行路径</text>
+<text x="497.5" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">用户只描述「库应该长什么样」，具体 ALTER 由 Atlas 推导</text>
+<rect x="40.0" y="100.0" width="147.0" height="88.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="113.5" y="126.0" font-size="13.5" fill="#2563eb" text-anchor="middle" font-weight="700">schema.sql</text>
+<text x="113.5" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">用声明式 DDL
+描述期</text>
+<text x="113.5" y="161.0" font-size="11.5" fill="#64748b" text-anchor="middle">望状态</text>
+<path d="M193.0,144.0 L226.0,144.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="232.0" y="100.0" width="147.0" height="88.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="305.5" y="126.0" font-size="13.5" fill="#0d9488" text-anchor="middle" font-weight="700">Atlas 连库</text>
+<text x="305.5" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">读取目标库的
+元数据</text>
+<path d="M385.0,144.0 L418.0,144.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="424.0" y="100.0" width="147.0" height="88.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="497.5" y="126.0" font-size="13.5" fill="#7c3aed" text-anchor="middle" font-weight="700">计算 diff</text>
+<text x="497.5" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">当前状态 vs
+期望状态</text>
+<path d="M577.0,144.0 L610.0,144.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="616.0" y="100.0" width="147.0" height="88.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="689.5" y="126.0" font-size="13.5" fill="#059669" text-anchor="middle" font-weight="700">迁移计划</text>
+<text x="689.5" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">生成并展示
+DDL 预览</text>
+<path d="M769.0,144.0 L802.0,144.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="808.0" y="100.0" width="147.0" height="88.0" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.2"/>
+<text x="881.5" y="126.0" font-size="13.5" fill="#ea580c" text-anchor="middle" font-weight="700">确认 Apply</text>
+<text x="881.5" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">执行后库与
+文件一致</text>
+</svg>

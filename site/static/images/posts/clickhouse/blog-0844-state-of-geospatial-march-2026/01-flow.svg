@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 400" width="760" height="400" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="760" height="400" fill="#ffffff"/>
+<text x="380.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">几何类型的三层结构</text>
+<text x="380.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">别名不新增存储格式，Geometry 只是把子类型收进 Variant</text>
+<rect x="100.0" y="100.0" width="560.0" height="64.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="120.0" y="126.0" font-size="13.5" fill="#2563eb" text-anchor="start" font-weight="700">原语层 primitives</text>
+<text x="120.0" y="148.0" font-size="12" fill="#64748b" text-anchor="start">Tuple(Float64, Float64) 与 Array(T)。存储层只认识这两种形态，没有任何几何语义。</text>
+<path d="M380.0,166.0 L380.0,180.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="100.0" y="182.0" width="560.0" height="80.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="120.0" y="208.0" font-size="13.5" fill="#0d9488" text-anchor="start" font-weight="700">具名几何别名</text>
+<text x="120.0" y="230.0" font-size="12" fill="#64748b" text-anchor="start">Point / Ring / LineString / MultiLineString / Polygon / MultiPolygon —— </text>
+<text x="120.0" y="247.0" font-size="12" fill="#64748b" text-anchor="start">全部是对上层的 alias，因此可以用 :: 在两者之间互转。</text>
+<path d="M380.0,264.0 L380.0,278.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="100.0" y="280.0" width="560.0" height="80.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="120.0" y="306.0" font-size="13.5" fill="#7c3aed" text-anchor="start" font-weight="700">Geometry 变体</text>
+<text x="120.0" y="328.0" font-size="12" fill="#64748b" text-anchor="start">Variant(Point, LineString, MultiLineString, Ring, Polygon, MultiPolygon)</text>
+<text x="120.0" y="345.0" font-size="12" fill="#64748b" text-anchor="start"> —— 一列之内混装多种几何，用 variantType() 与点号访问取出实际子类型。</text>
+</svg>

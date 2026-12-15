@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 466" width="760" height="466" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="760" height="466" fill="#ffffff"/>
+<text x="380.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">Yandex.Metrica 存储结构的四次演进</text>
+<text x="380.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">每次换存储都是为了摆脱「预先定义报表」的约束</text>
+<line x1="156.0" y1="100.0" x2="156.0" y2="436.0" stroke="#94a3b8" stroke-width="1.6"/>
+<text x="138.0" y="120.0" font-size="12" fill="#64748b" text-anchor="end" font-weight="700">2011 年</text>
+<rect x="151.0" y="113.0" width="10.0" height="10.0" rx="5" fill="#eff6ff" stroke="#2563eb" stroke-width="1.4"/>
+<text x="176.0" y="120.0" font-size="13" fill="#2563eb" text-anchor="start" font-weight="700">MyISAM</text>
+<text x="176.0" y="140.0" font-size="11.5" fill="#64748b" text-anchor="start">B-Tree 主键 + 数据文件偏移；行按写入顺序落盘，按 CounterID 读取时几乎全是随机读。当时已存 </text>
+<text x="176.0" y="156.0" font-size="11.5" fill="#64748b" text-anchor="start">5,800 亿行。</text>
+<text x="138.0" y="204.0" font-size="12" fill="#64748b" text-anchor="end" font-weight="700">2015 年</text>
+<rect x="151.0" y="197.0" width="10.0" height="10.0" rx="5" fill="#eff6ff" stroke="#2563eb" stroke-width="1.4"/>
+<text x="176.0" y="204.0" font-size="13" fill="#2563eb" text-anchor="start" font-weight="700">Metrage（LSM Tree）</text>
+<text x="176.0" y="224.0" font-size="11.5" fill="#64748b" text-anchor="start">预聚合 key → value，块内有序便于压缩；只适合固定报表。2015 年存量 3.37 万亿行。</text>
+<text x="138.0" y="288.0" font-size="12" fill="#64748b" text-anchor="end" font-weight="700">过渡时期</text>
+<rect x="151.0" y="281.0" width="10.0" height="10.0" rx="5" fill="#eff6ff" stroke="#2563eb" stroke-width="1.4"/>
+<text x="176.0" y="288.0" font-size="13" fill="#2563eb" text-anchor="start" font-weight="700">OLAPServer</text>
+<text x="176.0" y="308.0" font-size="11.5" fill="#64748b" text-anchor="start">面向自定义报表向导的列式存储，每天更新数次而非实时，只支持 1–8 字节定长数值。</text>
+<text x="138.0" y="372.0" font-size="12" fill="#64748b" text-anchor="end" font-weight="700">2016 年 11 月</text>
+<rect x="151.0" y="365.0" width="10.0" height="10.0" rx="5" fill="#eff6ff" stroke="#2563eb" stroke-width="1.4"/>
+<text x="176.0" y="372.0" font-size="13" fill="#2563eb" text-anchor="start" font-weight="700">ClickHouse</text>
+<text x="176.0" y="392.0" font-size="11.5" fill="#64748b" text-anchor="start">列式存储 + 向量化执行，直接对未聚合数据做 ad-hoc 查询，18.3 万亿行、单表 200+ 列。</text>
+</svg>

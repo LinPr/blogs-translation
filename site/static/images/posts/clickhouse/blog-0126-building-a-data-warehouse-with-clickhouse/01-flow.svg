@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 995 272" width="995" height="272" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="995" height="272" fill="#ffffff"/>
+<text x="497.5" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">内部数据仓库的摄取链路</text>
+<text x="497.5" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">多种抽取工具 → S3 统一中间存储 → ClickHouse 内用 SQL 做变换</text>
+<rect x="40.0" y="100.0" width="153.0" height="74.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="116.5" y="126.0" font-size="13.5" fill="#2563eb" text-anchor="middle" font-weight="700">数据源</text>
+<text x="116.5" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">Control Plane、Data</text>
+<text x="116.5" y="161.0" font-size="11.5" fill="#64748b" text-anchor="middle"> Plane、账单与 CRM</text>
+<text x="116.5" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">原生导出、AppFlow、Fivetran、自研程序</text>
+<path d="M199.0,137.0 L288.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="243.5" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">导出 / 抽取</text>
+<rect x="294.0" y="100.0" width="153.0" height="74.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="370.5" y="126.0" font-size="13.5" fill="#0d9488" text-anchor="middle" font-weight="700">S3 桶</text>
+<text x="370.5" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">每小时增量的统一中间存</text>
+<text x="370.5" y="161.0" font-size="11.5" fill="#64748b" text-anchor="middle">储</text>
+<text x="370.5" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">大表存小时增量，字典类整表替换</text>
+<path d="M453.0,137.0 L542.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="497.5" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">s3 表函数</text>
+<rect x="548.0" y="100.0" width="153.0" height="74.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="624.5" y="126.0" font-size="13.5" fill="#7c3aed" text-anchor="middle" font-weight="700">RAW 层</text>
+<text x="624.5" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">表结构与源系统一致，只</text>
+<text x="624.5" y="161.0" font-size="11.5" fill="#64748b" text-anchor="middle">落地</text>
+<text x="624.5" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">只追加不更新，可整小时重放</text>
+<path d="M707.0,137.0 L796.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="751.5" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">Airflow 变换</text>
+<rect x="802.0" y="100.0" width="153.0" height="74.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="878.5" y="126.0" font-size="13.5" fill="#059669" text-anchor="middle" font-weight="700">MART 层</text>
+<text x="878.5" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">业务实体表，供内部查询</text>
+<text x="878.5" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">Superset 查询与看板</text>
+</svg>

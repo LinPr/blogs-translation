@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 870 342" width="870" height="342" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="870" height="342" fill="#ffffff"/>
+<text x="435.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">可观测性架构的两条路</text>
+<text x="435.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">旧架构按信号切存储，新架构按查询切能力</text>
+<rect x="40.0" y="110.0" width="360.0" height="182.0" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.2"/>
+<text x="60.0" y="138.0" font-size="14" fill="#ea580c" text-anchor="start" font-weight="700">三大支柱 · 专用存储</text>
+<text x="60.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· 日志 → Loki，指标 → Prometheus，链路 → Tempo</text>
+<text x="60.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· 每条信号各自扩容、各自运维、各自加固</text>
+<text x="60.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· 跨信号关联只能靠预定义标签 / trace ID</text>
+<text x="60.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· 高基数探索式查询被有意牺牲</text>
+<text x="60.0" y="260.0" font-size="12" fill="#64748b" text-anchor="start">· 长期保留要靠每套引擎单独调 TTL</text>
+<rect x="470.0" y="110.0" width="360.0" height="182.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="490.0" y="138.0" font-size="14" fill="#2563eb" text-anchor="start" font-weight="700">统一列式引擎</text>
+<text x="490.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· 三种信号与业务数据同库，join 即可关联</text>
+<text x="490.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· 一套引擎运维，计算可独立扩展</text>
+<text x="490.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· 高基数聚合与全文检索同时可用</text>
+<text x="490.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· 对象存储承载长期保留，存算分离</text>
+<text x="490.0" y="260.0" font-size="12" fill="#64748b" text-anchor="start">· schema-on-read / schema-on-write 并存</text>
+<text x="435.0" y="205.0" font-size="13" fill="#94a3b8" text-anchor="middle" font-weight="700">vs</text>
+</svg>

@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 994 244" width="994" height="244" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="994" height="244" fill="#ffffff"/>
+<text x="497.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">双窗口推荐器的决策链路</text>
+<text x="497.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">涨得快、降得也快；hunting check 让分歧时不来回抖动</text>
+<rect x="40.0" y="100.0" width="149.0" height="74.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="114.5" y="126.0" font-size="13.5" fill="#2563eb" text-anchor="middle" font-weight="700">峰值用量</text>
+<text x="114.5" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">10 分钟中位数平滑，跨</text>
+<text x="114.5" y="161.0" font-size="11.5" fill="#64748b" text-anchor="middle">副本取最大</text>
+<path d="M195.0,137.0 L289.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="242.0" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">平滑后峰值</text>
+<rect x="295.0" y="100.0" width="149.0" height="74.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="369.5" y="126.0" font-size="13.5" fill="#0d9488" text-anchor="middle" font-weight="700">两窗各出推荐</text>
+<text x="369.5" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">小窗 3h / 大窗 30h </text>
+<text x="369.5" y="161.0" font-size="11.5" fill="#64748b" text-anchor="middle">并行，取更大者</text>
+<path d="M450.0,137.0 L544.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="497.0" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">升 / 降 / 不变</text>
+<rect x="550.0" y="100.0" width="149.0" height="74.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="624.5" y="126.0" font-size="13.5" fill="#7c3aed" text-anchor="middle" font-weight="700">按方向合并</text>
+<text x="624.5" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">同向取窗，分歧看趋势</text>
+<path d="M705.0,137.0 L799.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="752.0" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">新分配</text>
+<rect x="805.0" y="100.0" width="149.0" height="74.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="879.5" y="126.0" font-size="13.5" fill="#059669" text-anchor="middle" font-weight="700">目标追踪定规格</text>
+<text x="879.5" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">peak ÷ 53%，带内则不</text>
+<text x="879.5" y="161.0" font-size="11.5" fill="#64748b" text-anchor="middle">动</text>
+</svg>

@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 997 272" width="997" height="272" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="997" height="272" fill="#ffffff"/>
+<text x="498.5" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">adsb.exposed 的数据链路</text>
+<text x="498.5" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">用列存数据库直接返回一张地图瓦片的像素</text>
+<rect x="40.0" y="100.0" width="129.0" height="74.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="104.5" y="126.0" font-size="13.5" fill="#2563eb" text-anchor="middle" font-weight="700">ADSB 数据源</text>
+<text x="104.5" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">公开历史数据</text>
+<path d="M175.0,137.0 L231.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="203.0" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">写入</text>
+<rect x="237.0" y="100.0" width="129.0" height="74.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="301.5" y="126.0" font-size="13.5" fill="#0d9488" text-anchor="middle" font-weight="700">MergeTree 主表</text>
+<text x="301.5" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">444.7 亿行 / 1.6 TB</text>
+<path d="M372.0,137.0 L428.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="400.0" y="129.0" font-size="9.5" fill="#64748b" text-anchor="middle">rand() 分流</text>
+<rect x="434.0" y="100.0" width="129.0" height="74.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="498.5" y="126.0" font-size="13.5" fill="#7c3aed" text-anchor="middle" font-weight="700">物化视图采样</text>
+<text x="498.5" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">10% 与 1% 派生表</text>
+<path d="M569.0,137.0 L625.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="597.0" y="129.0" font-size="11.304347826086959" fill="#64748b" text-anchor="middle">按 z/x/y</text>
+<rect x="631.0" y="100.0" width="129.0" height="74.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="695.5" y="126.0" font-size="13.5" fill="#059669" text-anchor="middle" font-weight="700">SQL 取瓦片</text>
+<text x="695.5" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">带参数的 SQL</text>
+<path d="M766.0,137.0 L822.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="794.0" y="129.0" font-size="9.62962962962963" fill="#64748b" text-anchor="middle">RowBinary</text>
+<rect x="828.0" y="100.0" width="129.0" height="74.0" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.2"/>
+<text x="892.5" y="126.0" font-size="13.5" fill="#ea580c" text-anchor="middle" font-weight="700">Canvas 绘像素</text>
+<text x="892.5" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">1024×1024 位图</text>
+</svg>

@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 996 272" width="996" height="272" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="996" height="272" fill="#ffffff"/>
+<text x="498.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">一条查询的推下协商</text>
+<text x="498.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">FDW 不转发原始 SQL，而是先声明「哪些阶段我能远程做」，再由 deparser 生成 ClickHouse SQL</text>
+<rect x="40.0" y="100.0" width="139.0" height="74.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="109.5" y="126.0" font-size="13.5" fill="#2563eb" text-anchor="middle" font-weight="700">应用 SQL</text>
+<text x="109.5" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">连的还是 Postgres</text>
+<path d="M185.0,137.0 L293.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="239.0" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">解析成计划</text>
+<rect x="299.0" y="100.0" width="139.0" height="74.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="368.5" y="126.0" font-size="13.5" fill="#2563eb" text-anchor="middle" font-weight="700">Postgres 规划器</text>
+<text x="368.5" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">比较各 path 代价</text>
+<path d="M444.0,137.0 L552.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="498.0" y="129.0" font-size="10.612244897959181" fill="#64748b" text-anchor="middle">贡献 foreign path</text>
+<rect x="558.0" y="100.0" width="139.0" height="74.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="627.5" y="126.0" font-size="13.5" fill="#059669" text-anchor="middle" font-weight="700">pg_clickhouse 回调</text>
+<text x="627.5" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">逐子句校验语义</text>
+<path d="M703.0,137.0 L811.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="757.0" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">deparse 改写</text>
+<rect x="817.0" y="100.0" width="139.0" height="74.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="886.5" y="126.0" font-size="13.5" fill="#059669" text-anchor="middle" font-weight="700">ClickHouse</text>
+<text x="886.5" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">只回传结果行</text>
+</svg>

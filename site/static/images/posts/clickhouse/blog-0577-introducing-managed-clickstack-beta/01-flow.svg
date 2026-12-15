@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 997 272" width="997" height="272" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="997" height="272" fill="#ffffff"/>
+<text x="498.5" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">Managed ClickStack 的读写路径</text>
+<text x="498.5" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">存储只留一份，读写算力各自伸缩；缓存按访问热度填充，不按数据年龄分层</text>
+<rect x="40.0" y="100.0" width="145.0" height="74.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="112.5" y="126.0" font-size="13.5" fill="#2563eb" text-anchor="middle" font-weight="700">OTel / Vector
+采集</text>
+<text x="112.5" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">引导式接入</text>
+<path d="M191.0,137.0 L227.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="209.0" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">写入</text>
+<rect x="233.0" y="100.0" width="145.0" height="74.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="305.5" y="126.0" font-size="13.5" fill="#0d9488" text-anchor="middle" font-weight="700">摄入算力池</text>
+<text x="305.5" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">每核约 20MB/s</text>
+<path d="M384.0,137.0 L420.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="402.0" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">落盘</text>
+<rect x="426.0" y="100.0" width="145.0" height="74.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="498.5" y="126.0" font-size="13.5" fill="#7c3aed" text-anchor="middle" font-weight="700">对象存储
++ 自动缓存</text>
+<text x="498.5" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">无冷热层</text>
+<path d="M577.0,137.0 L613.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="595.0" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">读取</text>
+<rect x="619.0" y="100.0" width="145.0" height="74.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="691.5" y="126.0" font-size="13.5" fill="#059669" text-anchor="middle" font-weight="700">查询算力池</text>
+<text x="691.5" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">按用途切池</text>
+<path d="M770.0,137.0 L806.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="788.0" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">展示</text>
+<rect x="812.0" y="100.0" width="145.0" height="74.0" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.2"/>
+<text x="884.5" y="126.0" font-size="13.5" fill="#ea580c" text-anchor="middle" font-weight="700">HyperDX
+/ SQL</text>
+<text x="884.5" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">看板 / 排查</text>
+</svg>

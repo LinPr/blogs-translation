@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 998 272" width="998" height="272" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="998" height="272" fill="#ffffff"/>
+<text x="499.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">SQL 告警的执行链路</text>
+<text x="499.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">把判定逻辑下沉进 SQL，告警配置只剩下「返回 1 就触发」</text>
+<rect x="40.0" y="100.0" width="153.0" height="74.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="116.5" y="126.0" font-size="13.5" fill="#2563eb" text-anchor="middle" font-weight="700">看板上下文</text>
+<text x="116.5" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">时间范围 / 间隔 / 过</text>
+<text x="116.5" y="161.0" font-size="11.5" fill="#64748b" text-anchor="middle">滤器 / source</text>
+<text x="116.5" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">每次评估重新绑定</text>
+<path d="M199.0,137.0 L289.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="244.0" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">填入占位符</text>
+<rect x="295.0" y="100.0" width="153.0" height="74.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="371.5" y="126.0" font-size="13.5" fill="#0d9488" text-anchor="middle" font-weight="700">参数与宏注入</text>
+<text x="371.5" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">参数填时间，宏注入过滤</text>
+<text x="371.5" y="161.0" font-size="11.5" fill="#64748b" text-anchor="middle">与源表</text>
+<text x="371.5" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">同一份 SQL 复用</text>
+<path d="M454.0,137.0 L544.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="499.0" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">无需外部阈值</text>
+<rect x="550.0" y="100.0" width="153.0" height="74.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="626.5" y="126.0" font-size="13.5" fill="#7c3aed" text-anchor="middle" font-weight="700">查询内完成判定</text>
+<text x="626.5" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">窗口函数算基线 + if()</text>
+<text x="626.5" y="161.0" font-size="11.5" fill="#64748b" text-anchor="middle"> 返回 1 或 0</text>
+<text x="626.5" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">复杂度在查询里</text>
+<path d="M709.0,137.0 L799.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="754.0" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">按分组分别告警</text>
+<rect x="805.0" y="100.0" width="153.0" height="74.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="881.5" y="126.0" font-size="13.5" fill="#059669" text-anchor="middle" font-weight="700">结果解读与触发</text>
+<text x="881.5" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">末位数值列逐桶评估，非</text>
+<text x="881.5" y="161.0" font-size="11.5" fill="#64748b" text-anchor="middle">数值列分组</text>
+<text x="881.5" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">逐服务/环境独立</text>
+</svg>

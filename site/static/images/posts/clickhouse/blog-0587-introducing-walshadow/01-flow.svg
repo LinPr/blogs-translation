@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 996 272" width="996" height="272" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="996" height="272" fill="#ffffff"/>
+<text x="498.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">WalShadow 的四级流水线</text>
+<text x="498.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">数据不经过影子库，schema 与堆记录分成两条路走</text>
+<rect x="40.0" y="100.0" width="120.0" height="74.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="100.0" y="126.0" font-size="13.5" fill="#2563eb" text-anchor="middle" font-weight="700">源 Postgres</text>
+<text x="100.0" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">物理 WAL 流</text>
+<text x="100.0" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">与物理备库同一条流</text>
+<path d="M166.0,137.0 L233.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="199.5" y="129.0" font-size="9.5" fill="#64748b" text-anchor="middle">catalog 记录</text>
+<rect x="239.0" y="100.0" width="120.0" height="74.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="299.0" y="126.0" font-size="13.5" fill="#0d9488" text-anchor="middle" font-weight="700">影子 schema 库</text>
+<text x="299.0" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">回放 catalog 记</text>
+<text x="299.0" y="161.0" font-size="11.5" fill="#64748b" text-anchor="middle">录</text>
+<text x="299.0" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">只维护表/列/类型</text>
+<path d="M365.0,137.0 L432.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="398.5" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">堆记录</text>
+<rect x="438.0" y="100.0" width="120.0" height="74.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="498.0" y="126.0" font-size="13.5" fill="#7c3aed" text-anchor="middle" font-weight="700">解码器池</text>
+<text x="498.0" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">Rust 并行解堆记</text>
+<text x="498.0" y="161.0" font-size="11.5" fill="#64748b" text-anchor="middle">录</text>
+<text x="498.0" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">不占用影子库资源</text>
+<path d="M564.0,137.0 L631.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="597.5" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">按表分组</text>
+<rect x="637.0" y="100.0" width="120.0" height="74.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="697.0" y="126.0" font-size="13.5" fill="#059669" text-anchor="middle" font-weight="700">原生 block</text>
+<text x="697.0" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">按表攒成 ClickH</text>
+<text x="697.0" y="161.0" font-size="11.5" fill="#64748b" text-anchor="middle">ouse 块</text>
+<text x="697.0" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">无 JSON 中间格式</text>
+<path d="M763.0,137.0 L830.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="796.5" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">带 _lsn</text>
+<rect x="836.0" y="100.0" width="120.0" height="74.0" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.2"/>
+<text x="896.0" y="126.0" font-size="13.5" fill="#ea580c" text-anchor="middle" font-weight="700">inserter 池</text>
+<text x="896.0" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">并发写入</text>
+<text x="896.0" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">乱序靠 _lsn 收敛</text>
+</svg>

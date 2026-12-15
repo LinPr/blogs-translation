@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 993 272" width="993" height="272" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="993" height="272" fill="#ffffff"/>
+<text x="496.5" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">批量迁移：经 S3 中转的两步式搬运</text>
+<text x="496.5" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">Redshift 按 slice 并行导出，ClickHouse 按文件并行读入，两侧都能吃满带宽</text>
+<rect x="40.0" y="100.0" width="117.0" height="74.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="98.5" y="126.0" font-size="13.5" fill="#2563eb" text-anchor="middle" font-weight="700">Redshift</text>
+<text x="98.5" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">8.32 亿行 826GB</text>
+<path d="M163.0,137.0 L233.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="198.0" y="129.0" font-size="10.645161290322582" fill="#64748b" text-anchor="middle">SELECT 子集</text>
+<rect x="239.0" y="100.0" width="117.0" height="74.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="297.5" y="126.0" font-size="13.5" fill="#0d9488" text-anchor="middle" font-weight="700">UNLOAD</text>
+<text x="297.5" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">13 分 05 秒</text>
+<path d="M362.0,137.0 L432.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="397.0" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">分片落盘</text>
+<rect x="438.0" y="100.0" width="117.0" height="74.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="496.5" y="126.0" font-size="13.5" fill="#7c3aed" text-anchor="middle" font-weight="700">S3 (Parquet)</text>
+<text x="496.5" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">990GB</text>
+<path d="M561.0,137.0 L631.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="596.0" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">读+转换</text>
+<rect x="637.0" y="100.0" width="117.0" height="74.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="695.5" y="126.0" font-size="13.5" fill="#059669" text-anchor="middle" font-weight="700">s3Cluster</text>
+<text x="695.5" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">21 分 25 秒</text>
+<path d="M760.0,137.0 L830.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="795.0" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">INSERT</text>
+<rect x="836.0" y="100.0" width="117.0" height="74.0" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.2"/>
+<text x="894.5" y="126.0" font-size="13.5" fill="#ea580c" text-anchor="middle" font-weight="700">ClickHouse</text>
+<text x="894.5" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">487.99GB</text>
+</svg>

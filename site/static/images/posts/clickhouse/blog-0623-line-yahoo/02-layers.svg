@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 450" width="760" height="450" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="760" height="450" fill="#ffffff"/>
+<text x="380.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">LY 的多层可观测性栈</text>
+<text x="380.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">越往下越接近根因，最底层的请求日志提供「任意时刻系统在做什么」的完整证据</text>
+<rect x="100.0" y="100.0" width="560.0" height="64.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="120.0" y="126.0" font-size="13.5" fill="#2563eb" text-anchor="start" font-weight="700">端到端探测</text>
+<text x="120.0" y="148.0" font-size="12" fill="#64748b" text-anchor="start">持续测量消息从 producer 到 broker 再到 consumer 的完整耗时</text>
+<path d="M380.0,166.0 L380.0,180.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="100.0" y="182.0" width="560.0" height="64.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="120.0" y="208.0" font-size="13.5" fill="#0d9488" text-anchor="start" font-weight="700">Async Profiler</text>
+<text x="120.0" y="230.0" font-size="12" fill="#64748b" text-anchor="start">持续剖析 Kafka 进程，抓取 CPU 行为与 JVM 层热点</text>
+<path d="M380.0,248.0 L380.0,262.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="100.0" y="264.0" width="560.0" height="64.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="120.0" y="290.0" font-size="13.5" fill="#7c3aed" text-anchor="start" font-weight="700">内核与硬件层</text>
+<text x="120.0" y="312.0" font-size="12" fill="#64748b" text-anchor="start">delay accounting、eBPF 工具、按盘读采集、SMART exporter</text>
+<path d="M380.0,330.0 L380.0,344.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="100.0" y="346.0" width="560.0" height="64.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="120.0" y="372.0" font-size="13.5" fill="#059669" text-anchor="start" font-weight="700">API 请求日志（ClickHouse）</text>
+<text x="120.0" y="394.0" font-size="12" fill="#64748b" text-anchor="start">把每一笔 produce / fetch / consume / 复制 / 管理请求持久化，用于毫秒级回溯</text>
+</svg>

@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 998 272" width="998" height="272" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="998" height="272" fill="#ffffff"/>
+<text x="499.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">一次查询跨本地与远端执行</text>
+<text x="499.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">远端 join 留在远端，结果流回本地后再与本地文件 join，因此网络传输量决定耗时</text>
+<rect x="40.0" y="100.0" width="138.0" height="74.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="109.0" y="126.0" font-size="13.5" fill="#2563eb" text-anchor="middle" font-weight="700">ClickHouse Local</text>
+<text x="109.0" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">本地 SQL 前端</text>
+<text x="109.0" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">clickhouse local -m</text>
+<path d="M184.0,137.0 L294.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="239.0" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">remoteSecure()</text>
+<rect x="300.0" y="100.0" width="138.0" height="74.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="369.0" y="126.0" font-size="13.5" fill="#0d9488" text-anchor="middle" font-weight="700">remoteSecure</text>
+<text x="369.0" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">建临时表并读取</text>
+<text x="369.0" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">需 REMOTE 权限</text>
+<path d="M444.0,137.0 L554.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="499.0" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">流回结果集</text>
+<rect x="560.0" y="100.0" width="138.0" height="74.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="629.0" y="126.0" font-size="13.5" fill="#7c3aed" text-anchor="middle" font-weight="700">ClickHouse Cloud</text>
+<text x="629.0" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">pypi 两张表 join</text>
+<text x="629.0" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">EXPLAIN PLAN</text>
+<path d="M704.0,137.0 L814.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="759.0" y="129.0" font-size="10.392156862745095" fill="#64748b" text-anchor="middle">file(data/*.json)</text>
+<rect x="820.0" y="100.0" width="138.0" height="74.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="889.0" y="126.0" font-size="13.5" fill="#059669" text-anchor="middle" font-weight="700">file() 本地 JSON</text>
+<text x="889.0" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">与 GitHub 数据关联</text>
+<text x="889.0" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">可先 LIMIT 裁剪</text>
+</svg>

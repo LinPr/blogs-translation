@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 995 272" width="995" height="272" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="995" height="272" fill="#ffffff"/>
+<text x="497.5" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">从 GA4 到 ClickHouse 的数据链路</text>
+<text x="497.5" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">Google 负责采集，ClickHouse 负责长期存储与查询</text>
+<rect x="40.0" y="100.0" width="111.0" height="74.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="95.5" y="126.0" font-size="13.5" fill="#2563eb" text-anchor="middle" font-weight="700">GA4</text>
+<text x="95.5" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">网站埋点</text>
+<text x="95.5" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">原始事件，不采样</text>
+<path d="M157.0,137.0 L235.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="196.0" y="129.0" font-size="11.212121212121211" fill="#64748b" text-anchor="middle">Export Data</text>
+<rect x="241.0" y="100.0" width="111.0" height="74.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="296.5" y="126.0" font-size="13.5" fill="#0d9488" text-anchor="middle" font-weight="700">BigQuery</text>
+<text x="296.5" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">日表/intraday</text>
+<text x="296.5" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">事件表按天生成</text>
+<path d="M358.0,137.0 L436.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="397.0" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">调度查询</text>
+<rect x="442.0" y="100.0" width="111.0" height="74.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="497.5" y="126.0" font-size="13.5" fill="#7c3aed" text-anchor="middle" font-weight="700">GCS</text>
+<text x="497.5" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">Parquet</text>
+<text x="497.5" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">导出即压缩</text>
+<path d="M559.0,137.0 L637.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="598.0" y="129.0" font-size="9.5" fill="#64748b" text-anchor="middle">gcs() / S3Queue</text>
+<rect x="643.0" y="100.0" width="111.0" height="74.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="698.5" y="126.0" font-size="13.5" fill="#059669" text-anchor="middle" font-weight="700">ClickHouse</text>
+<text x="698.5" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">MergeTree</text>
+<text x="698.5" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">无限保留</text>
+<path d="M760.0,137.0 L838.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="799.0" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">SQL</text>
+<rect x="844.0" y="100.0" width="111.0" height="74.0" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.2"/>
+<text x="899.5" y="126.0" font-size="13.5" fill="#ea580c" text-anchor="middle" font-weight="700">Superset</text>
+<text x="899.5" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">看板报表</text>
+<text x="899.5" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">物理数据集</text>
+</svg>

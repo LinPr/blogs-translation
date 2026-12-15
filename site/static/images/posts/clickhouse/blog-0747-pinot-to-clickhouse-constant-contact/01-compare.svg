@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 870 366" width="870" height="366" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="870" height="366" fill="#ffffff"/>
+<text x="435.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">Pinot 与 ClickHouse 的栈对照</text>
+<text x="435.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">同一份事件负载，两套组件与读盘模型的差异</text>
+<rect x="40.0" y="110.0" width="360.0" height="206.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="60.0" y="138.0" font-size="14" fill="#2563eb" text-anchor="start" font-weight="700">Apache Pinot（2024 年底）</text>
+<text x="60.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· broker + server + controller + ZooKeeper</text>
+<text x="60.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· 每进程 16 GB 堆内存（Java）</text>
+<text x="60.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· MMAP 把 segment 映射进内存</text>
+<text x="60.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· 不支持 compaction，每天新建 segment</text>
+<text x="60.0" y="260.0" font-size="12" fill="#64748b" text-anchor="start">· 累计约 180 GB，超内存后 TLB 争用</text>
+<text x="60.0" y="284.0" font-size="12" fill="#64748b" text-anchor="start">· 同样吞吐需 4 server + 3 broker</text>
+<rect x="470.0" y="110.0" width="360.0" height="206.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="490.0" y="138.0" font-size="14" fill="#059669" text-anchor="start" font-weight="700">ClickHouse</text>
+<text x="490.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· 单 server + ClickHouse Keeper</text>
+<text x="490.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· 每进程 2 GB 内存（C++）</text>
+<text x="490.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· pread 位置读取 + 预取 / 缓存</text>
+<text x="490.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· LSM 原生合并 SSTable</text>
+<text x="490.0" y="260.0" font-size="12" fill="#64748b" text-anchor="start">· 180 GB 合并为单个 35 GB part</text>
+<text x="490.0" y="284.0" font-size="12" fill="#64748b" text-anchor="start">· 单节点单线程亚秒级响应</text>
+<text x="435.0" y="217.0" font-size="13" fill="#94a3b8" text-anchor="middle" font-weight="700">vs</text>
+</svg>

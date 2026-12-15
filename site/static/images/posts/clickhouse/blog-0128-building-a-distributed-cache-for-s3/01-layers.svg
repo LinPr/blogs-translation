@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 450" width="760" height="450" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="760" height="450" fill="#ffffff"/>
+<text x="380.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">四层存储：延迟差才是关键</text>
+<text x="380.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">越往下越快，缓存就是把热数据向下搬</text>
+<rect x="70.0" y="100.0" width="620.0" height="64.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="90.0" y="126.0" font-size="13.5" fill="#2563eb" text-anchor="start" font-weight="700">S3 对象存储</text>
+<text x="90.0" y="148.0" font-size="12" fill="#64748b" text-anchor="start">尾延迟约 500 ms、5K IOPS、约 2 GB/s：吞吐尚可，但延迟是真正的瓶颈</text>
+<path d="M380.0,166.0 L380.0,180.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="70.0" y="182.0" width="620.0" height="64.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="90.0" y="208.0" font-size="13.5" fill="#0d9488" text-anchor="start" font-weight="700">SSD 本地缓存</text>
+<text x="90.0" y="230.0" font-size="12" fill="#64748b" text-anchor="start">约 1 ms、100K IOPS、约 4 GB/s：filesystem cache 所在层，仍与单节点绑定</text>
+<path d="M380.0,248.0 L380.0,262.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="70.0" y="264.0" width="620.0" height="64.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="90.0" y="290.0" font-size="13.5" fill="#7c3aed" text-anchor="start" font-weight="700">网络（同可用区）</text>
+<text x="90.0" y="312.0" font-size="12" fill="#64748b" text-anchor="start">约 100–250 µs、1.5–12.5 GB/s：分布式缓存能共享的前提</text>
+<path d="M380.0,330.0 L380.0,344.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="70.0" y="346.0" width="620.0" height="64.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="90.0" y="372.0" font-size="13.5" fill="#059669" text-anchor="start" font-weight="700">内存</text>
+<text x="90.0" y="394.0" font-size="12" fill="#64748b" text-anchor="start">约 250 ns、100M IOPS、约 100 GB/s：userspace page cache 与 OS page cache</text>
+</svg>

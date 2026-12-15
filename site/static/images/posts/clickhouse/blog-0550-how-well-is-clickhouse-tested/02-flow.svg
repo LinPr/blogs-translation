@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 995 272" width="995" height="272" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="995" height="272" fill="#ffffff"/>
+<text x="497.5" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">PR 里 sanitizer 只跑哪些测试</text>
+<text x="497.5" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">另有两个来源永远全跑：本 PR 触碰的文件、过去 30 天失败过的测试</text>
+<rect x="40.0" y="100.0" width="147.0" height="74.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="113.5" y="126.0" font-size="13.5" fill="#2563eb" text-anchor="middle" font-weight="700">PR 变更行</text>
+<text x="113.5" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">取 diff 中的 C++ 行</text>
+<text x="113.5" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">diff</text>
+<path d="M193.0,137.0 L290.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="241.5" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">按区域匹配</text>
+<rect x="296.0" y="100.0" width="147.0" height="74.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="369.5" y="126.0" font-size="13.5" fill="#0d9488" text-anchor="middle" font-weight="700">per-test 覆盖表</text>
+<text x="369.5" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">最近 3 份夜间导出</text>
+<text x="369.5" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">CIDB 约 360 亿行</text>
+<path d="M449.0,137.0 L546.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="497.5" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">过宽或过泛则忽略</text>
+<rect x="552.0" y="100.0" width="147.0" height="74.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="625.5" y="126.0" font-size="13.5" fill="#7c3aed" text-anchor="middle" font-weight="700">候选打分</text>
+<text x="625.5" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">罕见且窄 &gt; 热门且宽</text>
+<text x="625.5" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">&gt;40 行或 &gt;150 测试</text>
+<path d="M705.0,137.0 L802.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="753.5" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">前两名来源并存</text>
+<rect x="808.0" y="100.0" width="147.0" height="74.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="881.5" y="126.0" font-size="13.5" fill="#059669" text-anchor="middle" font-weight="700">定向 job</text>
+<text x="881.5" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">250 功能 / 100 集成</text>
+<text x="881.5" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">约 25 分钟起</text>
+</svg>

@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 997 272" width="997" height="272" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="997" height="272" fill="#ffffff"/>
+<text x="498.5" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">LogHouse 的四段式可观测性管线</text>
+<text x="498.5" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">2013 年 Twitter 定下的结构十年未变，变的是每一段都换成了可替换的开源组件</text>
+<rect x="40.0" y="100.0" width="117.0" height="74.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="98.5" y="126.0" font-size="13.5" fill="#2563eb" text-anchor="middle" font-weight="700">采集</text>
+<text x="98.5" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">OpenTelemetry</text>
+<text x="98.5" y="161.0" font-size="11.5" fill="#64748b" text-anchor="middle"> Collector</text>
+<text x="98.5" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">Kubernetes 侧</text>
+<path d="M163.0,137.0 L234.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="198.5" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">OTLP</text>
+<rect x="240.0" y="100.0" width="117.0" height="74.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="298.5" y="126.0" font-size="13.5" fill="#0d9488" text-anchor="middle" font-weight="700">缓冲</text>
+<text x="298.5" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">可选 Kafka</text>
+<text x="298.5" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">削峰填谷</text>
+<path d="M363.0,137.0 L434.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="398.5" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">可选</text>
+<rect x="440.0" y="100.0" width="117.0" height="74.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="498.5" y="126.0" font-size="13.5" fill="#7c3aed" text-anchor="middle" font-weight="700">存储</text>
+<text x="498.5" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">ClickHouse</text>
+<text x="498.5" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">10PB→600TB</text>
+<path d="M563.0,137.0 L634.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="598.5" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">压缩 16x</text>
+<rect x="640.0" y="100.0" width="117.0" height="74.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="698.5" y="126.0" font-size="13.5" fill="#059669" text-anchor="middle" font-weight="700">呈现</text>
+<text x="698.5" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">Grafana</text>
+<text x="698.5" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">日志探索</text>
+<path d="M763.0,137.0 L834.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="798.5" y="129.0" font-size="9.85294117647059" fill="#64748b" text-anchor="middle">查询 / 仪表盘</text>
+<rect x="840.0" y="100.0" width="117.0" height="74.0" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.2"/>
+<text x="898.5" y="126.0" font-size="13.5" fill="#ea580c" text-anchor="middle" font-weight="700">告警</text>
+<text x="898.5" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">Grafana 内置</text>
+<text x="898.5" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">告警规则</text>
+</svg>

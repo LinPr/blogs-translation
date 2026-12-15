@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 983 272" width="983" height="272" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="983" height="272" fill="#ffffff"/>
+<text x="491.5" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">ClickStack 的三个组件与云上托管边界</text>
+<text x="491.5" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">就绪的 OTel Collector → ClickHouse → HyperDX，Cloud 版把 UI 收进控制台</text>
+<rect x="40.0" y="100.0" width="180.0" height="74.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="130.0" y="126.0" font-size="13.5" fill="#2563eb" text-anchor="middle" font-weight="700">OTel Collector</text>
+<text x="130.0" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">ClickStack 定制分发包</text>
+<text x="130.0" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">支持任意可观测格式</text>
+<path d="M226.0,137.0 L275.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="250.5" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">OTLP</text>
+<rect x="281.0" y="100.0" width="180.0" height="74.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="371.0" y="126.0" font-size="13.5" fill="#0d9488" text-anchor="middle" font-weight="700">ClickHouse</text>
+<text x="371.0" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">存储与检索</text>
+<text x="371.0" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">存算分离、S3 后端</text>
+<path d="M467.0,137.0 L516.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="491.5" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">SQL</text>
+<rect x="522.0" y="100.0" width="180.0" height="74.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="612.0" y="126.0" font-size="13.5" fill="#7c3aed" text-anchor="middle" font-weight="700">HyperDX</text>
+<text x="612.0" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">查询与可视化 UI</text>
+<text x="612.0" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">日志/指标/链路/会话回放</text>
+<path d="M708.0,137.0 L757.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="732.5" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">SSO</text>
+<rect x="763.0" y="100.0" width="180.0" height="74.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="853.0" y="126.0" font-size="13.5" fill="#059669" text-anchor="middle" font-weight="700">云控制台</text>
+<text x="853.0" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">统一鉴权、一键启动</text>
+<text x="853.0" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">不用自己跑组件</text>
+</svg>

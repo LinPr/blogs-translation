@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 997 272" width="997" height="272" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="997" height="272" fill="#ffffff"/>
+<text x="498.5" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">Notebook 里一次问答的调用链</text>
+<text x="498.5" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">模型不直接吐 SQL，而是挑工具；工具内部再拼出经过优化的查询</text>
+<rect x="40.0" y="100.0" width="161.0" height="74.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="120.5" y="126.0" font-size="13.5" fill="#2563eb" text-anchor="middle" font-weight="700">用户 prompt</text>
+<text x="120.5" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">SRE 用自然语言问「按 service 看错误率」</text>
+<path d="M207.0,137.0 L286.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="246.5" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">自然语言</text>
+<rect x="292.0" y="100.0" width="161.0" height="74.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="372.5" y="126.0" font-size="13.5" fill="#0d9488" text-anchor="middle" font-weight="700">LLM（Claude）</text>
+<text x="372.5" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">选择 runSearch / 图表 / 聚合等工具</text>
+<path d="M459.0,137.0 L538.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="498.5" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">工具调用</text>
+<rect x="544.0" y="100.0" width="161.0" height="74.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="624.5" y="126.0" font-size="13.5" fill="#7c3aed" text-anchor="middle" font-weight="700">ClickStack 内部工具</text>
+<text x="624.5" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">拼结构化查询规格，可走物化视图</text>
+<path d="M711.0,137.0 L790.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="750.5" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">优化的 SQL</text>
+<rect x="796.0" y="100.0" width="161.0" height="74.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="876.5" y="126.0" font-size="13.5" fill="#059669" text-anchor="middle" font-weight="700">ClickHouse</text>
+<text x="876.5" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">真实执行，结果流式回填单元格</text>
+</svg>

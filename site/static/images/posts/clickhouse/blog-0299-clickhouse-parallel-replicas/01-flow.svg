@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 993 244" width="993" height="244" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="993" height="244" fill="#ffffff"/>
+<text x="496.5" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">一个 GROUP BY 在 parallel replicas 下的执行路径</text>
+<text x="496.5" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">granule 在运行时动态分发，节点只回传可合并的局部状态</text>
+<rect x="40.0" y="100.0" width="117.0" height="74.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="98.5" y="126.0" font-size="13.5" fill="#2563eb" text-anchor="middle" font-weight="700">Coordinator</text>
+<text x="98.5" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">按 granule 切</text>
+<text x="98.5" y="161.0" font-size="11.5" fill="#64748b" text-anchor="middle">片</text>
+<path d="M163.0,137.0 L233.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="198.0" y="129.0" font-size="9.705882352941178" fill="#64748b" text-anchor="middle">granule 分配</text>
+<rect x="239.0" y="100.0" width="117.0" height="74.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="297.5" y="126.0" font-size="13.5" fill="#0d9488" text-anchor="middle" font-weight="700">Replica</text>
+<text x="297.5" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">每核一条流水线</text>
+<path d="M362.0,137.0 L432.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="397.0" y="129.0" font-size="11.0" fill="#64748b" text-anchor="middle">并行过滤聚合</text>
+<rect x="438.0" y="100.0" width="117.0" height="74.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="496.5" y="126.0" font-size="13.5" fill="#7c3aed" text-anchor="middle" font-weight="700">局部状态</text>
+<text x="496.5" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">可合并的部分聚合</text>
+<path d="M561.0,137.0 L631.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="596.0" y="129.0" font-size="9.5" fill="#64748b" text-anchor="middle">partial states</text>
+<rect x="637.0" y="100.0" width="117.0" height="74.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="695.5" y="126.0" font-size="13.5" fill="#059669" text-anchor="middle" font-weight="700">Coordinator</text>
+<text x="695.5" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">最终合并</text>
+<path d="M760.0,137.0 L830.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="795.0" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">全局合并</text>
+<rect x="836.0" y="100.0" width="117.0" height="74.0" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.2"/>
+<text x="894.5" y="126.0" font-size="13.5" fill="#ea580c" text-anchor="middle" font-weight="700">排序 + LIMIT</text>
+<text x="894.5" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">返回结果</text>
+</svg>

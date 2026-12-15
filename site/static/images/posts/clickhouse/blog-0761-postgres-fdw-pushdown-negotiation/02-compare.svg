@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 870 294" width="870" height="294" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="870" height="294" fill="#ffffff"/>
+<text x="435.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">一个子句决定数量级差异</text>
+<text x="435.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">上层节点是 all-or-nothing：窗口函数未映射时，整个分组结果都得拉回 Postgres 计算</text>
+<rect x="40.0" y="110.0" width="360.0" height="134.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="60.0" y="138.0" font-size="14" fill="#059669" text-anchor="start" font-weight="700">所有子句都推下</text>
+<text x="60.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· wire 上只走 100 行</text>
+<text x="60.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· 约 80 ms</text>
+<text x="60.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· GROUP BY / 窗口 / LIMIT 都在远端</text>
+<rect x="470.0" y="110.0" width="360.0" height="134.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="490.0" y="138.0" font-size="14" fill="#2563eb" text-anchor="start" font-weight="700">有一个子句没推下</text>
+<text x="490.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· 上层节点整体回落本地</text>
+<text x="490.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· 数分钟</text>
+<text x="490.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· wire 上搬数千万行原始行</text>
+<text x="435.0" y="181.0" font-size="13" fill="#94a3b8" text-anchor="middle" font-weight="700">vs</text>
+</svg>

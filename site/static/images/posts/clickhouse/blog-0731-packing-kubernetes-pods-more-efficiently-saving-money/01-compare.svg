@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 870 318" width="870" height="318" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="870" height="318" fill="#ffffff"/>
+<text x="435.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">调度打分策略决定装箱密度</text>
+<text x="435.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">同一批 ClickHouse Pod，两种评分方向带来完全不同的节点数量与成本</text>
+<rect x="40.0" y="110.0" width="360.0" height="158.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="60.0" y="138.0" font-size="14" fill="#2563eb" text-anchor="start" font-weight="700">LeastAllocated（默认）</text>
+<text x="60.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· 打分偏向空闲节点</text>
+<text x="60.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· Pod 被打散到多台机器</text>
+<text x="60.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· 单节点利用率上不去，难以缩容</text>
+<text x="60.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· 同量 Pod 需要更多 EC2 节点</text>
+<rect x="470.0" y="110.0" width="360.0" height="158.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="490.0" y="138.0" font-size="14" fill="#2563eb" text-anchor="start" font-weight="700">MostAllocated（改后）</text>
+<text x="490.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· 打分偏向已用率高的节点</text>
+<text x="490.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· Pod 向少数节点集中</text>
+<text x="490.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· 老节点利用率快速跌破阈值，可被回收</text>
+<text x="490.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· 集群整体利用率升到 70%</text>
+<text x="435.0" y="193.0" font-size="13" fill="#94a3b8" text-anchor="middle" font-weight="700">vs</text>
+</svg>

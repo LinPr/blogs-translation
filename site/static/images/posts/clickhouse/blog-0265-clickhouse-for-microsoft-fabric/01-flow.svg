@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 498" width="780" height="498" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="780" height="498" fill="#ffffff"/>
+<text x="390.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">一条查询路径上的四个角色</text>
+<text x="390.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">公开预览阶段同步为时点快照；OneLake 全程保持为唯一事实来源</text>
+<rect x="40.0" y="100.0" width="700.0" height="80.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="60.0" y="126.0" font-size="13.5" fill="#2563eb" text-anchor="start" font-weight="700">控制面：Fabric 工作区</text>
+<text x="60.0" y="148.0" font-size="12" fill="#64748b" text-anchor="start">创建 item 时 Fabric 通过生命周期 API 调后端；Entra token 经 Workload Client SDK 交给我们校验，按租</text>
+<text x="60.0" y="165.0" font-size="12" fill="#64748b" text-anchor="start">户与对象 ID 确定性推导出 ClickHouse Cloud 身份，organization 角色由工作区角色映射。</text>
+<path d="M390.0,182.0 L390.0,196.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="40.0" y="198.0" width="700.0" height="64.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="60.0" y="224.0" font-size="13.5" fill="#0d9488" text-anchor="start" font-weight="700">数据面：OneLake 作为事实来源</text>
+<text x="60.0" y="246.0" font-size="12" fill="#64748b" text-anchor="start">表始终留在 OneLake，受治理、被统一。ClickHouse 侧存的是加速副本，不是新的来源。</text>
+<path d="M390.0,264.0 L390.0,278.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="40.0" y="280.0" width="700.0" height="80.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="60.0" y="306.0" font-size="13.5" fill="#7c3aed" text-anchor="start" font-weight="700">摄取：ClickPipes 直读 OneLake</text>
+<text x="60.0" y="328.0" font-size="12" fill="#64748b" text-anchor="start">与 S3 / Azure Blob 对象存储管道同一套受管摄取机制：ClickPipe 用已授权凭据直接读表、映射类型、流入服务；</text>
+<text x="60.0" y="345.0" font-size="12" fill="#64748b" text-anchor="start">无需自建管道，Azure 内流转无出口费用。</text>
+<path d="M390.0,362.0 L390.0,376.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="40.0" y="378.0" width="700.0" height="80.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="60.0" y="404.0" font-size="13.5" fill="#059669" text-anchor="start" font-weight="700">算力：专用 ClickHouse Cloud 服务（Azure）</text>
+<text x="60.0" y="426.0" font-size="12" fill="#64748b" text-anchor="start">部署在离 Fabric capacity 最近的受支持区域，可纵向/横向扩展，默认空闲挂起。经 Microsoft Marketplace 单</text>
+<text x="60.0" y="443.0" font-size="12" fill="#64748b" text-anchor="start">独计费，因此 agent 与应用负载不与 Power BI capacity 抢 CU。</text>
+</svg>

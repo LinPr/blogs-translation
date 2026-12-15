@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 995 272" width="995" height="272" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="995" height="272" fill="#ffffff"/>
+<text x="497.5" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">QBit 的写入与查询路径</text>
+<text x="497.5" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">精度由查询时读取的位平面层数决定，落盘数据本身不变</text>
+<rect x="40.0" y="100.0" width="115.0" height="74.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="97.5" y="126.0" font-size="13.5" fill="#2563eb" text-anchor="middle" font-weight="700">Float64 × 8</text>
+<text x="97.5" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">原始向量</text>
+<text x="97.5" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">写入前的向量</text>
+<path d="M161.0,137.0 L234.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="197.5" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">按位切分</text>
+<rect x="240.0" y="100.0" width="115.0" height="74.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="297.5" y="126.0" font-size="13.5" fill="#0d9488" text-anchor="middle" font-weight="700">按位转置</text>
+<text x="297.5" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">相同位号归为一组</text>
+<text x="297.5" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">bit planes</text>
+<path d="M361.0,137.0 L434.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="440.0" y="100.0" width="115.0" height="74.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="497.5" y="126.0" font-size="13.5" fill="#7c3aed" text-anchor="middle" font-weight="700">打包成 Tuple</text>
+<text x="497.5" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">64 × FixedStr</text>
+<text x="497.5" y="161.0" font-size="11.5" fill="#64748b" text-anchor="middle">ing(1)</text>
+<text x="497.5" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">磁盘布局</text>
+<path d="M561.0,137.0 L634.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="597.5" y="129.0" font-size="9.5" fill="#64748b" text-anchor="middle">granularity=16</text>
+<rect x="640.0" y="100.0" width="115.0" height="74.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="697.5" y="126.0" font-size="13.5" fill="#059669" text-anchor="middle" font-weight="700">只读前 16 组</text>
+<text x="697.5" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">跳过其余 75%</text>
+<text x="697.5" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">I/O 减少</text>
+<path d="M761.0,137.0 L834.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="840.0" y="100.0" width="115.0" height="74.0" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.2"/>
+<text x="897.5" y="126.0" font-size="13.5" fill="#ea580c" text-anchor="middle" font-weight="700">反转置算距离</text>
+<text x="897.5" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">SimSimd 向量化</text>
+<text x="897.5" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">O(n) 扫描</text>
+</svg>

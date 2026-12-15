@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 997 272" width="997" height="272" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="997" height="272" fill="#ffffff"/>
+<text x="498.5" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">Event Deltas 的归因流程</text>
+<text x="498.5" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">不必预先建模，直接对比两组 span 的属性取值分布</text>
+<rect x="40.0" y="100.0" width="164.0" height="74.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="122.0" y="126.0" font-size="13.5" fill="#2563eb" text-anchor="middle" font-weight="700">密度热力图</text>
+<text x="122.0" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">横轴时间、纵轴时长，颜色</text>
+<text x="122.0" y="161.0" font-size="11.5" fill="#64748b" text-anchor="middle">是桶内 span 数</text>
+<text x="122.0" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">发现异常带</text>
+<path d="M210.0,137.0 L285.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="247.5" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">bbox 区域</text>
+<rect x="291.0" y="100.0" width="164.0" height="74.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="373.0" y="126.0" font-size="13.5" fill="#0d9488" text-anchor="middle" font-weight="700">框选高延迟区</text>
+<text x="373.0" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">把偏慢的 span 划成离群</text>
+<text x="373.0" y="161.0" font-size="11.5" fill="#64748b" text-anchor="middle">集合</text>
+<text x="373.0" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">定义对比集合</text>
+<path d="M461.0,137.0 L536.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="498.5" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">各取样本</text>
+<rect x="542.0" y="100.0" width="164.0" height="74.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="624.0" y="126.0" font-size="13.5" fill="#7c3aed" text-anchor="middle" font-weight="700">双查询取样</text>
+<text x="624.0" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">离群组与正常组各取一份样</text>
+<text x="624.0" y="161.0" font-size="11.5" fill="#64748b" text-anchor="middle">本</text>
+<text x="624.0" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">同一时间窗</text>
+<path d="M712.0,137.0 L787.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="749.5" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">偏置程度</text>
+<rect x="793.0" y="100.0" width="164.0" height="74.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="875.0" y="126.0" font-size="13.5" fill="#059669" text-anchor="middle" font-weight="700">按偏置排序</text>
+<text x="875.0" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">离群组里显著更常见的值排</text>
+<text x="875.0" y="161.0" font-size="11.5" fill="#64748b" text-anchor="middle">最前</text>
+<text x="875.0" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">给出候选根因</text>
+</svg>

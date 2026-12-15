@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 995 244" width="995" height="244" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="995" height="244" fill="#ffffff"/>
+<text x="497.5" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">设计 token 从 Figma 流到产品</text>
+<text x="497.5" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">改 token 不必改组件代码，一条构建链路贯穿设计与实现</text>
+<rect x="40.0" y="100.0" width="139.0" height="74.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="109.5" y="126.0" font-size="13.5" fill="#2563eb" text-anchor="middle" font-weight="700">Figma</text>
+<text x="109.5" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">Tokens Studio 插</text>
+<text x="109.5" y="161.0" font-size="11.5" fill="#64748b" text-anchor="middle">件</text>
+<path d="M185.0,137.0 L228.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="206.5" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">导出</text>
+<rect x="234.0" y="100.0" width="139.0" height="74.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="303.5" y="126.0" font-size="13.5" fill="#0d9488" text-anchor="middle" font-weight="700">Style Dictionary</text>
+<text x="303.5" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">token JSON 转译</text>
+<path d="M379.0,137.0 L422.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="400.5" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">构建</text>
+<rect x="428.0" y="100.0" width="139.0" height="74.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="497.5" y="126.0" font-size="13.5" fill="#7c3aed" text-anchor="middle" font-weight="700">主题 CSS</text>
+<text x="497.5" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">一组 CSS 变量</text>
+<path d="M573.0,137.0 L616.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="594.5" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">引用</text>
+<rect x="622.0" y="100.0" width="139.0" height="74.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="691.5" y="126.0" font-size="13.5" fill="#059669" text-anchor="middle" font-weight="700">Click UI</text>
+<text x="691.5" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">封装成组件</text>
+<path d="M767.0,137.0 L810.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="788.5" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">渲染</text>
+<rect x="816.0" y="100.0" width="139.0" height="74.0" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.2"/>
+<text x="885.5" y="126.0" font-size="13.5" fill="#ea580c" text-anchor="middle" font-weight="700">Console</text>
+<text x="885.5" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">最终界面</text>
+</svg>

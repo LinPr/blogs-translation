@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 930 342" width="930" height="342" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="930" height="342" fill="#ffffff"/>
+<text x="465.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">两种「多一种行序」的做法：行数差 26 倍，耗时差 5 倍</text>
+<text x="465.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">查询 WHERE town = 'LONDON' ORDER BY price DESC LIMIT 3，原表全表扫描为 2764 万行</text>
+<rect x="40.0" y="110.0" width="390.0" height="182.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="60.0" y="138.0" font-size="14" fill="#059669" text-anchor="start" font-weight="700">专用第二张表（ORDER BY town, price）</text>
+<text x="60.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· 只读 8.19 万行 / 0.005 秒</text>
+<text x="60.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· optimize_read_in_order 生效，可反向短路</text>
+<text x="60.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· 代价：数据要完整复制一份</text>
+<text x="60.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· 代价：同步逻辑得自己写</text>
+<text x="60.0" y="260.0" font-size="12" fill="#64748b" text-anchor="start">· 只能提供这一种额外行序</text>
+<rect x="500.0" y="110.0" width="390.0" height="182.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="520.0" y="138.0" font-size="14" fill="#7c3aed" text-anchor="start" font-weight="700">Projection（隐藏表，自动同步）</text>
+<text x="520.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· 读 217 万行 / 0.026 秒</text>
+<text x="520.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· 原子更新，查询时自动选最优版本</text>
+<text x="520.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· 可加多个，行序与增量聚合都能覆盖</text>
+<text x="520.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· optimize_read_in_order 目前不生效</text>
+<text x="520.0" y="260.0" font-size="12" fill="#64748b" text-anchor="start">· 写入侧承担增量聚合的计算成本</text>
+<text x="465.0" y="205.0" font-size="13" fill="#94a3b8" text-anchor="middle" font-weight="700">vs</text>
+</svg>

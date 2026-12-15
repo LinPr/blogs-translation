@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 997 272" width="997" height="272" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="997" height="272" fill="#ffffff"/>
+<text x="498.5" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">data-agent-mnist 的构建流水线</text>
+<text x="498.5" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">从生产流量到可重放的基准，每一阶段都可脚本化</text>
+<rect x="40.0" y="100.0" width="117.0" height="74.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="98.5" y="126.0" font-size="13.5" fill="#2563eb" text-anchor="middle" font-weight="700">生产流量</text>
+<text x="98.5" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">DWAINE 真实提问</text>
+<text x="98.5" y="161.0" font-size="11.5" fill="#64748b" text-anchor="middle">
+Langfuse 埋点</text>
+<text x="98.5" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">真实问题来源</text>
+<path d="M163.0,137.0 L234.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="198.5" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">501</text>
+<rect x="240.0" y="100.0" width="117.0" height="74.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="298.5" y="126.0" font-size="13.5" fill="#0d9488" text-anchor="middle" font-weight="700">策展+匿名化</text>
+<text x="298.5" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">筛掉非问题
+PII </text>
+<text x="298.5" y="161.0" font-size="11.5" fill="#64748b" text-anchor="middle">换 Faker 值</text>
+<text x="298.5" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">隐私与噪声</text>
+<path d="M363.0,137.0 L434.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="398.5" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">475</text>
+<rect x="440.0" y="100.0" width="117.0" height="74.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="498.5" y="126.0" font-size="13.5" fill="#7c3aed" text-anchor="middle" font-weight="700">合成仓库</text>
+<text x="498.5" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">18 表 865 列
+</text>
+<text x="498.5" y="161.0" font-size="11.5" fill="#64748b" text-anchor="middle">实体按名种入</text>
+<text x="498.5" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">确定性播种</text>
+<path d="M563.0,137.0 L634.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="598.5" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">243→204</text>
+<rect x="640.0" y="100.0" width="117.0" height="74.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="698.5" y="126.0" font-size="13.5" fill="#059669" text-anchor="middle" font-weight="700">委员会定真值</text>
+<text x="698.5" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">3 厂商独立求解
+</text>
+<text x="698.5" y="161.0" font-size="11.5" fill="#64748b" text-anchor="middle">≥2 票一致</text>
+<text x="698.5" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">ground truth</text>
+<path d="M763.0,137.0 L834.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="798.5" y="129.0" font-size="9.5" fill="#64748b" text-anchor="middle">84.9% 需列链接</text>
+<rect x="840.0" y="100.0" width="117.0" height="74.0" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.2"/>
+<text x="898.5" y="126.0" font-size="13.5" fill="#ea580c" text-anchor="middle" font-weight="700">陪审团评分</text>
+<text x="898.5" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">3 席位 3 厂商
+</text>
+<text x="898.5" y="161.0" font-size="11.5" fill="#64748b" text-anchor="middle">排除自身家族</text>
+<text x="898.5" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">4 维评分</text>
+</svg>

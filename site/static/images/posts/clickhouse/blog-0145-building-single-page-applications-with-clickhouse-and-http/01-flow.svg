@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 646" width="760" height="646" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="760" height="646" fill="#ffffff"/>
+<text x="380.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">客户端直连时的六道闸门</text>
+<text x="380.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">浏览器直接发 SQL 到 8443，安全性由逐层收窄的配置来兜底</text>
+<rect x="80.0" y="100.0" width="600.0" height="80.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="100.0" y="126.0" font-size="13.5" fill="#2563eb" text-anchor="start" font-weight="700">① 传输层：只走 HTTPS</text>
+<text x="100.0" y="148.0" font-size="12" fill="#64748b" text-anchor="start">ClickHouse Cloud 只在 8443 暴露安全 HTTP 接口；自建实例需自行配置 TLS。凭证会出现在浏</text>
+<text x="100.0" y="165.0" font-size="12" fill="#64748b" text-anchor="start">览器里，不能明文过网。</text>
+<path d="M380.0,182.0 L380.0,196.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="80.0" y="198.0" width="600.0" height="80.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="100.0" y="224.0" font-size="13.5" fill="#0d9488" text-anchor="start" font-weight="700">② 跨域：CORS 白名单</text>
+<text x="100.0" y="246.0" font-size="12" fill="#64748b" text-anchor="start">在 http_options_response 中声明 Access-Control-Allow-Origin，决定哪些站点可以直连查</text>
+<text x="100.0" y="263.0" font-size="12" fill="#64748b" text-anchor="start">询。</text>
+<path d="M380.0,280.0 L380.0,294.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="80.0" y="296.0" width="600.0" height="64.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="100.0" y="322.0" font-size="13.5" fill="#7c3aed" text-anchor="start" font-weight="700">③ 身份：用户 + 角色 + 策略</text>
+<text x="100.0" y="344.0" font-size="12" fill="#64748b" text-anchor="start">按最小权限授予 SELECT，列级授权与行策略限定可见数据；前端用户通常不设密码。</text>
+<path d="M380.0,362.0 L380.0,376.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="80.0" y="378.0" width="600.0" height="64.0" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.2"/>
+<text x="100.0" y="404.0" font-size="13.5" fill="#ea580c" text-anchor="start" font-weight="700">④ 单查询上限：readonly + 复杂度</text>
+<text x="100.0" y="426.0" font-size="12" fill="#64748b" text-anchor="start">max_execution_time、max_rows_to_read、max_result_rows 等，防止单条 SQL 打爆实例。</text>
+<path d="M380.0,444.0 L380.0,458.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="80.0" y="460.0" width="600.0" height="64.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="100.0" y="486.0" font-size="13.5" fill="#059669" text-anchor="start" font-weight="700">⑤ 总量上限：quota</text>
+<text x="100.0" y="508.0" font-size="12" fill="#64748b" text-anchor="start">按 ip_address 计价，限制每个客户端的查询次数，避免一个用户耗尽全站额度。</text>
+<path d="M380.0,526.0 L380.0,540.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="80.0" y="542.0" width="600.0" height="64.0" rx="8" fill="#f1f5f9" stroke="#475569" stroke-width="1.2"/>
+<text x="100.0" y="568.0" font-size="13.5" fill="#475569" text-anchor="start" font-weight="700">⑥ 加速：物化视图</text>
+<text x="100.0" y="590.0" font-size="12" fill="#64748b" text-anchor="start">把聚合挪到写入时，查询只扫小得多的目标表，既躲开复杂度上限又降低延迟。</text>
+</svg>

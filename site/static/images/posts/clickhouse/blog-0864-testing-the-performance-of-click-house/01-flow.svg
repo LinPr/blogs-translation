@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 995 272" width="995" height="272" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="995" height="272" fill="#ffffff"/>
+<text x="497.5" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">ClickHouse 性能回归测试的判定链路</text>
+<text x="497.5" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">为什么同机交替执行能消掉系统性误差，以及判定结论只有四种</text>
+<rect x="40.0" y="100.0" width="111.0" height="74.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="95.5" y="126.0" font-size="13.5" fill="#2563eb" text-anchor="middle" font-weight="700">PR 触发 CI</text>
+<text x="95.5" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">3000 条查询 / 200 个 test</text>
+<path d="M157.0,137.0 L235.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="196.0" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">同一台机器</text>
+<rect x="241.0" y="100.0" width="111.0" height="74.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="296.5" y="126.0" font-size="13.5" fill="#0d9488" text-anchor="middle" font-weight="700">同机双版本</text>
+<text x="296.5" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">参照版 + 被测版同时运行</text>
+<path d="M358.0,137.0 L436.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="397.0" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">逐条轮流</text>
+<rect x="442.0" y="100.0" width="111.0" height="74.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="497.5" y="126.0" font-size="13.5" fill="#7c3aed" text-anchor="middle" font-weight="700">交替执行查询</text>
+<text x="497.5" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">环境偏差对两边共模</text>
+<path d="M559.0,137.0 L637.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="598.0" y="129.0" font-size="9.5" fill="#64748b" text-anchor="middle">非参数 bootstrap</text>
+<rect x="643.0" y="100.0" width="111.0" height="74.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="698.5" y="126.0" font-size="13.5" fill="#059669" text-anchor="middle" font-weight="700">算出 D 与 T</text>
+<text x="698.5" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">D=中位数差值，T=噪声上限</text>
+<path d="M760.0,137.0 L838.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="799.0" y="129.0" font-size="9.5" fill="#64748b" text-anchor="middle">|D| ≥ T 且 ≥ 5%</text>
+<rect x="844.0" y="100.0" width="111.0" height="74.0" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.2"/>
+<text x="899.5" y="126.0" font-size="13.5" fill="#ea580c" text-anchor="middle" font-weight="700">四分支判定</text>
+<text x="899.5" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">显著且够大才算回归</text>
+</svg>

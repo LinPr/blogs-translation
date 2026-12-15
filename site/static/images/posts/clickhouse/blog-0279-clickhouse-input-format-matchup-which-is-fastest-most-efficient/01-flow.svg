@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 997 272" width="997" height="272" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="997" height="272" fill="#ffffff"/>
+<text x="498.5" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">ClickHouse 插入数据的两段处理</text>
+<text x="498.5" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">客户端做越多，服务端就越省事</text>
+<rect x="40.0" y="100.0" width="110.0" height="74.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="95.0" y="126.0" font-size="13.5" fill="#2563eb" text-anchor="middle" font-weight="700">客户端准备</text>
+<text x="95.0" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">批大小、格式、压缩比由客户端决定</text>
+<path d="M156.0,137.0 L303.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="229.5" y="129.0" font-size="9.5" fill="#64748b" text-anchor="middle">批处理 / 预排序 / 转 Native / 压缩</text>
+<rect x="309.0" y="100.0" width="110.0" height="74.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="364.0" y="126.0" font-size="13.5" fill="#0d9488" text-anchor="middle" font-weight="700">网络接口</text>
+<text x="364.0" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">HTTP 收任意格式，Native 只收 Native</text>
+<path d="M425.0,137.0 L572.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="498.5" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">解压 + 解析</text>
+<rect x="578.0" y="100.0" width="110.0" height="74.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="633.0" y="126.0" font-size="13.5" fill="#7c3aed" text-anchor="middle" font-weight="700">服务端解析</text>
+<text x="633.0" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">解析开销取决于输入格式</text>
+<path d="M694.0,137.0 L841.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="767.5" y="129.0" font-size="9.930555555555554" fill="#64748b" text-anchor="middle">构块 / 排序 / 建索引 / 压缩</text>
+<rect x="847.0" y="100.0" width="110.0" height="74.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="902.0" y="126.0" font-size="13.5" fill="#059669" text-anchor="middle" font-weight="700">MergeTree 落盘</text>
+<text x="902.0" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">新 part 写入磁盘</text>
+</svg>

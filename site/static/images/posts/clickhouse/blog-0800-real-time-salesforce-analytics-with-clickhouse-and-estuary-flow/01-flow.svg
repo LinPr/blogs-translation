@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 995 272" width="995" height="272" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="995" height="272" fill="#ffffff"/>
+<text x="497.5" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">Salesforce 到 ClickHouse 的实时链路</text>
+<text x="497.5" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">Dekaf 把 Estuary 的 collection 伪装成 Kafka topic，ClickPipes 用标准 Kafka 协议读入</text>
+<rect x="40.0" y="100.0" width="115.0" height="74.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="97.5" y="126.0" font-size="13.5" fill="#2563eb" text-anchor="middle" font-weight="700">Salesforce</text>
+<text x="97.5" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">对象与字段</text>
+<path d="M161.0,137.0 L234.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="197.5" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">capture</text>
+<rect x="240.0" y="100.0" width="115.0" height="74.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="297.5" y="126.0" font-size="13.5" fill="#0d9488" text-anchor="middle" font-weight="700">Estuary Flow</text>
+<text x="297.5" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">实时变更捕获</text>
+<path d="M361.0,137.0 L434.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="397.5" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">collection</text>
+<rect x="440.0" y="100.0" width="115.0" height="74.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="497.5" y="126.0" font-size="13.5" fill="#7c3aed" text-anchor="middle" font-weight="700">Dekaf</text>
+<text x="497.5" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">SASL_SSL</text>
+<path d="M561.0,137.0 L634.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="597.5" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">Kafka 协议</text>
+<rect x="640.0" y="100.0" width="115.0" height="74.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="697.5" y="126.0" font-size="13.5" fill="#059669" text-anchor="middle" font-weight="700">ClickPipes</text>
+<text x="697.5" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">认作 Kafka</text>
+<path d="M761.0,137.0 L834.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="797.5" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">INSERT</text>
+<rect x="840.0" y="100.0" width="115.0" height="74.0" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.2"/>
+<text x="897.5" y="126.0" font-size="13.5" fill="#ea580c" text-anchor="middle" font-weight="700">ClickHouse</text>
+<text x="897.5" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">MergeTree</text>
+</svg>

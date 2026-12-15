@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 870 366" width="870" height="366" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="870" height="366" fill="#ffffff"/>
+<text x="435.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">同一条查询，两种数据通路</text>
+<text x="435.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">从「序列化落盘再读回」到「进程内直读 Python 对象」</text>
+<rect x="40.0" y="110.0" width="360.0" height="206.0" rx="8" fill="#f1f5f9" stroke="#475569" stroke-width="1.2"/>
+<text x="60.0" y="138.0" font-size="14" fill="#475569" text-anchor="start" font-weight="700">chDB v1：落盘往返</text>
+<text x="60.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· DataFrame 序列化成 Parquet</text>
+<text x="60.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· 写入临时文件或 memfd</text>
+<text x="60.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· 改写 SQL，数据源换成 File 引擎</text>
+<text x="60.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· 引擎执行，输出仍为 Parquet</text>
+<text x="60.0" y="260.0" font-size="12" fill="#64748b" text-anchor="start">· 读回 Buffer，再转成 DataFrame</text>
+<text x="60.0" y="284.0" font-size="12" fill="#64748b" text-anchor="start">· 结果：每种查询普遍超过 30 秒</text>
+<rect x="470.0" y="110.0" width="360.0" height="206.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="490.0" y="138.0" font-size="14" fill="#2563eb" text-anchor="start" font-weight="700">chDB v2：Python 表引擎</text>
+<text x="490.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· SQL 里直接写 Python(df)</text>
+<text x="490.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· 按变量名在作用域里发现 DataFrame</text>
+<text x="490.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· 流水线构建期集中调用 CPython</text>
+<text x="490.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· 运行期不再进入 GIL 与引用计数</text>
+<text x="490.0" y="260.0" font-size="12" fill="#64748b" text-anchor="start">· 数据块按列批量拷贝，走 SIMD memcpy</text>
+<text x="490.0" y="284.0" font-size="12" fill="#64748b" text-anchor="start">· 结果：Q23 从 8.6 秒降到 0.56 秒</text>
+<text x="435.0" y="217.0" font-size="13" fill="#94a3b8" text-anchor="middle" font-weight="700">vs</text>
+</svg>

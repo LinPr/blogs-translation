@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 870 342" width="870" height="342" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="870" height="342" fill="#ffffff"/>
+<text x="435.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">架构演进：多 ZooKeeper 集群收敛为单套 ClickHouse Keeper</text>
+<text x="435.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">ZooKeeper 时代按 shard 分组堆叠元数据集群；Keeper 性能足够，拓扑被压成一套 3 节点集群。</text>
+<rect x="40.0" y="110.0" width="360.0" height="182.0" rx="8" fill="#fef2f2" stroke="#dc2626" stroke-width="1.2"/>
+<text x="60.0" y="138.0" font-size="14" fill="#dc2626" text-anchor="start" font-weight="700">ZooKeeper 时代：五套 Meta 集群</text>
+<text x="60.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· 15 节点 = 5 套 x 3 节点</text>
+<text x="60.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· 每 5 个 shard 专用一套 parts meta</text>
+<text x="60.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· 表 meta 再单独一套共享集群</text>
+<text x="60.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· 每扩 5 个 shard 就得加一套</text>
+<text x="60.0" y="260.0" font-size="12" fill="#64748b" text-anchor="start">· Java + Full GC 抖动，zxid 可能溢出</text>
+<rect x="470.0" y="110.0" width="360.0" height="182.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="490.0" y="138.0" font-size="14" fill="#059669" text-anchor="start" font-weight="700">Keeper 时代：一套集群打天下</text>
+<text x="490.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· 3 节点覆盖 15 个以上 shard</text>
+<text x="490.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· parts 与表 meta 合并到一套</text>
+<text x="490.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· C++ 实现，无 Full GC</text>
+<text x="490.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· 日志/快照 zstd 压缩</text>
+<text x="490.0" y="260.0" font-size="12" fill="#64748b" text-anchor="start">· CPU 内存降 75%，写延迟 P99 15s→2s</text>
+<text x="435.0" y="205.0" font-size="13" fill="#94a3b8" text-anchor="middle" font-weight="700">vs</text>
+</svg>

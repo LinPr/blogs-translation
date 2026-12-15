@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 996 272" width="996" height="272" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="996" height="272" fill="#ffffff"/>
+<text x="498.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">ClickPy 的写入与预聚合链路</text>
+<text x="498.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">明细只落一张表，查询走物化视图产出的下游表</text>
+<rect x="40.0" y="100.0" width="120.0" height="74.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="100.0" y="126.0" font-size="13.5" fill="#2563eb" text-anchor="middle" font-weight="700">BigQuery 导出</text>
+<text x="100.0" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">Parquet → GCS</text>
+<text x="100.0" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">cron 全量/增量</text>
+<path d="M166.0,137.0 L233.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="199.5" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">每小时增量</text>
+<rect x="239.0" y="100.0" width="120.0" height="74.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="299.0" y="126.0" font-size="13.5" fill="#0d9488" text-anchor="middle" font-weight="700">s3() 表函数</text>
+<text x="299.0" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">INSERT…SELECT</text>
+<text x="299.0" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">首批 6000 亿行</text>
+<path d="M365.0,137.0 L432.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="438.0" y="100.0" width="120.0" height="74.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="498.0" y="126.0" font-size="13.5" fill="#7c3aed" text-anchor="middle" font-weight="700">pypi 明细表</text>
+<text x="498.0" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">一次下载 = 一行</text>
+<text x="498.0" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">现已超 1 万亿行</text>
+<path d="M564.0,137.0 L631.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="597.5" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">触发即算</text>
+<rect x="637.0" y="100.0" width="120.0" height="74.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="697.0" y="126.0" font-size="13.5" fill="#059669" text-anchor="middle" font-weight="700">物化视图</text>
+<text x="697.0" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">插入时聚合</text>
+<text x="697.0" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">每个下游表一个</text>
+<path d="M763.0,137.0 L830.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="796.5" y="129.0" font-size="9.5" fill="#64748b" text-anchor="middle">count() 落盘</text>
+<rect x="836.0" y="100.0" width="120.0" height="74.0" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.2"/>
+<text x="896.0" y="126.0" font-size="13.5" fill="#ea580c" text-anchor="middle" font-weight="700">下游聚合表</text>
+<text x="896.0" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">按维度预聚合</text>
+<text x="896.0" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">维度组合穷举</text>
+</svg>

@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 998 272" width="998" height="272" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="998" height="272" fill="#ffffff"/>
+<text x="499.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">ad-hoc 过滤器在 2.0 中的传递路径</text>
+<text x="499.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">过滤逻辑从客户端 AST 解析搬到服务端注入</text>
+<rect x="40.0" y="100.0" width="159.0" height="74.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="119.5" y="126.0" font-size="13.5" fill="#2563eb" text-anchor="middle" font-weight="700">Grafana 插件</text>
+<text x="119.5" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">只拼过滤 map</text>
+<text x="119.5" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">用户点选列/值</text>
+<path d="M205.0,137.0 L287.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="246.0" y="129.0" font-size="10.540540540540542" fill="#64748b" text-anchor="middle">SETTINGS 传入</text>
+<rect x="293.0" y="100.0" width="159.0" height="74.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="372.5" y="126.0" font-size="13.5" fill="#0d9488" text-anchor="middle" font-weight="700">过滤 map</text>
+<text x="372.5" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">{'uk_price_paid': '</text>
+<text x="372.5" y="161.0" font-size="11.5" fill="#64748b" text-anchor="middle">town = LONDON'}</text>
+<text x="372.5" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">需 22.7 及以上</text>
+<path d="M458.0,137.0 L540.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="499.0" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">键 = 表名</text>
+<rect x="546.0" y="100.0" width="159.0" height="74.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="625.5" y="126.0" font-size="13.5" fill="#7c3aed" text-anchor="middle" font-weight="700">ClickHouse 分析器</text>
+<text x="625.5" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">按表名匹配注入位置</text>
+<text x="625.5" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">找到目标子句</text>
+<path d="M711.0,137.0 L793.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="752.0" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">重写查询</text>
+<rect x="799.0" y="100.0" width="159.0" height="74.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="878.5" y="126.0" font-size="13.5" fill="#059669" text-anchor="middle" font-weight="700">执行计划</text>
+<text x="878.5" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">条件进入 WHERE / IN</text>
+<text x="878.5" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">返回过滤结果</text>
+</svg>

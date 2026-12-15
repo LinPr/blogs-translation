@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 870 342" width="870" height="342" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="870" height="342" fill="#ffffff"/>
+<text x="435.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">Lago 的混合数据库栈</text>
+<text x="435.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">按「事务型」与「分析型」分工，而不是全量替换</text>
+<rect x="40.0" y="110.0" width="360.0" height="182.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="60.0" y="138.0" font-size="14" fill="#2563eb" text-anchor="start" font-weight="700">Postgres（OLTP）</text>
+<text x="60.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· primary 数据库，Rails + Active Record</text>
+<text x="60.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· subscriptions / invoices / fees / coupons</text>
+<text x="60.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· 需要原子事务与一致性</text>
+<text x="60.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· 行式存储：读一行要带走全部列</text>
+<text x="60.0" y="260.0" font-size="12" fill="#64748b" text-anchor="start">· 按分级精确，不容许偏差</text>
+<rect x="470.0" y="110.0" width="360.0" height="182.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="490.0" y="138.0" font-size="14" fill="#0d9488" text-anchor="start" font-weight="700">ClickHouse（OLAP）</text>
+<text x="490.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· 只存流式可计费事件</text>
+<text x="490.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· raw_events_queue → events_raw_mv → raw_events</text>
+<text x="490.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· 两张表 + 一个物化视图</text>
+<text x="490.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· 列式存储：聚合只读相关列</text>
+<text x="490.0" y="260.0" font-size="12" fill="#64748b" text-anchor="start">· 加权求和 6.6s → 48ms</text>
+<text x="435.0" y="205.0" font-size="13" fill="#94a3b8" text-anchor="middle" font-weight="700">vs</text>
+</svg>

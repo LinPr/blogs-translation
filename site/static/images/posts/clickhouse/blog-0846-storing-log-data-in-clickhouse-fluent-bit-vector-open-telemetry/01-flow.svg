@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 996 272" width="996" height="272" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="996" height="272" fill="#ffffff"/>
+<text x="498.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">两种采集架构之间的分界</text>
+<text x="498.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">小规模可省掉 Aggregator；大规模加它才有批次与可靠投递</text>
+<rect x="40.0" y="100.0" width="130.0" height="74.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="105.0" y="126.0" font-size="13.5" fill="#2563eb" text-anchor="middle" font-weight="700">容器日志</text>
+<text x="105.0" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">/var/log/pods </text>
+<text x="105.0" y="161.0" font-size="11.5" fill="#64748b" text-anchor="middle">下的文件</text>
+<text x="105.0" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">应用侧零改动</text>
+<path d="M176.0,137.0 L296.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="236.0" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">按 tag 读文件</text>
+<rect x="302.0" y="100.0" width="130.0" height="74.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="367.0" y="126.0" font-size="13.5" fill="#0d9488" text-anchor="middle" font-weight="700">Agent</text>
+<text x="367.0" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">DaemonSet，每节</text>
+<text x="367.0" y="161.0" font-size="11.5" fill="#64748b" text-anchor="middle">点一个</text>
+<text x="367.0" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">轻量，少扰动业务</text>
+<path d="M438.0,137.0 L558.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="498.0" y="129.0" font-size="9.666666666666663" fill="#64748b" text-anchor="middle">OTLP / forward / VRL</text>
+<rect x="564.0" y="100.0" width="130.0" height="74.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="629.0" y="126.0" font-size="13.5" fill="#7c3aed" text-anchor="middle" font-weight="700">Aggregator</text>
+<text x="629.0" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">富化、过滤、攒批</text>
+<text x="629.0" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">可选，可多副本</text>
+<path d="M700.0,137.0 L820.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="760.0" y="129.0" font-size="10.357142857142854" fill="#64748b" text-anchor="middle">native 或 HTTP JSON</text>
+<rect x="826.0" y="100.0" width="130.0" height="74.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="891.0" y="126.0" font-size="13.5" fill="#059669" text-anchor="middle" font-weight="700">ClickHouse</text>
+<text x="891.0" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">MergeTree 落盘</text>
+<text x="891.0" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">异步插入缓冲</text>
+</svg>

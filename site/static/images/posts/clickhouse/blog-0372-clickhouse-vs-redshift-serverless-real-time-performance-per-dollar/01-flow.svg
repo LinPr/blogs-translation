@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 870 342" width="870" height="342" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="870" height="342" fill="#ffffff"/>
+<text x="435.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">两条「让新数据可查」的路径</text>
+<text x="435.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">差别不在峰值算力，而在准备环节是否与摄入同步</text>
+<rect x="40.0" y="110.0" width="360.0" height="182.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="60.0" y="138.0" font-size="14" fill="#2563eb" text-anchor="start" font-weight="700">ClickHouse Cloud：摄入即就绪</text>
+<text x="60.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· 异步插入缓冲 + 自适应 flush</text>
+<text x="60.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· 写入时按 (sym, t) 排好序落 part</text>
+<text x="60.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· 同一批 block 顺带算出聚合状态</text>
+<text x="60.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· 增量 MV 与原始数据同步前进</text>
+<text x="60.0" y="260.0" font-size="12" fill="#64748b" text-anchor="start">· 查询直接读当前预聚合</text>
+<rect x="470.0" y="110.0" width="360.0" height="182.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="490.0" y="138.0" font-size="14" fill="#0d9488" text-anchor="start" font-weight="700">Redshift Serverless + MSK</text>
+<text x="490.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· Kafka 生产 → 流式摄入视图</text>
+<text x="490.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· 后台排序，新行可能尚未排好</text>
+<text x="490.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· 日聚合 MV 由控制器 REFRESH</text>
+<text x="490.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· 刷新滞后中位数 46 秒</text>
+<text x="490.0" y="260.0" font-size="12" fill="#64748b" text-anchor="start">· 查询读上一次完成的刷新快照</text>
+<text x="435.0" y="205.0" font-size="13" fill="#94a3b8" text-anchor="middle" font-weight="700">vs</text>
+</svg>

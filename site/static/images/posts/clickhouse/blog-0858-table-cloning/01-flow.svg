@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 636" width="940" height="636" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="940" height="636" fill="#ffffff"/>
+<text x="470.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">表克隆：part 级 copy-on-write</text>
+<text x="470.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">克隆只建立 part 目录 + 硬链接，不复制任何字节；修改只重写被命中的 part</text>
+<text x="30.0" y="96.0" font-size="12.5" fill="#1e293b" text-anchor="start" font-weight="700">克隆瞬间</text>
+<text x="240.0" y="96.0" font-size="11.5" fill="#0d9488" text-anchor="start">虚线箭头 = 硬链接：两边 part 目录指向同一批文件（同一 inode）</text>
+<rect x="30.0" y="110.0" width="176.0" height="52.0" rx="8" fill="#f1f5f9" stroke="#475569" stroke-width="1.2"/>
+<text x="118.0" y="141.0" font-size="13" fill="#475569" text-anchor="middle" font-weight="700">production 表</text>
+<rect x="30.0" y="236.0" width="176.0" height="52.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="118.0" y="267.0" font-size="13" fill="#0d9488" text-anchor="middle" font-weight="700">staging（CLONE）</text>
+<rect x="240.0" y="110.0" width="130.0" height="52.0" rx="8" fill="#f1f5f9" stroke="#475569" stroke-width="1.2"/>
+<text x="305.0" y="132.0" font-size="12.5" fill="#475569" text-anchor="middle" font-weight="700">part_1</text>
+<text x="305.0" y="150.0" font-size="11" fill="#64748b" text-anchor="middle">列文件 + 索引</text>
+<rect x="240.0" y="236.0" width="130.0" height="52.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="305.0" y="258.0" font-size="12.5" fill="#0d9488" text-anchor="middle" font-weight="700">part_1</text>
+<text x="305.0" y="276.0" font-size="11" fill="#64748b" text-anchor="middle">目录指向同一批文件</text>
+<path d="M305.0,233.0 L305.0,165.0" stroke="#0d9488" stroke-width="1.3" fill="none" marker-end="url(#a)" stroke-dasharray="5 4"/>
+<rect x="410.0" y="110.0" width="130.0" height="52.0" rx="8" fill="#f1f5f9" stroke="#475569" stroke-width="1.2"/>
+<text x="475.0" y="132.0" font-size="12.5" fill="#475569" text-anchor="middle" font-weight="700">part_2</text>
+<text x="475.0" y="150.0" font-size="11" fill="#64748b" text-anchor="middle">列文件 + 索引</text>
+<rect x="410.0" y="236.0" width="130.0" height="52.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="475.0" y="258.0" font-size="12.5" fill="#0d9488" text-anchor="middle" font-weight="700">part_2</text>
+<text x="475.0" y="276.0" font-size="11" fill="#64748b" text-anchor="middle">目录指向同一批文件</text>
+<path d="M475.0,233.0 L475.0,165.0" stroke="#0d9488" stroke-width="1.3" fill="none" marker-end="url(#a)" stroke-dasharray="5 4"/>
+<rect x="580.0" y="110.0" width="130.0" height="52.0" rx="8" fill="#f1f5f9" stroke="#475569" stroke-width="1.2"/>
+<text x="645.0" y="132.0" font-size="12.5" fill="#475569" text-anchor="middle" font-weight="700">part_3</text>
+<text x="645.0" y="150.0" font-size="11" fill="#64748b" text-anchor="middle">列文件 + 索引</text>
+<rect x="580.0" y="236.0" width="130.0" height="52.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="645.0" y="258.0" font-size="12.5" fill="#0d9488" text-anchor="middle" font-weight="700">part_3</text>
+<text x="645.0" y="276.0" font-size="11" fill="#64748b" text-anchor="middle">目录指向同一批文件</text>
+<path d="M645.0,233.0 L645.0,165.0" stroke="#0d9488" stroke-width="1.3" fill="none" marker-end="url(#a)" stroke-dasharray="5 4"/>
+<text x="730.0" y="144.0" font-size="11.5" fill="#64748b" text-anchor="start">源表 142 个 part</text>
+<text x="730.0" y="270.0" font-size="11.5" fill="#64748b" text-anchor="start">克隆同样 142 个，</text>
+<text x="730.0" y="286.0" font-size="10.5" fill="#64748b" text-anchor="start">耗时只与 part 数相关</text>
+<line x1="30.0" y1="330.0" x2="910.0" y2="330.0" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="5 4"/>
+<text x="30.0" y="366.0" font-size="12.5" fill="#1e293b" text-anchor="start" font-weight="700">对 staging 执行一次 UPDATE 之后</text>
+<rect x="30.0" y="386.0" width="176.0" height="52.0" rx="8" fill="#f1f5f9" stroke="#475569" stroke-width="1.2"/>
+<text x="118.0" y="417.0" font-size="13" fill="#475569" text-anchor="middle" font-weight="700">production 表</text>
+<rect x="30.0" y="480.0" width="176.0" height="52.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="118.0" y="511.0" font-size="13" fill="#0d9488" text-anchor="middle" font-weight="700">staging（CLONE）</text>
+<rect x="240.0" y="386.0" width="130.0" height="52.0" rx="8" fill="#f1f5f9" stroke="#475569" stroke-width="1.2"/>
+<text x="305.0" y="408.0" font-size="12.5" fill="#475569" text-anchor="middle" font-weight="700">part_1</text>
+<text x="305.0" y="426.0" font-size="11" fill="#64748b" text-anchor="middle">原样未动</text>
+<rect x="240.0" y="480.0" width="130.0" height="52.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="305.0" y="502.0" font-size="12.5" fill="#0d9488" text-anchor="middle" font-weight="700">part_1</text>
+<text x="305.0" y="520.0" font-size="11" fill="#64748b" text-anchor="middle">继续共享</text>
+<path d="M305.0,477.0 L305.0,441.0" stroke="#0d9488" stroke-width="1.3" fill="none" marker-end="url(#a)" stroke-dasharray="5 4"/>
+<rect x="410.0" y="386.0" width="130.0" height="52.0" rx="8" fill="#f1f5f9" stroke="#475569" stroke-width="1.2"/>
+<text x="475.0" y="408.0" font-size="12.5" fill="#475569" text-anchor="middle" font-weight="700">part_2</text>
+<text x="475.0" y="426.0" font-size="11" fill="#64748b" text-anchor="middle">原样未动</text>
+<rect x="410.0" y="480.0" width="130.0" height="52.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="475.0" y="502.0" font-size="12.5" fill="#2563eb" text-anchor="middle" font-weight="700">part_2 新版</text>
+<text x="475.0" y="520.0" font-size="10.5" fill="#64748b" text-anchor="middle">写出新 part，含改后的行</text>
+<rect x="580.0" y="386.0" width="130.0" height="52.0" rx="8" fill="#f1f5f9" stroke="#475569" stroke-width="1.2"/>
+<text x="645.0" y="408.0" font-size="12.5" fill="#475569" text-anchor="middle" font-weight="700">part_3</text>
+<text x="645.0" y="426.0" font-size="11" fill="#64748b" text-anchor="middle">原样未动</text>
+<rect x="580.0" y="480.0" width="130.0" height="52.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="645.0" y="502.0" font-size="12.5" fill="#0d9488" text-anchor="middle" font-weight="700">part_3</text>
+<text x="645.0" y="520.0" font-size="11" fill="#64748b" text-anchor="middle">继续共享</text>
+<path d="M645.0,477.0 L645.0,441.0" stroke="#0d9488" stroke-width="1.3" fill="none" marker-end="url(#a)" stroke-dasharray="5 4"/>
+<text x="240.0" y="554.0" font-size="11" fill="#64748b" text-anchor="start">clone 的旧 part_2 目录被移除，但它硬链接的文件仍被 production 的 part_2 引用，所以字节留在磁盘上。</text>
+<text x="240.0" y="573.0" font-size="11" fill="#64748b" text-anchor="start">只有当没有任何表（也没有任何运行中的查询）再引用某个文件时，它才会真正被删除。</text>
+<text x="30.0" y="622.0" font-size="11.5" fill="#64748b" text-anchor="start">隔离发生在 part 级而不是表级：PB 级表改一行，也只重写命中那一行的 part。</text>
+</svg>

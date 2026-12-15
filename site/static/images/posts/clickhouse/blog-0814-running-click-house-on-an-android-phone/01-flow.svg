@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 996 250" width="996" height="250" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="996" height="250" fill="#ffffff"/>
+<text x="498.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">从 CI 二进制到手机可运行：四道关</text>
+<text x="498.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">每道关对应一处 ABI 差异，过了前一关才会暴露下一关</text>
+<rect x="40.0" y="100.0" width="120.0" height="80.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="100.0" y="126.0" font-size="13.5" fill="#2563eb" text-anchor="middle" font-weight="700">CI 的 ARM64 二进制</text>
+<path d="M166.0,140.0 L233.0,140.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="199.5" y="132.0" font-size="10.161290322580646" fill="#64748b" text-anchor="middle">linker 路径</text>
+<rect x="239.0" y="100.0" width="120.0" height="80.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="299.0" y="126.0" font-size="13.5" fill="#0d9488" text-anchor="middle" font-weight="700">显式调用 Android linker</text>
+<path d="M365.0,140.0 L432.0,140.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="398.5" y="132.0" font-size="11.5" fill="#64748b" text-anchor="middle">重定位类型</text>
+<rect x="438.0" y="100.0" width="120.0" height="80.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="498.0" y="126.0" font-size="13.5" fill="#7c3aed" text-anchor="middle" font-weight="700">加 -fPIC 重编为 ET_DYN</text>
+<path d="M564.0,140.0 L631.0,140.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="597.5" y="132.0" font-size="11.5" fill="#64748b" text-anchor="middle">TLS 布局</text>
+<rect x="637.0" y="100.0" width="120.0" height="80.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="697.0" y="126.0" font-size="13.5" fill="#059669" text-anchor="middle" font-weight="700">改用 Android NDK 交叉编译</text>
+<path d="M763.0,140.0 L830.0,140.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="796.5" y="132.0" font-size="11.5" fill="#64748b" text-anchor="middle">运行时崩溃</text>
+<rect x="836.0" y="100.0" width="120.0" height="80.0" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.2"/>
+<text x="896.0" y="126.0" font-size="13.5" fill="#ea580c" text-anchor="middle" font-weight="700">手机上正常运行</text>
+</svg>

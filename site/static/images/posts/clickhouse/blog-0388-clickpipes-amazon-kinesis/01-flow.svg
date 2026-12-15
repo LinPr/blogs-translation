@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 992 272" width="992" height="272" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="992" height="272" fill="#ffffff"/>
+<text x="496.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">ClickPipes 消费 Kinesis 的数据路径</text>
+<text x="496.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">checkpoint 写在消费侧，依赖 KeeperMap 而非服务端</text>
+<rect x="40.0" y="100.0" width="170.0" height="74.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="125.0" y="126.0" font-size="13.5" fill="#2563eb" text-anchor="middle" font-weight="700">Kinesis Data Streams</text>
+<text x="125.0" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">按 shard 划分吞吐，扩缩容即增删 shard</text>
+<path d="M216.0,137.0 L405.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="310.5" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">多个 shard 并发读</text>
+<rect x="411.0" y="100.0" width="170.0" height="74.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="496.0" y="126.0" font-size="13.5" fill="#0d9488" text-anchor="middle" font-weight="700">ClickPipes 消费器</text>
+<text x="496.0" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">持续核对 shard 数量，跟随伸缩</text>
+<path d="M587.0,137.0 L776.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="681.5" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">先记 SequenceNumber 再写入</text>
+<rect x="782.0" y="100.0" width="170.0" height="74.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="867.0" y="126.0" font-size="13.5" fill="#7c3aed" text-anchor="middle" font-weight="700">ClickHouse 目标表</text>
+<text x="867.0" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">幂等落盘到 MergeTree</text>
+</svg>

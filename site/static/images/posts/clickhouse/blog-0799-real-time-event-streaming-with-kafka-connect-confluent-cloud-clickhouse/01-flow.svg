@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 997 272" width="997" height="272" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="997" height="272" fill="#ffffff"/>
+<text x="498.5" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">零代码实时流水线：从 Pub/Sub 到 ClickHouse</text>
+<text x="498.5" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">每一段都托管在 Confluent Cloud，客户端不写一行代码</text>
+<rect x="40.0" y="100.0" width="109.0" height="74.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="94.5" y="126.0" font-size="13.5" fill="#2563eb" text-anchor="middle" font-weight="700">Pub/Sub 主题</text>
+<text x="94.5" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">crypto_ethereum.blocks</text>
+<path d="M155.0,137.0 L236.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="195.5" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">pull 订阅</text>
+<rect x="242.0" y="100.0" width="109.0" height="74.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="296.5" y="126.0" font-size="13.5" fill="#0d9488" text-anchor="middle" font-weight="700">Source 连接器</text>
+<text x="296.5" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">拉取并写入 Kafka</text>
+<path d="M357.0,137.0 L438.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="397.5" y="129.0" font-size="9.87179487179487" fill="#64748b" text-anchor="middle">at-least-once</text>
+<rect x="444.0" y="100.0" width="109.0" height="74.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="498.5" y="126.0" font-size="13.5" fill="#7c3aed" text-anchor="middle" font-weight="700">Kafka topic</text>
+<text x="498.5" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">接收 block_messages</text>
+<path d="M559.0,137.0 L640.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="599.5" y="129.0" font-size="9.5" fill="#64748b" text-anchor="middle">JSON 无 schema</text>
+<rect x="646.0" y="100.0" width="109.0" height="74.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="700.5" y="126.0" font-size="13.5" fill="#059669" text-anchor="middle" font-weight="700">Sink 连接器</text>
+<text x="700.5" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">Kafka Connect 插件</text>
+<path d="M761.0,137.0 L842.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="801.5" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">INSERT</text>
+<rect x="848.0" y="100.0" width="109.0" height="74.0" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.2"/>
+<text x="902.5" y="126.0" font-size="13.5" fill="#ea580c" text-anchor="middle" font-weight="700">ClickHouse 表</text>
+<text x="902.5" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">Null 表 + 物化视图</text>
+</svg>

@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 996 272" width="996" height="272" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="996" height="272" fill="#ffffff"/>
+<text x="498.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">一条日志在 ClickHouse Security 里的路径</text>
+<text x="498.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">归一化与原始日志同时落库，之后所有动作都退化成对表的一次 SQL 查询</text>
+<rect x="40.0" y="100.0" width="100.0" height="74.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="90.0" y="126.0" font-size="13.5" fill="#2563eb" text-anchor="middle" font-weight="700">120+ 数据源</text>
+<text x="90.0" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">云·身份·SaaS</text>
+<path d="M146.0,137.0 L238.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="192.0" y="129.0" font-size="9.5" fill="#64748b" text-anchor="middle">webhook / 拉取 / S3</text>
+<rect x="244.0" y="100.0" width="100.0" height="74.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="294.0" y="126.0" font-size="13.5" fill="#0d9488" text-anchor="middle" font-weight="700">内置管道</text>
+<text x="294.0" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">转成公共 schema</text>
+<path d="M350.0,137.0 L442.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="396.0" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">过滤·富化·采样</text>
+<rect x="448.0" y="100.0" width="100.0" height="74.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="498.0" y="126.0" font-size="13.5" fill="#7c3aed" text-anchor="middle" font-weight="700">ClickHouse</text>
+<text x="498.0" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">原始日志一并保留</text>
+<path d="M554.0,137.0 L646.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="600.0" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">logs 表</text>
+<rect x="652.0" y="100.0" width="100.0" height="74.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="702.0" y="126.0" font-size="13.5" fill="#059669" text-anchor="middle" font-weight="700">检测</text>
+<text x="702.0" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">SQL 或 Sigma</text>
+<path d="M758.0,137.0 L850.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="804.0" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">命中即写表</text>
+<rect x="856.0" y="100.0" width="100.0" height="74.0" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.2"/>
+<text x="906.0" y="126.0" font-size="13.5" fill="#ea580c" text-anchor="middle" font-weight="700">调查</text>
+<text x="906.0" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">signals / alerts</text>
+</svg>

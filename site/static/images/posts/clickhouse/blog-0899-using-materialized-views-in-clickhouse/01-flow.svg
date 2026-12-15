@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 995 272" width="995" height="272" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="995" height="272" fill="#ffffff"/>
+<text x="497.5" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">物化视图的写入链路</text>
+<text x="497.5" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">触发器只在源表收到 INSERT 时对新数据块执行一次 SELECT</text>
+<rect x="40.0" y="100.0" width="171.0" height="74.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="125.5" y="126.0" font-size="13.5" fill="#2563eb" text-anchor="middle" font-weight="700">INSERT 数据块</text>
+<text x="125.5" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">写入源表</text>
+<text x="125.5" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">客户端 / 外部表</text>
+<path d="M217.0,137.0 L282.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="249.5" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">写入</text>
+<rect x="288.0" y="100.0" width="171.0" height="74.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="373.5" y="126.0" font-size="13.5" fill="#0d9488" text-anchor="middle" font-weight="700">源表 wikistat</text>
+<text x="373.5" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">MergeTree</text>
+<text x="373.5" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">按 (path, time) 排序</text>
+<path d="M465.0,137.0 L530.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="497.5" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">新 part</text>
+<rect x="536.0" y="100.0" width="171.0" height="74.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="621.5" y="126.0" font-size="13.5" fill="#7c3aed" text-anchor="middle" font-weight="700">物化视图触发器</text>
+<text x="621.5" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">对新块跑 SELECT</text>
+<text x="621.5" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">不会读历史数据</text>
+<path d="M713.0,137.0 L778.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="745.5" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">结果行</text>
+<rect x="784.0" y="100.0" width="171.0" height="74.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="869.5" y="126.0" font-size="13.5" fill="#059669" text-anchor="middle" font-weight="700">目标表</text>
+<text x="869.5" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">SummingMergeTree</text>
+<text x="869.5" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">后台 merge 再汇总</text>
+</svg>

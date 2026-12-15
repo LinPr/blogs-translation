@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 997 272" width="997" height="272" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="997" height="272" fill="#ffffff"/>
+<text x="498.5" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">一条 SQL 渲染出整天的航班动画</text>
+<text x="498.5" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">从 3800 亿条位置上报到 23 秒动画，全程不离开 ClickHouse</text>
+<rect x="40.0" y="100.0" width="164.0" height="74.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="122.0" y="126.0" font-size="13.5" fill="#2563eb" text-anchor="middle" font-weight="700">planes_mercator</text>
+<text x="122.0" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">3800 亿行</text>
+<text x="122.0" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">每 5 分钟一帧</text>
+<path d="M210.0,137.0 L285.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="247.5" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">24 次取数</text>
+<rect x="291.0" y="100.0" width="164.0" height="74.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="373.0" y="126.0" font-size="13.5" fill="#0d9488" text-anchor="middle" font-weight="700">按小时聚合</text>
+<text x="373.0" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">pixels.native</text>
+<text x="373.0" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">288 帧 · 900 万像素</text>
+<path d="M461.0,137.0 L536.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="498.5" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">四层叠加</text>
+<rect x="542.0" y="100.0" width="164.0" height="74.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="624.0" y="126.0" font-size="13.5" fill="#7c3aed" text-anchor="middle" font-weight="700">render.sql</text>
+<text x="624.0" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">FORMAT PNG</text>
+<text x="624.0" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">80 ms/帧 · 150 MB</text>
+<path d="M712.0,137.0 L787.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="749.5" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">转码压体积</text>
+<rect x="793.0" y="100.0" width="164.0" height="74.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="875.0" y="126.0" font-size="13.5" fill="#059669" text-anchor="middle" font-weight="700">ffmpeg</text>
+<text x="875.0" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">GIF / MP4</text>
+<text x="875.0" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">调色板后 25 MB</text>
+</svg>

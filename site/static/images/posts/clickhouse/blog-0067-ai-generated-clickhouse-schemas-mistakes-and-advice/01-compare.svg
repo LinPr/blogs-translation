@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 870 342" width="870" height="342" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="870" height="342" fill="#ffffff"/>
+<text x="435.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">同一个需求的两种 DDL</text>
+<text x="435.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">左边语法全对、也能跑，但每一条复杂度都是提前预支的成本</text>
+<rect x="40.0" y="110.0" width="360.0" height="182.0" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.2"/>
+<text x="60.0" y="138.0" font-size="14" fill="#ea580c" text-anchor="start" font-weight="700">LLM 默认给的（过度优化）</text>
+<text x="60.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· 自定义分区（PARTITION BY toYYYYMM）</text>
+<text x="60.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· 每列都套 CODEC</text>
+<text x="60.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· 一上来就加 PROJECTION</text>
+<text x="60.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· 五个 MV 各治一条慢查询</text>
+<text x="60.0" y="260.0" font-size="12" fill="#64748b" text-anchor="start">· 把 max_dynamic_paths 拉到几万</text>
+<rect x="470.0" y="110.0" width="360.0" height="182.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="490.0" y="138.0" font-size="14" fill="#059669" text-anchor="start" font-weight="700">正确的起手式</text>
+<text x="490.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· 不分区（分区是数据管理特性）</text>
+<text x="490.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· 默认压缩，够用</text>
+<text x="490.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· 先跑真实负载再谈投影</text>
+<text x="490.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· 零 MV，先 Profile 基表</text>
+<text x="490.0" y="260.0" font-size="12" fill="#64748b" text-anchor="start">· 动态键路径：max_dynamic_paths = 0</text>
+<text x="435.0" y="205.0" font-size="13" fill="#94a3b8" text-anchor="middle" font-weight="700">vs</text>
+</svg>

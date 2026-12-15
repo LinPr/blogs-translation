@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 997 272" width="997" height="272" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="997" height="272" fill="#ffffff"/>
+<text x="498.5" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">日志聚类接入管线</text>
+<text x="498.5" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">原始日志 → 模板挖掘 → 物化视图抽字段 → 分服务结构化存储</text>
+<rect x="40.0" y="100.0" width="140.0" height="74.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="110.0" y="126.0" font-size="13.5" fill="#2563eb" text-anchor="middle" font-weight="700">原始日志</text>
+<text x="110.0" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">raw_logs 表</text>
+<text x="110.0" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">Body + ServiceName</text>
+<path d="M186.0,137.0 L293.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="239.5" y="129.0" font-size="10.729166666666663" fill="#64748b" text-anchor="middle">groupArray + UDF</text>
+<rect x="299.0" y="100.0" width="140.0" height="74.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="369.0" y="126.0" font-size="13.5" fill="#0d9488" text-anchor="middle" font-weight="700">Drain3 UDF</text>
+<text x="369.0" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">drain3_miner 提取</text>
+<text x="369.0" y="161.0" font-size="11.5" fill="#64748b" text-anchor="middle">模板</text>
+<text x="369.0" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">Python 可执行 UDF</text>
+<path d="M445.0,137.0 L552.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="498.5" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">模板匹配</text>
+<rect x="558.0" y="100.0" width="140.0" height="74.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="628.0" y="126.0" font-size="13.5" fill="#7c3aed" text-anchor="middle" font-weight="700">物化视图</text>
+<text x="628.0" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">按模板抽取字段</text>
+<text x="628.0" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">multiIf 选模板</text>
+<path d="M704.0,137.0 L811.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="757.5" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">Map / 强类型列</text>
+<rect x="817.0" y="100.0" width="140.0" height="74.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="887.0" y="126.0" font-size="13.5" fill="#059669" text-anchor="middle" font-weight="700">结构化表</text>
+<text x="887.0" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">每服务一表 + 排序键</text>
+<text x="887.0" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">Body 用 ALIAS 还原</text>
+</svg>

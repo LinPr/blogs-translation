@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 999 244" width="999" height="244" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="999" height="244" fill="#ffffff"/>
+<text x="499.5" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">Dashboards 的埋点与统计链路</text>
+<text x="499.5" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">只需一次 ETL（导入前端日志），其余全部在查询时计算</text>
+<rect x="40.0" y="100.0" width="135.0" height="74.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="107.5" y="126.0" font-size="13.5" fill="#2563eb" text-anchor="middle" font-weight="700">前端埋点</text>
+<text x="107.5" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">点击 / 跑查询 / 建</text>
+<text x="107.5" y="161.0" font-size="11.5" fill="#64748b" text-anchor="middle">面板</text>
+<path d="M181.0,137.0 L230.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="205.5" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">写入</text>
+<rect x="236.0" y="100.0" width="135.0" height="74.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="303.5" y="126.0" font-size="13.5" fill="#0d9488" text-anchor="middle" font-weight="700">forensics_v2</text>
+<text x="303.5" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">单表存全部事件</text>
+<path d="M377.0,137.0 L426.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="401.5" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">join</text>
+<rect x="432.0" y="100.0" width="135.0" height="74.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="499.5" y="126.0" font-size="13.5" fill="#7c3aed" text-anchor="middle" font-weight="700">组织属性表</text>
+<text x="499.5" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">客户名 / 队列</text>
+<path d="M573.0,137.0 L622.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="597.5" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">查询</text>
+<rect x="628.0" y="100.0" width="135.0" height="74.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="695.5" y="126.0" font-size="13.5" fill="#059669" text-anchor="middle" font-weight="700">SELECT 现算</text>
+<text x="695.5" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">每次打开重算 KPI</text>
+<path d="M769.0,137.0 L818.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="793.5" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">可视化</text>
+<rect x="824.0" y="100.0" width="135.0" height="74.0" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.2"/>
+<text x="891.5" y="126.0" font-size="13.5" fill="#ea580c" text-anchor="middle" font-weight="700">Dashboard</text>
+<text x="891.5" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">看板与增长曲线</text>
+</svg>

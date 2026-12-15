@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 870 318" width="870" height="318" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="870" height="318" fill="#ffffff"/>
+<text x="435.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">glibc arena 锁竞争的前后对比</text>
+<text x="435.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">把 unmarshaling 从 Tokio 执行器挪到阻塞线程池，才是吞吐翻倍的真实原因</text>
+<rect x="40.0" y="110.0" width="360.0" height="158.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="60.0" y="138.0" font-size="14" fill="#2563eb" text-anchor="start" font-weight="700">旧版：分配与释放在不同线程池</text>
+<text x="60.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· unmarshal 在 Tokio 执行器（8 线程）上分配内存</text>
+<text x="60.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· marshaling 在阻塞线程池（数十至上百线程）上释放</text>
+<text x="60.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· 释放线程须锁住分配方所属的 arena</text>
+<text x="60.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· 93% CPU 全部耗在自旋等锁上</text>
+<rect x="470.0" y="110.0" width="360.0" height="158.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="490.0" y="138.0" font-size="14" fill="#2563eb" text-anchor="start" font-weight="700">新版：分配与释放同池</text>
+<text x="490.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· unmarshal 也交给阻塞线程池</text>
+<text x="490.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· 线程池随负载增长，arena 数量随之增加</text>
+<text x="490.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· 锁竞争概率显著下降</text>
+<text x="490.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· CPU 从 93% 降到 40%，吞吐反升 2 倍</text>
+<text x="435.0" y="193.0" font-size="13" fill="#94a3b8" text-anchor="middle" font-weight="700">vs</text>
+</svg>

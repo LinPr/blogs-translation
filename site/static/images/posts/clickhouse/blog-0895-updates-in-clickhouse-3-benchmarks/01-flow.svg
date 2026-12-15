@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 870 342" width="870" height="342" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="870" height="342" fill="#ffffff"/>
+<text x="435.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">小改动用 patch，大改动用 mutation</text>
+<text x="435.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">两条路的分界线大致是「改动行数占表的比例」</text>
+<rect x="40.0" y="110.0" width="360.0" height="182.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="60.0" y="138.0" font-size="14" fill="#2563eb" text-anchor="start" font-weight="700">Lightweight update（patch parts）</text>
+<text x="60.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· 适合高频、小批量改动（≤ 10% 表）</text>
+<text x="60.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· 只写变更列 + 定位元数据</text>
+<text x="60.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· 提交即对查询可见</text>
+<text x="60.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· merge 前查询叠加 patch，慢 7–21%</text>
+<text x="60.0" y="260.0" font-size="12" fill="#64748b" text-anchor="start">· 大批量时 patch 变大、查询变慢</text>
+<rect x="470.0" y="110.0" width="360.0" height="182.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="490.0" y="138.0" font-size="14" fill="#2563eb" text-anchor="start" font-weight="700">Classic mutation</text>
+<text x="490.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· 适合大而低频的批量改写</text>
+<text x="490.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· 重写整列，成本固定</text>
+<text x="490.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· 必须等重写完才可见</text>
+<text x="490.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· 可见后查询回到基线速度</text>
+<text x="490.0" y="260.0" font-size="12" fill="#64748b" text-anchor="start">· 大批量时总体更快更干净</text>
+<text x="435.0" y="205.0" font-size="13" fill="#94a3b8" text-anchor="middle" font-weight="700">vs</text>
+</svg>

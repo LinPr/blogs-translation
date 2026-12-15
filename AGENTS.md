@@ -19,12 +19,29 @@ Kubernetes、CNCF、VictoriaMetrics 等）**全文翻译**成简体中文，再�
 | `blogs-kubernetes/` | kubernetes.io/blog | 778 |
 | `blogs-otel/` | opentelemetry.io/blog | 287 |
 | `blogs-victoriametrics/` | victoriametrics.com/blog | 200 |
+| `blogs-clickhouse/` | clickhouse.com/blog | 117 |
 | `site/` | Hugo 站点（构建 + 部署） | — |
 | `tools/` | 全流程脚本（同步 / 领活 / 校验 / 补写 / 部署） | — |
 | `notes/` | 自研整理的技术长文（不按年份、非翻译） | 5 |
 | `envoy/`、`specs_otel/`、`otel/` | 其他文档整理，**不在博客流程内** | — |
 
 站点：**http://8.154.17.184/**（ECS，`ssh ecs`，nginx:alpine 容器 `blog`）
+
+### ClickHouse 只翻博客，不翻文档
+
+- **博客** `clickhouse.com/blog/<slug>`：需要翻译。
+  ⚠️ `/zh/blog/<slug>` 返回 200 但**正文仍是英文**（实测汉字数 0），
+  它只是中文页面外壳，**不要以为有中文版就跳过**。
+- **文档** `clickhouse.com/docs/`：**不要翻**。官方有完整人工中文版
+  `/docs/zh/<path>`（`.md` 端点同样可用），质量高于机翻，翻它是重复劳动。
+
+ClickHouse 的抓取与待译池用专用脚本：
+
+```bash
+python3 blogs-clickhouse/scripts/fetch.py --enumerate   # 从 sitemap 枚举博客
+python3 blogs-clickhouse/scripts/fetch.py --stage       # 抓正文到 .staging/
+python3 tools/ch_pool.py --out .work                    # 生成 .work/pool-ch-blog.json
+```
 
 ### `notes/` 是什么
 

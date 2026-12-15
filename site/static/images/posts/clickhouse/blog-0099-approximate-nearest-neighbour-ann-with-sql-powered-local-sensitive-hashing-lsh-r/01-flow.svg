@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 997 272" width="997" height="272" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="997" height="272" fill="#ffffff"/>
+<text x="498.5" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">SQL 版 LSH 向量索引</text>
+<text x="498.5" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">每个向量压成 128 位哈希，先用位运算粗筛，再对窄窗口精确打分</text>
+<rect x="40.0" y="100.0" width="122.0" height="74.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="101.0" y="126.0" font-size="13.5" fill="#2563eb" text-anchor="middle" font-weight="700">随机超平面</text>
+<text x="101.0" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">128 组 (normal, offset)</text>
+<path d="M168.0,137.0 L299.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="233.5" y="129.0" font-size="9.5" fill="#64748b" text-anchor="middle">dot(v-offset, normal) &gt; 0</text>
+<rect x="305.0" y="100.0" width="122.0" height="74.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="366.0" y="126.0" font-size="13.5" fill="#0d9488" text-anchor="middle" font-weight="700">bit 签名</text>
+<text x="366.0" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">UInt128，约 13 MiB</text>
+<path d="M433.0,137.0 L564.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="498.5" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">1 位 / 超平面</text>
+<rect x="570.0" y="100.0" width="122.0" height="74.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="631.0" y="126.0" font-size="13.5" fill="#7c3aed" text-anchor="middle" font-weight="700">汉明距离预筛</text>
+<text x="631.0" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">只扫命中的 granule</text>
+<path d="M698.0,137.0 L829.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="763.5" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">PREWHERE ≤ 5 位</text>
+<rect x="835.0" y="100.0" width="122.0" height="74.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="896.0" y="126.0" font-size="13.5" fill="#059669" text-anchor="middle" font-weight="700">余弦距离重排</text>
+<text x="896.0" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">cosineDistance Top-K</text>
+</svg>

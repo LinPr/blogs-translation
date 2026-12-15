@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 778" width="760" height="778" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="760" height="778" fill="#ffffff"/>
+<text x="380.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">ClickShop 的技术栈分层</text>
+<text x="380.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">一个零售分析应用：三层业务 + 两层可观测，全部落在同一套 ClickHouse 数据栈上</text>
+<rect x="100.0" y="100.0" width="560.0" height="64.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="120.0" y="126.0" font-size="13.5" fill="#2563eb" text-anchor="start" font-weight="700">前端层 · Next.js 14（部署在 Vercel）</text>
+<text x="120.0" y="148.0" font-size="12" fill="#64748b" text-anchor="start">CEO / 销售 / 数据分析三个工作区，各自有仪表盘、数据范围，并内嵌自己的 agent</text>
+<path d="M380.0,166.0 L380.0,180.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="100.0" y="182.0" width="560.0" height="64.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="120.0" y="208.0" font-size="13.5" fill="#0d9488" text-anchor="start" font-weight="700">分析侧 · ClickHouse Cloud</text>
+<text x="120.0" y="230.0" font-size="12" fill="#64748b" text-anchor="start">仪表盘与报表：亚秒级扫十亿行</text>
+<path d="M380.0,248.0 L380.0,262.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="100.0" y="264.0" width="560.0" height="64.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="120.0" y="290.0" font-size="13.5" fill="#7c3aed" text-anchor="start" font-weight="700">事务侧 · PostgreSQL（ClickHouse 托管）</text>
+<text x="120.0" y="312.0" font-size="12" fill="#64748b" text-anchor="start">订单管理、客户更新、合同摄入</text>
+<path d="M380.0,330.0 L380.0,344.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="100.0" y="346.0" width="560.0" height="64.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="120.0" y="372.0" font-size="13.5" fill="#059669" text-anchor="start" font-weight="700">数据搬运 · ClickPipes CDC</text>
+<text x="120.0" y="394.0" font-size="12" fill="#64748b" text-anchor="start">实时把 PostgreSQL 的变更镜像进 ClickHouse，没有自建管道要维护</text>
+<path d="M380.0,412.0 L380.0,426.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="100.0" y="428.0" width="560.0" height="64.0" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.2"/>
+<text x="120.0" y="454.0" font-size="13.5" fill="#ea580c" text-anchor="start" font-weight="700">Medallion 分层 · Bronze → Silver → Gold</text>
+<text x="120.0" y="476.0" font-size="12" fill="#64748b" text-anchor="start">原始镜像落 Bronze，物化视图清洗去重进 Silver，预聚合 Gold 直接服务仪表盘</text>
+<path d="M380.0,494.0 L380.0,508.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="100.0" y="510.0" width="560.0" height="64.0" rx="8" fill="#f1f5f9" stroke="#475569" stroke-width="1.2"/>
+<text x="120.0" y="536.0" font-size="13.5" fill="#475569" text-anchor="start" font-weight="700">智能体层 · LibreChat + LLM</text>
+<text x="120.0" y="558.0" font-size="12" fill="#64748b" text-anchor="start">18 个专用 agent，各有 system prompt、上下文与数据范围</text>
+<path d="M380.0,576.0 L380.0,590.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="100.0" y="592.0" width="560.0" height="64.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="120.0" y="618.0" font-size="13.5" fill="#2563eb" text-anchor="start" font-weight="700">基础设施可观测 · ClickStack</text>
+<text x="120.0" y="640.0" font-size="12" fill="#64748b" text-anchor="start">OpenTelemetry 采集指标、日志、分布式链路：应用健康吗、慢在哪</text>
+<path d="M380.0,658.0 L380.0,672.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="100.0" y="674.0" width="560.0" height="64.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="120.0" y="700.0" font-size="13.5" fill="#0d9488" text-anchor="start" font-weight="700">LLM 可观测 · Langfuse</text>
+<text x="120.0" y="722.0" font-size="12" fill="#64748b" text-anchor="start">prompt 版本、每次调用成本与延迟、自动评分与人工评审：回答得好不好</text>
+</svg>

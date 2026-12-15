@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 870 342" width="870" height="342" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="870" height="342" fill="#ffffff"/>
+<text x="435.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">block 大小与并行度的权衡</text>
+<text x="435.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">两个旋钮共用一个内存预算，只有一组合能同时喂饱插入与后台合并</text>
+<rect x="40.0" y="110.0" width="360.0" height="182.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="60.0" y="138.0" font-size="14" fill="#2563eb" text-anchor="start" font-weight="700">低挡全油门：100 万行 × 59 线程</text>
+<text x="60.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· 6.5 万个初始 part 要合并</text>
+<text x="60.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· insert 线程占满 59 核</text>
+<text x="60.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· 后台 merge 只能抢 CPU</text>
+<text x="60.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· part 降到 3000 需 4 小时以上</text>
+<text x="60.0" y="260.0" font-size="12" fill="#64748b" text-anchor="start">· 峰值内存仅 7 GiB / 236 GiB</text>
+<rect x="470.0" y="110.0" width="360.0" height="182.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="490.0" y="138.0" font-size="14" fill="#059669" text-anchor="start" font-weight="700">甜点：1000 万行 × 32 线程</text>
+<text x="490.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· 约 6500 个初始 part</text>
+<text x="490.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· 留 27 核专职后台 merge</text>
+<text x="490.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· 内存接近打满但不溢出</text>
+<text x="490.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· 同样的数据、同样的硬件</text>
+<text x="490.0" y="260.0" font-size="12" fill="#64748b" text-anchor="start">· 耗时为默认设置的约 1/3</text>
+<text x="435.0" y="205.0" font-size="13" fill="#94a3b8" text-anchor="middle" font-weight="700">vs</text>
+</svg>

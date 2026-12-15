@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 930 366" width="930" height="366" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="930" height="366" fill="#ffffff"/>
+<text x="465.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">同一条坏查询，两种失败路径</text>
+<text x="465.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">封顶的代价是浪费内存，不封顶的代价是整库崩溃重启</text>
+<rect x="40.0" y="110.0" width="390.0" height="206.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="60.0" y="138.0" font-size="14" fill="#2563eb" text-anchor="start" font-weight="700">内存封顶（ClickHouse Managed Postgres）</text>
+<text x="60.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· backend 申请超过总上限 → 分配失败</text>
+<text x="60.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· Postgres 捕获后返回 SQL ERROR</text>
+<text x="60.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· SQLSTATE 53200 out_of_memory</text>
+<text x="60.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· 事务回滚，连接与连接池槽位保留</text>
+<text x="60.0" y="260.0" font-size="12" fill="#64748b" text-anchor="start">· postmaster 与其余 backend 不受影响</text>
+<text x="60.0" y="284.0" font-size="12" fill="#64748b" text-anchor="start">· 主机内存封顶在 57% 左右</text>
+<rect x="500.0" y="110.0" width="390.0" height="206.0" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.2"/>
+<text x="520.0" y="138.0" font-size="14" fill="#ea580c" text-anchor="start" font-weight="700">不封顶（Amazon RDS）</text>
+<text x="520.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· backend 持续吃到接近主机全部内存</text>
+<text x="520.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· 越过阈值后 Linux OOM killer 介入</text>
+<text x="520.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· 选中一个 backend 直接 SIGKILL</text>
+<text x="520.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· Postgres 视为共享内存可能损坏</text>
+<text x="520.0" y="260.0" font-size="12" fill="#64748b" text-anchor="start">· 整个集群重启进入 crash recovery</text>
+<text x="520.0" y="284.0" font-size="12" fill="#64748b" text-anchor="start">· 数分钟不可用，所有客户端断开</text>
+<text x="465.0" y="217.0" font-size="13" fill="#94a3b8" text-anchor="middle" font-weight="700">vs</text>
+</svg>

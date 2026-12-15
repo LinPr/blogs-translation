@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 790 272" width="790" height="272" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="790" height="272" fill="#ffffff"/>
+<text x="395.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">用字典替代 JOIN 的查询路径</text>
+<text x="395.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">先靠主键把数据裁到最小，再用内存字典补齐缺失列</text>
+<rect x="40.0" y="100.0" width="170.0" height="74.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="125.0" y="126.0" font-size="13.5" fill="#2563eb" text-anchor="middle" font-weight="700">子查询走 stations</text>
+<text x="125.0" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">country_code 主键裁出 </text>
+<text x="125.0" y="161.0" font-size="11.5" fill="#64748b" text-anchor="middle">station_id 集合</text>
+<text x="125.0" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">读 522 千行</text>
+<path d="M216.0,137.0 L304.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="260.0" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">主键过滤</text>
+<rect x="310.0" y="100.0" width="170.0" height="74.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="395.0" y="126.0" font-size="13.5" fill="#0d9488" text-anchor="middle" font-weight="700">父查询走 noaa</text>
+<text x="395.0" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">station_id IN (...) </text>
+<text x="395.0" y="161.0" font-size="11.5" fill="#64748b" text-anchor="middle">用主键跳过无关 granule</text>
+<text x="395.0" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">读 522 千行</text>
+<path d="M486.0,137.0 L574.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="530.0" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">仅 5 次查表</text>
+<rect x="580.0" y="100.0" width="170.0" height="74.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="665.0" y="126.0" font-size="13.5" fill="#7c3aed" text-anchor="middle" font-weight="700">dictGet 补属性</text>
+<text x="665.0" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">仅对最终 5 行从内存字典取</text>
+<text x="665.0" y="161.0" font-size="11.5" fill="#64748b" text-anchor="middle"> name / location</text>
+<text x="665.0" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">0.012 秒完成</text>
+</svg>

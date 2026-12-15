@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 984 272" width="984" height="272" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="984" height="272" fill="#ffffff"/>
+<text x="492.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">从数据集名到可查询的表</text>
+<text x="492.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">Hugging Face 的 Parquet 文件全程不落盘</text>
+<rect x="40.0" y="100.0" width="175.0" height="74.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="127.5" y="126.0" font-size="13.5" fill="#2563eb" text-anchor="middle" font-weight="700">数据集名</text>
+<text x="127.5" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">owner/dataset</text>
+<path d="M221.0,137.0 L277.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="249.0" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">GET</text>
+<rect x="283.0" y="100.0" width="175.0" height="74.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="370.5" y="126.0" font-size="13.5" fill="#0d9488" text-anchor="middle" font-weight="700">Datasets Server</text>
+<text x="370.5" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">huggingface.co</text>
+<path d="M464.0,137.0 L520.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="492.0" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">JSON</text>
+<rect x="526.0" y="100.0" width="175.0" height="74.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="613.5" y="126.0" font-size="13.5" fill="#7c3aed" text-anchor="middle" font-weight="700">Parquet 清单</text>
+<text x="613.5" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">huggingface.co 的 Parquet</text>
+<path d="M707.0,137.0 L763.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="735.0" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">并行读</text>
+<rect x="769.0" y="100.0" width="175.0" height="74.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="856.5" y="126.0" font-size="13.5" fill="#059669" text-anchor="middle" font-weight="700">url() 读取</text>
+<text x="856.5" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">clickhouse-local</text>
+</svg>

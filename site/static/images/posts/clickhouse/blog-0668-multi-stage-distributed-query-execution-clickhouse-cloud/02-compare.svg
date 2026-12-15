@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 318" width="900" height="318" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="900" height="318" fill="#ffffff"/>
+<text x="450.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">两种分布式执行模型的差别</text>
+<text x="450.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">瓶颈的根因是「中间结果无法在 stage 之间重新分区」</text>
+<rect x="40.0" y="110.0" width="380.0" height="158.0" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.2"/>
+<text x="60.0" y="138.0" font-size="14" fill="#ea580c" text-anchor="start" font-weight="700">旧模型：只扇出、不重分布</text>
+<text x="60.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· 按分片读数据，容量绑在分片布局上</text>
+<text x="60.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· 每个节点各建一遍完整右表哈希表</text>
+<text x="60.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· GROUP BY 最终合并在单个协调节点</text>
+<text x="60.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· 扩容要先搬数据、改分片</text>
+<rect x="480.0" y="110.0" width="380.0" height="158.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="500.0" y="138.0" font-size="14" fill="#2563eb" text-anchor="start" font-weight="700">多阶段：stage 间可重分布</text>
+<text x="500.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· 计划切成多个 stage 并行跑</text>
+<text x="500.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· exchange 按 join key / 分组键洗牌</text>
+<text x="500.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· 每个 worker 只建 1/N 哈希表</text>
+<text x="500.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· worker 可互换，随加随用</text>
+<text x="450.0" y="193.0" font-size="13" fill="#94a3b8" text-anchor="middle" font-weight="700">vs</text>
+</svg>

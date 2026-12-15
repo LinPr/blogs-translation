@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 998 272" width="998" height="272" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="998" height="272" fill="#ffffff"/>
+<text x="499.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">huge pages 在托管环境里稳定生效的三个动作</text>
+<text x="499.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">预留 → huge_pages = on → 按 postgres -C shared_memory_size 回的实测值回填</text>
+<rect x="40.0" y="100.0" width="129.0" height="74.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="104.5" y="126.0" font-size="13.5" fill="#2563eb" text-anchor="middle" font-weight="700">预留页池</text>
+<text x="104.5" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">机器内存的 1/4</text>
+<text x="104.5" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">碎片化前完成</text>
+<path d="M175.0,137.0 L297.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="236.0" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">drop_caches</text>
+<rect x="303.0" y="100.0" width="129.0" height="74.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="367.5" y="126.0" font-size="13.5" fill="#0d9488" text-anchor="middle" font-weight="700">内核核对</text>
+<text x="367.5" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">HugePages_Total</text>
+<text x="367.5" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">对账不是猜测</text>
+<path d="M438.0,137.0 L560.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="499.0" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">不足则失败</text>
+<rect x="566.0" y="100.0" width="129.0" height="74.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="630.5" y="126.0" font-size="13.5" fill="#7c3aed" text-anchor="middle" font-weight="700">启动校验</text>
+<text x="630.5" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">拒绝静默降级</text>
+<text x="630.5" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">坏配置启动即失败</text>
+<path d="M701.0,137.0 L823.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="762.0" y="129.0" font-size="9.51612903225806" fill="#64748b" text-anchor="middle">量 shared_memory_size</text>
+<rect x="829.0" y="100.0" width="129.0" height="74.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="893.5" y="126.0" font-size="13.5" fill="#059669" text-anchor="middle" font-weight="700">段大小对齐</text>
+<text x="893.5" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">回填 buffer 大小</text>
+<text x="893.5" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">向下取整到 8KB</text>
+</svg>

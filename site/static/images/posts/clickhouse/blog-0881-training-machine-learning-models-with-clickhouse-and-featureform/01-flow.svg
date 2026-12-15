@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 995 272" width="995" height="272" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="995" height="272" fill="#ffffff"/>
+<text x="497.5" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">ClickHouse 作为转换引擎与离线存储</text>
+<text x="497.5" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">Featureform 只做编排与版本管理，计算全部下推到 ClickHouse</text>
+<rect x="40.0" y="100.0" width="135.0" height="74.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="107.5" y="126.0" font-size="13.5" fill="#2563eb" text-anchor="middle" font-weight="700">数据源表</text>
+<text x="107.5" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">creditcard</text>
+<path d="M181.0,137.0 L294.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="237.5" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">register_table</text>
+<rect x="300.0" y="100.0" width="135.0" height="74.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="367.5" y="126.0" font-size="13.5" fill="#0d9488" text-anchor="middle" font-weight="700">SQL 转换</text>
+<text x="367.5" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">APPLY / corrMatrix</text>
+<path d="M441.0,137.0 L554.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="497.5" y="129.0" font-size="10.092592592592588" fill="#64748b" text-anchor="middle">INSERT INTO SELECT</text>
+<rect x="560.0" y="100.0" width="135.0" height="74.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="627.5" y="126.0" font-size="13.5" fill="#7c3aed" text-anchor="middle" font-weight="700">物化特征表</text>
+<text x="627.5" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">versioned variant</text>
+<path d="M701.0,137.0 L814.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="757.5" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">batch 1000</text>
+<rect x="820.0" y="100.0" width="135.0" height="74.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="887.5" y="126.0" font-size="13.5" fill="#059669" text-anchor="middle" font-weight="700">训练迭代</text>
+<text x="887.5" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">partial_fit</text>
+</svg>

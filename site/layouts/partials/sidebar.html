@@ -26,7 +26,14 @@
                 <a href="{{ $sec.RelPermalink }}">{{ $sec.Title }}</a>
                 <span class="side-n">{{ len $sec.RegularPages }}</span>
             </summary>
-            {{ if eq $sec.Title "专题" }}
+            {{ if eq $sec.Title "DDIA 读书笔记" }}
+            {{/* 按章号列出 */}}
+            <ul class="side-notes">
+                {{ range $sec.RegularPages.ByWeight }}
+                <li><a href="{{ .RelPermalink }}">第 {{ .Params.chapter }} 章 {{ .Params.chapter_title }}</a></li>
+                {{ end }}
+            </ul>
+            {{ else if eq $sec.Title "专题" }}
             {{/* 专题没有年份层级，直接列篇目 */}}
             <ul class="side-notes">
                 {{ range $sec.RegularPages.ByTitle }}

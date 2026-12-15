@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 994 272" width="994" height="272" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="994" height="272" fill="#ffffff"/>
+<text x="497.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">Admixer 的曝光统计写入链路</text>
+<text x="497.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">先落盘再攒批：聚合由 materialized view 在写入时完成，查询时不必重算</text>
+<rect x="40.0" y="100.0" width="142.0" height="74.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="111.0" y="126.0" font-size="13.5" fill="#2563eb" text-anchor="middle" font-weight="700">Requests Handler</text>
+<text x="111.0" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">每秒 100 万请求</text>
+<text x="111.0" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">决定展示哪个 banner</text>
+<path d="M188.0,137.0 L227.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="233.0" y="100.0" width="142.0" height="74.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="304.0" y="126.0" font-size="13.5" fill="#0d9488" text-anchor="middle" font-weight="700">本地事件队列</text>
+<text x="304.0" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">落盘，防丢</text>
+<text x="304.0" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">替代 Redis / Kafka</text>
+<path d="M381.0,137.0 L420.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="426.0" y="100.0" width="142.0" height="74.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="497.0" y="126.0" font-size="13.5" fill="#7c3aed" text-anchor="middle" font-weight="700">EventsProcessor</text>
+<text x="497.0" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">校验 / 富化</text>
+<text x="497.0" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">同机部署</text>
+<path d="M574.0,137.0 L613.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="619.0" y="100.0" width="142.0" height="74.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="690.0" y="126.0" font-size="13.5" fill="#059669" text-anchor="middle" font-weight="700">Buffer → Null</text>
+<text x="690.0" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">攒批即返回</text>
+<text x="690.0" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">内存攒批</text>
+<path d="M767.0,137.0 L806.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="812.0" y="100.0" width="142.0" height="74.0" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.2"/>
+<text x="883.0" y="126.0" font-size="13.5" fill="#ea580c" text-anchor="middle" font-weight="700">物化视图</text>
+<text x="883.0" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">聚合进 MergeTree</text>
+<text x="883.0" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">AggregatingMergeTree</text>
+</svg>

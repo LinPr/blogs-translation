@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 998 272" width="998" height="272" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="998" height="272" fill="#ffffff"/>
+<text x="499.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">查询时如何决定用哪个表引擎</text>
+<text x="499.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">数据库引擎负责发现表，表引擎负责读数据</text>
+<rect x="40.0" y="100.0" width="171.0" height="74.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="125.5" y="126.0" font-size="13.5" fill="#2563eb" text-anchor="middle" font-weight="700">Glue / Unity</text>
+<text x="125.5" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">catalog 里登记的表与格式</text>
+<path d="M217.0,137.0 L283.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="250.0" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">元数据</text>
+<rect x="289.0" y="100.0" width="171.0" height="74.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="374.5" y="126.0" font-size="13.5" fill="#0d9488" text-anchor="middle" font-weight="700">DataLakeCatalog</text>
+<text x="374.5" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">数据库引擎：把 catalog 映射成 database</text>
+<path d="M466.0,137.0 L532.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="499.0" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">自动路由</text>
+<rect x="538.0" y="100.0" width="171.0" height="74.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="623.5" y="126.0" font-size="13.5" fill="#7c3aed" text-anchor="middle" font-weight="700">Iceberg / DeltaLake</text>
+<text x="623.5" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">按元数据里的格式自动选定</text>
+<path d="M715.0,137.0 L781.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="748.0" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">HTTP 读</text>
+<rect x="787.0" y="100.0" width="171.0" height="74.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="872.5" y="126.0" font-size="13.5" fill="#059669" text-anchor="middle" font-weight="700">S3 Parquet</text>
+<text x="872.5" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">只读需要的列与文件</text>
+</svg>

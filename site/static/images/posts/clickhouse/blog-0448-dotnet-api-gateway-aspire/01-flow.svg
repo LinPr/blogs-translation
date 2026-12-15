@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 995 244" width="995" height="244" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="995" height="244" fill="#ffffff"/>
+<text x="497.5" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">请求日志不进热点路径</text>
+<text x="497.5" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">网关只做 TryEnqueue 就返回；_State 聚合态在写入时预计算，看板只做 _Merge</text>
+<rect x="40.0" y="100.0" width="131.0" height="74.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="105.5" y="126.0" font-size="13.5" fill="#2563eb" text-anchor="middle" font-weight="700">YARP 网关</text>
+<text x="105.5" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">路由 + 记录</text>
+<path d="M177.0,137.0 L230.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="203.5" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">入队</text>
+<rect x="236.0" y="100.0" width="131.0" height="74.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="301.5" y="126.0" font-size="13.5" fill="#7c3aed" text-anchor="middle" font-weight="700">有界 Channel</text>
+<text x="301.5" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">DropWrite</text>
+<path d="M373.0,137.0 L426.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="399.5" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">TryRead</text>
+<rect x="432.0" y="100.0" width="131.0" height="74.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="497.5" y="126.0" font-size="13.5" fill="#7c3aed" text-anchor="middle" font-weight="700">后台泵</text>
+<text x="497.5" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">攒批 RowBinary</text>
+<path d="M569.0,137.0 L622.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="595.5" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">Insert</text>
+<rect x="628.0" y="100.0" width="131.0" height="74.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="693.5" y="126.0" font-size="13.5" fill="#0d9488" text-anchor="middle" font-weight="700">request_logs</text>
+<text x="693.5" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">MergeTree</text>
+<path d="M765.0,137.0 L818.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="791.5" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">_Merge</text>
+<rect x="824.0" y="100.0" width="131.0" height="74.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="889.5" y="126.0" font-size="13.5" fill="#059669" text-anchor="middle" font-weight="700">物化视图</text>
+<text x="889.5" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">_State 聚合</text>
+</svg>

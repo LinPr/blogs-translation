@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 922 272" width="922" height="272" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="922" height="272" fill="#ffffff"/>
+<text x="461.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">Unified Data Stack 的数据路径</text>
+<text x="461.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">事务写进 Postgres，再经 CDC 持续复制到 ClickHouse；分析查询由 pg_clickhouse 在 SQL 层下推</text>
+<rect x="40.0" y="100.0" width="170.0" height="74.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="125.0" y="126.0" font-size="13.5" fill="#2563eb" text-anchor="middle" font-weight="700">应用</text>
+<text x="125.0" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">只连一条 Postgres 连接</text>
+<text x="125.0" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">事务读写</text>
+<path d="M216.0,137.0 L258.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="237.0" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">SQL</text>
+<rect x="264.0" y="100.0" width="170.0" height="74.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="349.0" y="126.0" font-size="13.5" fill="#0d9488" text-anchor="middle" font-weight="700">Postgres</text>
+<text x="349.0" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">本地 NVMe，事务与点查</text>
+<text x="349.0" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">OLTP 执行</text>
+<path d="M440.0,137.0 L482.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="461.0" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">WAL</text>
+<rect x="488.0" y="100.0" width="170.0" height="74.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="573.0" y="126.0" font-size="13.5" fill="#7c3aed" text-anchor="middle" font-weight="700">ClickPipes CDC</text>
+<text x="573.0" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">首次全量 + 持续增量</text>
+<text x="573.0" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">复制到分析侧</text>
+<path d="M664.0,137.0 L706.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="685.0" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">CDC</text>
+<rect x="712.0" y="100.0" width="170.0" height="74.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="797.0" y="126.0" font-size="13.5" fill="#059669" text-anchor="middle" font-weight="700">ClickHouse</text>
+<text x="797.0" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">列式扫描与聚合</text>
+<text x="797.0" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">OLAP 执行</text>
+</svg>

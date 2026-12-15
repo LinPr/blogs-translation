@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 870 342" width="870" height="342" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="870" height="342" fill="#ffffff"/>
+<text x="435.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">两种备份的取舍</text>
+<text x="435.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">安全性与自由度换来的运维责任</text>
+<rect x="40.0" y="110.0" width="360.0" height="182.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="60.0" y="138.0" font-size="14" fill="#2563eb" text-anchor="start" font-weight="700">默认（内部）备份</text>
+<text x="60.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· 写入 ClickHouse 自己的 bucket</text>
+<text x="60.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· 由平台自动 lifecycle 过期</text>
+<text x="60.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· 增量备份，依赖前序链</text>
+<text x="60.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· 可高频，最小间隔更短</text>
+<text x="60.0" y="260.0" font-size="12" fill="#64748b" text-anchor="start">· 恢复在控制台一键完成</text>
+<rect x="470.0" y="110.0" width="360.0" height="182.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="490.0" y="138.0" font-size="14" fill="#2563eb" text-anchor="start" font-weight="700">外部备份</text>
+<text x="490.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· 写入用户自己的 bucket</text>
+<text x="490.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· 平台不再管理，需自行删除</text>
+<text x="490.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· 全部为全量备份</text>
+<text x="490.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· 最高每天一次</text>
+<text x="490.0" y="260.0" font-size="12" fill="#64748b" text-anchor="start">· 恢复靠模板化的 BACKUP 命令</text>
+<text x="435.0" y="205.0" font-size="13" fill="#94a3b8" text-anchor="middle" font-weight="700">vs</text>
+</svg>

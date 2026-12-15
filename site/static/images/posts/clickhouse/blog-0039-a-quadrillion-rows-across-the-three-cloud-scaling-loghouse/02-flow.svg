@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 416" width="760" height="416" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="760" height="416" fill="#ffffff"/>
+<text x="380.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">LogHouse 的三级 Distributed 表</text>
+<text x="380.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">用户只查最上层的全局表，路由、cell 与 region 全部藏在下面</text>
+<rect x="50.0" y="100.0" width="660.0" height="80.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="70.0" y="126.0" font-size="13.5" fill="#2563eb" text-anchor="start" font-weight="700">全局 Distributed 表　otel.generic_logs</text>
+<text x="70.0" y="148.0" font-size="12" fill="#64748b" text-anchor="start">指向 global cluster：列出所有 region，经 Istio endpoint（与 Cloud 客户同一批负载均衡器）访问。</text>
+<text x="70.0" y="165.0" font-size="12" fill="#64748b" text-anchor="start">cluster 配置里的 shard_name 设为 region 名，这是分片裁剪的依据。</text>
+<path d="M380.0,182.0 L380.0,196.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="50.0" y="198.0" width="660.0" height="80.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="70.0" y="224.0" font-size="13.5" fill="#0d9488" text-anchor="start" font-weight="700">区域 Distributed 表　otel.generic_logs_region</text>
+<text x="70.0" y="246.0" font-size="12" fill="#64748b" text-anchor="start">指向 regional cluster：只列本 region 内的 cell，以 Kubernetes Service 寻址，流量不出集群，没</text>
+<text x="70.0" y="263.0" font-size="12" fill="#64748b" text-anchor="start">有 Istio / NLB 开销。</text>
+<path d="M380.0,280.0 L380.0,294.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="50.0" y="296.0" width="660.0" height="80.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="70.0" y="322.0" font-size="13.5" fill="#7c3aed" text-anchor="start" font-weight="700">本地数据表　otel.generic_logs_0</text>
+<text x="70.0" y="344.0" font-size="12" fill="#64748b" text-anchor="start">SharedMergeTree，真正存数据的地方。每个 cell 一份完全相同的 schema，cell 与 region 对上层完全透</text>
+<text x="70.0" y="361.0" font-size="12" fill="#64748b" text-anchor="start">明。</text>
+</svg>

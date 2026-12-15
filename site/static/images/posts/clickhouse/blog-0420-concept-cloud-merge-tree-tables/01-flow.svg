@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 952 272" width="952" height="272" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="952" height="272" fill="#ffffff"/>
+<text x="476.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">Cloud 表的两级映射</text>
+<text x="476.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">键范围决定「谁挨着谁」，副本放置决定「放在哪」</text>
+<rect x="40.0" y="100.0" width="170.0" height="74.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="125.0" y="126.0" font-size="13.5" fill="#2563eb" text-anchor="middle" font-weight="700">分片键元组</text>
+<text x="125.0" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">用户指定的任意 tuple，常</text>
+<text x="125.0" y="161.0" font-size="11.5" fill="#64748b" text-anchor="middle">以 CounterID 打头</text>
+<text x="125.0" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">只能分裂，不能合并</text>
+<path d="M216.0,137.0 L385.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="300.5" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">映射 1：按中位数二分</text>
+<rect x="391.0" y="100.0" width="170.0" height="74.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="476.0" y="126.0" font-size="13.5" fill="#0d9488" text-anchor="middle" font-weight="700">虚拟分片</text>
+<text x="476.0" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">按键范围把 [0,1) 二分，</text>
+<text x="476.0" y="161.0" font-size="11.5" fill="#64748b" text-anchor="middle">边界值存在 coordinator</text>
+<text x="476.0" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">总数是节点数的数倍</text>
+<path d="M567.0,137.0 L736.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="651.5" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">映射 2：按机架/空间挑节点</text>
+<rect x="742.0" y="100.0" width="170.0" height="74.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="827.0" y="126.0" font-size="13.5" fill="#7c3aed" text-anchor="middle" font-weight="700">服务器副本</text>
+<text x="827.0" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">每个半开区间选若干节点放</text>
+<text x="827.0" y="161.0" font-size="11.5" fill="#64748b" text-anchor="middle">副本</text>
+<text x="827.0" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">位置可独立调整</text>
+</svg>

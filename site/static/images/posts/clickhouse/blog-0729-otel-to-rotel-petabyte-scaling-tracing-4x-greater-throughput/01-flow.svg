@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 992 272" width="992" height="272" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="992" height="272" fill="#ffffff"/>
+<text x="496.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">基准测试的追踪管道</text>
+<text x="496.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">OTel Collector 与 Rotel 可互换：两者都支持同一套 Kafka Protobuf 编码</text>
+<rect x="40.0" y="100.0" width="128.0" height="74.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="104.0" y="126.0" font-size="13.5" fill="#2563eb" text-anchor="middle" font-weight="700">负载生成器</text>
+<text x="104.0" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">m8i.8xlarge</text>
+<path d="M174.0,137.0 L230.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="202.0" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">批量发送</text>
+<rect x="236.0" y="100.0" width="128.0" height="74.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="300.0" y="126.0" font-size="13.5" fill="#0d9488" text-anchor="middle" font-weight="700">边缘 Collector</text>
+<text x="300.0" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">m8i.4xlarge</text>
+<path d="M370.0,137.0 L426.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="398.0" y="129.0" font-size="10.833333333333334" fill="#64748b" text-anchor="middle">Protobuf</text>
+<rect x="432.0" y="100.0" width="128.0" height="74.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="496.0" y="126.0" font-size="13.5" fill="#7c3aed" text-anchor="middle" font-weight="700">Kafka</text>
+<text x="496.0" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">i3.xlarge</text>
+<path d="M566.0,137.0 L622.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="594.0" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">拉取消费</text>
+<rect x="628.0" y="100.0" width="128.0" height="74.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="692.0" y="126.0" font-size="13.5" fill="#059669" text-anchor="middle" font-weight="700">网关 Collector</text>
+<text x="692.0" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">m8i.2xlarge</text>
+<path d="M762.0,137.0 L818.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="790.0" y="129.0" font-size="10.4" fill="#64748b" text-anchor="middle">HTTP 写入</text>
+<rect x="824.0" y="100.0" width="128.0" height="74.0" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.2"/>
+<text x="888.0" y="126.0" font-size="13.5" fill="#ea580c" text-anchor="middle" font-weight="700">ClickHouse</text>
+<text x="888.0" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">i3.4xlarge</text>
+</svg>

@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 272" width="1000" height="272" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="1000" height="272" fill="#ffffff"/>
+<text x="500.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">OpenAI agents 的 trace 如何流进 HyperDX</text>
+<text x="500.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">exporter 只写原始结构，物化视图负责翻译成 HyperDX 认识的列</text>
+<rect x="40.0" y="100.0" width="136.0" height="74.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="108.0" y="126.0" font-size="13.5" fill="#2563eb" text-anchor="middle" font-weight="700">Agent SDK</text>
+<text x="108.0" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">gpt-5-mini
++ MCP</text>
+<text x="108.0" y="161.0" font-size="11.5" fill="#64748b" text-anchor="middle"> 工具</text>
+<text x="108.0" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">推理与工具调用</text>
+<path d="M182.0,137.0 L230.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="206.0" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">export</text>
+<rect x="236.0" y="100.0" width="136.0" height="74.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="304.0" y="126.0" font-size="13.5" fill="#0d9488" text-anchor="middle" font-weight="700">Exporter</text>
+<text x="304.0" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">批处理
+200 条</text>
+<text x="304.0" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">攒批 200 条</text>
+<path d="M378.0,137.0 L426.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="402.0" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">INSERT</text>
+<rect x="432.0" y="100.0" width="136.0" height="74.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="500.0" y="126.0" font-size="13.5" fill="#7c3aed" text-anchor="middle" font-weight="700">spans_raw</text>
+<text x="500.0" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">原始 span
+JSON 列</text>
+<text x="500.0" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">MergeTree / Null</text>
+<path d="M574.0,137.0 L622.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="598.0" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">触发</text>
+<rect x="628.0" y="100.0" width="136.0" height="74.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="696.0" y="126.0" font-size="13.5" fill="#059669" text-anchor="middle" font-weight="700">spans MV</text>
+<text x="696.0" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">摊平成
+OTel 列</text>
+<text x="696.0" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">TO spans</text>
+<path d="M770.0,137.0 L818.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="794.0" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">查询</text>
+<rect x="824.0" y="100.0" width="136.0" height="74.0" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.2"/>
+<text x="892.0" y="126.0" font-size="13.5" fill="#ea580c" text-anchor="middle" font-weight="700">HyperDX</text>
+<text x="892.0" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">展开
+调用链</text>
+<text x="892.0" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">可视化</text>
+</svg>

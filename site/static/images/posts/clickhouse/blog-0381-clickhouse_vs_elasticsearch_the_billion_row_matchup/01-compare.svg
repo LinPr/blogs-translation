@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 870 318" width="870" height="318" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="870" height="318" fill="#ffffff"/>
+<text x="435.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">同一份数据的两条装载路径</text>
+<text x="435.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">差别不在带宽，而在要不要中间过一道 ETL</text>
+<rect x="40.0" y="110.0" width="360.0" height="158.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="60.0" y="138.0" font-size="14" fill="#2563eb" text-anchor="start" font-weight="700">Elasticsearch 8.12.2 装 Parquet</text>
+<text x="60.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· 无原生 Parquet 支持，Logstash 当时也不支持</text>
+<text x="60.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· 先用 clickhouse-local 读出来并整形</text>
+<text x="60.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· 再由 Logstash 批量灌进 data stream</text>
+<text x="60.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· 1000 亿行最终没能装进去</text>
+<rect x="470.0" y="110.0" width="360.0" height="158.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="490.0" y="138.0" font-size="14" fill="#2563eb" text-anchor="start" font-weight="700">ClickHouse 24.4 装 Parquet</text>
+<text x="490.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· 原生读取 90+ 文件格式，含 Parquet</text>
+<text x="490.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· 一条 INSERT ... SELECT 直连 GCS 桶</text>
+<text x="490.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· 并行度可调，ClickHouse Cloud 可多节点分摊</text>
+<text x="490.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· 1000 亿行不到一天装完</text>
+<text x="435.0" y="193.0" font-size="13" fill="#94a3b8" text-anchor="middle" font-weight="700">vs</text>
+</svg>

@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 997 272" width="997" height="272" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="997" height="272" fill="#ffffff"/>
+<text x="498.5" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">npy 与 Parquet 的合并链路</text>
+<text x="498.5" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">只能按行号对齐，而保序意味着 max_threads = 1</text>
+<rect x="40.0" y="100.0" width="161.0" height="74.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="120.5" y="126.0" font-size="13.5" fill="#2563eb" text-anchor="middle" font-weight="700">npy 向量文件</text>
+<text x="120.5" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">只有浮点数组，无列名</text>
+<text x="120.5" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">嵌入</text>
+<path d="M207.0,137.0 L286.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="246.5" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">编号</text>
+<rect x="292.0" y="100.0" width="161.0" height="74.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="372.5" y="126.0" font-size="13.5" fill="#0d9488" text-anchor="middle" font-weight="700">row_number()</text>
+<text x="372.5" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">按读取顺序编号</text>
+<text x="372.5" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">关键约束</text>
+<path d="M459.0,137.0 L538.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="498.5" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">按 rn 对齐</text>
+<rect x="544.0" y="100.0" width="161.0" height="74.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="624.5" y="126.0" font-size="13.5" fill="#7c3aed" text-anchor="middle" font-weight="700">JOIN USING (rn)</text>
+<text x="624.5" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">按行号对齐三份数据</text>
+<text x="624.5" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">并行度=1</text>
+<path d="M711.0,137.0 L790.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="750.5" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">写出</text>
+<rect x="796.0" y="100.0" width="161.0" height="74.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="876.5" y="126.0" font-size="13.5" fill="#059669" text-anchor="middle" font-weight="700">Parquet 输出</text>
+<text x="876.5" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">合并后的单表</text>
+<text x="876.5" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">可查询</text>
+</svg>

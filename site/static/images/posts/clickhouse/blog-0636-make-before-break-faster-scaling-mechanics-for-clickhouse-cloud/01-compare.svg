@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 870 342" width="870" height="342" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="870" height="342" fill="#ffffff"/>
+<text x="435.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">扩容方式对比：滚动重启 vs Make Before Break</text>
+<text x="435.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">MBB 把「先减后加」换成「先加后减」，代价是需要突破 StatefulSet 的 ordinal 限制</text>
+<rect x="40.0" y="110.0" width="360.0" height="182.0" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.2"/>
+<text x="60.0" y="138.0" font-size="14" fill="#ea580c" text-anchor="start" font-weight="700">滚动重启（单 StatefulSet）</text>
+<text x="60.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· 一次只换 1 个 replica</text>
+<text x="60.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· 副本摘出 LB，流量压到剩余副本</text>
+<text x="60.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· 长查询最多等 60 分钟</text>
+<text x="60.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· 3 副本集群扩容 &gt; 3 小时</text>
+<text x="60.0" y="260.0" font-size="12" fill="#64748b" text-anchor="start">· 扩容高峰时剩余副本可能 OOM</text>
+<rect x="470.0" y="110.0" width="360.0" height="182.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="490.0" y="138.0" font-size="14" fill="#059669" text-anchor="start" font-weight="700">Make Before Break（MultiSTS）</text>
+<text x="490.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· 先 Make：新 pod 立刻以新规格加入</text>
+<text x="490.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· 再 Break：旧 pod 逐个摘除</text>
+<text x="490.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· 全程有足够副本承接流量</text>
+<text x="490.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· 无需等长查询结束</text>
+<text x="490.0" y="260.0" font-size="12" fill="#64748b" text-anchor="start">· 容量到位时间从小时降到分钟</text>
+<text x="435.0" y="205.0" font-size="13" fill="#94a3b8" text-anchor="middle" font-weight="700">vs</text>
+</svg>

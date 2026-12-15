@@ -31,7 +31,7 @@ import re
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-SITES = ["otel", "grafana", "victoriametrics", "kubernetes", "cncf"]
+SITES = ["otel", "grafana", "victoriametrics", "kubernetes", "cncf", "clickhouse"]
 
 RE_H_TITLE = re.compile(r"^# \S", re.M)
 RE_TITLE_EN = re.compile(r"^> 原文标题：\S", re.M)
@@ -51,6 +51,11 @@ def site_of(path):
 
 
 def iter_md(site):
+    """遍历某站点的译文。
+
+    多数站点是 blogs-<site>/<YYYY>/*.md；
+    clickhouse 除博客外还有 docs/<栏目>/*.md 两层结构。
+    """
     base = os.path.join(ROOT, f"blogs-{site}")
     if not os.path.isdir(base):
         return
@@ -61,6 +66,17 @@ def iter_md(site):
         for fn in sorted(os.listdir(ydir)):
             if fn.endswith(".md"):
                 yield os.path.join(ydir, fn)
+
+    if site == "clickhouse":
+        droot = os.path.join(base, "docs")
+        if os.path.isdir(droot):
+            for sec in sorted(os.listdir(droot)):
+                sdir = os.path.join(droot, sec)
+                if not os.path.isdir(sdir):
+                    continue
+                for fn in sorted(os.listdir(sdir)):
+                    if fn.endswith(".md"):
+                        yield os.path.join(sdir, fn)
 
 
 def bullets_after(text, heading):

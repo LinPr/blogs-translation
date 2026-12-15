@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 870 390" width="870" height="390" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="870" height="390" fill="#ffffff"/>
+<text x="435.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">同一负载下 37 ms 的去向</text>
+<text x="435.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">33 亿行随机 UPDATE，64 客户端 / 16 工作线程，仅存储类型不同</text>
+<rect x="40.0" y="110.0" width="360.0" height="230.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="60.0" y="138.0" font-size="14" fill="#2563eb" text-anchor="start" font-weight="700">baseline gp3 EBS（3,000 IOPS）</text>
+<text x="60.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· TPS 1,734</text>
+<text x="60.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· 中位事务延迟 36.9 ms</text>
+<text x="60.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· 页读取 ~19 ms</text>
+<text x="60.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· WAL fsync ~11 ms</text>
+<text x="60.0" y="260.0" font-size="12" fill="#64748b" text-anchor="start">· 锁与调度 ~5 ms</text>
+<text x="60.0" y="284.0" font-size="12" fill="#64748b" text-anchor="start">· CPU ~2 ms</text>
+<text x="60.0" y="308.0" font-size="12" fill="#64748b" text-anchor="start">· 64 个后端中 29 个等 IO:DataFileRead</text>
+<rect x="470.0" y="110.0" width="360.0" height="230.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="490.0" y="138.0" font-size="14" fill="#2563eb" text-anchor="start" font-weight="700">本地 NVMe（instance store）</text>
+<text x="490.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· TPS 16,030（9.24×）</text>
+<text x="490.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· 中位事务延迟 4.0 ms</text>
+<text x="490.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· 页读取 ~0.3 ms</text>
+<text x="490.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· WAL fsync ~1.5 ms</text>
+<text x="490.0" y="260.0" font-size="12" fill="#64748b" text-anchor="start">· 锁与调度 ~0.2 ms</text>
+<text x="490.0" y="284.0" font-size="12" fill="#64748b" text-anchor="start">· CPU ~2 ms</text>
+<text x="490.0" y="308.0" font-size="12" fill="#64748b" text-anchor="start">· 64 个后端中 9 个等 IO:DataFileRead</text>
+<text x="435.0" y="229.0" font-size="13" fill="#94a3b8" text-anchor="middle" font-weight="700">vs</text>
+</svg>

@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 995 272" width="995" height="272" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="995" height="272" fill="#ffffff"/>
+<text x="497.5" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">纯 SQL 出图链路</text>
+<text x="497.5" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">从 Iceberg 里的 WKT 多边形到一行行 SVG polygon 标签</text>
+<rect x="40.0" y="100.0" width="110.0" height="74.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="95.0" y="126.0" font-size="13.5" fill="#2563eb" text-anchor="middle" font-weight="700">WKT 多边形</text>
+<text x="95.0" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">读成 Ring</text>
+<text x="95.0" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">1.28 亿行</text>
+<path d="M156.0,137.0 L195.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="175.5" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">取首环</text>
+<rect x="201.0" y="100.0" width="110.0" height="74.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="256.0" y="126.0" font-size="13.5" fill="#0d9488" text-anchor="middle" font-weight="700">质心</text>
+<text x="256.0" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">鞋带公式 UDF</text>
+<text x="256.0" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">Point 类型</text>
+<path d="M317.0,137.0 L356.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="336.5" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">压成点</text>
+<rect x="362.0" y="100.0" width="110.0" height="74.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="417.0" y="126.0" font-size="13.5" fill="#7c3aed" text-anchor="middle" font-weight="700">h3 索引</text>
+<text x="417.0" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">geoToH3 聚合</text>
+<text x="417.0" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">分辨率即精度</text>
+<path d="M478.0,137.0 L517.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="497.5" y="129.0" font-size="9.5" fill="#64748b" text-anchor="middle">按格聚合</text>
+<rect x="523.0" y="100.0" width="110.0" height="74.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="578.0" y="126.0" font-size="13.5" fill="#059669" text-anchor="middle" font-weight="700">六边形边界</text>
+<text x="578.0" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">取回六个顶点</text>
+<text x="578.0" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">1418 万六边形</text>
+<path d="M639.0,137.0 L678.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="658.5" y="129.0" font-size="9.5" fill="#64748b" text-anchor="middle">逐点投影</text>
+<rect x="684.0" y="100.0" width="110.0" height="74.0" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.2"/>
+<text x="739.0" y="126.0" font-size="13.5" fill="#ea580c" text-anchor="middle" font-weight="700">墨卡托投影</text>
+<text x="739.0" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">mercator UDF</text>
+<text x="739.0" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">1024x1024</text>
+<path d="M800.0,137.0 L839.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="819.5" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">落盘</text>
+<rect x="845.0" y="100.0" width="110.0" height="74.0" rx="8" fill="#f1f5f9" stroke="#475569" stroke-width="1.2"/>
+<text x="900.0" y="126.0" font-size="13.5" fill="#475569" text-anchor="middle" font-weight="700">SVG 拼装</text>
+<text x="900.0" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">SVG() 写文件</text>
+<text x="900.0" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">9.2 MB~165 MB</text>
+</svg>

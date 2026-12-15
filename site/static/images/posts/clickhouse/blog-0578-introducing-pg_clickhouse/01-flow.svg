@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 997 272" width="997" height="272" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="997" height="272" fill="#ffffff"/>
+<text x="498.5" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">pg_clickhouse 的下推路径</text>
+<text x="498.5" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">整段 SQL 在 ClickHouse 侧执行，Postgres 只收聚合后的少量行</text>
+<rect x="40.0" y="100.0" width="152.0" height="74.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="116.0" y="126.0" font-size="13.5" fill="#2563eb" text-anchor="middle" font-weight="700">PostgreSQL</text>
+<text x="116.0" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">应用 SQL 零改动</text>
+<text x="116.0" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">dashboards / ORM 里写死的 SQL</text>
+<path d="M198.0,137.0 L289.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="243.5" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">Foreign Scan</text>
+<rect x="295.0" y="100.0" width="152.0" height="74.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="371.0" y="126.0" font-size="13.5" fill="#0d9488" text-anchor="middle" font-weight="700">pg_clickhouse
+FDW</text>
+<text x="371.0" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">解析 + 改写 + 下推</text>
+<text x="371.0" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">代价估算诱导下推</text>
+<path d="M453.0,137.0 L544.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="498.5" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">Remote SQL</text>
+<rect x="550.0" y="100.0" width="152.0" height="74.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="626.0" y="126.0" font-size="13.5" fill="#7c3aed" text-anchor="middle" font-weight="700">ClickHouse
+外部表</text>
+<text x="626.0" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">quantile / minIf</text>
+<text x="626.0" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">聚合与 JOIN</text>
+<path d="M708.0,137.0 L799.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="753.5" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">结果返回</text>
+<rect x="805.0" y="100.0" width="152.0" height="74.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="881.0" y="126.0" font-size="13.5" fill="#059669" text-anchor="middle" font-weight="700">只回结果集</text>
+<text x="881.0" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">不搬百万行原始数据</text>
+<text x="881.0" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">Postgres 侧零聚合</text>
+</svg>

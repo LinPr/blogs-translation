@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 272" width="920" height="272" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="920" height="272" fill="#ffffff"/>
+<text x="460.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">一次下单请求的三段式链路</text>
+<text x="460.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">traceparent 头自动串起跨服务调用，三种信号同走 OTLP/gRPC</text>
+<rect x="40.0" y="100.0" width="170.0" height="74.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="125.0" y="126.0" font-size="13.5" fill="#2563eb" text-anchor="middle" font-weight="700">Order API</text>
+<text x="125.0" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">ASP.NET + EF Core</text>
+<text x="125.0" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">发起请求并落库</text>
+<path d="M216.0,137.0 L369.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="292.5" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">HTTP POST /payments</text>
+<rect x="375.0" y="100.0" width="170.0" height="74.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="460.0" y="126.0" font-size="13.5" fill="#0d9488" text-anchor="middle" font-weight="700">Payment Service</text>
+<text x="460.0" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">风控与扣款，写 SQLite</text>
+<text x="460.0" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">3 秒超时后调用方先失败</text>
+<path d="M551.0,137.0 L704.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="627.5" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">OTLP</text>
+<rect x="710.0" y="100.0" width="170.0" height="74.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="795.0" y="126.0" font-size="13.5" fill="#7c3aed" text-anchor="middle" font-weight="700">ClickStack</text>
+<text x="795.0" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">OTLP → ClickHouse</text>
+<text x="795.0" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">trace / log / metric 统一存储</text>
+</svg>

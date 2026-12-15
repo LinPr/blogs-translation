@@ -47,7 +47,10 @@ SECTIONS = [
      'Kubernetes 官方博客全文中文翻译', 40),
     ('blogs-cncf', 'cncf', 'CNCF',
      'CNCF 官方博客全文中文翻译', 50),
+    ('blogs-clickhouse', 'clickhouse', 'ClickHouse 博客',
+     'ClickHouse 官方博客全文中文翻译', 55),
 ]
+
 
 # 专题（自研整理，不按年份编号）：notes/<file>.md
 # (文件名, 专题组, 组内标题, 排序)
@@ -58,6 +61,25 @@ NOTES = [
     ('victorialogs-qa.md', 'victoriametrics', 'VictoriaMetrics', 4),
     ('victoriametrics-stack.md', 'victoriametrics', 'VictoriaMetrics', 5),
 ]
+
+# DDIA 读书笔记系列：notes/ddia-chN/index.md → content/ddia/chN.md
+DDIA_SERIES = ('ddia', 'DDIA 读书笔记', '《Designing Data-Intensive Applications》第 2 版逐章解读', 55)
+DDIA_TITLES = {
+    1: '数据系统架构里的取舍',
+    2: '定义非功能性需求',
+    3: '数据模型与查询语言',
+    4: '存储与检索',
+    5: '编码与演化',
+    6: '复制',
+    7: '分片',
+    8: '事务',
+    9: '分布式系统的麻烦',
+    10: '一致性与共识',
+    11: '批处理',
+    12: '流处理',
+    13: '流式系统的哲学',
+    14: '做正确的事',
+}
 
 RE_TITLE = re.compile(r'^#\s+(.+)$')
 RE_META = re.compile(r'^>\s*(原文标题|原文链接|发布日期|原文作者)[：:]\s*(.*)$')
@@ -168,7 +190,7 @@ def yaml_str(s):
     return json.dumps(s, ensure_ascii=False)
 
 
-def emit(dest, title, meta, points, body, extra, intro=''):
+def emit(dest, title, meta, points, body, extra, intro='', fields=None):
     out = ['---']
     out.append(f'title: {yaml_str(title)}')
     out.append(f'date: {extra["date"]}')
@@ -185,6 +207,8 @@ def emit(dest, title, meta, points, body, extra, intro=''):
         out.append('summary_points:')
         for p in points:
             out.append(f'  - {yaml_str(p)}')
+    for k, v in (fields or {}).items():
+        out.append(f'{k}: {yaml_str(v)}')
     out.append('---')
     out.append('')
     out.append(body)
@@ -192,6 +216,59 @@ def emit(dest, title, meta, points, body, extra, intro=''):
     with open(dest, 'w', encoding='utf-8') as f:
         f.write('\n'.join(out))
 
+
+
+
+
+
+def write_ddia():
+    """把 notes/ddia-chN/index.md 输出成站点的「DDIA 读书笔记」系列。
+
+    每章一个页面，另有系列首页按章列出。
+    """
+    src = os.path.join(ROOT, 'notes')
+    if not os.path.isdir(src):
+        return 0
+    slug, title, desc, weight = DDIA_SERIES
+    dest = os.path.join(CONTENT, slug)
+    if os.path.isdir(dest):
+        shutil.rmtree(dest)
+    os.makedirs(dest)
+
+    n = 0
+    found = []
+    for ch in sorted(DDIA_TITLES):
+        f = os.path.join(src, f'ddia-ch{ch}', 'index.md')
+        if not os.path.exists(f):
+            continue
+        body = open(f, encoding='utf-8').read()
+        # 去掉原文的 H1（站点用 frontmatter title），保留其余
+        body = re.sub(r'\A#\s+[^\n]*\n', '', body).lstrip('\n')
+        ch_title = f'第 {ch} 章 · {DDIA_TITLES[ch]}'
+        with open(os.path.join(dest, f'ch{ch:02d}.md'), 'w', encoding='utf-8') as fo:
+            fo.write('---\n')
+            fo.write(f'title: {yaml_str(ch_title)}\n')
+            fo.write(f'chapter_title: {yaml_str(DDIA_TITLES[ch])}\n')
+            fo.write(f'weight: {ch}\n')
+            fo.write(f'chapter: {ch}\n')
+            fo.write('date: 2026-12-16T00:00:00+08:00\n')
+            fo.write('---\n\n')
+            fo.write(body)
+        found.append((ch, ch_title))
+        n += 1
+
+    lines = ['---', f'title: {yaml_str(title)}', f'desc: {yaml_str(desc)}',
+             f'weight: {weight}', '---', '',
+             f'{desc}。', '',
+             '## 各章', '',
+             '| 章 | 主题 |', '|---:|------|']
+    for ch, t in found:
+        lines.append(f'| {ch} | [{DDIA_TITLES[ch]}](ch{ch:02d}/) |')
+    lines += ['', '> 本文是阅读笔记，不是原书译文。凡我补充的解释均标 `💡 补充`。', '']
+    with open(os.path.join(dest, '_index.md'), 'w', encoding='utf-8') as fo:
+        fo.write('\n'.join(lines))
+    print(f'  {slug:16s} {n:5d} (DDIA 笔记)')
+    return n
 
 
 def write_notes():
@@ -315,13 +392,16 @@ def main():
         total += n
         print(f'  {section:16s} {n:5d}')
 
+    # ---------- DDIA 读书笔记 ----------
+    n_ddia = write_ddia()
+
     # ---------- 专题（notes/） ----------
     n_notes = write_notes()
 
     # ---------- 关于页 ----------
     write_about(stats, total)
 
-    print(f'\n合计 {total} 篇 + {n_notes} 篇专题 -> {CONTENT}')
+    print(f'\n合计 {total} 篇译文 + {n_notes} 篇专题 + {n_ddia} 章笔记 -> {CONTENT}')
 
 
 def write_about(stats, total):

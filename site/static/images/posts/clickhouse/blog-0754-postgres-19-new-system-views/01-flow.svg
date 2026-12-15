@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 482" width="800" height="482" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="800" height="482" fill="#ffffff"/>
+<text x="400.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">PG19 autovacuum 的优先级决策链</text>
+<text x="400.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">pg_stat_autovacuum_scores 在查询时刻复现同一套公式，供你预判 autovacuum 会先处理谁</text>
+<rect x="40.0" y="100.0" width="720.0" height="80.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="60.0" y="126.0" font-size="13.5" fill="#2563eb" text-anchor="start" font-weight="700">① 读当前统计</text>
+<text x="60.0" y="148.0" font-size="12" fill="#64748b" text-anchor="start">每张表的 XID 年龄、multixact 年龄、死元组数、插入数、analyze 陈旧度；阈值由行数算出，analyze 的阈值是 50 +</text>
+<text x="60.0" y="165.0" font-size="12" fill="#64748b" text-anchor="start"> 0.1 × 行数，vacuum 是 50 + 0.2 × 行数。</text>
+<path d="M400.0,182.0 L400.0,196.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="40.0" y="198.0" width="720.0" height="80.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="60.0" y="224.0" font-size="13.5" fill="#0d9488" text-anchor="start" font-weight="700">② 逐分量打分</text>
+<text x="60.0" y="246.0" font-size="12" fill="#64748b" text-anchor="start">每个分量 = 当前值 ÷ 对应阈值，再乘上各自的 *_score_weight（默认 1.0）。例如改 400 行、阈值 150 时，分数 =</text>
+<text x="60.0" y="263.0" font-size="12" fill="#64748b" text-anchor="start"> 400 / 150 = 2.67。</text>
+<path d="M400.0,280.0 L400.0,294.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="40.0" y="296.0" width="720.0" height="64.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="60.0" y="322.0" font-size="13.5" fill="#7c3aed" text-anchor="start" font-weight="700">③ 取最大值当总分</text>
+<text x="60.0" y="344.0" font-size="12" fill="#64748b" text-anchor="start">score 取五个分量中的最大者，所以 2.67 既说明该 analyze，也说明改动量是阈值的 2.67 倍。</text>
+<path d="M400.0,362.0 L400.0,376.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="40.0" y="378.0" width="720.0" height="64.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="60.0" y="404.0" font-size="13.5" fill="#059669" text-anchor="start" font-weight="700">④ 按分数排优先级</text>
+<text x="60.0" y="426.0" font-size="12" fill="#64748b" text-anchor="start">worker 唤醒时按 score 从高到低处理，取代 PG19 之前按 pg_class 扫描顺序的做法；权重全设 0.0 则退回旧行为。</text>
+</svg>

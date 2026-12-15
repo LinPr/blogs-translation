@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 993 272" width="993" height="272" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="993" height="272" fill="#ffffff"/>
+<text x="496.5" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">hdx-evals 单次评测流水线</text>
+<text x="496.5" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">确定性 seed → 隔离沙箱 → 三段式评分，保证 A/B 可比</text>
+<rect x="40.0" y="100.0" width="121.0" height="74.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="100.5" y="126.0" font-size="13.5" fill="#2563eb" text-anchor="middle" font-weight="700">置备环境</text>
+<text x="100.5" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">账号/连接/源</text>
+<path d="M167.0,137.0 L232.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="199.5" y="129.0" font-size="9.5" fill="#64748b" text-anchor="middle">config.json</text>
+<rect x="238.0" y="100.0" width="121.0" height="74.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="298.5" y="126.0" font-size="13.5" fill="#0d9488" text-anchor="middle" font-weight="700">结构对齐</text>
+<text x="298.5" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">克隆生产 OTel 表</text>
+<path d="M365.0,137.0 L430.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="397.5" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">AS 克隆</text>
+<rect x="436.0" y="100.0" width="121.0" height="74.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="496.5" y="126.0" font-size="13.5" fill="#7c3aed" text-anchor="middle" font-weight="700">灌数据</text>
+<text x="496.5" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">百万级合成遥测</text>
+<path d="M563.0,137.0 L628.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="595.5" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">固定 seed</text>
+<rect x="634.0" y="100.0" width="121.0" height="74.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="694.5" y="126.0" font-size="13.5" fill="#059669" text-anchor="middle" font-weight="700">Runner</text>
+<text x="694.5" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">Claude Code 进程</text>
+<path d="M761.0,137.0 L826.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="793.5" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">独立沙箱</text>
+<rect x="832.0" y="100.0" width="121.0" height="74.0" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.2"/>
+<text x="892.5" y="126.0" font-size="13.5" fill="#ea580c" text-anchor="middle" font-weight="700">盲评打分</text>
+<text x="892.5" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">0.4+0.6−penalty</text>
+</svg>

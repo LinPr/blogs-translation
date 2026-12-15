@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 870 342" width="870" height="342" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="870" height="342" fill="#ffffff"/>
+<text x="435.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">精确匹配与近似匹配的取舍</text>
+<text x="435.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">同一种「找最近的 K 个向量」，两种代价结构</text>
+<rect x="40.0" y="110.0" width="360.0" height="182.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="60.0" y="138.0" font-size="14" fill="#2563eb" text-anchor="start" font-weight="700">精确结果：线性扫描 KNN</text>
+<text x="60.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· 把查询向量与库中每一个向量做距离计算</text>
+<text x="60.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· 按距离升序取前 K 条，100% 召回</text>
+<text x="60.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· 复杂度 O(n)，耗时与向量总数成正比</text>
+<text x="60.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· 约 1 亿条以上需大规模并行或 GPU</text>
+<text x="60.0" y="260.0" font-size="12" fill="#64748b" text-anchor="start">· 结果可复现，代价随数据线性上涨</text>
+<rect x="470.0" y="110.0" width="360.0" height="182.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="490.0" y="138.0" font-size="14" fill="#2563eb" text-anchor="start" font-weight="700">近似结果：ANN 索引</text>
+<text x="490.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· 先建树／图／哈希等空间划分索引</text>
+<text x="490.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· 查询时只访问少数候选分区</text>
+<text x="490.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· 牺牲部分召回率换取毫秒级延迟</text>
+<text x="490.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· Annoy、HNSW 是常见实现</text>
+<text x="490.0" y="260.0" font-size="12" fill="#64748b" text-anchor="start">· 返回的不一定是真正的 K 个最近邻</text>
+<text x="435.0" y="205.0" font-size="13" fill="#94a3b8" text-anchor="middle" font-weight="700">vs</text>
+</svg>

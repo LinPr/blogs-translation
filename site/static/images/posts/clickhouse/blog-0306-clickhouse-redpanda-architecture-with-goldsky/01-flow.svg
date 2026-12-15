@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 996 272" width="996" height="272" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="996" height="272" fill="#ffffff"/>
+<text x="498.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">Goldsky 的多租户数据链路</text>
+<text x="498.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">同一条 TiB 级数据集经分区 topic 与流式转换后投递给成千上万个 ClickHouse 实例</text>
+<rect x="40.0" y="100.0" width="160.0" height="74.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="120.0" y="126.0" font-size="13.5" fill="#2563eb" text-anchor="middle" font-weight="700">区块索引器</text>
+<text x="120.0" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">block/tx/trace/log</text>
+<text x="120.0" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">按链拆分</text>
+<path d="M206.0,137.0 L286.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="246.0" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">Avro</text>
+<rect x="292.0" y="100.0" width="160.0" height="74.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="372.0" y="126.0" font-size="13.5" fill="#0d9488" text-anchor="middle" font-weight="700">Redpanda</text>
+<text x="372.0" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">每类数据一个 topic</text>
+<text x="372.0" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">分层存储</text>
+<path d="M458.0,137.0 L538.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="498.0" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">流式消费</text>
+<rect x="544.0" y="100.0" width="160.0" height="74.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="624.0" y="126.0" font-size="13.5" fill="#7c3aed" text-anchor="middle" font-weight="700">Apache Flink</text>
+<text x="624.0" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">FlinkSQL 转换</text>
+<text x="624.0" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">租户自定义 SQL</text>
+<path d="M710.0,137.0 L790.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="750.0" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">50 万事件/秒</text>
+<rect x="796.0" y="100.0" width="160.0" height="74.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="876.0" y="126.0" font-size="13.5" fill="#059669" text-anchor="middle" font-weight="700">ClickHouse</text>
+<text x="876.0" y="146.0" font-size="11.5" fill="#64748b" text-anchor="middle">多租户分析</text>
+<text x="876.0" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">查询与回填</text>
+</svg>
