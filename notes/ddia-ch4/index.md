@@ -85,6 +85,11 @@ db_get () { grep "^$1," database | sed -e "s/^$1,//" | tail -n 1; }
 
 ## 2. 日志结构：哈希索引 → SSTable → LSM-tree
 
+![LSM 写入路径](/images/posts/ddia/ch4/01-lsm-write.svg)
+
+上图是 LSM 系引擎（LevelDB、RocksDB、Cassandra 的存储层）的写入链路：**写先落内存，攒满才刷成不可变的段，后台再持续归并**。记住「只追加、从不原地改」这一点，后面的写放大与读放大都能从它推出来。
+
+
 这一节是本章最长的一段，但脉络其实是一条直线：**每一次遇到瓶颈，就换一种数据结构**。
 
 ### 2.1 第一版：内存哈希表 + 追加日志
@@ -331,6 +336,13 @@ WAL 同时承担了「这期间崩溃也不丢数据」的职责。
 ---
 
 ## 4. B-tree vs LSM-tree：四条战线
+
+![LSM 的一次读要查多处](/images/posts/ddia/ch4/03-lsm-read.svg)
+
+先看读路径：LSM 的读要**从新到旧逐层查找**（memtable → 各层 SSTable），所以它天然需要布隆过滤器来跳过不可能命中的段；B-tree 则只需一次树查找。这条差异直接决定了后面四条战线的胜负。
+
+![B-Tree 与 LSM-Tree 对比](/images/posts/ddia/ch4/02-btree-vs-lsm.svg)
+
 
 总纲一句话：**写多用 LSM，读多用 B-tree**。但作者马上补了两句免责声明，很重要：
 
