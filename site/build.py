@@ -257,6 +257,21 @@ def write_ddia():
         found.append((ch, ch_title))
         n += 1
 
+    # 术语表附录
+    gloss = os.path.join(src, 'ddia', 'glossary.md')
+    if os.path.exists(gloss):
+        gb = open(gloss, encoding='utf-8').read()
+        gb = re.sub(r'\A#\s+[^\n]*\n', '', gb).lstrip('\n')
+        with open(os.path.join(dest, 'glossary.md'), 'w', encoding='utf-8') as go:
+            go.write('---\n')
+            go.write(f'title: {yaml_str("术语对照表")}\n')
+            go.write('weight: 99\n')
+            go.write('chapter: 99\n')
+            go.write('chapter_title: "术语对照表（附录）"\n')
+            go.write('date: 2026-12-17T00:00:00+08:00\n')
+            go.write('---\n\n')
+            go.write(gb)
+
     lines = ['---', f'title: {yaml_str(title)}', f'desc: {yaml_str(desc)}',
              f'weight: {weight}', '---', '',
              f'{desc}。', '',
@@ -264,6 +279,8 @@ def write_ddia():
              '| 章 | 主题 |', '|---:|------|']
     for ch, t in found:
         lines.append(f'| {ch} | [{DDIA_TITLES[ch]}](ch{ch:02d}/) |')
+    if os.path.exists(gloss):
+        lines.append('| 附录 | [术语对照表](glossary/) |')
     lines += ['', '> 本文是阅读笔记，不是原书译文。凡我补充的解释均标 `💡 补充`。', '']
     with open(os.path.join(dest, '_index.md'), 'w', encoding='utf-8') as fo:
         fo.write('\n'.join(lines))
