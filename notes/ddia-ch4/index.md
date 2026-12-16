@@ -451,6 +451,9 @@ GC 消耗的写带宽不能给应用用；GC 产生的额外写还**加速闪存
 
 ## 5. secondary index（二级索引）、值放哪儿、以及全放内存
 
+![列式存储为什么快](/images/posts/ddia/ch4/04-column-store.svg)
+
+
 ### 5.1 secondary index（Multicolumn and Secondary Indexes）
 
 到目前为止讲的都是 key-value 索引，相当于关系模型里的**主键索引**。

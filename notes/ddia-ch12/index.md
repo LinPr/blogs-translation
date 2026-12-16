@@ -476,7 +476,7 @@ client 1 想把 X 设为 A，client 2 想把 X 设为 B
 Maxwell 通过解析 binlog 对 MySQL 做类似的事，GoldenGate 为 Oracle 提供类似能力，pgcapture 面向 PostgreSQL。
 
 **CDC 通常是异步的**：system of record 数据库在提交前不等变更被消费者应用。
-这个设计的运维优势是**加一个慢消费者不太影响 system of record**，缺点是**replication lag（replication lag，复制延迟）的所有问题都会出现**。
+这个设计的运维优势是**加一个慢消费者不太影响 system of record**，缺点是**replication lag（复制延迟）的所有问题都会出现**。
 
 #### 初始快照（p504）
 
@@ -720,6 +720,9 @@ Datomic 把这种能力叫 **excision**，Fossil 版本控制系统里有类似�
 ---
 
 ## 3. 处理流
+
+![三种流式 join](/images/posts/ddia/ch12/02-stream-joins.svg)
+
 
 ![event time（事件时间） 与 processing time（处理时间）](/images/posts/ddia/ch12/01-event-vs-processing-time.svg)
 
@@ -1321,7 +1324,7 @@ stream processing 器从故障中恢复时，新任务可以**读取 replication
 |---|---|---|
 | **周期性全量 dump / ETL** | 延迟大，数据陈旧 | 分析型、T+1 可接受 |
 | **双写（dual writes）** | **并发竞态（图 12-4）、一边成功一边失败** | 基本不可接受；即使配合版本向量也只是「能发现」而非「能避免」 |
-| **CDC** | schema 变成公开 API、replication lag（replication lag）、异步 | 大多数「库为准、别处派生」的场景 |
+| **CDC** | schema 变成公开 API、replication lag、异步 | 大多数「库为准、别处派生」的场景 |
 | **event sourcing** | 对现有应用是大改造，事件不可变带来删除难题 | 新系统、领域事件本身就有价值时 |
 | **outbox pattern** | 要维护内外 schema 转换；数据库写入量增加 | 想用 CDC 又不想让内部 schema 外泄 |
 

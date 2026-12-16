@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 450" width="760" height="450" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="760" height="450" fill="#ffffff"/>
+<text x="380.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">一致性模型的强度阶梯</text>
+<text x="380.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">越往下越便宜；CAP 讨论的「C」特指最上面这一级</text>
+<rect x="100.0" y="100.0" width="560.0" height="64.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="120.0" y="126.0" font-size="13.5" fill="#2563eb" text-anchor="start" font-weight="700">线性一致性 linearizability</text>
+<text x="120.0" y="148.0" font-size="12" fill="#64748b" text-anchor="start">全体操作看起来像在单一时间线上，最强、最贵</text>
+<path d="M380.0,166.0 L380.0,180.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="100.0" y="182.0" width="560.0" height="64.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="120.0" y="208.0" font-size="13.5" fill="#0d9488" text-anchor="start" font-weight="700">顺序一致性 sequential</text>
+<text x="120.0" y="230.0" font-size="12" fill="#64748b" text-anchor="start">全体顺序一致，但不要求与真实时间对齐</text>
+<path d="M380.0,248.0 L380.0,262.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="100.0" y="264.0" width="560.0" height="64.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="120.0" y="290.0" font-size="13.5" fill="#7c3aed" text-anchor="start" font-weight="700">因果一致性 causal</text>
+<text x="120.0" y="312.0" font-size="12" fill="#64748b" text-anchor="start">只保证有因果关系的操作有序，可并发</text>
+<path d="M380.0,330.0 L380.0,344.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="100.0" y="346.0" width="560.0" height="64.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="120.0" y="372.0" font-size="13.5" fill="#059669" text-anchor="start" font-weight="700">最终一致性 eventual</text>
+<text x="120.0" y="394.0" font-size="12" fill="#64748b" text-anchor="start">只保证不再写入时最终收敛</text>
+</svg>

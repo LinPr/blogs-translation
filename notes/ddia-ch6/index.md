@@ -45,7 +45,7 @@ replication（复制） 的定义朴素到一句话就说完：**把同一份数
 无主 leaderless      —— 没有主，客户端直接往多个副本写、从多个副本读
 ```
 
-本章的骨架就是这三族 + 一条贯穿线：**replication lag（replication lag，复制延迟）会制造哪些「看起来像见了鬼」的现象，
+本章的骨架就是这三族 + 一条贯穿线：**replication lag（复制延迟）会制造哪些「看起来像见了鬼」的现象，
 以及用什么保证把它们挡住**。
 
 > 💡 **补充**：注意本章的定位——它是全书唯一一章「只讲 replication、不讲 sharding」。
@@ -340,7 +340,7 @@ PostgreSQL 则是把物理 WAL **解码**成行级插入/更新/删除事件。
 
 ---
 
-## 2. replication lag（replication lag）带来的三个异常
+## 2. replication lag带来的三个异常
 
 容错只是 replication 的一个理由，另外两个是**扩展**（扛住单机扛不住的请求量）和**就近**（贴近用户）。
 
@@ -384,7 +384,7 @@ PostgreSQL 则是把物理 WAL **解码**成行级插入/更新/删除事件。
 2. **按时间窗口分流。** 如果应用里几乎什么都可能被用户改，上面那招就失效了
    （大部分读都得回 leader，读扩展的意义被抵消）。那就换判据：
    **记录最后更新时间，更新后一分钟内的所有读都走 leader**；
-   或者**监控 follower 的 replication lag（replication lag）**，禁止查询落后超过一分钟的副本。
+   或者**监控 follower 的 replication lag**，禁止查询落后超过一分钟的副本。
 3. **让客户端带时间戳。** 客户端记住自己最近一次写的时间戳，
    系统保证服务该用户读的副本**至少反映到那个时间点**的更新；
    副本不够新就换一个副本，或者**让查询等到副本追上**。
@@ -515,6 +515,11 @@ Poons 先生：Cake 太太，你能看到未来多远？
 
 ## 3. multi-leader replication（多主复制）
 
+![多主复制的拓扑](/images/posts/ddia/ch6/02-multi-leader.svg)
+
+每个区域都能写，代价是**同一份数据可能出现互相冲突的多个版本**，必须自己解决冲突。
+
+
 ### 它换来了什么
 
 单主有个硬伤：**所有写都必须过那一个 leader**。任何原因连不上 leader（比如你和它之间的网络断了），
@@ -631,7 +636,7 @@ Poons 先生：Cake 太太，你能看到未来多远？
 
 此时的架构是：**每台设备都有一个本地数据库副本，它就是 leader**（接受写请求），
 设备之间跑的是**异步 multi-leader replication**，也就是「同步」（sync）。
-replication lag（replication lag）可能是**几小时甚至几天**，取决于你什么时候有网。
+replication lag可能是**几小时甚至几天**，取决于你什么时候有网。
 
 原文的定位很精妙：这**在架构上就是跨地域 multi-leader replication 推到极致**——
 每台设备是一个「地域」，而它们之间的网络**极其不可靠**。
@@ -851,6 +856,12 @@ JSON 数据的 sync engine 两条路都有人走：CRDT（Automerge、Yjs）或 
 ---
 
 ## 4. leaderless replication
+
+![quorum 的读写交集](/images/posts/ddia/ch6/03-quorum.svg)
+
+`R + W > N` 保证读写集合必有交集，所以读会碰到至少一个已更新的副本。
+注意这是**概率性**保证，不是绝对——原书专门列了它失效的几种情况。
+
 
 ### 换一种思路：没有 leader
 

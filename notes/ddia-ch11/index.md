@@ -297,6 +297,12 @@ batch processing 多半不敏感于时延，正好用这些空闲算力降成本
 
 ## 3. batch processing 编程模型
 
+![MapReduce 的 shuffle](/images/posts/ddia/ch11/01-shuffle.svg)
+
+map 与 reduce 都不难写，真正的成本在中间那一步：**把同 key 的数据聚到一起**。
+理解了 shuffle，就理解了为什么批处理的瓶颈通常在网络与磁盘，而不在 CPU。
+
+
 两种主流模型：**MapReduce** 与 **dataflow 引擎**。
 作者的态度很明确——dataflow 引擎在实践中已经基本取代 MapReduce，
 但 MapReduce 影响了后来几乎所有框架，所以仍值得先讲清楚。

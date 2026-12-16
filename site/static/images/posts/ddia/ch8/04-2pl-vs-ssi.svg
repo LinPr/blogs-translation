@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 870 318" width="870" height="318" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="870" height="318" fill="#ffffff"/>
+<text x="435.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">两种可串行化实现：等待 vs 中止</text>
+<text x="435.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">2PL 把冲突变成延迟，SSI 把冲突变成失败——因此 SSI 必须写好重试</text>
+<rect x="40.0" y="110.0" width="360.0" height="158.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="60.0" y="138.0" font-size="14" fill="#2563eb" text-anchor="start" font-weight="700">两阶段锁定 2PL（悲观）</text>
+<text x="60.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· 读要共享锁，写要排他锁</text>
+<text x="60.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· 冲突时阻塞等待，最终会成功</text>
+<text x="60.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· 延迟高且不稳定，可能死锁</text>
+<text x="60.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· 一个慢事务能卡住整张表</text>
+<rect x="470.0" y="110.0" width="360.0" height="158.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="490.0" y="138.0" font-size="14" fill="#2563eb" text-anchor="start" font-weight="700">可串行化快照隔离 SSI（乐观）</text>
+<text x="490.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· 读不加锁，写也不阻塞读</text>
+<text x="490.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· 提交时检查冲突，有冲突就中止重试</text>
+<text x="490.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· 延迟低且可预测，但可能反复失败</text>
+<text x="490.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· 长只读事务不受影响</text>
+<text x="435.0" y="193.0" font-size="13" fill="#94a3b8" text-anchor="middle" font-weight="700">vs</text>
+</svg>

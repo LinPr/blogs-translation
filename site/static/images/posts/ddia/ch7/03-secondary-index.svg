@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 870 294" width="870" height="294" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="870" height="294" fill="#ffffff"/>
+<text x="435.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">二级索引怎么分片：写快还是读快</text>
+<text x="435.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">没有两全解，取决于你的读写比例</text>
+<rect x="40.0" y="110.0" width="360.0" height="134.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="60.0" y="138.0" font-size="14" fill="#2563eb" text-anchor="start" font-weight="700">本地索引 local</text>
+<text x="60.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· 每个分片只索引自己持有的数据</text>
+<text x="60.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· 写入只碰一个分片，简单</text>
+<text x="60.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· 按索引列查要打到所有分片再汇总（scatter/gather）</text>
+<rect x="470.0" y="110.0" width="360.0" height="134.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="490.0" y="138.0" font-size="14" fill="#2563eb" text-anchor="start" font-weight="700">全局索引 global</text>
+<text x="490.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· 索引本身也按索引键分片</text>
+<text x="490.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· 查索引只碰一个分片，快</text>
+<text x="490.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· 写入要更新多个分片的索引，慢且要分布式事务</text>
+<text x="435.0" y="181.0" font-size="13" fill="#94a3b8" text-anchor="middle" font-weight="700">vs</text>
+</svg>

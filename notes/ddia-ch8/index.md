@@ -109,6 +109,11 @@ ACID 里的 A 和 I 都在描述「同一个 transaction 里做多个写」时�
 
 ## 4. 弱 isolation level（全章最容易混的部分）
 
+![防丢失更新的五种手段](/images/posts/ddia/ch8/03-lost-update.svg)
+
+先看这张适用面表：**单机能用的手段，在复制环境下多数会失效**。
+
+
 前提：如果两个 transaction 不访问相同数据、或都是只读的，可以安全并行。**竞态只在「一个 transaction 读到另一个 transaction 并发修改的数据」或「两个 transaction 想改同一份数据」时才出现。** 并发 bug 极难靠测试发现，因为只有**时机不巧**时才触发，往往罕见且难复现；并发也很难推理，因为大型应用里你并不清楚还有哪段代码在访问数据库。所以数据库长期试图用隔离把并发问题藏起来：理论上 serializable 让你可以假装没有并发，实践中它有性能代价，很多数据库不愿付，于是**普遍使用更弱的 isolation level**——防住一部分问题，但防不住全部，而这些级别**更难理解、会导致微妙的 bug**。
 
 作者在这里给了一个很有力的反驳：
@@ -234,6 +239,12 @@ serializable 是最强的 isolation level：即使 transaction 并行执行，**
 > 💡 **补充**：这里藏着一个很实际的调优结论——**2PL 数据库的 serializable 性能强烈依赖索引设计**。谓词条件能命中索引，锁就落在窄范围；命中不了，退化成整表锁，写入直接停摆。所以「开了 serializable 之后系统卡死」这类事故，排查方向往往不是 isolation level 本身，而是某个查询的 WHERE 条件上没有索引。
 
 ### 5.3 Serializable Snapshot Isolation（SSI）
+
+![2PL 与 SSI 的根本差别](/images/posts/ddia/ch8/04-2pl-vs-ssi.svg)
+
+两者的差别可以压成一句话：**2PL 把冲突变成等待，SSI 把冲突变成中止**。
+这也解释了为什么 SSI 场景下必须准备好重试——它靠失败来保证正确性。
+
 
 到这儿本章画了一幅灰暗的图：一边是**性能不好的 serializable 实现**（2PL）**或扩展性不好的**（串行执行），另一边是**性能好但容易出各种竞态**的弱隔离。**serializable 与良好性能真的根本对立吗？** 看起来不是。**Serializable Snapshot Isolation**（Serializable Snapshot Isolation, SSI）提供完整的 serializable，而相比 snapshot isolation 只有很小的性能代价。SSI 比较新，最早在 2008 年被描述，今天用在单机数据库（PostgreSQL 的 serializable、SQL Server 的 In-Memory OLTP/Hekaton、HyPer）、分布式数据库（CockroachDB、FoundationDB），以及 BadgerDB 这类嵌入式存储引擎里。
 
