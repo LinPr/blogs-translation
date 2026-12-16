@@ -1357,6 +1357,9 @@ stream processing 器从故障中恢复时，新任务可以**读取 replication
 
 ### 容错：四条路
 
+![流处理里的状态放哪儿](/images/posts/ddia/ch12/03-state.svg)
+
+
 | 方案 | 能否覆盖外部副作用 | 主要代价 / 前提 |
 |---|---|---|
 | **Microbatching** | ❌ 框架内可以，出框架不行 | 隐式 1 秒级 processing time 窗口 |

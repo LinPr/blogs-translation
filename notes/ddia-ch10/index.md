@@ -624,6 +624,12 @@ Lamport 时钟和 HLC 很适合生成这种 ID，因为它们保证**快照与�
 
 ## 3. consensus
 
+![多数派为什么是共识的核心](/images/posts/ddia/ch10/03-majority.svg)
+
+多数派的本质不是「民主」，而是**保证任意两次决议的参与者必有交集**——
+这才是「不会丢失已提交决议」的数学来源。
+
+
 ![2PC 与 consensus 的区别](/images/posts/ddia/ch10/01-2pc-vs-consensus.svg)
 
 这两个概念经常被混为一谈：2PC 解决的是**atomic commit（原子提交）**（atomic commit）（全提交或全中止），consensus 解决的是**全体对同一个值达成一致**。前者可能永远阻塞，后者能自动推进——差别在于是否需要 majority（多数派）。

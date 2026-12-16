@@ -109,6 +109,12 @@ ACID 里的 A 和 I 都在描述「同一个 transaction 里做多个写」时�
 
 ## 4. 弱 isolation level（全章最容易混的部分）
 
+![MVCC 的版本链](/images/posts/ddia/ch8/05-mvcc-versions.svg)
+
+先建立这个心智模型：**更新不是原地改，而是「标删旧版本 + 插入新版本」**。
+后面的快照隔离、可见性规则、vacuum 全都从这一点推出来。
+
+
 ![防丢失更新的五种手段](/images/posts/ddia/ch8/03-lost-update.svg)
 
 先看这张适用面表：**单机能用的手段，在复制环境下多数会失效**。
@@ -250,7 +256,12 @@ serializable 是最强的 isolation level：即使 transaction 并行执行，**
 
 **悲观 vs 乐观。** 2PL 是**悲观**的：只要有可能出问题（比如别的事务持着锁），就等局势安全了再动，类似互斥锁。**串行执行是悲观到极致**：基本等价于每个 transaction 在整个执行期间对全库（或一个分片）持排他锁，我们用「让 transaction 执行得非常快」来补偿。**SSI 是乐观**的：遇到可能危险的事**不阻塞，让 transaction 继续跑**，指望一切都会好起来；当 transaction 想提交时才检查是否发生了坏事（违反隔离），是的话中止并重试——**只有 serializable 执行的 transaction 才被允许提交**。乐观并发控制是个老想法；**高争用下它表现很差**（很多事务试图访问同一批对象），会导致很高比例的中止，如果系统已经接近最大吞吐，重试带来的额外负载会让性能更糟。但如果**有足够空闲容量、且争用不太高**，乐观技术往往比悲观更好。争用可以用**可交换的原子操作**降低：比如多个 transaction 并发给计数器自增，自增顺序无关紧要（只要不在同一事务里读它），这些并发自增可以都不冲突地应用。SSI 基于 snapshot isolation，**在其之上增加了一个检测读写之间串行化冲突、并判定哪些 transaction 要中止的算法。**
 
-**基于过期前提做决策。** 前面讲 snapshot isolation 下的 write skew 时，有个反复出现的模式：transaction 读数据、检查查询结果、**基于看到的结果决定采取动作**。但在 snapshot isolation 下，**到提交时原始查询的结果可能已经不再最新**。换个说法：transaction 是**基于一个前提（premise）**行动的——那个前提在 transaction 开始时为真（比如「当前有两位医生值班」）；后来当 transaction 想提交时，原始数据可能已经变了，**前提可能不再成立**。当应用发出查询，数据库并不知道应用逻辑如何使用结果。为了安全，数据库必须假设**查询结果的任何变化（前提的变化）都可能使该 transaction 的写无效**——transaction 里的查询与写之间可能存在**因果依赖**。要提供 serializable，数据库必须检测「transaction 可能基于过期前提行动了」的情况并中止它。两种情况：**检测读到了过期的 MVCC 对象版本**（读之前发生了未提交的写），和**检测影响先前读的写**（写发生在读之后）。
+**基于过期前提做决策。**
+
+![SSI 的两个检测点](/images/posts/ddia/ch8/06-ssi-detection.svg)
+
+两次检测各管一半：一个查「我读时有没有被我忽略的写」，另一个查「我写时有没有人读过这段数据」。都不阻塞，只在中止时生效。
+ 前面讲 snapshot isolation 下的 write skew 时，有个反复出现的模式：transaction 读数据、检查查询结果、**基于看到的结果决定采取动作**。但在 snapshot isolation 下，**到提交时原始查询的结果可能已经不再最新**。换个说法：transaction 是**基于一个前提（premise）**行动的——那个前提在 transaction 开始时为真（比如「当前有两位医生值班」）；后来当 transaction 想提交时，原始数据可能已经变了，**前提可能不再成立**。当应用发出查询，数据库并不知道应用逻辑如何使用结果。为了安全，数据库必须假设**查询结果的任何变化（前提的变化）都可能使该 transaction 的写无效**——transaction 里的查询与写之间可能存在**因果依赖**。要提供 serializable，数据库必须检测「transaction 可能基于过期前提行动了」的情况并中止它。两种情况：**检测读到了过期的 MVCC 对象版本**（读之前发生了未提交的写），和**检测影响先前读的写**（写发生在读之后）。
 
 **检测过期的 MVCC 读。** transaction 从一致快照读时会忽略在快照建立时**尚未提交**的其他 transaction 的写。图 8-10 里 transaction 43 看到 Aaliyah 的 `on_call = true`，因为修改她状态的 transaction 42 **未提交**；但到 transaction 43 想提交时，transaction 42 已经提交了。这意味着**读快照时被忽略的那个写现在生效了，transaction 43 的前提不再为真**。要防住这个异常，数据库需要**跟踪「transaction 因为 MVCC 可见性规则忽略了哪些其他 transaction 的写」**；当 transaction 想提交时检查**被忽略的写中是否有已经提交的**，若有就必须中止该 transaction。**为什么等到提交才做？** 因为如果 transaction 43 是只读 transaction，它根本不需要被中止——没有 write skew 风险；而且在它读的那一刻，数据库还不知道它后面会不会写；再者 transaction 42 也可能又中止了，或者在 transaction 43 提交时仍未提交，那么这次读**最终可能并不算过期**。**通过避免不必要的中止，SSI 保留了 snapshot isolation 对长跑一致快照读的支持。**
 

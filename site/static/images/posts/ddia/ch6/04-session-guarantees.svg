@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 870 294" width="870" height="294" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="870" height="294" fill="#ffffff"/>
+<text x="435.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">两种会话保证：各防一种「鬼」</text>
+<text x="435.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">还有第三种 consistent prefix reads（防因果乱序），三者常被混为一谈</text>
+<rect x="40.0" y="110.0" width="360.0" height="134.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="60.0" y="138.0" font-size="14" fill="#2563eb" text-anchor="start" font-weight="700">read-your-writes 读己之写</text>
+<text x="60.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· 自己刚写的一定能读到</text>
+<text x="60.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· 反例：改完资料刷新却还是旧值</text>
+<text x="60.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· 实现：读主库 / 记住自己的时间戳</text>
+<rect x="470.0" y="110.0" width="360.0" height="134.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="490.0" y="138.0" font-size="14" fill="#2563eb" text-anchor="start" font-weight="700">monotonic reads 单调读</text>
+<text x="490.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· 同一会话内不会「时光倒流」</text>
+<text x="490.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· 反例：刷新两次，看到更旧的数据</text>
+<text x="490.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· 实现：固定读同一副本</text>
+<text x="435.0" y="181.0" font-size="13" fill="#94a3b8" text-anchor="middle" font-weight="700">vs</text>
+</svg>

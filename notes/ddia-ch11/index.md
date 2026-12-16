@@ -402,6 +402,11 @@ reduce 端：
 
 ### 3.4 Join 与 Grouping
 
+![分布式 join 的两种哈希策略](/images/posts/ddia/ch11/02-join-algorithms.svg)
+
+选哪种取决于两边大小：一大一小就广播，两边都大就只能按 key 分区。
+
+
 书里的例子很典型：左边是登录用户的行为事件（activity events / clickstream，事实表），
 右边是用户资料库（维度表），合起来就是 star schema（星型模式）。想分析「某些页面是不是更受年轻人欢迎」，
 就得用 `date_of_birth` 把两张表 join 起来——而两张表都大到必须 sharding。

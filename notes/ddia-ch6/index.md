@@ -120,6 +120,11 @@ RabbitMQ quorum queue 都用它）在旧 leader 失效时会自动选出新 lead
 
 ### 同步、异步与「semi-synchronous（半同步）」
 
+![replication lag 从哪来](/images/posts/ddia/ch6/05-lag-source.svg)
+
+延迟在四个环节上累积，其中「从库单线程重放」最容易被忽略——一个主库上的大事务，会在每个从库上串行地重放很久。
+
+
 这是 single-leader replication 最重要的一个配置项：**leader 要不要等 follower 确认**。
 
 原书用「用户更新头像」这个例子拆时间线。假设 leader 后面挂两个 follower：
@@ -341,6 +346,12 @@ PostgreSQL 则是把物理 WAL **解码**成行级插入/更新/删除事件。
 ---
 
 ## 2. replication lag带来的三个异常
+
+![三种会话保证](/images/posts/ddia/ch6/04-session-guarantees.svg)
+
+这三种保证各防一种「鬼」，而且**必须逐条确认你的系统需要哪几种**——
+它们不是自动获得的，要额外实现。
+
 
 容错只是 replication 的一个理由，另外两个是**扩展**（扛住单机扛不住的请求量）和**就近**（贴近用户）。
 
