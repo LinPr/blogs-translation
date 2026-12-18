@@ -275,8 +275,32 @@ go-grip -H 0.0.0.0 ./
 - **不要用相对路径引用图片**（如 `../images/x.svg`）：go-grip 会按文档所在目录解析，404
 - 新增/删除文章后，`README.md` 的统计表可以手工改，或重跑一次性索引脚本
 
-历史说明：本仓库曾经用 Hugo 生成站点并部署到 ECS（`8.154.17.184`）。
-已改为纯 Markdown，`site/` 与 CI 部署流程均已移除。
+### ECS 上的线上版本
+
+**http://8.154.17.184/** 用同一个方案跑：`go-grip` 常驻 + rsync 同步源码。
+
+```bash
+# 本机发布（改了 md 或图之后）——一条命令搞定
+./publish.sh
+
+# 只看服务状态
+./publish.sh --check
+
+# ECS 侧（一般不用动）
+ssh ecs 'systemctl status blog-grip'
+ssh ecs 'systemctl restart blog-grip'
+ssh ecs 'journalctl -u blog-grip -n 30'
+```
+
+- 服务：`/etc/systemd/system/blog-grip.service`，`WorkingDirectory=/srv/blog`
+- 二进制：`/srv/blog/bin/go-grip`（v0.11.0，从本机 `~/go/bin/go-grip` 复制）
+- 端口：80，`-H 0.0.0.0 -p 80 --no-reload -b=false`
+- ECS 上**没有** Go 工具链，换二进制就直接 `scp` 过去
+- 页面 `<title>` 是 go-grip 的默认值（它不提供设置选项），不影响内容
+- 发布时排除 `.git/`、`.staging/`、`.work/`、`tech-sharing/`，只传内容
+
+历史说明：本仓库曾用 Hugo 生成站点并部署到 ECS，`site/` 与 CI 部署流程已全部移除，
+`/srv/blog` 下的旧 Hugo 产物也已清空。
 
 ---
 
